@@ -29,7 +29,7 @@ export function ClosingCTA({
   label?: string;
 }) {
   return (
-    <section className="relative isolate flex min-h-[min(88svh,52rem)] items-end overflow-hidden bg-ink-950">
+    <section className="relative isolate flex min-h-[min(72svh,38rem)] items-end overflow-hidden bg-ink-950 sm:min-h-[min(88svh,52rem)]">
       <CinematicImage
         src={image}
         alt=""
@@ -45,7 +45,7 @@ export function ClosingCTA({
       />
       <Reveal
         bare
-        className="page-gutter content-max flex w-full flex-col gap-10 pt-40 pb-20 sm:pb-28 lg:flex-row lg:items-end lg:justify-between"
+        className="page-gutter content-max flex w-full flex-col gap-8 pt-32 pb-14 sm:gap-10 sm:pt-40 sm:pb-28 lg:flex-row lg:items-end lg:justify-between"
       >
         <div>
           <h2 className="max-w-[20ch] font-display text-display font-light tracking-[var(--tracking-editorial)] text-bone-50">
@@ -79,7 +79,7 @@ export function Manifesto({
       data-surface={paper ? "paper" : undefined}
       className={paper ? "bg-paper-100 text-ink-900" : "bg-ink-950"}
     >
-      <Reveal bare className="page-gutter content-max py-32 text-center sm:py-48">
+      <Reveal bare className="page-gutter content-max py-20 text-center sm:py-48">
         {eyebrow && (
           <p className={cn("text-label", paper ? "text-ink-700/75" : "text-bone-500")}>{eyebrow}</p>
         )}

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { PILLARS, PRIVATE_CAPABILITIES } from "@/content/services";
 import { destinationImage } from "@/lib/design/destinations";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -42,6 +43,20 @@ describe("public surfaces", () => {
       })
       .map((f) => path.relative(ROOT, f));
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("service availability", () => {
+  it("never offers a regulated service from launch", () => {
+    const caps = [...PILLARS.flatMap((p) => p.capabilities), ...PRIVATE_CAPABILITIES];
+    const offenders = caps.filter((c) => c.regulated && c.availability === "launch");
+    expect(offenders.map((c) => c.name)).toEqual([]);
+  });
+
+  it("says plainly that Biluxr does not operate aircraft or vessels", () => {
+    for (const slug of ["aviation", "yachts"]) {
+      expect(PILLARS.find((p) => p.slug === slug)?.note).toMatch(/does not (operate|own)/);
+    }
   });
 });
 

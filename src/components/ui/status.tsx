@@ -10,6 +10,15 @@ const toneDot: Record<StatusTone, string> = {
   negative: "bg-status-clay",
 };
 
+const toneTextPaper: Record<StatusTone, string> = {
+  neutral: "text-ink-800",
+  active: "text-ink-800",
+  attention: "text-[#8a5a16]",
+  positive: "text-[#3f5a37]",
+  muted: "text-ink-700/80",
+  negative: "text-[#8c4a3e]",
+};
+
 const toneText: Record<StatusTone, string> = {
   neutral: "text-bone-200",
   active: "text-bone-200",
@@ -27,16 +36,19 @@ export function StatusPill({
   tone,
   children,
   className,
+  surface = "dark",
 }: {
   tone: StatusTone;
   children: React.ReactNode;
   className?: string;
+  /** Text colours tuned for contrast on the dark product or on paper. */
+  surface?: "dark" | "paper";
 }) {
   return (
     <span
       className={cn(
         "inline-flex items-center gap-2 text-caption font-medium tracking-[0.02em]",
-        toneText[tone],
+        surface === "paper" ? toneTextPaper[tone] : toneText[tone],
         className,
       )}
     >

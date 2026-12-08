@@ -3,7 +3,17 @@ import { LEGAL_DOCUMENTS } from "@/content/legal";
 import { siteUrl } from "@/lib/seo/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/membership", "/concierge", "/partners", "/apply", "/contact"];
+  const pages = [
+    "/",
+    "/membership",
+    "/travel",
+    "/experiences",
+    "/private",
+    "/concierge",
+    "/partners",
+    "/apply",
+    "/contact",
+  ];
   return [
     ...pages.map((p) => ({
       url: siteUrl(p),

@@ -926,3 +926,26 @@ details.disclosure[open]::details-content {
 .reading-progress {
   transform: scaleX(var(--progress, 0));
 }
+
+/* ---------- Mobile composition ---------- */
+.chapters {
+  height: calc(var(--chapters, 5) * 90svh + 40svh);
+}
+@media (max-width: 639px) {
+  .chapters {
+    height: calc(var(--chapters, 5) * 72svh + 28svh);
+  }
+  /* Text never blurs while it rises on a phone; travel is shorter. */
+  .js [data-reveal]:not([data-reveal="bare"]) {
+    transition:
+      opacity 0.6s var(--ease-settle) calc(var(--reveal-delay, 0ms) * 0.5),
+      transform 0.7s var(--ease-settle) calc(var(--reveal-delay, 0ms) * 0.5);
+  }
+  .js [data-reveal]:not([data-reveal="bare"]):not([data-visible]) {
+    transform: translate3d(0, 12px, 0);
+    filter: none;
+  }
+  .js [data-split="view"] .split-inner {
+    transition-duration: 0.9s;
+  }
+}

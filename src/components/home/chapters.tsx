@@ -98,8 +98,8 @@ export function Chapters() {
     <section
       ref={sectionRef}
       aria-label="A year with Biluxr"
-      className="relative bg-ink-950"
-      style={{ height: `${N * 90 + 40}svh` }}
+      className="chapters relative bg-ink-950"
+      style={{ ["--chapters" as string]: N }}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         {CHAPTERS.map((c, i) => (

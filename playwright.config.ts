@@ -8,7 +8,7 @@ const port = Number(process.env.E2E_PORT ?? 3100);
 
 /**
  * End-to-end tests run against a production build in DEMO mode (fictional
- * fixtures, in-memory store). Build first: `npm run build`.
+ * fixtures, in-memory store). Build first: `npm run build:test`.
  */
 export default defineConfig({
   testDir: "tests/e2e",

@@ -6,6 +6,9 @@ const COLUMNS = [
     title: "Biluxr",
     links: [
       { href: "/membership", label: "Membership" },
+      { href: "/travel", label: "Travel" },
+      { href: "/experiences", label: "Experiences" },
+      { href: "/private", label: "Private" },
       { href: "/concierge", label: "Concierge" },
       { href: "/partners", label: "Partners" },
       { href: "/apply", label: "Apply" },
@@ -53,7 +56,7 @@ export function SiteFooter() {
                     <li key={l.href}>
                       <Link
                         href={l.href}
-                        className="text-body-sm text-bone-300 transition-colors hover:text-bone-50"
+                        className="-my-1.5 inline-block py-1.5 text-body-sm text-bone-300 transition-colors hover:text-bone-50"
                       >
                         {l.label}
                       </Link>

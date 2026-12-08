@@ -2,15 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BiluxrLogo } from "@/components/brand/logo";
 import { cn } from "@/lib/cn";
 
 const NAV = [
   { href: "/membership", label: "Membership" },
+  { href: "/travel", label: "Travel" },
+  { href: "/experiences", label: "Experiences" },
   { href: "/concierge", label: "Concierge" },
   { href: "/partners", label: "Partners" },
+];
+
+const MOBILE_NAV = [
+  ...NAV,
+  { href: "/private", label: "Private" },
   { href: "/contact", label: "Contact" },
+  { href: "/apply", label: "Apply" },
 ];
 
 export function SiteHeader() {
@@ -33,6 +41,16 @@ export function SiteHeader() {
     setLastPath(pathname);
     setOpen(false);
   }
+
+  // Focus moves into the menu when it opens and back to the toggle when it closes.
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (open) menuRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    else if (wasOpen.current) toggleRef.current?.focus();
+    wasOpen.current = open;
+  }, [open]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -105,6 +123,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
           className="-mr-2 inline-flex size-11 items-center justify-center md:hidden"
           aria-expanded={open}
@@ -130,6 +149,7 @@ export function SiteHeader() {
       </div>
 
       <div
+        ref={menuRef}
         id="mobile-menu"
         hidden={!open}
         className="z-overlay fixed inset-x-0 top-(--nav-height) bottom-0 bg-ink-950 text-bone-100 md:hidden"
@@ -139,11 +159,11 @@ export function SiteHeader() {
           className="page-gutter flex h-full flex-col justify-between pt-8 pb-[max(2rem,var(--safe-bottom))]"
         >
           <ul className="grid gap-1">
-            {[...NAV, { href: "/apply", label: "Apply" }].map((item, i) => (
+            {MOBILE_NAV.map((item, i) => (
               <li key={item.href} className="reveal" style={{ animationDelay: `${60 + i * 50}ms` }}>
                 <Link
                   href={item.href}
-                  className="block border-b border-white/[0.07] py-4 font-display text-[2rem] leading-tight font-light tracking-[-0.02em]"
+                  className="block border-b border-white/[0.07] py-3.5 font-display text-[1.75rem] leading-tight font-light tracking-[-0.02em]"
                 >
                   {item.label}
                 </Link>

@@ -83,9 +83,9 @@ Status: ☐ not started · ◐ in progress · ☑ done (verified) · ⊘ blocked
 - ☑ Explicit environment separation (`BILUXR_ENV`) and production audit
 - ☑ Identity exploration: 12 concepts, evaluation, `/studio/identity` (decision pending — `docs/BRAND-IDENTITY.md`)
 - ☑ The Instrument (seven states, derived from Opening; settles to a stopped render loop at rest)
-- ☐ Membership desirability: service pillars with availability
-- ☐ Public pages: travel, experiences, private
-- ☐ Mobile refinement pass
+- ☑ Membership desirability: service pillars with availability (`src/content/services.ts`; regulated services can never be marked launch)
+- ☑ Public pages: travel, experiences, private
+- ◐ Mobile refinement pass (spacing, no blur on phones, apply bar, keyboard resize, menu focus, touch targets; full per-page review continues)
 - ☑ Security corrections (CSP, proxy coverage)
 - ☐ Capability matrix
 

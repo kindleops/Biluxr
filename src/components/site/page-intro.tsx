@@ -23,7 +23,7 @@ export function PageIntro({
     return (
       <ScrollScene
         as="section"
-        className="hero relative -mt-(--nav-height) flex min-h-[min(88svh,58rem)] flex-col justify-end overflow-hidden bg-ink-950"
+        className="hero relative -mt-(--nav-height) flex min-h-[min(76svh,40rem)] flex-col justify-end overflow-hidden bg-ink-950 sm:min-h-[min(88svh,58rem)]"
       >
         <div aria-hidden className="hero-media absolute inset-0">
           <div className="kenburns absolute inset-0">

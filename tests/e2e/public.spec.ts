@@ -4,6 +4,9 @@ import { VIEWPORTS, expectAccessible, expectNoHorizontalOverflow } from "./helpe
 const PAGES = [
   "/",
   "/membership",
+  "/travel",
+  "/experiences",
+  "/private",
   "/concierge",
   "/partners",
   "/apply",
