@@ -23,9 +23,17 @@ import type {
   MembershipTier,
   NotificationTemplate,
   PartnerApplication,
+  CategoryRequirement,
+  PartnershipDraft,
+  PartnershipEvent,
+  PartnershipInteraction,
+  PartnershipProspect,
   Privilege,
   Profile,
   Provider,
+  ProviderDocument,
+  ProviderEngagement,
+  ProviderUser,
   RequestCategory,
   RequestEvent,
   RequestMessage,
@@ -79,6 +87,14 @@ export interface DemoStore {
   aiEvents: AiEvent[];
   foundingMembers: FoundingMember[];
   foundingProviders: FoundingProvider[];
+  categoryRequirements: CategoryRequirement[];
+  providerDocuments: ProviderDocument[];
+  providerUsers: ProviderUser[];
+  engagements: ProviderEngagement[];
+  prospects: PartnershipProspect[];
+  interactions: PartnershipInteraction[];
+  partnershipEvents: PartnershipEvent[];
+  drafts: PartnershipDraft[];
   contact: {
     id: string;
     name: string;
@@ -101,6 +117,7 @@ export const DEMO_IDS = {
   member2: "7a9c1e3f-5b7d-4f9b-a1c3-5d7f9b1d3f05",
   member3: "2c4e6a8c-0e2a-4c4e-b6d8-0a2c4e6a8c06",
   member4: "8e0a2c4e-6a8c-4e0a-92c4-6e8a0c2e4a07",
+  partner: "4f6b8d0f-2a4c-4e6a-8c0e-2f4a6c8e0b08",
 } as const;
 
 function uuid(n: number): string {
@@ -413,6 +430,7 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     person(DEMO_IDS.concierge, "Isabel Moreau", "Isabel", "concierge", "isabel@biluxr.example"),
     person(DEMO_IDS.concierge2, "Daniel Okafor", "Daniel", "concierge", "daniel@biluxr.example"),
     person(DEMO_IDS.admin, "Rhea Linden", "Rhea", "admin", "rhea@biluxr.example"),
+    person(DEMO_IDS.partner, "Jonah Mercer", "Jonah", "provider", "ops@northline.example"),
   ];
 
   const memberships: Membership[] = [
@@ -627,6 +645,14 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     testRequestStatus: test as Provider["testRequestStatus"],
     performanceScore: score as number | null,
     createdAt: at(-24 * 90),
+    legalName: null,
+    serviceAreas: [],
+    capabilities: [],
+    contracted: status === "approved" || status === "preferred",
+    agreementReference:
+      status === "approved" || status === "preferred" ? `AGR-2026-0${String(name).length}` : null,
+    vettedAt: status === "approved" || status === "preferred" ? at(-24 * 60) : null,
+    pausedReason: null,
   }));
   const provider = (name: string) => providers.find((p) => p.name === name)!.id;
 
@@ -1256,6 +1282,277 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
       preferredStatus: p.status === "preferred",
     }));
 
+  // --- The Biluxr Network (fictional) --------------------------------------
+  const categoryRequirements: CategoryRequirement[] = (
+    [
+      ["aviation", "operating_certificate", "The charter operator's air operator certificate."],
+      ["aviation", "insurance", "Aviation liability cover naming the operator."],
+      ["aviation", "safety_audit", "A current independent safety audit of the operator."],
+      ["ground", "license", "Commercial passenger transport licence for the market."],
+      ["ground", "insurance", "Commercial auto liability cover."],
+      ["wellness", "license", "Practitioner or facility licence where the market requires one."],
+      ["wellness", "insurance", "Professional liability cover."],
+      ["residences", "agreement", "Signed management or owner agreement."],
+      ["residences", "insurance", "Property and liability cover."],
+      ["household", "insurance", "General liability cover for in-home services."],
+      ["stays", "agreement", "Signed partnership terms."],
+    ] as const
+  ).map(([categorySlug, documentKind, note]) => ({ categorySlug, documentKind, note }));
+
+  const northline = provider("Northline Air Partners");
+  const blackwater = provider("Blackwater Chauffeured");
+  const palmera = provider("Casa Palmera Villas");
+  const doc = (
+    providerId: string,
+    kind: ProviderDocument["kind"],
+    title: string,
+    issuer: string,
+    expiresInDays: number | null,
+    status: ProviderDocument["status"] = "verified",
+  ): ProviderDocument => ({
+    id: id(),
+    providerId,
+    kind,
+    title,
+    reference: `vault/providers/${providerId}/${kind}.pdf`,
+    issuer,
+    issuedOn: day(-300),
+    expiresOn: expiresInDays === null ? null : day(expiresInDays),
+    status,
+    verifiedBy: status === "verified" ? DEMO_IDS.admin : null,
+    verifiedAt: status === "verified" ? at(-24 * 60) : null,
+    rejectionReason: null,
+    uploadedBy: DEMO_IDS.admin,
+    createdAt: at(-24 * 62),
+  });
+  const providerDocuments: ProviderDocument[] = [
+    doc(
+      northline,
+      "operating_certificate",
+      "Air operator certificate",
+      "Civil aviation authority",
+      420,
+    ),
+    doc(northline, "insurance", "Aviation liability 2026", "Fictional Mutual", 41),
+    doc(northline, "safety_audit", "Operator safety audit", "Independent auditor", 200),
+    doc(blackwater, "license", "Passenger transport licence", "County licensing office", 300),
+    doc(blackwater, "insurance", "Commercial auto liability", "Fictional Mutual", 160),
+    doc(palmera, "agreement", "Partnership terms (draft)", "Casa Palmera", null, "pending"),
+  ];
+
+  const providerUsers: ProviderUser[] = [
+    {
+      providerId: northline,
+      userId: DEMO_IDS.partner,
+      role: "owner",
+      createdAt: at(-24 * 50),
+      revokedAt: null,
+    },
+  ];
+
+  const engagement = (
+    providerId: string,
+    requestId: string | null,
+    brief: string,
+    serviceInDays: number,
+    status: ProviderEngagement["status"],
+    extra: Partial<ProviderEngagement> = {},
+  ): ProviderEngagement => ({
+    id: id(),
+    providerId,
+    requestId,
+    reference: `EN-${(seq * 7919).toString(16).slice(-6).toUpperCase().padStart(6, "0")}`,
+    brief,
+    serviceDate: day(serviceInDays),
+    serviceWindow: null,
+    partySize: null,
+    guestDisplay: "A Biluxr member",
+    status,
+    quote: null,
+    partnerNote: null,
+    confirmationReference: null,
+    respondedAt: null,
+    createdBy: DEMO_IDS.concierge,
+    createdAt: at(-24 * 2),
+    ...extra,
+  });
+  const engagements: ProviderEngagement[] = [
+    engagement(
+      northline,
+      aspen.id,
+      "Light or midsize jet, Miami (OPF) to Aspen (ASE), one way. Two adults, two children, ski luggage for four. Morning departure preferred.",
+      74,
+      "requested",
+      { partySize: 4, serviceWindow: "Morning, 08:00–11:00" },
+    ),
+    engagement(
+      northline,
+      null,
+      "Return positioning, Teterboro (TEB) to Miami (OPF). One adult, carry-on only.",
+      -12,
+      "completed",
+      {
+        partySize: 1,
+        quote: { amountMinor: 1_240_000, currency: "USD" },
+        confirmationReference: "NL-40417",
+        respondedAt: at(-24 * 20),
+        createdAt: at(-24 * 22),
+      },
+    ),
+    engagement(
+      blackwater,
+      aspen.id,
+      "Airport transfer on arrival in Aspen: SUV with two child seats and a ski rack.",
+      74,
+      "confirmed",
+      {
+        partySize: 4,
+        quote: { amountMinor: 38_000, currency: "USD" },
+        confirmationReference: "BW-2291",
+        respondedAt: at(-24),
+      },
+    ),
+  ];
+
+  const prospect = (
+    organization: string,
+    categorySlug: string,
+    mkt: string,
+    stage: PartnershipProspect["stage"],
+    extra: Partial<PartnershipProspect> = {},
+  ): PartnershipProspect => ({
+    id: id(),
+    organization,
+    categorySlug,
+    marketId: market(mkt),
+    stage,
+    ownerId: DEMO_IDS.admin,
+    priority: 2,
+    source: null,
+    website: null,
+    contactName: null,
+    contactRole: null,
+    contactEmail: null,
+    contactPhone: null,
+    valueHypothesis: null,
+    nextStep: null,
+    nextStepDue: null,
+    providerId: null,
+    agreementReference: null,
+    signedAt: null,
+    activatedAt: null,
+    declinedReason: null,
+    pausedReason: null,
+    createdAt: at(-24 * 40),
+    updatedAt: at(-24 * 3),
+    ...extra,
+  });
+  const prospects: PartnershipProspect[] = [
+    prospect("Meridian Yacht Charters", "access", "miami", "in_conversation", {
+      priority: 1,
+      contactName: "A. Costa",
+      contactRole: "Charter director",
+      source: "Introduced by a founding member",
+      valueHypothesis:
+        "Day and week charters out of Miami Beach Marina; members ask for these weekly in season.",
+      nextStep: "Send a proposal outline with the member-rate structure",
+      nextStepDue: day(4),
+    }),
+    prospect("Stillwater Spa & Clinic", "wellness", "miami", "contacted", {
+      contactName: "Front office",
+      valueHypothesis: "Recovery and in-residence treatments for travelling members.",
+      nextStep: "Arrange a site visit",
+      nextStepDue: day(9),
+    }),
+    prospect("Ridgeline Residences", "residences", "aspen", "identified", {
+      priority: 1,
+      source: "Research — Aspen managed homes",
+      valueHypothesis: "Managed chalets near the lifts; the Aspen week requests need this.",
+    }),
+    prospect("Casa Palmera Villas", "stays", "miami", "onboarding", {
+      providerId: palmera,
+      agreementReference: "AGR-2026-011",
+      signedAt: at(-24 * 10),
+      contactName: "Reservations lead",
+      nextStep: "Collect the signed terms for vetting",
+      nextStepDue: day(2),
+    }),
+    prospect("Orchid Table Group", "dining", "miami", "declined", {
+      declinedReason: "Not able to hold tables for third parties.",
+    }),
+  ];
+  const [meridian, stillwater, , casaProspect, orchid] = prospects;
+  const interaction = (
+    prospectId: string,
+    kind: PartnershipInteraction["kind"],
+    summary: string,
+    hoursAgo: number,
+  ): PartnershipInteraction => ({
+    id: id(),
+    prospectId,
+    kind,
+    summary,
+    occurredAt: at(-hoursAgo),
+    actorId: DEMO_IDS.admin,
+  });
+  const interactions: PartnershipInteraction[] = [
+    interaction(
+      meridian!.id,
+      "email_logged",
+      "Introduction sent from Rhea's own mailbox.",
+      24 * 21,
+    ),
+    interaction(
+      meridian!.id,
+      "call",
+      "30 minutes with the charter director. Open to a member rate; wants volume expectations.",
+      24 * 14,
+    ),
+    interaction(
+      meridian!.id,
+      "note",
+      "They can hold two boats on 48 hours' notice in season.",
+      24 * 13,
+    ),
+    interaction(
+      stillwater!.id,
+      "email_logged",
+      "First note sent; reply from the front office.",
+      24 * 6,
+    ),
+    interaction(casaProspect!.id, "call", "Walked through terms.", 24 * 30),
+    interaction(casaProspect!.id, "proposal_shared", "Shared the partnership outline.", 24 * 25),
+    interaction(casaProspect!.id, "agreement_shared", "Sent terms for signature.", 24 * 14),
+    interaction(orchid!.id, "call", "Declined politely; policy is no third-party holds.", 24 * 18),
+  ];
+  const stagePath: Record<string, PartnershipProspect["stage"][]> = {
+    [meridian!.id]: ["identified", "contacted", "in_conversation"],
+    [stillwater!.id]: ["identified", "contacted"],
+    [casaProspect!.id]: [
+      "identified",
+      "contacted",
+      "in_conversation",
+      "proposal",
+      "negotiating",
+      "agreement_sent",
+      "signed",
+      "onboarding",
+    ],
+    [orchid!.id]: ["identified", "contacted", "declined"],
+  };
+  let eventSeq = 1;
+  const partnershipEvents: PartnershipEvent[] = prospects.flatMap((pr) =>
+    (stagePath[pr.id] ?? ["identified"]).map((to, i, arr) => ({
+      id: eventSeq++,
+      prospectId: pr.id,
+      fromStage: i === 0 ? null : arr[i - 1]!,
+      toStage: to,
+      actorId: DEMO_IDS.admin,
+      createdAt: at(-24 * (40 - i * 3)),
+    })),
+  );
+  const drafts: PartnershipDraft[] = [];
+
   return {
     markets,
     tiers,
@@ -1291,6 +1588,14 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     aiEvents,
     foundingMembers,
     foundingProviders,
+    categoryRequirements,
+    providerDocuments,
+    providerUsers,
+    engagements,
+    prospects,
+    interactions,
+    partnershipEvents,
+    drafts,
     contact: [],
   };
 }

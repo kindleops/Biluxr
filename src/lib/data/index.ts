@@ -3,7 +3,13 @@ import { cache } from "react";
 import { dataMode } from "@/lib/env";
 import type { Identity } from "@/lib/auth/session";
 import type { MembershipOpsRepository } from "./ops/membership";
-import type { MemberRepository, PublicRepository, StaffRepository } from "./repository";
+import type { NetworkOpsRepository, PartnerRepository } from "./ops/network";
+import {
+  ForbiddenError,
+  type MemberRepository,
+  type PublicRepository,
+  type StaffRepository,
+} from "./repository";
 
 /**
  * Repository factory. Returns the implementation for the configured data
@@ -53,4 +59,26 @@ export async function membershipOps(identity: Identity): Promise<MembershipOpsRe
   }
   const { DemoMembershipOps } = await import("@/lib/demo/ops/membership");
   return new DemoMembershipOps(identity.userId);
+}
+
+export async function networkOps(identity: Identity): Promise<NetworkOpsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseNetworkOps } = await import("@/lib/supabase/ops/network");
+    return new SupabaseNetworkOps(await supabaseServer(), identity.userId);
+  }
+  const { DemoNetworkOps } = await import("@/lib/demo/ops/network");
+  return new DemoNetworkOps(identity.userId);
+}
+
+/** The partner portal. Throws if the identity is not a partner. */
+export async function partnerRepository(identity: Identity): Promise<PartnerRepository> {
+  if (identity.role !== "provider") throw new ForbiddenError();
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabasePartnerRepository } = await import("@/lib/supabase/ops/network");
+    return new SupabasePartnerRepository(await supabaseServer());
+  }
+  const { DemoPartnerRepository } = await import("@/lib/demo/ops/network");
+  return new DemoPartnerRepository(identity.userId);
 }

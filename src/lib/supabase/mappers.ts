@@ -447,6 +447,13 @@ export const toProvider = (r: Tables<"providers">): Provider => ({
   testRequestStatus: r.test_request_status as Provider["testRequestStatus"],
   performanceScore: r.performance_score,
   createdAt: r.created_at,
+  legalName: r.legal_name,
+  serviceAreas: r.service_areas,
+  capabilities: r.capabilities,
+  contracted: r.contracted,
+  agreementReference: r.agreement_reference,
+  vettedAt: r.vetted_at,
+  pausedReason: r.paused_reason,
 });
 
 export const toAccessOffer = (r: Tables<"access_offers">): AccessOffer => ({

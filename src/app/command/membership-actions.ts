@@ -5,7 +5,6 @@ import { z } from "zod";
 import { track } from "@/lib/analytics";
 import { requireAdmin, requireStaff } from "@/lib/auth/session";
 import { membershipOps } from "@/lib/data";
-import { DomainError, ForbiddenError, NotFoundError } from "@/lib/data/repository";
 import {
   applicationTransitionSchema,
   cardAdvanceSchema,
@@ -18,21 +17,8 @@ import {
   tierPatchSchema,
 } from "@/lib/domain/schemas";
 import { env } from "@/lib/env";
+import { failure, invalid } from "@/lib/forms/results";
 import type { FormState } from "@/lib/forms/state";
-
-function failure(error: unknown): FormState {
-  if (error instanceof DomainError) return { status: "error", message: error.message };
-  if (error instanceof NotFoundError)
-    return { status: "error", message: "That record could not be found." };
-  if (error instanceof ForbiddenError)
-    return { status: "error", message: "Your role does not permit this." };
-  console.error(error);
-  return { status: "error", message: "Something went wrong. Please try again." };
-}
-
-function invalid(error: z.ZodError): FormState {
-  return { status: "error", message: error.issues[0]?.message ?? "Please check the form." };
-}
 
 const uuid = z.uuid();
 

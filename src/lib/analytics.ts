@@ -23,7 +23,12 @@ export type AnalyticsEvent =
   | "ai.reviewed"
   | "card.activated"
   | "invitation.opened"
-  | "application.draft_resumed";
+  | "application.draft_resumed"
+  | "provider.status_changed"
+  | "engagement.created"
+  | "engagement.responded"
+  | "partnership.prospect_created"
+  | "partnership.stage_changed";
 
 const SAFE_VALUE = /^[a-z0-9_.:-]{1,64}$/i;
 

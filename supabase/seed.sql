@@ -138,3 +138,20 @@ insert into public.app_settings (key, value, description) values
   ('launch_market', '"miami"', 'The market being launched in depth first.'),
   ('concierge_presence_enabled', 'false', 'When false, the product never claims a concierge is online.')
 on conflict (key) do nothing;
+
+-- Vetting rules: what a provider in each category must evidence (verified and
+-- unexpired) before it can be approved. Biluxr does not operate aircraft or
+-- vehicles; it verifies the certificates of the operators it works with.
+insert into public.category_requirements (category_slug, document_kind, note) values
+  ('aviation', 'operating_certificate', 'The charter operator''s air operator certificate.'),
+  ('aviation', 'insurance', 'Aviation liability cover naming the operator.'),
+  ('aviation', 'safety_audit', 'A current independent safety audit of the operator.'),
+  ('ground', 'license', 'Commercial passenger transport licence for the market.'),
+  ('ground', 'insurance', 'Commercial auto liability cover.'),
+  ('wellness', 'license', 'Practitioner or facility licence where the market requires one.'),
+  ('wellness', 'insurance', 'Professional liability cover.'),
+  ('residences', 'agreement', 'Signed management or owner agreement.'),
+  ('residences', 'insurance', 'Property and liability cover.'),
+  ('household', 'insurance', 'General liability cover for in-home services.'),
+  ('stays', 'agreement', 'Signed partnership terms.')
+on conflict do nothing;

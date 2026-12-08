@@ -13,7 +13,7 @@ export const VIEWPORTS = {
 export async function signInAs(
   context: BrowserContext,
   page: Page,
-  persona: "member" | "concierge" | "admin",
+  persona: "member" | "concierge" | "admin" | "partner",
 ) {
   await context.clearCookies();
   await page.goto("/login");
@@ -21,7 +21,9 @@ export async function signInAs(
     .getByRole("button", { name: new RegExp(persona === "admin" ? "Administrator" : persona, "i") })
     .first()
     .click();
-  await page.waitForURL(persona === "member" ? /\/app$/ : /\/command$/);
+  await page.waitForURL(
+    persona === "member" ? /\/app$/ : persona === "partner" ? /\/partner$/ : /\/command$/,
+  );
 }
 
 export async function expectNoHorizontalOverflow(page: Page) {

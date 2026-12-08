@@ -19,7 +19,6 @@ import {
   staffMessageSchema,
   staffRequestPatchSchema,
 } from "@/lib/domain/schemas";
-import { PROVIDER_STATUSES } from "@/lib/domain/types";
 import { dataMode } from "@/lib/env";
 import type { FormState } from "@/lib/forms/state";
 
@@ -305,16 +304,6 @@ export async function createProviderAction(_prev: FormState, form: FormData): Pr
   }
   revalidatePath("/command/providers");
   redirect(`/command/providers/${id}`);
-}
-
-export async function updateProviderStatusAction(form: FormData): Promise<void> {
-  const identity = await requireStaff();
-  const id = uuid.parse(form.get("providerId"));
-  const status = z.enum(PROVIDER_STATUSES).parse(form.get("status"));
-  const repo = await staffRepository(identity);
-  await repo.updateProviderStatus(id, status);
-  revalidatePath(`/command/providers/${id}`);
-  revalidatePath("/command/providers");
 }
 
 /* ------------------------------ Demo controls ----------------------------- */

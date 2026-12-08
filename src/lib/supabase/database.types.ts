@@ -493,6 +493,32 @@ export type Database = {
         };
         Relationships: [];
       };
+      category_requirements: {
+        Row: {
+          category_slug: string;
+          document_kind: Database["public"]["Enums"]["provider_document_kind"];
+          note: string | null;
+        };
+        Insert: {
+          category_slug: string;
+          document_kind: Database["public"]["Enums"]["provider_document_kind"];
+          note?: string | null;
+        };
+        Update: {
+          category_slug?: string;
+          document_kind?: Database["public"]["Enums"]["provider_document_kind"];
+          note?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "category_requirements_category_slug_fkey";
+            columns: ["category_slug"];
+            isOneToOne: false;
+            referencedRelation: "request_categories";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
       contact_inquiries: {
         Row: {
           id: string;
@@ -1455,6 +1481,267 @@ export type Database = {
         };
         Relationships: [];
       };
+      partnership_drafts: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          kind: string;
+          body: string;
+          sources: Json;
+          generator: string;
+          status: Database["public"]["Enums"]["draft_status"];
+          created_by: string | null;
+          approved_by: string | null;
+          approved_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          kind: string;
+          body: string;
+          sources?: Json;
+          generator: string;
+          status?: Database["public"]["Enums"]["draft_status"];
+          created_by?: string | null;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          kind?: string;
+          body?: string;
+          sources?: Json;
+          generator?: string;
+          status?: Database["public"]["Enums"]["draft_status"];
+          created_by?: string | null;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partnership_drafts_approved_by_fkey";
+            columns: ["approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_drafts_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_drafts_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partnership_events: {
+        Row: {
+          id: number;
+          prospect_id: string;
+          from_stage: Database["public"]["Enums"]["partnership_stage"] | null;
+          to_stage: Database["public"]["Enums"]["partnership_stage"];
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          prospect_id: string;
+          from_stage?: Database["public"]["Enums"]["partnership_stage"] | null;
+          to_stage: Database["public"]["Enums"]["partnership_stage"];
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          prospect_id?: string;
+          from_stage?: Database["public"]["Enums"]["partnership_stage"] | null;
+          to_stage?: Database["public"]["Enums"]["partnership_stage"];
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partnership_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_events_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partnership_interactions: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          kind: Database["public"]["Enums"]["partnership_interaction_kind"];
+          summary: string;
+          occurred_at: string;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          kind: Database["public"]["Enums"]["partnership_interaction_kind"];
+          summary: string;
+          occurred_at?: string;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          kind?: Database["public"]["Enums"]["partnership_interaction_kind"];
+          summary?: string;
+          occurred_at?: string;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partnership_interactions_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_interactions_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partnership_prospects: {
+        Row: {
+          id: string;
+          organization: string;
+          category_slug: string | null;
+          market_id: string | null;
+          stage: Database["public"]["Enums"]["partnership_stage"];
+          owner_id: string | null;
+          priority: number;
+          source: string | null;
+          website: string | null;
+          contact_name: string | null;
+          contact_role: string | null;
+          contact_email: string | null;
+          contact_phone: string | null;
+          value_hypothesis: string | null;
+          next_step: string | null;
+          next_step_due: string | null;
+          provider_id: string | null;
+          agreement_reference: string | null;
+          signed_at: string | null;
+          activated_at: string | null;
+          declined_reason: string | null;
+          paused_reason: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization: string;
+          category_slug?: string | null;
+          market_id?: string | null;
+          stage?: Database["public"]["Enums"]["partnership_stage"];
+          owner_id?: string | null;
+          priority?: number;
+          source?: string | null;
+          website?: string | null;
+          contact_name?: string | null;
+          contact_role?: string | null;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          value_hypothesis?: string | null;
+          next_step?: string | null;
+          next_step_due?: string | null;
+          provider_id?: string | null;
+          agreement_reference?: string | null;
+          signed_at?: string | null;
+          activated_at?: string | null;
+          declined_reason?: string | null;
+          paused_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization?: string;
+          category_slug?: string | null;
+          market_id?: string | null;
+          stage?: Database["public"]["Enums"]["partnership_stage"];
+          owner_id?: string | null;
+          priority?: number;
+          source?: string | null;
+          website?: string | null;
+          contact_name?: string | null;
+          contact_role?: string | null;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          value_hypothesis?: string | null;
+          next_step?: string | null;
+          next_step_due?: string | null;
+          provider_id?: string | null;
+          agreement_reference?: string | null;
+          signed_at?: string | null;
+          activated_at?: string | null;
+          declined_reason?: string | null;
+          paused_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partnership_prospects_category_slug_fkey";
+            columns: ["category_slug"];
+            isOneToOne: false;
+            referencedRelation: "request_categories";
+            referencedColumns: ["slug"];
+          },
+          {
+            foreignKeyName: "partnership_prospects_market_id_fkey";
+            columns: ["market_id"];
+            isOneToOne: false;
+            referencedRelation: "markets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_prospects_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partnership_prospects_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "providers";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       privileges: {
         Row: {
           id: string;
@@ -1544,6 +1831,203 @@ export type Database = {
           },
         ];
       };
+      provider_documents: {
+        Row: {
+          id: string;
+          provider_id: string;
+          kind: Database["public"]["Enums"]["provider_document_kind"];
+          title: string;
+          reference: string | null;
+          issuer: string | null;
+          issued_on: string | null;
+          expires_on: string | null;
+          status: Database["public"]["Enums"]["provider_document_status"];
+          verified_by: string | null;
+          verified_at: string | null;
+          rejection_reason: string | null;
+          uploaded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          provider_id: string;
+          kind: Database["public"]["Enums"]["provider_document_kind"];
+          title: string;
+          reference?: string | null;
+          issuer?: string | null;
+          issued_on?: string | null;
+          expires_on?: string | null;
+          status?: Database["public"]["Enums"]["provider_document_status"];
+          verified_by?: string | null;
+          verified_at?: string | null;
+          rejection_reason?: string | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          provider_id?: string;
+          kind?: Database["public"]["Enums"]["provider_document_kind"];
+          title?: string;
+          reference?: string | null;
+          issuer?: string | null;
+          issued_on?: string | null;
+          expires_on?: string | null;
+          status?: Database["public"]["Enums"]["provider_document_status"];
+          verified_by?: string | null;
+          verified_at?: string | null;
+          rejection_reason?: string | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "provider_documents_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "providers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "provider_documents_uploaded_by_fkey";
+            columns: ["uploaded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "provider_documents_verified_by_fkey";
+            columns: ["verified_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      provider_engagements: {
+        Row: {
+          id: string;
+          provider_id: string;
+          request_id: string | null;
+          reference: string;
+          brief: string;
+          service_date: string | null;
+          service_window: string | null;
+          party_size: number | null;
+          guest_display: string;
+          status: Database["public"]["Enums"]["engagement_status"];
+          quote_minor: number | null;
+          currency: string;
+          partner_note: string | null;
+          confirmation_reference: string | null;
+          responded_at: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          provider_id: string;
+          request_id?: string | null;
+          reference?: string;
+          brief: string;
+          service_date?: string | null;
+          service_window?: string | null;
+          party_size?: number | null;
+          guest_display?: string;
+          status?: Database["public"]["Enums"]["engagement_status"];
+          quote_minor?: number | null;
+          currency?: string;
+          partner_note?: string | null;
+          confirmation_reference?: string | null;
+          responded_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          provider_id?: string;
+          request_id?: string | null;
+          reference?: string;
+          brief?: string;
+          service_date?: string | null;
+          service_window?: string | null;
+          party_size?: number | null;
+          guest_display?: string;
+          status?: Database["public"]["Enums"]["engagement_status"];
+          quote_minor?: number | null;
+          currency?: string;
+          partner_note?: string | null;
+          confirmation_reference?: string | null;
+          responded_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "provider_engagements_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "provider_engagements_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "providers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "provider_engagements_request_id_fkey";
+            columns: ["request_id"];
+            isOneToOne: false;
+            referencedRelation: "requests";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      provider_users: {
+        Row: {
+          provider_id: string;
+          user_id: string;
+          role: string;
+          created_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          provider_id: string;
+          user_id: string;
+          role?: string;
+          created_at?: string;
+          revoked_at?: string | null;
+        };
+        Update: {
+          provider_id?: string;
+          user_id?: string;
+          role?: string;
+          created_at?: string;
+          revoked_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "provider_users_provider_id_fkey";
+            columns: ["provider_id"];
+            isOneToOne: false;
+            referencedRelation: "providers";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "provider_users_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       providers: {
         Row: {
           id: string;
@@ -1562,6 +2046,14 @@ export type Database = {
           performance_score: number | null;
           created_at: string;
           updated_at: string;
+          legal_name: string | null;
+          service_areas: string[];
+          capabilities: string[];
+          contracted: boolean;
+          agreement_reference: string | null;
+          vetted_at: string | null;
+          vetted_by: string | null;
+          paused_reason: string | null;
         };
         Insert: {
           id?: string;
@@ -1580,6 +2072,14 @@ export type Database = {
           performance_score?: number | null;
           created_at?: string;
           updated_at?: string;
+          legal_name?: string | null;
+          service_areas?: string[];
+          capabilities?: string[];
+          contracted?: boolean;
+          agreement_reference?: string | null;
+          vetted_at?: string | null;
+          vetted_by?: string | null;
+          paused_reason?: string | null;
         };
         Update: {
           id?: string;
@@ -1598,6 +2098,14 @@ export type Database = {
           performance_score?: number | null;
           created_at?: string;
           updated_at?: string;
+          legal_name?: string | null;
+          service_areas?: string[];
+          capabilities?: string[];
+          contracted?: boolean;
+          agreement_reference?: string | null;
+          vetted_at?: string | null;
+          vetted_by?: string | null;
+          paused_reason?: string | null;
         };
         Relationships: [
           {
@@ -1612,6 +2120,13 @@ export type Database = {
             columns: ["market_id"];
             isOneToOne: false;
             referencedRelation: "markets";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "providers_vetted_by_fkey";
+            columns: ["vetted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -1957,6 +2472,13 @@ export type Database = {
         Returns: Database["public"]["Enums"]["app_role"];
       };
       delegate_can: { Args: { principal: string; capability: string }; Returns: boolean };
+      engagement_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["engagement_status"];
+          p_to: Database["public"]["Enums"]["engagement_status"];
+        };
+        Returns: boolean;
+      };
       founding_capacity: { Args: Record<PropertyKey, never>; Returns: number };
       has_active_membership: { Args: { uid: string }; Returns: boolean };
       hash_invitation_code: { Args: { code: string }; Returns: string };
@@ -1995,6 +2517,91 @@ export type Database = {
         Returns: boolean;
       };
       new_invitation_code: { Args: Record<PropertyKey, never>; Returns: string };
+      partner_documents: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          kind: Database["public"]["Enums"]["provider_document_kind"];
+          title: string;
+          issuer: string;
+          issued_on: string;
+          expires_on: string;
+          status: Database["public"]["Enums"]["provider_document_status"];
+          rejection_reason: string;
+          created_at: string;
+        }[];
+      };
+      partner_engagements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          reference: string;
+          brief: string;
+          service_date: string;
+          service_window: string;
+          party_size: number;
+          guest_display: string;
+          status: Database["public"]["Enums"]["engagement_status"];
+          quote_minor: number;
+          currency: string;
+          partner_note: string;
+          confirmation_reference: string;
+          responded_at: string;
+          created_at: string;
+        }[];
+      };
+      partner_profile: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          provider_id: string;
+          name: string;
+          category_slug: string;
+          market_name: string;
+          status: Database["public"]["Enums"]["provider_status"];
+          contracted: boolean;
+          vetting_gaps: string;
+        }[];
+      };
+      partner_respond: {
+        Args: {
+          p_engagement: string;
+          p_status: Database["public"]["Enums"]["engagement_status"];
+          p_quote_minor?: number;
+          p_note?: string;
+          p_confirmation?: string;
+        };
+        Returns: undefined;
+      };
+      partner_submit_document: {
+        Args: {
+          p_kind: Database["public"]["Enums"]["provider_document_kind"];
+          p_title: string;
+          p_issuer?: string;
+          p_issued_on?: string;
+          p_expires_on?: string;
+          p_reference?: string;
+        };
+        Returns: string;
+      };
+      partnership_has_interaction: {
+        Args: { p_prospect: string; p_kinds: string };
+        Returns: boolean;
+      };
+      partnership_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["partnership_stage"];
+          p_to: Database["public"]["Enums"]["partnership_stage"];
+        };
+        Returns: boolean;
+      };
+      provider_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["provider_status"];
+          p_to: Database["public"]["Enums"]["provider_status"];
+        };
+        Returns: boolean;
+      };
+      provider_vetting_gaps: { Args: { p_provider: string }; Returns: string };
       public_founding_programme: {
         Args: Record<PropertyKey, never>;
         Returns: { capacity: number; market_name: string }[];
@@ -2006,7 +2613,12 @@ export type Database = {
         };
         Returns: boolean;
       };
+      staff_convert_prospect: { Args: { p_prospect: string }; Returns: string };
       staff_designate_founding: { Args: { target: string }; Returns: number };
+      staff_grant_provider_access: {
+        Args: { p_provider: string; p_user: string; p_role?: string };
+        Returns: undefined;
+      };
       staff_issue_card: {
         Args: { member: string; card_finish?: string; replaces?: string };
         Returns: string;
@@ -2053,6 +2665,9 @@ export type Database = {
         | "replaced"
         | "revoked"
         | "expired";
+      draft_status: "draft" | "approved" | "discarded";
+      engagement_status:
+        "requested" | "accepted" | "declined" | "quoted" | "confirmed" | "completed" | "cancelled";
       fee_kind: "percentage" | "fixed";
       invitation_status: "issued" | "accepted" | "expired" | "revoked";
       journey_item_kind:
@@ -2083,6 +2698,27 @@ export type Database = {
       onboarding_status:
         "not_started" | "welcome_call" | "preferences" | "first_request" | "established";
       option_status: "draft" | "presented" | "accepted" | "declined" | "expired" | "withdrawn";
+      partnership_interaction_kind:
+        | "note"
+        | "call"
+        | "meeting"
+        | "email_logged"
+        | "proposal_shared"
+        | "agreement_shared"
+        | "site_visit";
+      partnership_stage:
+        | "identified"
+        | "researching"
+        | "contacted"
+        | "in_conversation"
+        | "proposal"
+        | "negotiating"
+        | "agreement_sent"
+        | "signed"
+        | "onboarding"
+        | "activated"
+        | "paused"
+        | "declined";
       preference_domain:
         | "travel"
         | "stays"
@@ -2092,6 +2728,15 @@ export type Database = {
         | "communication"
         | "gifting"
         | "other";
+      provider_document_kind:
+        | "insurance"
+        | "operating_certificate"
+        | "license"
+        | "agreement"
+        | "tax_form"
+        | "safety_audit"
+        | "other";
+      provider_document_status: "pending" | "verified" | "rejected";
       provider_status: "prospect" | "vetting" | "approved" | "preferred" | "paused" | "removed";
       request_priority: "standard" | "priority" | "urgent";
       request_status:

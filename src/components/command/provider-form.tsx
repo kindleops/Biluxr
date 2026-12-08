@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { createProviderAction } from "@/app/command/actions";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Field, FormMessage, Input, Select, Textarea } from "@/components/ui/field";
-import { PROVIDER_STATUSES, type Market, type RequestCategory } from "@/lib/domain/types";
+import type { Market, RequestCategory } from "@/lib/domain/types";
 import { IDLE } from "@/lib/forms/state";
 
 export function ProviderForm({
@@ -48,11 +48,8 @@ export function ProviderForm({
         </Field>
         <Field label="Stage" htmlFor="status">
           <Select id="status" name="status" defaultValue={v.status ?? "prospect"}>
-            {PROVIDER_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
+            <option value="prospect">Prospect</option>
+            <option value="vetting">Vetting</option>
           </Select>
         </Field>
         <Field label="Website" htmlFor="website" optional>

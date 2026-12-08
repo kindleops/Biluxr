@@ -95,9 +95,9 @@ Status: ☐ not started · ◐ in progress · ☑ done (verified) · ⊘ blocked
 - ☑ Founding membership (configured capacity, permanent numbers, advisory-locked designation, no remaining-count shown) and private invitations: letter at `/invitation/[code]`, 96-bit codes, expiry, revocation, opened/accepted tracking, `no-referrer`. Staff issuing returns the link once; nothing is sent
 - ☑ Application refinement (draft kept on the device, interests, destinations, intent, contact preference, introduction) and staff workflow (request information, schedule introduction, approve, waitlist, decline, owner, private notes, history). Submitting never reads as acceptance
 - ☑ Card system: serials `BX-####-XXXX`, issue → production → shipped → delivered → active, replace/revoke/expire, one live card per member, member activation by serial, `/verify` confirms currency without identity. Never described as a payment card
-- ☐ Provider network and vetting
-- ☐ Partnership acquisition pipeline
-- ☐ Partner portal
+- ☑ Provider network and vetting: documents with expiries, per-category requirements (seeded for aviation, ground, wellness, residences, household, stays), approval refused by trigger while evidence is missing, unverified or expired; new providers can only start at prospect or vetting; contracting needs an agreement reference; expiring/lapsed evidence surfaced in Command
+- ☑ Partnership acquisition pipeline: twelve stages with SQL/TS parity, evidence rules (contacted needs a logged conversation, proposal a shared proposal, signed an agreement reference, onboarding a provider record, activated an approved provider with a passed test), interaction log, stage history, conversion to a provider record. Partner intelligence drafts carry provenance, are stored as drafts, and are never sent (§13)
+- ☑ Partner portal at `/partner`: partners reach the database only through SECURITY DEFINER functions with whitelisted columns (no table privileges); engagements show "A Biluxr member" unless staff set a name; partners accept/quote/confirm/decline/complete but never cancel; documents arrive as pending. Demo persona "Partner"
 - ☐ Complete concierge loop (components, quotes, bookings, exceptions)
 - ☐ Command request detail and operational timeline
 - ☐ Commercial engine (ledger, invoices, revenue boundaries)
@@ -152,6 +152,17 @@ Recorded as they are made.
 - **D7 · Invitations send nothing.** Issuing an invitation creates the record
   and shows the private link once to the staff member. Delivery stays a human
   act until an approved, consented sending integration exists.
+- **D9 · Partners have doors, not tables.** Every partner read and write is a
+  SECURITY DEFINER function returning named columns. Table RLS stays
+  staff-only, so a policy mistake cannot widen partner access. A DB test
+  asserts a partner session reads zero rows from providers, requests, member
+  profiles, engagements, documents, memberships and provider users.
+- **D10 · A pipeline stage is a claim with evidence.** The database refuses a
+  stage the record cannot support. A note is not evidence of contact.
+- **D11 · AI drafts are proposals with sources.** Partner drafts use Claude
+  when configured (structured output limited to supplied facts), else a
+  deterministic template. Either way the facts used are stored with the
+  draft. Drafts containing banned brand words are discarded. Nothing is sent.
 - **D8 · Verification reveals no identity.** `verify_credential` returns only
   whether a serial is current, a designation and the year membership began. It
   returns no name, number or contact detail.

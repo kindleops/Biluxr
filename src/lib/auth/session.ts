@@ -49,6 +49,7 @@ export function isStaffRole(role: Role): boolean {
 export function homeFor(role: Role): string {
   if (isStaffRole(role)) return "/command";
   if (role === "member") return "/app";
+  if (role === "provider") return "/partner";
   return "/login?state=pending";
 }
 
@@ -63,6 +64,13 @@ export async function requireStaff(next = "/command"): Promise<Identity> {
   const identity = await currentIdentity();
   if (!identity) redirect(`/login?next=${encodeURIComponent(next)}`);
   if (!isStaffRole(identity.role)) redirect(homeFor(identity.role));
+  return identity;
+}
+
+export async function requirePartner(next = "/partner"): Promise<Identity> {
+  const identity = await currentIdentity();
+  if (!identity) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (identity.role !== "provider") redirect(homeFor(identity.role));
   return identity;
 }
 

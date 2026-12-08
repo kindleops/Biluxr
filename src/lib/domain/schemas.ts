@@ -9,6 +9,11 @@ import {
   MEMBERSHIP_PERSON_ROLES,
   MEMBERSHIP_STATUSES,
   PREFERENCE_DOMAINS,
+  DRAFT_KINDS,
+  ENGAGEMENT_STATUSES,
+  PARTNERSHIP_INTERACTION_KINDS,
+  PARTNERSHIP_STAGES,
+  PROVIDER_DOCUMENT_KINDS,
   PROVIDER_STATUSES,
   REQUEST_PRIORITIES,
   REQUEST_STATUSES,
@@ -260,7 +265,8 @@ export const providerSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v && v.length > 0 ? v : null)),
-  status: z.enum(PROVIDER_STATUSES).default("prospect"),
+  // Approval is earned through vetting; a new provider starts here.
+  status: z.enum(["prospect", "vetting"]).default("prospect"),
   website: optionalTrimmed(300),
   contactName: optionalTrimmed(160),
   contactEmail: optionalTrimmed(200),
@@ -397,3 +403,165 @@ export function fieldErrors(error: z.ZodError): FieldErrors {
   }
   return out;
 }
+
+// --- The Biluxr Network -----------------------------------------------------
+
+const optionalDate = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v, ctx) => {
+    if (!v) return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      ctx.addIssue({ code: "custom", message: "Use a date." });
+      return z.NEVER;
+    }
+    return v;
+  });
+
+const optionalUuid = z
+  .string()
+  .optional()
+  .transform((v) => (v && v.length > 0 ? v : null))
+  .pipe(z.uuid().nullable());
+
+export const providerTransitionSchema = z.object({
+  providerId: z.uuid(),
+  to: z.enum(PROVIDER_STATUSES),
+  reason: optionalTrimmed(500),
+});
+export type ProviderTransitionInput = z.infer<typeof providerTransitionSchema>;
+
+export const providerPatchSchema = z.object({
+  providerId: z.uuid(),
+  legalName: optionalTrimmed(200),
+  serviceAreas: csvList(20, 80),
+  capabilities: csvList(30, 80),
+  testRequestStatus: z.enum(["not_started", "scheduled", "passed", "failed"]),
+  contracted: z
+    .string()
+    .optional()
+    .transform((v) => v === "on" || v === "true"),
+  agreementReference: optionalTrimmed(300),
+  termsSummary: optionalTrimmed(2000),
+  notes: optionalTrimmed(4000),
+});
+export type ProviderPatchInput = z.infer<typeof providerPatchSchema>;
+
+export const providerDocumentSchema = z.object({
+  providerId: z.uuid(),
+  kind: z.enum(PROVIDER_DOCUMENT_KINDS),
+  title: trimmed(1, 200),
+  issuer: optionalTrimmed(200),
+  issuedOn: optionalDate,
+  expiresOn: optionalDate,
+  reference: optionalTrimmed(500),
+});
+export type ProviderDocumentInput = z.infer<typeof providerDocumentSchema>;
+
+export const documentReviewSchema = z
+  .object({
+    documentId: z.uuid(),
+    decision: z.enum(["verified", "rejected"]),
+    reason: optionalTrimmed(500),
+  })
+  .refine((v) => v.decision !== "rejected" || v.reason, {
+    message: "Say why it was rejected.",
+    path: ["reason"],
+  });
+export type DocumentReviewInput = z.infer<typeof documentReviewSchema>;
+
+export const prospectSchema = z.object({
+  organization: trimmed(2, 200),
+  categorySlug: optionalTrimmed(60),
+  marketId: optionalUuid,
+  priority: z.coerce.number().int().min(1).max(3).default(2),
+  source: optionalTrimmed(200),
+  website: optionalTrimmed(300),
+  contactName: optionalTrimmed(160),
+  contactRole: optionalTrimmed(160),
+  contactEmail: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v) => (v ? v.toLowerCase() : null))
+    .pipe(z.email({ message: "Please enter a valid email address." }).nullable()),
+  contactPhone: optionalTrimmed(40),
+  valueHypothesis: optionalTrimmed(2000),
+  nextStep: optionalTrimmed(500),
+  nextStepDue: optionalDate,
+});
+export type ProspectInput = z.infer<typeof prospectSchema>;
+
+export const prospectPatchSchema = prospectSchema.extend({
+  prospectId: z.uuid(),
+  ownerId: optionalUuid,
+  agreementReference: optionalTrimmed(300),
+});
+export type ProspectPatchInput = z.infer<typeof prospectPatchSchema>;
+
+export const interactionSchema = z.object({
+  prospectId: z.uuid(),
+  kind: z.enum(PARTNERSHIP_INTERACTION_KINDS),
+  summary: trimmed(1, 4000),
+  occurredAt: z
+    .string()
+    .optional()
+    .transform((v) => (v ? new Date(v).toISOString() : null)),
+});
+export type InteractionInput = z.infer<typeof interactionSchema>;
+
+export const stageTransitionSchema = z.object({
+  prospectId: z.uuid(),
+  to: z.enum(PARTNERSHIP_STAGES),
+  reason: optionalTrimmed(500),
+});
+export type StageTransitionInput = z.infer<typeof stageTransitionSchema>;
+
+export const draftRequestSchema = z.object({
+  prospectId: z.uuid(),
+  kind: z.enum(DRAFT_KINDS),
+});
+
+export const draftDecisionSchema = z.object({
+  draftId: z.uuid(),
+  decision: z.enum(["approved", "discarded"]),
+  body: optionalTrimmed(8000),
+});
+
+export const engagementSchema = z.object({
+  providerId: z.uuid(),
+  requestId: optionalUuid,
+  brief: trimmed(10, 4000),
+  serviceDate: optionalDate,
+  serviceWindow: optionalTrimmed(120),
+  partySize: z
+    .string()
+    .optional()
+    .transform((v) => (v ? Number(v) : null))
+    .pipe(z.number().int().min(1).max(500).nullable()),
+  guestDisplay: optionalTrimmed(160),
+});
+export type EngagementInput = z.infer<typeof engagementSchema>;
+
+export const engagementCancelSchema = z.object({ engagementId: z.uuid() });
+
+export const partnerResponseSchema = z.object({
+  engagementId: z.uuid(),
+  status: z.enum(ENGAGEMENT_STATUSES).refine((s) => s !== "requested" && s !== "cancelled", {
+    message: "Please choose one of the options.",
+  }),
+  quote: moneyInput,
+  note: optionalTrimmed(2000),
+  confirmation: optionalTrimmed(120),
+});
+export type PartnerResponseInput = z.infer<typeof partnerResponseSchema>;
+
+export const partnerDocumentSchema = providerDocumentSchema.omit({ providerId: true });
+export type PartnerDocumentInput = z.infer<typeof partnerDocumentSchema>;
+
+export const portalAccessSchema = z.object({
+  providerId: z.uuid(),
+  email,
+  role: z.enum(["owner", "staff"]).default("staff"),
+});

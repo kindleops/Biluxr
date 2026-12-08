@@ -1,13 +1,7 @@
 import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { deriveTitle, isOpen, queueOrder } from "@/lib/domain/requests";
-import type {
-  AiReviewStatus,
-  MessageVisibility,
-  Profile,
-  ProviderStatus,
-  UUID,
-} from "@/lib/domain/types";
+import type { AiReviewStatus, MessageVisibility, Profile, UUID } from "@/lib/domain/types";
 import type {
   ApplicationInput,
   ContactInput,
@@ -64,7 +58,7 @@ export function fail(error: PostgrestError | null, fallback = "Something went wr
   if (error.code === "PGRST116" || error.code === "P0002") throw new NotFoundError(error.message);
   if (error.code === "42501" || /row-level security/i.test(error.message))
     throw new ForbiddenError(error.message);
-  if (error.code === "P0001" || error.code === "22023") throw new DomainError(error.message);
+  if (["P0001", "22023", "23514"].includes(error.code)) throw new DomainError(error.message);
   throw new Error(`${fallback}: ${error.message}`);
 }
 
@@ -874,11 +868,6 @@ export class SupabaseStaffRepository implements StaffRepository {
     );
     if (input.isFounding) await this.db.from("founding_providers").insert({ provider_id: row.id });
     return row.id;
-  }
-
-  async updateProviderStatus(id: UUID, status: ProviderStatus) {
-    const { error } = await this.db.from("providers").update({ status }).eq("id", id);
-    if (error) fail(error);
   }
 
   async listApplications() {

@@ -18,7 +18,6 @@ import type {
   PartnerApplication,
   Profile,
   Provider,
-  ProviderStatus,
   RequestEvent,
   ServiceRequest,
   UUID,
@@ -908,6 +907,13 @@ export class DemoStaffRepository implements StaffRepository {
       testRequestStatus: "not_started",
       performanceScore: null,
       createdAt: nowIso(),
+      legalName: null,
+      serviceAreas: [],
+      capabilities: [],
+      contracted: false,
+      agreementReference: null,
+      vettedAt: null,
+      pausedReason: null,
     });
     if (input.isFounding) {
       this.s.foundingProviders.push({
@@ -921,11 +927,6 @@ export class DemoStaffRepository implements StaffRepository {
       });
     }
     return id;
-  }
-
-  async updateProviderStatus(id: UUID, status: ProviderStatus) {
-    const p = await this.getProvider(id);
-    p.status = status;
   }
 
   async listApplications() {

@@ -520,6 +520,204 @@ export interface Provider {
   testRequestStatus: "not_started" | "scheduled" | "passed" | "failed";
   performanceScore: number | null; // 0–100, set by staff review
   createdAt: ISODateTime;
+  legalName: string | null;
+  serviceAreas: string[];
+  capabilities: string[];
+  contracted: boolean;
+  agreementReference: string | null;
+  vettedAt: ISODateTime | null;
+  pausedReason: string | null;
+}
+
+// --- The Biluxr Network -----------------------------------------------------
+
+export const PROVIDER_DOCUMENT_KINDS = [
+  "insurance",
+  "operating_certificate",
+  "license",
+  "agreement",
+  "tax_form",
+  "safety_audit",
+  "other",
+] as const;
+export type ProviderDocumentKind = (typeof PROVIDER_DOCUMENT_KINDS)[number];
+export const PROVIDER_DOCUMENT_STATUSES = ["pending", "verified", "rejected"] as const;
+export type ProviderDocumentStatus = (typeof PROVIDER_DOCUMENT_STATUSES)[number];
+
+export interface ProviderDocument {
+  id: UUID;
+  providerId: UUID;
+  kind: ProviderDocumentKind;
+  title: string;
+  reference: string | null;
+  issuer: string | null;
+  issuedOn: ISODate | null;
+  expiresOn: ISODate | null;
+  status: ProviderDocumentStatus;
+  verifiedBy: UUID | null;
+  verifiedAt: ISODateTime | null;
+  rejectionReason: string | null;
+  uploadedBy: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export interface CategoryRequirement {
+  categorySlug: string;
+  documentKind: ProviderDocumentKind;
+  note: string | null;
+}
+
+export const PARTNERSHIP_STAGES = [
+  "identified",
+  "researching",
+  "contacted",
+  "in_conversation",
+  "proposal",
+  "negotiating",
+  "agreement_sent",
+  "signed",
+  "onboarding",
+  "activated",
+  "paused",
+  "declined",
+] as const;
+export type PartnershipStage = (typeof PARTNERSHIP_STAGES)[number];
+
+export const PARTNERSHIP_INTERACTION_KINDS = [
+  "note",
+  "call",
+  "meeting",
+  "email_logged",
+  "proposal_shared",
+  "agreement_shared",
+  "site_visit",
+] as const;
+export type PartnershipInteractionKind = (typeof PARTNERSHIP_INTERACTION_KINDS)[number];
+
+export interface PartnershipProspect {
+  id: UUID;
+  organization: string;
+  categorySlug: string | null;
+  marketId: UUID | null;
+  stage: PartnershipStage;
+  ownerId: UUID | null;
+  priority: 1 | 2 | 3;
+  source: string | null;
+  website: string | null;
+  contactName: string | null;
+  contactRole: string | null;
+  contactEmail: string | null;
+  contactPhone: string | null;
+  valueHypothesis: string | null;
+  nextStep: string | null;
+  nextStepDue: ISODate | null;
+  providerId: UUID | null;
+  agreementReference: string | null;
+  signedAt: ISODateTime | null;
+  activatedAt: ISODateTime | null;
+  declinedReason: string | null;
+  pausedReason: string | null;
+  createdAt: ISODateTime;
+  updatedAt: ISODateTime;
+}
+
+export interface PartnershipInteraction {
+  id: UUID;
+  prospectId: UUID;
+  kind: PartnershipInteractionKind;
+  summary: string;
+  occurredAt: ISODateTime;
+  actorId: UUID | null;
+}
+
+export interface PartnershipEvent {
+  id: number;
+  prospectId: UUID;
+  fromStage: PartnershipStage | null;
+  toStage: PartnershipStage;
+  actorId: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export const DRAFT_KINDS = [
+  "introduction",
+  "follow_up",
+  "proposal_outline",
+  "meeting_brief",
+] as const;
+export type DraftKind = (typeof DRAFT_KINDS)[number];
+export type DraftStatus = "draft" | "approved" | "discarded";
+
+/** One fact a draft relies on, and where it came from. */
+export interface DraftSource {
+  label: string;
+  origin: "record" | "interaction" | "staff";
+}
+
+export interface PartnershipDraft {
+  id: UUID;
+  prospectId: UUID;
+  kind: DraftKind;
+  body: string;
+  sources: DraftSource[];
+  generator: string;
+  status: DraftStatus;
+  createdBy: UUID | null;
+  approvedBy: UUID | null;
+  approvedAt: ISODateTime | null;
+  createdAt: ISODateTime;
+}
+
+export const ENGAGEMENT_STATUSES = [
+  "requested",
+  "accepted",
+  "declined",
+  "quoted",
+  "confirmed",
+  "completed",
+  "cancelled",
+] as const;
+export type EngagementStatus = (typeof ENGAGEMENT_STATUSES)[number];
+
+/** What a partner may see of an engagement. No request, member or staff identifiers. */
+export interface PartnerEngagement {
+  id: UUID;
+  reference: string;
+  brief: string;
+  serviceDate: ISODate | null;
+  serviceWindow: string | null;
+  partySize: number | null;
+  guestDisplay: string;
+  status: EngagementStatus;
+  quote: Money | null;
+  partnerNote: string | null;
+  confirmationReference: string | null;
+  respondedAt: ISODateTime | null;
+  createdAt: ISODateTime;
+}
+
+export interface ProviderEngagement extends PartnerEngagement {
+  providerId: UUID;
+  requestId: UUID | null;
+  createdBy: UUID | null;
+}
+
+export interface ProviderUser {
+  providerId: UUID;
+  userId: UUID;
+  role: "owner" | "staff";
+  createdAt: ISODateTime;
+  revokedAt: ISODateTime | null;
+}
+
+export interface PartnerProfile {
+  providerId: UUID;
+  name: string;
+  categorySlug: string | null;
+  marketName: string | null;
+  status: ProviderStatus;
+  contracted: boolean;
+  vettingGaps: ProviderDocumentKind[];
 }
 
 export interface PartnerApplication {

@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEMO_PERSONA_COOKIE, homeFor } from "@/lib/auth/session";
-import { demoPersonaSchema } from "@/lib/demo/personas";
+import { DEMO_PERSONAS, demoPersonaSchema } from "@/lib/demo/personas";
 import { fieldErrors, formToObject, signInSchema } from "@/lib/domain/schemas";
 import { dataMode, env } from "@/lib/env";
 import type { FormState } from "@/lib/forms/state";
@@ -82,5 +82,5 @@ export async function chooseDemoPersona(form: FormData): Promise<void> {
     maxAge: 60 * 60 * 8,
   });
   const next = safeNext(String(form.get("next") ?? ""));
-  redirect(next ?? homeFor(parsed.data));
+  redirect(next ?? homeFor(DEMO_PERSONAS[parsed.data].role));
 }

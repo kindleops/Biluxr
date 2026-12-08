@@ -16,6 +16,15 @@ function files(dir: string): string[] {
   });
 }
 
+/** The single declared list of banned words (src/lib/brand/banned-words.ts) is allowed. */
+function insideBannedList(lines: { line: string }[], i: number): boolean {
+  for (let j = i - 1; j >= 0; j--) {
+    if (lines[j]!.line.includes("copy-check: banned-list:end")) return false;
+    if (lines[j]!.line.includes("copy-check: banned-list:start")) return true;
+  }
+  return false;
+}
+
 describe("copy system", () => {
   it("product copy never uses the banned words (docs/BRAND.md)", () => {
     const offenders = [...files(path.join(ROOT, "src")), path.join(ROOT, "supabase/seed.sql")]
@@ -23,7 +32,7 @@ describe("copy system", () => {
         readFileSync(f, "utf8")
           .split("\n")
           .map((line, i) => ({ f, i, line }))
-          .filter(({ line }) => BANNED.test(line)),
+          .filter(({ line, i }, _, all) => BANNED.test(line) && !insideBannedList(all, i)),
       )
       .map(({ f, i, line }) => `${path.relative(ROOT, f)}:${i + 1} ${line.trim()}`);
     expect(offenders).toEqual([]);

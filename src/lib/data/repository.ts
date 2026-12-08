@@ -26,7 +26,6 @@ import type {
   Privilege,
   Profile,
   Provider,
-  ProviderStatus,
   RequestCategory,
   RequestEvent,
   RequestMessage,
@@ -308,7 +307,6 @@ export interface StaffRepository {
   listProviders(): Promise<Provider[]>;
   getProvider(id: UUID): Promise<Provider>;
   createProvider(input: ProviderInput): Promise<UUID>;
-  updateProviderStatus(id: UUID, status: ProviderStatus): Promise<void>;
   listApplications(): Promise<Application[]>;
   getApplication(id: UUID): Promise<Application>;
   listPartnerApplications(): Promise<PartnerApplication[]>;

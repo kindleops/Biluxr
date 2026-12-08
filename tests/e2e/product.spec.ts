@@ -192,6 +192,8 @@ test.describe("Command", () => {
       "/command/applications",
       "/command/membership",
       "/command/providers",
+      "/command/partnerships",
+      "/command/partnerships/new",
       "/command/cohort",
       "/command/analytics",
       "/command/settings",
@@ -249,5 +251,56 @@ test.describe("membership", () => {
     await page.getByRole("button", { name: "Add note" }).click();
     await expect(page.getByText(note)).toBeVisible();
     await expectAccessible(page);
+  });
+});
+
+test.describe("network", () => {
+  test("a partner sees only their own engagements and can quote; Command stays closed", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "partner");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Northline Air Partners");
+    await expect(page.getByText("Guest: A Biluxr member").first()).toBeVisible();
+    // Other partners' work and member identity never appear.
+    await expect(page.getByText(/SUV with two child seats/)).toHaveCount(0);
+    await expect(page.getByText("Elena")).toHaveCount(0);
+    await expectAccessible(page);
+    const card = page.getByRole("listitem").filter({ hasText: "Aspen (ASE)" });
+    await card.getByLabel("Quote (USD)").fill("18,500");
+    await card.getByRole("button", { name: "Send quote" }).click();
+    await expect(card.getByText(/Your quote \$18,500/)).toBeVisible();
+    await expect(card.getByText("Quoted", { exact: true })).toBeVisible();
+    await page.goto("/command");
+    await expect(page).toHaveURL(/\/partner$/);
+    await page.goto("/app");
+    await expect(page).toHaveURL(/\/partner$/);
+  });
+
+  test("a stage needs its evidence; logging it unlocks the move", async ({ page, context }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/partnerships");
+    await page.getByRole("link", { name: "Stillwater Spa & Clinic" }).click();
+    await page.waitForURL(/\/command\/partnerships\/.+/);
+    await expect(page.getByText(/Log call, or meeting, or site visit first/)).toBeVisible();
+    await page.getByRole("button", { name: "In conversation" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /Log call/ })).toBeVisible();
+    await page.getByLabel("What happened").selectOption("site_visit");
+    await page.getByLabel("Summary").fill("Toured the clinic with the medical director.");
+    await page.getByRole("button", { name: "Log", exact: true }).click();
+    await expect(page.getByText("Toured the clinic with the medical director.")).toBeVisible();
+    await page.getByRole("button", { name: "In conversation" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("In conversation");
+  });
+
+  test("drafts list their sources and send nothing", async ({ page, context }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/partnerships");
+    await page.getByRole("link", { name: "Meridian Yacht Charters" }).click();
+    await page.getByRole("button", { name: "Draft follow-up" }).click();
+    await expect(page.getByText(/Draft ready for review. Nothing has been sent./)).toBeVisible();
+    await expect(page.getByText(/Based on \d+ facts/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Approve as edited" }).first().click();
+    await expect(page.getByText("Approved", { exact: true }).first()).toBeVisible();
   });
 });
