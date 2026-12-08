@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BiluxrOrb, type OrbState } from "@/components/motion/orb";
+import { Instrument } from "@/components/instrument/instrument";
+import type { InstrumentState } from "@/components/instrument/states";
 import { LiquidSilk } from "@/components/motion/liquid-silk";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitLines } from "@/components/motion/split-lines";
@@ -17,8 +18,8 @@ const EXAMPLES = [
     understood: ["Stay", "Aspen", "New Year’s", "Two nights", "Ski school"],
   },
   {
-    text: "Something for Sofia’s birthday. She’s been talking about ceramics.",
-    understood: ["Gifting", "For Sofia", "Birthday", "Ceramics"],
+    text: "Something for my daughter’s birthday. She’s been talking about ceramics.",
+    understood: ["Gifting", "For your daughter", "Birthday", "Ceramics"],
   },
 ] as const;
 
@@ -28,10 +29,10 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * The instrument: how a request is written and read. An illustrative loop —
- * a sentence is typed, the orb gathers as it reads, and what was understood
+ * a sentence is typed, the Instrument opens as it is read, and what was understood
  * appears beneath. Runs only while on screen; still under reduced motion.
  */
-export function Instrument() {
+export function InstrumentShowcase() {
   const ref = useRef<HTMLDivElement>(null);
   const [example, setExample] = useState(0);
   const [typed, setTyped] = useState<number>(EXAMPLES[0].text.length);
@@ -84,14 +85,14 @@ export function Instrument() {
   }, [inView]);
 
   const ex = EXAMPLES[example]!;
-  const orb: OrbState =
+  const instrument: InstrumentState =
     phase === "typing"
       ? "listening"
       : phase === "reading"
-        ? "thinking"
+        ? "understanding"
         : phase === "received"
-          ? "sent"
-          : "idle";
+          ? "complete"
+          : "resting";
   const showChips = phase === "reading" || phase === "received";
 
   return (
@@ -127,7 +128,7 @@ export function Instrument() {
         </Reveal>
 
         <div className="relative mt-4 w-[min(24rem,88vw)] sm:mt-2 sm:w-[28rem]">
-          <BiluxrOrb state={orb} activity={typed} className="w-full" />
+          <Instrument state={instrument} activity={typed} className="w-full" />
         </div>
 
         <div

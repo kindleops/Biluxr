@@ -26,7 +26,11 @@ export default defineConfig({
     command: `npx next start -p ${port}`,
     port,
     reuseExistingServer: false,
-    env: { BILUXR_DEMO_MODE: "true", NEXT_PUBLIC_SITE_URL: `http://localhost:${port}` },
+    env: {
+      BILUXR_ENV: "test",
+      BILUXR_DEMO_MODE: "true",
+      NEXT_PUBLIC_SITE_URL: `http://localhost:${port}`,
+    },
     timeout: 60_000,
   },
 });

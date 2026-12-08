@@ -2,7 +2,7 @@
 /**
  * Records a product walkthrough of a running Biluxr (demo mode) as MP4.
  *
- *   BILUXR_DEMO_MODE=true npm run build && BILUXR_DEMO_MODE=true npx next start -p 3000
+ *   BILUXR_DEMO_MODE=true npm run build && BILUXR_ENV=development BILUXR_DEMO_MODE=true npx next start -p 3000
  *   FFMPEG=/path/to/ffmpeg node scripts/record-tour.mjs <outDir> [desktop|mobile|all|pages]
  *
  * Frames come from Chrome's screencast (JPEG, timestamped) and are encoded

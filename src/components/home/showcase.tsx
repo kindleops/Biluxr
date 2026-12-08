@@ -1,14 +1,14 @@
 import { BiluxrMark, BiluxrWordmark } from "@/components/brand/logo";
 import { PLACES, WorldMap } from "@/components/geo/world-map";
 import { PhoneFrame, ScreenFrame } from "@/components/motion/device";
-import { OrbGlyph } from "@/components/motion/orb";
+import { InstrumentGlyph } from "@/components/instrument/glyph";
 import { Reveal } from "@/components/motion/reveal";
 import { TiltSurface } from "@/components/motion/tilt";
 import { EditorialHeading } from "@/components/ui/typography";
 
 /**
  * Homepage product narrative. Every screen shown here is an illustration built
- * from the product's own design language; people and details are fictional.
+ * from the product's own design language. Details are examples; no named people appear.
  */
 
 function Dot({ tone }: { tone: "amber" | "moss" | "tide" | "bone" }) {
@@ -43,7 +43,7 @@ function PhoneHome() {
           Thursday, October 8
         </p>
         <p className="mt-2 font-display text-[26px] leading-[1.02] font-light text-bone-50">
-          Good evening, <em className="text-bone-300">Elena.</em>
+          Good <em className="text-bone-300">evening.</em>
         </p>
       </div>
       <div className="mx-4 mt-5 rounded-[14px] bg-ink-850 p-3.5 shadow-[inset_0_0_0_1px_var(--line)]">
@@ -51,7 +51,7 @@ function PhoneHome() {
           <p className="text-[7px] tracking-[0.16em] text-bone-500 uppercase">
             What can we arrange?
           </p>
-          <OrbGlyph active className="size-4" />
+          <InstrumentGlyph state="resting" className="size-4" />
         </div>
         <p className="mt-2 font-display text-[14px] leading-snug font-light text-bone-500">
           Paris next Thursday, four nights…
@@ -204,11 +204,11 @@ export function ProductShowcase() {
             </div>
             <figcaption className="sr-only">
               A phone showing a member&apos;s home screen with a request composer, a dinner awaiting
-              their choice, and an upcoming trip to Paris. Illustrative; fictional details.
+              their choice, and an upcoming trip to Paris. Illustrative.
             </figcaption>
           </figure>
           <p className="mt-6 text-center text-caption text-bone-600">
-            Illustrative. Fictional member and details.
+            Illustrative. Details are examples.
           </p>
         </Reveal>
       </div>
@@ -296,7 +296,7 @@ export function JourneysShowcase() {
             </div>
           </div>
           <p className="mt-4 text-caption text-bone-600">
-            Illustrative itinerary. Fictional details.
+            Illustrative itinerary. Details are examples.
           </p>
         </Reveal>
       </div>
@@ -367,7 +367,7 @@ export function CredentialShowcase() {
                 </div>
                 <div>
                   <p className="font-display text-[1.7rem] leading-tight font-light tracking-[-0.01em] sm:text-[2.2rem]">
-                    Elena Voss
+                    Your name
                   </p>
                   <div className="mt-3 flex items-end justify-between gap-4 text-[0.625rem] tracking-[0.18em] text-bone-400 uppercase sm:text-[0.6875rem]">
                     <span>Founding member</span>
@@ -377,9 +377,7 @@ export function CredentialShowcase() {
               </div>
             </div>
           </TiltSurface>
-          <p className="mt-6 text-center text-caption text-bone-600">
-            Illustrative credential. Fictional member.
-          </p>
+          <p className="mt-6 text-center text-caption text-bone-600">Illustrative credential.</p>
         </Reveal>
       </div>
     </section>
@@ -391,18 +389,18 @@ export function CredentialShowcase() {
 /* -------------------------------------------------------------------------- */
 
 const QUEUE = [
-  ["Charter to Nassau, Saturday", "M. Hale", "New", "clay", "Reply in 9m", true],
-  ["Chef's counter for two, London", "P. Anand", "New", "bone", "Reply in 2h", false],
+  ["Charter to Nassau, Saturday", "Member 0012", "New", "clay", "Reply in 9m", true],
+  ["Chef's counter for two, London", "Member 0019", "New", "bone", "Reply in 2h", false],
   [
     "Dinner for six, guests from Zurich",
-    "E. Voss",
+    "Member 0007",
     "Options presented",
     "amber",
     "Responded",
     false,
   ],
-  ["Birthday gift for Sofia", "E. Voss", "Awaiting member", "amber", "Responded", false],
-  ["Chalet and ski school, Aspen", "E. Voss", "Sourcing", "tide", "Responded", false],
+  ["Birthday gift, ceramics", "Member 0007", "Awaiting member", "amber", "Responded", false],
+  ["Chalet and ski school, Aspen", "Member 0007", "Sourcing", "tide", "Responded", false],
 ] as const;
 
 export function CommandShowcase() {
@@ -497,7 +495,8 @@ export function CommandShowcase() {
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   <div className="rounded-[8px] bg-ink-900 p-3 shadow-[inset_0_0_0_1px_var(--line-subtle)]">
                     <p className="flex items-center gap-1.5 text-[8px] tracking-[0.16em] text-bone-500 uppercase">
-                      <OrbGlyph className="size-3" /> Biluxr AI · awaiting review
+                      <InstrumentGlyph state="awaiting" className="size-3" /> Biluxr AI · awaiting
+                      review
                     </p>
                     <p className="mt-2 text-bone-200">
                       Four passengers, Nassau, out Saturday morning, back Sunday evening.
@@ -519,7 +518,7 @@ export function CommandShowcase() {
             </div>
           </ScreenFrame>
           <p className="mt-5 text-center text-caption text-bone-600">
-            Illustrative. Fictional members and requests.
+            Illustrative. Requests are examples.
           </p>
         </Reveal>
 

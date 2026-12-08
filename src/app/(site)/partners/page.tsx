@@ -34,7 +34,7 @@ const PRINCIPLES = [
 ];
 
 const BRIEF: [string, string][] = [
-  ["Guest", "E. V. · founding member"],
+  ["Guest", "Founding member · introduced by Biluxr"],
   ["Party", "Four, Thursday evening"],
   ["Looking for", "A quiet room — conversation, not a scene"],
   ["Please note", "Shellfish allergy, severe. Flag to the kitchen in advance."],
@@ -111,10 +111,10 @@ export default async function PartnersPage() {
                   Reply with availability. We confirm with the member before anything is held.
                 </p>
                 <figcaption className="sr-only">
-                  An illustrative request brief as a partner receives it. Fictional member.
+                  An illustrative request brief as a partner receives it.
                 </figcaption>
               </figure>
-              <p className="mt-4 text-caption text-bone-500">Illustrative. Fictional member.</p>
+              <p className="mt-4 text-caption text-bone-500">Illustrative. An example brief.</p>
             </Reveal>
           </div>
         </div>

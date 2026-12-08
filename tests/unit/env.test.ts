@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { dataMode } from "@/lib/env";
+import { appEnvironment, dataMode, studioEnabled } from "@/lib/env";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -14,10 +14,34 @@ describe("data mode", () => {
   it("refuses demo fixtures on a production deployment", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     vi.stubEnv("BILUXR_DEMO_MODE", "true");
+    vi.stubEnv("BILUXR_ENV", "");
     vi.stubEnv("VERCEL_ENV", "production");
     expect(dataMode()).toBe("unavailable");
     vi.stubEnv("VERCEL_ENV", "preview");
     expect(dataMode()).toBe("demo");
+  });
+
+  it("treats an undeclared production build as production", () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    vi.stubEnv("BILUXR_DEMO_MODE", "true");
+    vi.stubEnv("BILUXR_ENV", "");
+    vi.stubEnv("VERCEL_ENV", "");
+    vi.stubEnv("NODE_ENV", "production");
+    expect(appEnvironment()).toBe("production");
+    expect(dataMode()).toBe("unavailable");
+    expect(studioEnabled()).toBe(false);
+    vi.stubEnv("BILUXR_ENV", "test");
+    expect(dataMode()).toBe("demo");
+    expect(studioEnabled()).toBe(true);
+  });
+
+  it("lets an explicit production declaration override everything", () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    vi.stubEnv("BILUXR_DEMO_MODE", "true");
+    vi.stubEnv("BILUXR_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect(dataMode()).toBe("unavailable");
+    expect(studioEnabled()).toBe(false);
   });
 
   it("prefers Supabase whenever it is configured", () => {

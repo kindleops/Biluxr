@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { createRequestAction } from "@/app/app/actions";
-import { BiluxrOrb, type OrbState } from "@/components/motion/orb";
+import { Instrument } from "@/components/instrument/instrument";
+import type { InstrumentState } from "@/components/instrument/states";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { IDLE } from "@/lib/forms/state";
@@ -52,7 +53,11 @@ export function CommandComposer({
 
   const error = state.fieldErrors?.brief ?? (state.status === "error" ? state.message : undefined);
   const hero = variant === "hero";
-  const orb: OrbState = pending ? "thinking" : focused || value ? "listening" : "idle";
+  const instrument: InstrumentState = pending
+    ? "understanding"
+    : focused || value
+      ? "listening"
+      : "resting";
 
   return (
     <form
@@ -74,10 +79,9 @@ export function CommandComposer({
             ? `What can we arrange${placeholderName ? `, ${placeholderName}` : ""}?`
             : "New request"}
         </label>
-        <BiluxrOrb
-          state={orb}
+        <Instrument
+          state={instrument}
           activity={value.length}
-          halo={0.8}
           className={cn("shrink-0", hero ? "-my-7 -mr-3 size-24" : "-my-5 -mr-2 size-16")}
         />
       </div>

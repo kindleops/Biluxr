@@ -11,6 +11,7 @@ const VIEWPORTS = {
   d1440: { width: 1440, height: 900 },
   d1728: { width: 1728, height: 1117 },
   t1024: { width: 1024, height: 1366 },
+  m375: { width: 375, height: 812 },
   m390: { width: 390, height: 844 },
   m393: { width: 393, height: 852 },
   m430: { width: 430, height: 932 },

@@ -44,7 +44,9 @@ Supabase directly.
 **4. Data modes.** `dataMode()` in `src/lib/env.ts`:
 
 - `supabase` — credentials present (always wins).
-- `demo` — `BILUXR_DEMO_MODE=true` **and** not a Vercel production deployment.
+- `demo` — `BILUXR_DEMO_MODE=true` **and** `appEnvironment()` is not
+  `production`. The environment comes from `BILUXR_ENV`, else `VERCEL_ENV`, else
+  a production build counts as production (fail-safe).
   A persistent banner marks every page; fixtures are fictional.
 - `unavailable` — neither. Forms disable with an honest message; private
   surfaces show "not yet available". Nothing pretends to work.

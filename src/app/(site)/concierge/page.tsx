@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { LiquidSilk } from "@/components/motion/liquid-silk";
-import { BiluxrOrb } from "@/components/motion/orb";
+import { InstrumentGlyph } from "@/components/instrument/glyph";
+import { Instrument } from "@/components/instrument/instrument";
+import { instrumentStateForRequest } from "@/components/instrument/states";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitLines } from "@/components/motion/split-lines";
 import { ClosingCTA, Manifesto, Marquee, ScrollTimeline } from "@/components/site/cinematic";
@@ -90,9 +92,15 @@ export default async function ConciergePage() {
             items={FLOW.map((s) => ({
               key: s,
               marker: (
-                <StatusPill tone={REQUEST_STATUS_PRESENTATION[s].tone}>
-                  {REQUEST_STATUS_PRESENTATION[s].member}
-                </StatusPill>
+                <span className="flex items-center gap-3">
+                  <InstrumentGlyph
+                    state={instrumentStateForRequest(s, s === "options_ready")}
+                    className="size-8 shrink-0"
+                  />
+                  <StatusPill tone={REQUEST_STATUS_PRESENTATION[s].tone}>
+                    {REQUEST_STATUS_PRESENTATION[s].member}
+                  </StatusPill>
+                </span>
               ),
               body: (
                 <p className="font-display text-[clamp(1.3rem,1.1rem+0.6vw,1.7rem)] leading-snug font-light text-bone-100">
@@ -113,7 +121,7 @@ export default async function ConciergePage() {
         />
         <div className="page-gutter content-max relative grid items-center gap-12 py-28 sm:py-40 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="relative mx-auto w-[min(22rem,80vw)] lg:w-full lg:max-w-[30rem]">
-            <BiluxrOrb state="listening" className="w-full" />
+            <Instrument state="complete" className="w-full" />
           </div>
           <div>
             <Reveal bare>

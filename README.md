@@ -18,7 +18,7 @@ handled. This repository contains the whole company in one codebase:
 
 ```bash
 npm install
-cp .env.example .env.local        # then set BILUXR_DEMO_MODE=true
+cp .env.example .env.local        # then set BILUXR_DEMO_MODE=true (BILUXR_ENV=development)
 npm run dev                       # http://localhost:3000
 ```
 
@@ -28,7 +28,9 @@ jumps between sections and `j`/`k` move through the queue.
 Open `/login` and choose a fictional persona: **Elena Voss** (member),
 **Isabel Moreau** (concierge) or **Rhea Linden** (administrator). Demo data is
 fictional, lives in memory and resets on restart; a banner marks every page.
-Demo mode is refused on Vercel production deployments.
+Demo mode is refused whenever the environment is production: `BILUXR_ENV`
+declares it, and an undeclared production build is treated as production
+(so `next start` needs `BILUXR_ENV=development`).
 
 ## With Supabase
 

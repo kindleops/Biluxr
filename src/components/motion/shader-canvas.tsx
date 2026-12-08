@@ -31,6 +31,7 @@ export function ShaderCanvas({
   renderScale = 1,
   fps = 60,
   onFrame,
+  wake,
 }: {
   fragment: string;
   className?: string;
@@ -39,16 +40,28 @@ export function ShaderCanvas({
   /** Render below CSS resolution for soft, expensive shaders (0.5 = quarter pixels). */
   renderScale?: number;
   fps?: number;
-  /** Called before every draw; set uniforms here. Must not trigger React renders. */
-  onFrame?: (set: SetUniform, info: FrameInfo) => void;
+  /**
+   * Called before every draw; set uniforms here. Must not trigger React
+   * renders. Return `false` when nothing is left to animate: the loop stops
+   * (the last frame stays on screen) until `wake` changes or the canvas
+   * re-enters the viewport.
+   */
+  onFrame?: (set: SetUniform, info: FrameInfo) => boolean | void;
+  /** Any value; when it changes, a settled canvas starts drawing again. */
+  wake?: unknown;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const onFrameRef = useRef(onFrame);
+  const kickRef = useRef<() => void>(() => {});
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     onFrameRef.current = onFrame;
   }, [onFrame]);
+
+  useEffect(() => {
+    kickRef.current();
+  }, [wake]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -126,16 +139,22 @@ export function ShaderCanvas({
       if (!reducedMotion) time += dt;
       set("uRes", width, height);
       set("uTime", reducedMotion ? 12 : time);
-      onFrameRef.current?.(set, { time, dt, width, height, reducedMotion });
+      const keepGoing = onFrameRef.current?.(set, { time, dt, width, height, reducedMotion });
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (first) {
         first = false;
         setReady(true);
       }
+      if (keepGoing === false) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        first = true; // the next wake measures dt from zero rather than the pause
+      }
     };
     const kick = () => {
       if (!raf && visible && !document.hidden) raf = requestAnimationFrame(draw);
     };
+    kickRef.current = kick;
     const io = new IntersectionObserver(
       ([entry]) => {
         visible = !!entry?.isIntersecting;

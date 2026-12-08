@@ -1,0 +1,142 @@
+# Phase II — Brand lock, commercial expansion, operational readiness
+
+Started 2026-12-08. This file is the working record for Phase II: the audit of
+what existed before any change, the implementation checklist (kept current as
+work lands), and the decisions taken along the way. The capability matrix
+lives in `docs/CAPABILITIES.md`.
+
+## 1. Audit of the starting point
+
+Inspected before any Phase II change (commit `58e7d0d`).
+
+### Stack and environments
+
+| Area       | Finding                                                                                                                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework  | Next.js 16.3 App Router (Turbopack, `proxy.ts`), React 19, strict TypeScript, Tailwind v4 CSS-first tokens.                                                                                                   |
+| Data       | Supabase (Postgres + RLS + SECURITY DEFINER RPCs). Repository pattern: `PublicRepository`, `MemberRepository`, `StaffRepository`, each with a Supabase and an in-memory demo implementation that mirrors RLS. |
+| Modes      | `dataMode()` → `supabase` (credentials present) · `demo` (`BILUXR_DEMO_MODE=true` and `VERCEL_ENV !== production`) · `unavailable` (honest empty states). Production detection depended only on `VERCEL_ENV`. |
+| Auth       | Supabase magic link; demo personas via a cookie, only in demo mode. Layout guards (`requireMember`, `requireStaff`, `requireAdmin`) plus RLS.                                                                 |
+| AI         | Anthropic SDK, structured outputs (intent extraction, clarification, summary), every call logged to `ai_events` for human review; demo-only heuristic fallback.                                               |
+| Tests      | 67 unit/component (Vitest), 35 database (disposable Postgres 16 with an `auth` shim), 92 end-to-end (Playwright + axe across six viewports).                                                                  |
+| Deployment | No deployment configuration beyond Next defaults and a CI workflow (`.github/workflows/ci.yml`). No hosting project linked.                                                                                   |
+
+### Routes
+
+Public: `/`, `/membership`, `/concierge`, `/partners`, `/apply`, `/contact`, `/login`, `/legal/[slug]`.
+Member: `/app`, `/app/concierge`, `/app/concierge/[id]`, `/app/journeys`, `/app/journeys/[id]`, `/app/access`, `/app/membership`, `/app/profile`.
+Command: `/command` (queue), `/command/requests/[id]`, `/command/members(/[id])`, `/command/applications(/[id])`, `/command/providers(/new|/[id])`, `/command/cohort`, `/command/analytics`, `/command/settings`.
+
+### Design system and brand
+
+Tokens in `src/app/globals.css` (ink / bone / paper / sable, status colours,
+type scale, motion), mirrored in `src/lib/design/tokens.ts`. Shared UI in
+`src/components/ui`, motion kit in `src/components/motion` (shader canvas,
+liquid silk, orb, scroll driver, split lines, cinematic image). Six
+black-and-white photographs in `public/images`. The mark (`BiluxrMark`) is the
+wordmark's B inside a circle — provisional, and the weakest part of the
+identity.
+
+### What was real, and what was simulated
+
+| Capability                         | State before Phase II                                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Applications                       | Real persistence (RLS insert-only for the public). Staff decide approve / waitlist / decline. No notes, no info requests, no resume.           |
+| Invitations                        | Member-issued codes (hashed), allowance per tier, expiry. No invitation page — codes were typed into the application form.                     |
+| Memberships                        | One tier, status `pending_activation → active`, founding flag, member number. No household, delegates, pricing overrides or lifecycle history. |
+| Concierge requests                 | Full lifecycle with SQL-enforced transitions, SLA stamping, messages (member/internal), options, member accept/decline, cancellation.          |
+| Provider sourcing, quotes, booking | Simulated by staff: options were typed in by hand; "confirmed" was a status change with no booking record or provider confirmation.            |
+| Journeys                           | Real tables; items added by staff. No sharing.                                                                                                 |
+| Providers                          | Basic records with a status. No documents, vetting rules, contacts, terms or performance history.                                              |
+| Partner portal                     | Did not exist.                                                                                                                                 |
+| Card                               | A `member_cards` row with a status enum. No serial, activation, shipping or verification.                                                      |
+| Payments                           | Not integrated (`STRIPE_SECRET_KEY` boundary only). Fee rules exist, inactive.                                                                 |
+| Notifications                      | Templates stored; nothing is sent.                                                                                                             |
+| Analytics                          | Derived from real rows; privacy-preserving event log.                                                                                          |
+| Markets                            | Configuration rows with `planned / preparing / active / paused`.                                                                               |
+
+### Weaknesses found
+
+- **Environment separation** relied on `VERCEL_ENV`; any other host running
+  `NODE_ENV=production` with `BILUXR_DEMO_MODE=true` would have served demo data.
+- **Public illustrations** named fictional people (e.g. "Elena Voss" on the
+  homepage credential and phone). Labelled illustrative, but the brief asks for
+  no fictional identities in public production.
+- **No Content-Security-Policy** header.
+- `proxy.ts` matched `/app` and `/command` only; any new private surface needs
+  adding.
+- Rate limiting is in-memory per server instance — adequate for a single
+  instance, not for a horizontally scaled deployment.
+- The orb used a cosine palette that drifts into violet, and reads as a generic
+  "AI sphere".
+- Mobile: scroll reveals blur text while it rises; tall section padding on
+  phones; the scrolled header and some captions sit low in contrast over
+  photographs.
+
+## 2. Implementation checklist
+
+Status: ☐ not started · ◐ in progress · ☑ done (verified) · ⊘ blocked (reason given)
+
+### P0 — Brand and product truth
+
+- ☑ Repository audit (this document)
+- ☑ Explicit environment separation (`BILUXR_ENV`) and production audit
+- ☑ Identity exploration: 12 concepts, evaluation, `/studio/identity` (decision pending — `docs/BRAND-IDENTITY.md`)
+- ☑ The Instrument (seven states, derived from Opening; settles to a stopped render loop at rest)
+- ☐ Membership desirability: service pillars with availability
+- ☐ Public pages: travel, experiences, private
+- ☐ Mobile refinement pass
+- ☑ Security corrections (CSP, proxy coverage)
+- ☐ Capability matrix
+
+### P1 — Operational commercial foundation
+
+- ☐ Membership architecture (tiers, kinds, pricing, lifecycle, household)
+- ☐ Founding membership and private invitations
+- ☐ Application refinement and staff workflow
+- ☐ Card system (issuance → activation → verification)
+- ☐ Provider network and vetting
+- ☐ Partnership acquisition pipeline
+- ☐ Partner portal
+- ☐ Complete concierge loop (components, quotes, bookings, exceptions)
+- ☐ Command request detail and operational timeline
+- ☐ Commercial engine (ledger, invoices, revenue boundaries)
+
+### P2 — Intelligence and expansion
+
+- ☐ Biluxr AI orchestration (decomposition, matching, briefings)
+- ☐ Member intelligence controls
+- ☐ Market management
+- ☐ Private Office foundation
+- ☐ Native application readiness (API v1 + assessment)
+- ☐ Agent integration boundaries
+- ☐ Executive intelligence
+- ☐ Member acquisition CRM and referral attribution
+
+### Deliverables
+
+- ☐ Partnership materials
+- ☐ Security and privacy audit
+- ☐ Credentials and external dependencies
+- ☐ Launch blockers and next steps
+- ☐ Testing evidence, screenshots, walkthroughs
+
+## 3. Decisions
+
+Recorded as they are made.
+
+- **D1 · Fail-safe environment.** `appEnvironment()` reads `BILUXR_ENV`, then
+  `VERCEL_ENV`, and treats an undeclared production build as production. Demo
+  data, persona switching and the studio are refused in production. Local
+  `next start`, CI and end-to-end runs declare `development` / `test`.
+- **D2 · No fictional people on public pages.** Product illustrations use
+  member numbers ("Member 0007") and "Your name"; a unit test forbids the demo
+  personas' names anywhere under the public site.
+- **D3 · Studio is staff-only and non-production.** `/studio/*` returns 404 in
+  production and requires a staff identity elsewhere. The provisional mark
+  stays live until the decision in `docs/BRAND-IDENTITY.md` is recorded.
+- **D4 · The Instrument replaces the orb.** Derived from the Opening concept so
+  that, if Opening is adopted, symbol and object share one geometry. Resting and
+  Complete are perfectly still (the render loop stops); motion exists only for
+  states backed by real activity. Request pages derive the state from recorded
+  status via `instrumentStateForRequest`.

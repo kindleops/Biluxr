@@ -58,62 +58,108 @@ void main(){
 `;
 
 /**
- * The Biluxr orb: a pearl of slow liquid colour. The interior flows along a
- * swirl that tightens with `uEnergy`; a fresnel rim and a soft key light give
- * it volume; `uRing` (0→1) sends a single ring outward when a request leaves.
- * Output is premultiplied so the halo adds light to whatever is behind it.
+ * The Instrument: an obsidian disc in a machined titanium bezel. Its single
+ * moving part is a leaf hinged at the centre — the Opening symbol's door — that
+ * swings from closed (pointing right) to open (vertical), tracing the swing arc
+ * in a hairline of light. The swept quarter can hold slow light (understanding),
+ * fine concentric arcs (coordinating) or separate facets (options).
+ *
+ * Uniforms are set by the component from the state; nothing here animates on
+ * its own except what `uFlow` advances, and the component stops advancing it at
+ * rest. Output is premultiplied alpha.
  */
-export const ORB_FRAGMENT = /* glsl */ `
+export const INSTRUMENT_FRAGMENT = /* glsl */ `
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime;
-uniform float uEnergy;
-uniform float uPhase;
-uniform float uRing;
-uniform float uHalo;
+uniform float uSweep;
+uniform float uFill;
+uniform float uFlow;
+uniform float uOrbit;
+uniform float uFacets;
+uniform float uPulse;
+uniform float uWarm;
+uniform float uTip;
+uniform vec2 uPointer;
 ${NOISE}
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 void main(){
   float px=.5*min(uRes.x,uRes.y);
   vec2 p=(gl_FragCoord.xy-.5*uRes)/px;
-  float breath=.012*sin(uTime*1.1)+.008*sin(uTime*.37);
-  float R=.56+.05*uEnergy+breath;
   float r=length(p);
-  vec3 col=vec3(0.);
-  float alpha=0.;
-  if(r<R+.01){
-    vec2 s=p/R;
-    float z=sqrt(max(1.-dot(s,s),0.));
-    float ph=uPhase;
-    vec2 q=s*(1.1+.35*(1.-z));
-    q=rot(ph*.5+(1.-z)*(1.6+2.2*uEnergy))*q;
-    vec2 w=vec2(fbm(q*1.7+vec2(ph*.35,0.)),fbm(q*1.7+vec2(4.1,-ph*.3)));
-    float f=fbm(q*1.25+2.6*w+vec2(0.,ph*.15));
-    vec3 pal=.58+.42*cos(6.2831*(vec3(0.,.1,.22)+f*.85+w.x*.45+ph*.03));
-    float grey=dot(pal,vec3(.333));
-    pal=mix(vec3(grey),pal,.5+.3*uEnergy);
-    vec3 inner=pal*(.22+1.2*f*f)*(.62+.55*uEnergy);
-    float depth=mix(.25,1.,z);
-    float fres=pow(1.-z,2.2);
-    vec3 rim=mix(vec3(.96,.94,.9),pal,.35)*fres*(.75+.7*uEnergy);
-    vec2 hl=s-vec2(-.34,.42);
-    float key=exp(-dot(hl,hl)*9.)*.42;
-    col=inner*depth+rim+key*vec3(1.,.98,.95);
-    float edge=smoothstep(R,R-1.6/px,r);
-    alpha=edge;
-    col*=edge;
+  float a=atan(p.y,p.x);
+  float aa=1.4/px;
+  float R=.8;
+  float B=.88;
+  vec2 L=normalize(vec2(-.55,.75)+uPointer*.35);
+
+  float disc=1.-smoothstep(R-aa,R,r);
+  float bezel=smoothstep(R-aa,R,r)*(1.-smoothstep(B-aa,B,r));
+
+  /* Machined bezel: a brushed ring catching one key light, with a bright inner chamfer. */
+  vec2 n=p/max(r,1e-4);
+  float facing=dot(n,L);
+  float brushed=.5+.5*sin(a*180.)*.04;
+  vec3 metal=mix(vec3(.16,.16,.17),vec3(.86,.84,.8),pow(.5+.5*facing,1.6))*(.92+brushed*.16);
+  float chamfer=exp(-abs(r-R)*px*.35)*(.35+.65*max(facing,0.));
+  metal+=vec3(1.)*chamfer*.25;
+  float rim=exp(-abs(r-B)*px*.5)*max(-facing,0.)*.25;
+  metal+=vec3(.6,.62,.66)*rim;
+
+  /* Obsidian: near-black glass with depth and one soft reflection. */
+  vec3 obs=vec3(.01,.01,.012)+vec3(.035,.035,.04)*pow(1.-r/R,1.5);
+  float refl=pow(max(0.,1.-length(p-L*.42)/.75),3.)*.09;
+  obs+=vec3(refl);
+  float inner=exp(-(R-r)*px*.08)*.06;
+  obs+=vec3(inner);
+
+  float lead=clamp(uSweep,0.,1.)*1.5708;
+  float rho=.66;
+  vec3 cool=vec3(.9,.89,.86);
+  vec3 warm=vec3(.94,.8,.58);
+  vec3 light=mix(cool,warm,uWarm);
+
+  /* The swept quarter. */
+  float ang=smoothstep(-.008,.008,a)*(1.-smoothstep(lead-.008,lead+.008,a));
+  float within=1.-smoothstep(rho-aa,rho+aa,r);
+  vec2 q=(p+uPointer*.05)*2.4+vec2(uFlow*.22,-uFlow*.16);
+  float f=fbm(q+1.6*vec2(fbm(q+uFlow*.08),fbm(q+vec2(3.1,1.7))));
+  float facets=1.;
+  if(uFacets>0.){
+    float u=a/max(lead,.001)*3.;
+    float seg=fract(u);
+    float gap=smoothstep(0.,.05,seg)*smoothstep(1.,.95,seg);
+    float level=.55+.45*(floor(u)/2.);
+    facets=mix(1.,gap*level,uFacets);
   }
-  float out_=max(r-R,0.);
-  float halo=exp(-out_*(8.-3.5*uEnergy))*(.1+.32*uEnergy)*uHalo*smoothstep(.98,.72,r);
-  vec3 haloCol=mix(vec3(.9,.86,.8),vec3(.72,.78,.94),.5+.5*sin(uPhase*.35));
-  col+=haloCol*halo*(1.-alpha);
-  if(uRing>0.){
-    float rr=R+uRing*.3;
-    float ring=exp(-abs(r-rr)*px*.06)*(1.-uRing)*(1.-uRing)*smoothstep(.98,.8,r);
-    col+=vec3(.95,.93,.9)*ring*.7;
-    alpha=max(alpha,ring*.4);
+  float body=ang*within*(.16+.84*f*f)*uFill*facets*(.45+.55*(1.-r/rho));
+  obs+=light*body*1.1;
+
+  if(uOrbit>0.){
+    for(int i=0;i<3;i++){
+      float fi=float(i);
+      float ri=rho*(.38+.22*fi);
+      float ring=exp(-abs(r-ri)*px*.7);
+      float ph=fract(uFlow*(.05+.025*fi)+fi*.31)*lead;
+      float win=smoothstep(ph-.32,ph,a)*(1.-smoothstep(ph,ph+.32,a));
+      obs+=light*ring*win*ang*uOrbit*.55;
+    }
   }
-  alpha=max(alpha,halo*.6);
-  gl_FragColor=vec4(col,clamp(alpha,0.,1.));
+
+  /* Leaf, swing arc, hinge, and the jamb it closes against. */
+  vec2 dir=vec2(cos(lead),sin(lead));
+  float t=clamp(dot(p,dir),0.,rho);
+  float dLeaf=length(p-dir*t);
+  float leaf=1.-smoothstep(.007,.007+aa*1.3,dLeaf);
+  float halo=exp(-dLeaf*px*.14)*.18;
+  float arc=(1.-smoothstep(.0035,.0035+aa,abs(r-rho)))*ang;
+  float jamb=(1.-smoothstep(.004,.004+aa,abs(p.y)))*step(rho+.035,p.x)*step(p.x,R-.05);
+  float hinge=1.-smoothstep(.02,.02+aa,r);
+  float tip=exp(-length(p-dir*rho)*px*.07)*(uTip*.7+uPulse*.85);
+  vec3 line=mix(vec3(.93,.92,.89),warm,uWarm*.8);
+  obs+=line*(leaf*.95+halo*.5+arc*.8+jamb*.32+hinge*.9)+line*tip;
+
+  vec3 col=obs*disc+metal*bezel;
+  float alpha=max(disc,bezel);
+  float shadow=exp(-max(r-B,0.)*px*.22)*smoothstep(.995,.93,r)*(1.-alpha)*.3;
+  gl_FragColor=vec4(col*alpha,alpha+shadow*(1.-alpha));
 }
 `;

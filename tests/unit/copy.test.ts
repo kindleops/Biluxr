@@ -29,6 +29,22 @@ describe("copy system", () => {
   });
 });
 
+describe("public surfaces", () => {
+  it("never name the fictional demo people", async () => {
+    const { DEMO_PERSONAS } = await import("@/lib/demo/personas");
+    const names = Object.values(DEMO_PERSONAS).flatMap((p) => p.name.split(" "));
+    const dirs = ["src/components/home", "src/components/site", "src/app/(site)", "src/content"];
+    const offenders = dirs
+      .flatMap((d) => files(path.join(ROOT, d)))
+      .filter((f) => {
+        const text = readFileSync(f, "utf8");
+        return names.some((n) => new RegExp(`\\b${n}\\b`).test(text));
+      })
+      .map((f) => path.relative(ROOT, f));
+    expect(offenders).toEqual([]);
+  });
+});
+
 describe("destination imagery", () => {
   it("maps known markets to local photographs and nothing else", () => {
     expect(destinationImage("paris")?.src).toBe("/images/paris.jpg");

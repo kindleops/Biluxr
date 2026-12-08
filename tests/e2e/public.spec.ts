@@ -110,7 +110,7 @@ test.describe("navigation", () => {
 
   test("partners marks its example brief as illustrative", async ({ page }) => {
     await page.goto("/partners");
-    await expect(page.getByText("Illustrative. Fictional member.")).toBeAttached();
+    await expect(page.getByText("Illustrative. An example brief.")).toBeAttached();
     await expect(page.getByRole("button", { name: /Introduce your business/ })).toBeAttached();
   });
 
