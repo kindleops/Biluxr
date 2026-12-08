@@ -91,10 +91,10 @@ Status: ☐ not started · ◐ in progress · ☑ done (verified) · ⊘ blocked
 
 ### P1 — Operational commercial foundation
 
-- ☐ Membership architecture (tiers, kinds, pricing, lifecycle, household)
-- ☐ Founding membership and private invitations
-- ☐ Application refinement and staff workflow
-- ☐ Card system (issuance → activation → verification)
+- ☑ Membership architecture: tiers with service depth and household/delegate limits; kinds (individual, household, family, private office; founding is a designation, not a kind); negotiated fees per membership; lifecycle with SQL/TS parity; household, delegates and assistants with scoped rights (`delegate_can`); internal pricing model at `/command/membership`. Illustrative tiers are `is_hypothesis` and a check constraint keeps them unpublished
+- ☑ Founding membership (configured capacity, permanent numbers, advisory-locked designation, no remaining-count shown) and private invitations: letter at `/invitation/[code]`, 96-bit codes, expiry, revocation, opened/accepted tracking, `no-referrer`. Staff issuing returns the link once; nothing is sent
+- ☑ Application refinement (draft kept on the device, interests, destinations, intent, contact preference, introduction) and staff workflow (request information, schedule introduction, approve, waitlist, decline, owner, private notes, history). Submitting never reads as acceptance
+- ☑ Card system: serials `BX-####-XXXX`, issue → production → shipped → delivered → active, replace/revoke/expire, one live card per member, member activation by serial, `/verify` confirms currency without identity. Never described as a payment card
 - ☐ Provider network and vetting
 - ☐ Partnership acquisition pipeline
 - ☐ Partner portal
@@ -140,3 +140,18 @@ Recorded as they are made.
   Complete are perfectly still (the render loop stops); motion exists only for
   states backed by real activity. Request pages derive the state from recorded
   status via `instrumentStateForRequest`.
+- **D5 · Tier hypotheses stay internal.** The brief's $25k / $50k / $100k /
+  $250k ladder is seeded as `is_hypothesis` tiers named Select, Reserve, Black
+  and Private. "Elite" was renamed because it is a banned word. A check
+  constraint forbids a hypothesis from being public, and `handle_new_user` never
+  assigns one. The public page still shows only the live tier, whose fees appear
+  only if published.
+- **D6 · Founding scarcity is stated, never counted down.** `/membership` shows
+  the configured capacity ("limited to 25 numbered members in Miami"), never a
+  live "n remaining" figure that could be staged.
+- **D7 · Invitations send nothing.** Issuing an invitation creates the record
+  and shows the private link once to the staff member. Delivery stays a human
+  act until an approved, consented sending integration exists.
+- **D8 · Verification reveals no identity.** `verify_credential` returns only
+  whether a serial is current, a designation and the year membership began. It
+  returns no name, number or contact detail.

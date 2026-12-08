@@ -4,6 +4,7 @@ import { CommandShortcuts } from "@/components/command/shortcuts";
 import { CommandPalette, type PaletteItem } from "@/components/ui/command-palette";
 import { requireStaff } from "@/lib/auth/session";
 import { staffRepository } from "@/lib/data";
+import { OPEN_APPLICATION_STATUSES } from "@/lib/domain/membership";
 import { initials } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -27,8 +28,9 @@ export default async function CommandLayout({ children }: { children: React.Reac
     ["Members", "/command/members", "G M"],
     ["Applications", "/command/applications", "G A"],
     ["Providers", "/command/providers", "G P"],
+    ["Membership and pricing", "/command/membership", "G B"],
     ["Founding cohort", "/command/cohort", "G C"],
-    ["Analytics", "/command/analytics", "G N"],
+    ["Intelligence", "/command/analytics", "G N"],
   ];
   if (admin) nav.push(["Configuration", "/command/settings", "G S"]);
   const palette: PaletteItem[] = [
@@ -95,7 +97,7 @@ export default async function CommandLayout({ children }: { children: React.Reac
     (r) => !r.firstRespondedAt || r.status === "received",
   ).length;
   const pendingApps = applications.filter((a) =>
-    ["submitted", "in_review", "conversation"].includes(a.status),
+    OPEN_APPLICATION_STATUSES.includes(a.status),
   ).length;
 
   return (

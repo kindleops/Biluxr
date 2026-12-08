@@ -35,6 +35,11 @@ export async function submitApplicationAction(
   form: FormData,
 ): Promise<FormState> {
   const values = formToObject(form);
+  // Several chips share the name "interests"; keep every choice.
+  values.interests = form
+    .getAll("interests")
+    .filter((v): v is string => typeof v === "string")
+    .join(",");
   if (isBot(form)) return { status: "success" };
   if (!rateLimit(await clientKey("apply"), 4)) {
     return {

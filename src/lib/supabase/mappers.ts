@@ -2,6 +2,10 @@ import type {
   AccessOffer,
   AiEvent,
   Application,
+  ApplicationEvent,
+  ApplicationNote,
+  CardEvent,
+  CardFinish,
   CardProgram,
   FeeRule,
   FoundingMember,
@@ -14,6 +18,8 @@ import type {
   MemberPerson,
   MemberPreference,
   Membership,
+  MembershipEvent,
+  MembershipPerson,
   MembershipTier,
   Money,
   NotificationTemplate,
@@ -25,6 +31,7 @@ import type {
   RequestEvent,
   RequestMessage,
   RequestOption,
+  ServiceDepthItem,
   ServiceLevelTarget,
   ServiceRequest,
 } from "@/lib/domain/types";
@@ -70,7 +77,25 @@ export const toTier = (r: Tables<"membership_tiers">): MembershipTier => ({
   invitationAllowance: r.invitation_allowance,
   isActive: r.is_active,
   sortOrder: r.sort_order,
+  positioning: r.positioning,
+  isPublic: r.is_public,
+  isHypothesis: r.is_hypothesis,
+  serviceDepth: serviceDepth(r.service_depth),
+  maxHouseholdMembers: r.max_household_members,
+  maxDelegates: r.max_delegates,
+  dedicatedLifestyleManager: r.dedicated_lifestyle_manager,
+  responsePriority: r.response_priority,
 });
+
+function serviceDepth(v: unknown): ServiceDepthItem[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((x): x is { label: string; value: string } => {
+      const o = x as Record<string, unknown> | null;
+      return !!o && typeof o.label === "string" && typeof o.value === "string";
+    })
+    .map((x) => ({ label: x.label, value: x.value }));
+}
 
 export const toPrivilege = (r: Tables<"privileges">): Privilege => ({
   id: r.id,
@@ -147,6 +172,45 @@ export const toMembership = (r: Tables<"memberships">): Membership => ({
   relationshipOwnerId: r.relationship_owner_id,
   isFounding: r.is_founding,
   createdAt: r.created_at,
+  kind: r.kind,
+  annualFee: money(r.annual_fee_minor, "USD"),
+  initiationFee: money(r.initiation_fee_minor, "USD"),
+  pricingNote: r.pricing_note,
+  invitationAllowance: r.invitation_allowance,
+  foundingNumber: r.founding_number,
+  autoRenew: r.auto_renew,
+  suspendedAt: r.suspended_at,
+  suspensionReason: r.suspension_reason,
+  terminatedAt: r.terminated_at,
+  terminationReason: r.termination_reason,
+});
+
+export const toMembershipEvent = (r: Tables<"membership_events">): MembershipEvent => ({
+  id: r.id,
+  membershipId: r.membership_id,
+  kind: r.kind,
+  detail: (r.detail ?? {}) as Record<string, unknown>,
+  note: r.note,
+  actorId: r.actor_id,
+  createdAt: r.created_at,
+});
+
+export const toMembershipPerson = (r: Tables<"membership_people">): MembershipPerson => ({
+  id: r.id,
+  membershipId: r.membership_id,
+  profileId: r.profile_id,
+  fullName: r.full_name,
+  email: r.email,
+  relationship: r.relationship,
+  role: r.role,
+  status: r.status,
+  canRequest: r.can_request,
+  canViewRequests: r.can_view_requests,
+  canViewJourneys: r.can_view_journeys,
+  canApprove: r.can_approve,
+  approvalLimitMinor: Number(r.approval_limit_minor),
+  createdAt: r.created_at,
+  revokedAt: r.revoked_at,
 });
 
 export const toCard = (r: Tables<"member_cards">): MemberCard => ({
@@ -157,6 +221,28 @@ export const toCard = (r: Tables<"member_cards">): MemberCard => ({
   lastFour: r.last_four,
   requestedAt: r.requested_at,
   issuedAt: r.issued_at,
+  serial: r.serial,
+  finish: r.finish as CardFinish,
+  activatedAt: r.activated_at,
+  shippingCarrier: r.shipping_carrier,
+  trackingReference: r.tracking_reference,
+  shippedAt: r.shipped_at,
+  deliveredAt: r.delivered_at,
+  expiresAt: r.expires_at,
+  revokedAt: r.revoked_at,
+  revocationReason: r.revocation_reason,
+  replacesCardId: r.replaces_card_id,
+  createdAt: r.created_at,
+});
+
+export const toCardEvent = (r: Tables<"card_events">): CardEvent => ({
+  id: r.id,
+  cardId: r.card_id,
+  fromStatus: r.from_status,
+  toStatus: r.to_status,
+  note: r.note,
+  actorId: r.actor_id,
+  createdAt: r.created_at,
 });
 
 export const toPreference = (r: Tables<"member_preferences">): MemberPreference => ({
@@ -194,6 +280,35 @@ export const toApplication = (r: Tables<"applications">): Application => ({
   decisionNote: r.decision_note,
   submittedAt: r.submitted_at,
   decidedAt: r.decided_at,
+  destinations: r.destinations ?? [],
+  interests: r.interests ?? [],
+  membershipIntent: r.membership_intent as Application["membershipIntent"],
+  preferredContact: r.preferred_contact as Application["preferredContact"],
+  introduction: r.introduction,
+  referralName: r.referral_name,
+  ownerId: r.owner_id,
+  introductionAt: r.introduction_at,
+  infoRequest: r.info_request,
+  foundingCandidate: r.founding_candidate,
+});
+
+export const toApplicationNote = (r: Tables<"application_notes">): ApplicationNote => ({
+  id: r.id,
+  applicationId: r.application_id,
+  authorId: r.author_id,
+  body: r.body,
+  createdAt: r.created_at,
+});
+
+export const toApplicationEvent = (r: Tables<"application_events">): ApplicationEvent => ({
+  id: r.id,
+  applicationId: r.application_id,
+  kind: r.kind as ApplicationEvent["kind"],
+  fromStatus: r.from_status,
+  toStatus: r.to_status,
+  note: r.note,
+  actorId: r.actor_id,
+  createdAt: r.created_at,
 });
 
 export const toPartnerApplication = (r: Tables<"partner_applications">): PartnerApplication => ({
@@ -220,6 +335,11 @@ export const toInvitation = (r: Tables<"invitations">): Invitation => ({
   applicationId: r.application_id,
   expiresAt: r.expires_at,
   createdAt: r.created_at,
+  kind: r.kind as Invitation["kind"],
+  personalMessage: r.personal_message,
+  senderDisplay: r.sender_display,
+  openedAt: r.opened_at,
+  acceptedAt: r.accepted_at,
 });
 
 export const toRequest = (r: Tables<"requests">): ServiceRequest => ({

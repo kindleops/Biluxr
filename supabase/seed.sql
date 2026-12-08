@@ -28,6 +28,58 @@ insert into public.membership_tiers (slug, name, description, annual_fee_minor, 
   ('private', 'Biluxr Private', 'A dedicated team for households and family offices.', null, null, 'USD', 5, false, 20)
 on conflict (slug) do nothing;
 
+-- Phase II: service depth for the public tier, and internal pricing
+-- hypotheses for business modelling. Hypotheses are never public and never a
+-- default tier (enforced by a check constraint and handle_new_user). Working
+-- names; the brief's second tier name was replaced because it is on the brand's banned-word list.
+update public.membership_tiers
+   set positioning = 'The founding membership: one relationship for every part of life that moves.',
+       service_depth = '[
+         {"label": "Relationship", "value": "A named concierge, supported by a small team"},
+         {"label": "First response", "value": "Within the published targets for each priority"},
+         {"label": "Household", "value": "The member, with up to one household member"},
+         {"label": "Journeys", "value": "Multi-leg travel held together in one itinerary"}
+       ]'::jsonb,
+       max_household_members = 1,
+       max_delegates = 1
+ where slug = 'membership' and service_depth = '[]'::jsonb;
+
+update public.membership_tiers
+   set name = 'Biluxr Private', is_public = false, is_hypothesis = true, is_active = true,
+       annual_fee_minor = 25000000, initiation_fee_minor = 5000000, sort_order = 140,
+       positioning = 'A dedicated relationship team for households, family offices and multi-residence lives.',
+       service_depth = '[
+         {"label": "Relationship", "value": "A dedicated team: lead, deputy and specialists"},
+         {"label": "First response", "value": "Urgent targets on every request"},
+         {"label": "Household", "value": "The whole household, with staff delegates"},
+         {"label": "Reporting", "value": "Private office reporting on every arrangement"}
+       ]'::jsonb,
+       max_household_members = 8, max_delegates = 4, dedicated_lifestyle_manager = true, response_priority = 'urgent'
+ where slug = 'private' and not is_hypothesis;
+
+insert into public.membership_tiers (slug, name, description, positioning, annual_fee_minor, initiation_fee_minor, currency,
+  invitation_allowance, is_active, is_public, is_hypothesis, sort_order, max_household_members, max_delegates,
+  dedicated_lifestyle_manager, response_priority, service_depth) values
+  ('select', 'Biluxr Select', 'Pricing hypothesis.', 'An exceptional relationship for one life that moves often.',
+    2500000, 500000, 'USD', 2, true, false, true, 110, 1, 0, false, 'standard',
+    '[{"label": "Relationship", "value": "A named concierge, supported by the team"},
+      {"label": "First response", "value": "Standard targets; priority when time-sensitive"},
+      {"label": "Household", "value": "The member and one household member"},
+      {"label": "Planning", "value": "Single and multi-leg journeys"}]'::jsonb),
+  ('reserve', 'Biluxr Reserve', 'Pricing hypothesis. Working name.', 'Deeper planning, faster answers, more of the household.',
+    5000000, 1000000, 'USD', 3, true, false, true, 120, 2, 1, false, 'priority',
+    '[{"label": "Relationship", "value": "A dedicated relationship lead"},
+      {"label": "First response", "value": "Priority targets on every request"},
+      {"label": "Household", "value": "Two household members and one delegate"},
+      {"label": "Planning", "value": "Multi-destination journeys and seasonal stays"}]'::jsonb),
+  ('black', 'Biluxr Black', 'Pricing hypothesis.', 'A lifestyle manager who knows the whole picture.',
+    10000000, 2500000, 'USD', 5, true, false, true, 130, 4, 2, true, 'urgent',
+    '[{"label": "Relationship", "value": "A dedicated lifestyle manager"},
+      {"label": "First response", "value": "Urgent targets at all times"},
+      {"label": "Household", "value": "Four household members and two delegates"},
+      {"label": "Planning", "value": "Complex itineraries, aviation and residence coordination"}]'::jsonb)
+on conflict (slug) do nothing;
+
 insert into public.privileges (tier_id, title, description, sort_order)
 select t.id, p.title, p.description, p.sort_order
 from public.membership_tiers t

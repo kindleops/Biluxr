@@ -3,7 +3,6 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import { deriveTitle, isOpen, queueOrder } from "@/lib/domain/requests";
 import type {
   AiReviewStatus,
-  ApplicationStatus,
   MessageVisibility,
   Profile,
   ProviderStatus,
@@ -12,6 +11,7 @@ import type {
 import type {
   ApplicationInput,
   ContactInput,
+  HouseholdPersonInput,
   NewOptionInput,
   NewRequestInput,
   PartnerApplicationInput,
@@ -32,6 +32,7 @@ import {
   type Member360,
   type MemberHome,
   type MemberListItem,
+  type HouseholdView,
   type MemberRepository,
   type MemberRequestDetail,
   type MembershipDetail,
@@ -58,7 +59,7 @@ import { supabaseAdmin, type BiluxrSupabase } from "./server";
  * application code to keep queries simple and predictable.
  */
 
-function fail(error: PostgrestError | null, fallback = "Something went wrong"): never {
+export function fail(error: PostgrestError | null, fallback = "Something went wrong"): never {
   if (!error) throw new Error(fallback);
   if (error.code === "PGRST116" || error.code === "P0002") throw new NotFoundError(error.message);
   if (error.code === "42501" || /row-level security/i.test(error.message))
@@ -67,19 +68,22 @@ function fail(error: PostgrestError | null, fallback = "Something went wrong"): 
   throw new Error(`${fallback}: ${error.message}`);
 }
 
-function ok<T>(res: { data: T; error: PostgrestError | null }, what?: string): NonNullable<T> {
+export function ok<T>(
+  res: { data: T; error: PostgrestError | null },
+  what?: string,
+): NonNullable<T> {
   if (res.error || res.data === null || res.data === undefined) fail(res.error, what);
   return res.data as NonNullable<T>;
 }
 
-function summary(p: Profile): PersonSummary {
+export function summary(p: Profile): PersonSummary {
   const name = p.preferredName
     ? `${p.preferredName} ${p.fullName.split(" ").slice(1).join(" ")}`.trim()
     : p.fullName;
   return { id: p.id, name, initials: initials(p.fullName) };
 }
 
-async function tiersWithPrivileges(
+export async function tiersWithPrivileges(
   db: BiluxrSupabase,
   onlyActive: boolean,
 ): Promise<TierWithPrivileges[]> {
@@ -99,7 +103,9 @@ export class SupabasePublicRepository implements PublicRepository {
     return ok(await this.db.from("markets").select("*").order("sort_order")).map(map.toMarket);
   }
   async listPublicTiers() {
-    return tiersWithPrivileges(this.db, true);
+    // RLS hides hypotheses from the public; filter too, so staff browsing the
+    // site see exactly what the public sees.
+    return (await tiersWithPrivileges(this.db, true)).filter((t) => t.isPublic && !t.isHypothesis);
   }
   async listCategories() {
     return ok(
@@ -120,9 +126,50 @@ export class SupabasePublicRepository implements PublicRepository {
       occupation: input.occupation,
       referral_source: input.referralSource,
       invitation_code: input.invitationCode,
-      answers: { lifeInMotion: input.lifeInMotion, whatWouldHelp: input.whatWouldHelp },
+      answers: {
+        lifeInMotion: input.lifeInMotion,
+        ...(input.whatWouldHelp ? { whatWouldHelp: input.whatWouldHelp } : {}),
+      },
+      destinations: input.destinations,
+      interests: input.interests,
+      membership_intent: input.membershipIntent,
+      preferred_contact: input.preferredContact,
+      introduction: input.introduction,
+      referral_name: input.referralName,
     });
     if (error) fail(error, "Could not submit application");
+  }
+  async listServiceLevels() {
+    return ok(await this.db.from("service_level_targets").select("*")).map(map.toSla);
+  }
+  async foundingProgramme() {
+    const res = await this.db.rpc("public_founding_programme");
+    if (res.error) return null;
+    const row = res.data?.[0];
+    return row ? { capacity: row.capacity, marketName: row.market_name || null } : null;
+  }
+  async invitationPreview(code: string) {
+    const res = await this.db.rpc("invitation_preview", { code });
+    if (res.error) fail(res.error, "Could not open the invitation");
+    const row = res.data?.[0];
+    if (!row?.valid) return null;
+    return {
+      inviteeName: row.invitee_name || null,
+      senderDisplay: row.sender_display || null,
+      personalMessage: row.personal_message || null,
+      kind: (row.kind || "member") as "member" | "founder" | "staff",
+      expiresAt: row.expires_at,
+    };
+  }
+  async verifyCredential(serial: string) {
+    const res = await this.db.rpc("verify_credential", { card_serial: serial });
+    if (res.error) fail(res.error, "Could not verify the credential");
+    const row = res.data?.[0];
+    return {
+      valid: Boolean(row?.valid),
+      designation: row?.valid ? row.designation || null : null,
+      memberSince: row?.valid ? row.member_since || null : null,
+    };
   }
   async submitPartnerApplication(input: PartnerApplicationInput) {
     const { error } = await this.db.from("partner_applications").insert({
@@ -477,6 +524,61 @@ export class SupabaseMemberRepository implements MemberRepository {
       .eq("member_id", this.viewerId);
     if (error) fail(error);
   }
+
+  async household(): Promise<HouseholdView> {
+    const m = ok(
+      await this.db.from("memberships").select("*").eq("member_id", this.viewerId).maybeSingle(),
+      "Membership not found",
+    );
+    const [tier, people] = await Promise.all([
+      this.db.from("membership_tiers").select("*").eq("id", m.tier_id).single(),
+      this.db
+        .from("membership_people")
+        .select("*")
+        .eq("membership_id", m.id)
+        .neq("status", "revoked"),
+    ]);
+    const t = map.toTier(ok(tier));
+    return {
+      people: ok(people).map(map.toMembershipPerson),
+      maxHousehold: t.maxHouseholdMembers,
+      maxDelegates: t.maxDelegates,
+      canManage: m.status === "active",
+    };
+  }
+
+  async addHouseholdPerson(input: HouseholdPersonInput) {
+    const m = ok(
+      await this.db.from("memberships").select("id").eq("member_id", this.viewerId).single(),
+    );
+    const { error } = await this.db.from("membership_people").insert({
+      membership_id: m.id,
+      full_name: input.fullName,
+      email: input.email,
+      relationship: input.relationship,
+      role: input.role,
+      can_request: input.canRequest,
+      can_view_requests: input.canViewRequests,
+      can_view_journeys: input.canViewJourneys,
+      can_approve: input.canApprove,
+      approval_limit_minor: input.approvalLimitMinor,
+      created_by: this.viewerId,
+    });
+    if (error) fail(error, "Could not add this person");
+  }
+
+  async revokeHouseholdPerson(id: UUID) {
+    const { error } = await this.db
+      .from("membership_people")
+      .update({ status: "revoked" })
+      .eq("id", id);
+    if (error) fail(error, "Could not revoke access");
+  }
+
+  async activateCard(serial: string) {
+    const res = await this.db.rpc("member_activate_card", { card_serial: serial });
+    if (res.error) fail(res.error, "Could not activate the card");
+  }
 }
 
 export class SupabaseStaffRepository implements StaffRepository {
@@ -732,22 +834,6 @@ export class SupabaseStaffRepository implements StaffRepository {
     };
   }
 
-  async activateMembership(memberId: UUID) {
-    const now = new Date();
-    const { data, error } = await this.db
-      .from("memberships")
-      .update({
-        status: "active",
-        started_at: now.toISOString(),
-        renews_at: new Date(now.getTime() + 365 * 86_400_000).toISOString(),
-      })
-      .eq("member_id", memberId)
-      .in("status", ["pending_activation", "paused"])
-      .select("id");
-    if (error) fail(error);
-    if (!data || data.length === 0) throw new DomainError("Membership is not awaiting activation.");
-  }
-
   async assignRelationshipOwner(memberId: UUID, ownerId: UUID | null) {
     const { error } = await this.db
       .from("memberships")
@@ -805,20 +891,6 @@ export class SupabaseStaffRepository implements StaffRepository {
     return map.toApplication(
       ok(await this.db.from("applications").select("*").eq("id", id).single(), "Application"),
     );
-  }
-
-  async decideApplication(id: UUID, status: ApplicationStatus, note: string | null) {
-    const final = ["approved", "declined", "waitlisted"].includes(status);
-    const { error } = await this.db
-      .from("applications")
-      .update({
-        status,
-        decision_note: note,
-        reviewer_id: this.viewerId,
-        decided_at: final ? new Date().toISOString() : null,
-      })
-      .eq("id", id);
-    if (error) fail(error);
   }
 
   async listPartnerApplications() {

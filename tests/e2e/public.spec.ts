@@ -135,7 +135,7 @@ test.describe("apply", () => {
     await expect(page.getByLabel("Full name")).toHaveAttribute("aria-invalid", "true");
 
     await page.getByLabel("Full name").fill("Imogen Test");
-    await page.getByLabel("Email").fill("imogen@example.com");
+    await page.getByRole("textbox", { name: "Email" }).fill("imogen@example.com");
     await page.getByLabel("City you live in").fill("Miami");
     await page
       .getByLabel("How does your life move?")
@@ -146,5 +146,49 @@ test.describe("apply", () => {
     await page.getByLabel(/I have read the privacy notice/).check();
     await page.getByRole("button", { name: "Submit application" }).click();
     await expect(page.getByText("Thank you. Your application is with us.")).toBeVisible();
+  });
+
+  test("keeps a draft on this device and offers to start over", async ({ page }) => {
+    await page.goto("/apply");
+    await page.getByLabel("Full name").fill("Draft Person");
+    await page.getByLabel("City you live in").fill("Lisbon");
+    await page.getByLabel("City you live in").blur();
+    await page.waitForTimeout(800);
+    await page.reload();
+    await expect(page.getByText(/We kept your draft/)).toBeVisible();
+    await expect(page.getByLabel("Full name")).toHaveValue("Draft Person");
+    await page.getByRole("button", { name: "Start over" }).click();
+    await expect(page.getByLabel("Full name")).toHaveValue("");
+    await page.reload();
+    await expect(page.getByText(/We kept your draft/)).toHaveCount(0);
+  });
+});
+
+test.describe("invitations and credentials", () => {
+  test("an invitation reads as a letter and leads to an application", async ({ page }) => {
+    const res = await page.goto("/invitation/5E1F0C2A9D4B7E8F3A6C1D20");
+    expect(res?.headers()["referrer-policy"]).toBe("no-referrer");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Sebastian Ashworth");
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute("content", "no-referrer");
+    await expectAccessible(page);
+    await page.getByRole("link", { name: /Begin your application/ }).click();
+    await page.waitForURL(/\/apply\?invitation=/);
+    await expect(page.getByText(/Rhea Linden invited you/)).toBeVisible();
+  });
+
+  test("an unknown invitation reveals nothing", async ({ page }) => {
+    await page.goto("/invitation/0000000000000000DEADBEEF");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "This invitation is no longer open.",
+    );
+    await expect(page.getByText("Sebastian")).toHaveCount(0);
+  });
+
+  test("verification never confirms a malformed or inactive serial", async ({ page }) => {
+    await page.goto("/verify?serial=hello");
+    await expect(page.getByText(/does not look like a Biluxr serial/)).toBeVisible();
+    await page.goto("/verify?serial=BX-9999-ZZZZ");
+    await expect(page.getByText("Not verified")).toBeVisible();
+    await expectAccessible(page);
   });
 });

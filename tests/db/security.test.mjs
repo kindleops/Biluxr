@@ -96,13 +96,17 @@ describe("configuration", () => {
     assert.ok(rows.every((r) => r.annual_fee_minor === null));
   });
 
-  test("fee rules and SLA targets are hidden from members and anonymous visitors", async () => {
+  test("fee rules are hidden; response targets are a public commitment", async () => {
     const anon = await as(
       "anon",
       async () => (await db.query("select * from public.fee_rules")).rows,
     );
     const member = await as(
       memberA,
+      async () => (await db.query("select * from public.fee_rules")).rows,
+    );
+    const slas = await as(
+      "anon",
       async () => (await db.query("select * from public.service_level_targets")).rows,
     );
     const staff = await as(
@@ -111,6 +115,7 @@ describe("configuration", () => {
     );
     assert.equal(anon.length, 0);
     assert.equal(member.length, 0);
+    assert.equal(slas.length, 3);
     assert.ok(staff.length > 0);
   });
 

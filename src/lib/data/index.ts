@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { dataMode } from "@/lib/env";
 import type { Identity } from "@/lib/auth/session";
+import type { MembershipOpsRepository } from "./ops/membership";
 import type { MemberRepository, PublicRepository, StaffRepository } from "./repository";
 
 /**
@@ -42,4 +43,14 @@ export async function staffRepository(identity: Identity): Promise<StaffReposito
   }
   const { DemoStaffRepository } = await import("@/lib/demo/repository");
   return new DemoStaffRepository(identity.userId);
+}
+
+export async function membershipOps(identity: Identity): Promise<MembershipOpsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseMembershipOps } = await import("@/lib/supabase/ops/membership");
+    return new SupabaseMembershipOps(await supabaseServer(), identity.userId);
+  }
+  const { DemoMembershipOps } = await import("@/lib/demo/ops/membership");
+  return new DemoMembershipOps(identity.userId);
 }

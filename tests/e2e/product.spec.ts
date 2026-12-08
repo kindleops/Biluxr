@@ -190,6 +190,7 @@ test.describe("Command", () => {
       "/command",
       "/command/members",
       "/command/applications",
+      "/command/membership",
       "/command/providers",
       "/command/cohort",
       "/command/analytics",
@@ -213,8 +214,40 @@ test.describe("Command", () => {
     await page.getByRole("button", { name: "Menu" }).click();
     await page
       .getByRole("navigation", { name: "Command" })
-      .getByRole("link", { name: "Members" })
+      .getByRole("link", { name: "Members", exact: true })
       .click();
     await expect(page).toHaveURL(/\/command\/members$/);
+  });
+});
+
+test.describe("membership", () => {
+  test("member activates their credential; verification then confirms it without naming them", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "member");
+    await page.goto("/app/membership");
+    const activate = page.getByRole("button", { name: "Activate my card" });
+    if (await activate.count()) {
+      await page.getByLabel("Serial").fill("bx-0007-k4t9");
+      await activate.click();
+      await expect(page.getByText(/Active since/)).toBeVisible();
+    }
+    await page.goto("/verify?serial=BX-0007-K4T9");
+    await expect(page.getByText("Current", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Founding member/)).toBeVisible();
+    await expect(page.getByText("Elena")).toHaveCount(0);
+  });
+
+  test("concierge keeps private notes on an application", async ({ page, context }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/applications");
+    await page.locator('a[href^="/command/applications/"]').first().click();
+    await page.waitForURL(/\/command\/applications\/.+/);
+    const note = `Spoke briefly — ${Date.now()}`;
+    await page.getByLabel("Note", { exact: true }).fill(note);
+    await page.getByRole("button", { name: "Add note" }).click();
+    await expect(page.getByText(note)).toBeVisible();
+    await expectAccessible(page);
   });
 });

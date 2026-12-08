@@ -20,7 +20,10 @@ export type AnalyticsEvent =
   | "invitation.issued"
   | "application.decided"
   | "membership.activated"
-  | "ai.reviewed";
+  | "ai.reviewed"
+  | "card.activated"
+  | "invitation.opened"
+  | "application.draft_resumed";
 
 const SAFE_VALUE = /^[a-z0-9_.:-]{1,64}$/i;
 

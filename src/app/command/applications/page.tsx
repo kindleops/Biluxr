@@ -4,23 +4,14 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { StatusPill } from "@/components/ui/status";
 import { requireStaff } from "@/lib/auth/session";
 import { staffRepository } from "@/lib/data";
-import type { ApplicationStatus } from "@/lib/domain/types";
+import {
+  APPLICATION_STATUS_LABEL,
+  APPLICATION_TONE,
+  OPEN_APPLICATION_STATUSES,
+} from "@/lib/domain/membership";
 import { formatRelative } from "@/lib/format";
 
 export const metadata = { title: "Applications" };
-
-const APPLICATION_TONE: Record<
-  ApplicationStatus,
-  "neutral" | "attention" | "active" | "positive" | "muted" | "negative"
-> = {
-  submitted: "attention",
-  in_review: "active",
-  conversation: "active",
-  approved: "positive",
-  waitlisted: "muted",
-  declined: "negative",
-  withdrawn: "muted",
-};
 
 export default async function ApplicationsPage() {
   const identity = await requireStaff();
@@ -29,9 +20,7 @@ export default async function ApplicationsPage() {
     repo.listApplications(),
     repo.listPartnerApplications(),
   ]);
-  const open = applications.filter((a) =>
-    ["submitted", "in_review", "conversation"].includes(a.status),
-  );
+  const open = applications.filter((a) => OPEN_APPLICATION_STATUSES.includes(a.status));
   const decided = applications.filter((a) => !open.includes(a));
 
   const list = (items: typeof applications) => (
@@ -47,12 +36,17 @@ export default async function ApplicationsPage() {
           >
             {a.fullName}
             {a.invitationCode && <span className="ml-2 text-caption text-sable-400">Invited</span>}
+            {a.foundingCandidate && (
+              <span className="ml-2 text-caption text-bone-400">Founding candidate</span>
+            )}
           </Link>
           <span className="text-caption text-bone-400">
             {a.city}
             {a.occupation ? ` · ${a.occupation}` : ""}
           </span>
-          <StatusPill tone={APPLICATION_TONE[a.status]}>{a.status.replace("_", " ")}</StatusPill>
+          <StatusPill tone={APPLICATION_TONE[a.status]}>
+            {APPLICATION_STATUS_LABEL[a.status]}
+          </StatusPill>
           <span className="text-caption text-bone-500 sm:text-right">
             {formatRelative(a.submittedAt)}
           </span>

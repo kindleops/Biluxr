@@ -3,6 +3,9 @@ import type {
   AccessOffer,
   AiEvent,
   Application,
+  ApplicationEvent,
+  ApplicationNote,
+  CardEvent,
   CardProgram,
   FeeRule,
   FoundingMember,
@@ -15,6 +18,8 @@ import type {
   MemberPerson,
   MemberPreference,
   Membership,
+  MembershipEvent,
+  MembershipPerson,
   MembershipTier,
   NotificationTemplate,
   PartnerApplication,
@@ -48,12 +53,21 @@ export interface DemoStore {
   templates: NotificationTemplate[];
   profiles: Profile[];
   memberships: Membership[];
+  membershipEvents: MembershipEvent[];
+  membershipPeople: MembershipPerson[];
   cards: MemberCard[];
+  cardEvents: CardEvent[];
   preferences: MemberPreference[];
   people: MemberPerson[];
   applications: Application[];
+  applicationNotes: ApplicationNote[];
+  applicationEvents: ApplicationEvent[];
   partnerApplications: PartnerApplication[];
   invitations: Invitation[];
+  /** Demo only: plain invitation codes by invitation id (production stores hashes). */
+  invitationCodes: Record<string, string>;
+  /** Founding programme configuration. */
+  founding: { capacity: number; marketSlug: string };
   providers: Provider[];
   requests: ServiceRequest[];
   messages: RequestMessage[];
@@ -74,6 +88,10 @@ export interface DemoStore {
     createdAt: string;
   }[];
 }
+
+/** A fictional founding invitation, so the invitation experience can be seen in demo mode. */
+export const DEMO_FOUNDER_INVITATION_ID = "8d2c6b1a-4e3f-4a9b-b7c1-2f5e8d0a1c11";
+export const DEMO_FOUNDER_INVITATION_CODE = "5E1F0C2A9D4B7E8F3A6C1D20";
 
 export const DEMO_IDS = {
   member: "0b7e1c2a-1f4d-4c8e-9a51-6d2f0e3a7b01",
@@ -126,28 +144,128 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
   const market = (slug: string) => markets.find((m) => m.slug === slug)!.id;
 
   const tierId = id();
+  const tierBase = {
+    annualFee: null,
+    initiationFee: null,
+    isActive: true,
+    isPublic: true,
+    isHypothesis: false,
+    dedicatedLifestyleManager: false,
+    responsePriority: "standard" as const,
+  };
+  const usd = (major: number) => ({ amountMinor: major * 100, currency: "USD" });
   const tiers: MembershipTier[] = [
     {
+      ...tierBase,
       id: tierId,
       slug: "membership",
       name: "Membership",
       description: "One relationship for every part of life that moves.",
-      annualFee: null,
-      initiationFee: null,
+      positioning: "The founding membership: one relationship for every part of life that moves.",
       invitationAllowance: 3,
-      isActive: true,
       sortOrder: 10,
+      maxHouseholdMembers: 1,
+      maxDelegates: 1,
+      serviceDepth: [
+        { label: "Relationship", value: "A named concierge, supported by a small team" },
+        { label: "First response", value: "Within the published targets for each priority" },
+        { label: "Household", value: "The member, with up to one household member" },
+        { label: "Journeys", value: "Multi-leg travel held together in one itinerary" },
+      ],
     },
     {
+      ...tierBase,
+      id: id(),
+      slug: "select",
+      name: "Biluxr Select",
+      description: "Pricing hypothesis.",
+      positioning: "An exceptional relationship for one life that moves often.",
+      annualFee: usd(25_000),
+      initiationFee: usd(5_000),
+      invitationAllowance: 2,
+      isPublic: false,
+      isHypothesis: true,
+      sortOrder: 110,
+      maxHouseholdMembers: 1,
+      maxDelegates: 0,
+      serviceDepth: [
+        { label: "Relationship", value: "A named concierge, supported by the team" },
+        { label: "First response", value: "Standard targets; priority when time-sensitive" },
+        { label: "Household", value: "The member and one household member" },
+        { label: "Planning", value: "Single and multi-leg journeys" },
+      ],
+    },
+    {
+      ...tierBase,
+      id: id(),
+      slug: "reserve",
+      name: "Biluxr Reserve",
+      description: "Pricing hypothesis. Working name.",
+      positioning: "Deeper planning, faster answers, more of the household.",
+      annualFee: usd(50_000),
+      initiationFee: usd(10_000),
+      invitationAllowance: 3,
+      isPublic: false,
+      isHypothesis: true,
+      sortOrder: 120,
+      maxHouseholdMembers: 2,
+      maxDelegates: 1,
+      responsePriority: "priority",
+      serviceDepth: [
+        { label: "Relationship", value: "A dedicated relationship lead" },
+        { label: "First response", value: "Priority targets on every request" },
+        { label: "Household", value: "Two household members and one delegate" },
+        { label: "Planning", value: "Multi-destination journeys and seasonal stays" },
+      ],
+    },
+    {
+      ...tierBase,
+      id: id(),
+      slug: "black",
+      name: "Biluxr Black",
+      description: "Pricing hypothesis.",
+      positioning: "A lifestyle manager who knows the whole picture.",
+      annualFee: usd(100_000),
+      initiationFee: usd(25_000),
+      invitationAllowance: 5,
+      isPublic: false,
+      isHypothesis: true,
+      sortOrder: 130,
+      maxHouseholdMembers: 4,
+      maxDelegates: 2,
+      dedicatedLifestyleManager: true,
+      responsePriority: "urgent",
+      serviceDepth: [
+        { label: "Relationship", value: "A dedicated lifestyle manager" },
+        { label: "First response", value: "Urgent targets at all times" },
+        { label: "Household", value: "Four household members and two delegates" },
+        { label: "Planning", value: "Complex itineraries, aviation and residence coordination" },
+      ],
+    },
+    {
+      ...tierBase,
       id: id(),
       slug: "private",
       name: "Biluxr Private",
       description: "A dedicated team for households and family offices.",
-      annualFee: null,
-      initiationFee: null,
+      positioning:
+        "A dedicated relationship team for households, family offices and multi-residence lives.",
+      annualFee: usd(250_000),
+      initiationFee: usd(50_000),
       invitationAllowance: 5,
-      isActive: false,
-      sortOrder: 20,
+      isPublic: false,
+      isHypothesis: true,
+      sortOrder: 140,
+      maxHouseholdMembers: 8,
+      maxDelegates: 4,
+      dedicatedLifestyleManager: true,
+      responsePriority: "urgent",
+      serviceDepth: [
+        { label: "Relationship", value: "A dedicated team: lead, deputy and specialists" },
+        { label: "First response", value: "Urgent targets on every request" },
+        { label: "Household", value: "The whole household, with staff delegates" },
+        { label: "Reporting", value: "Private office reporting on every arrangement" },
+      ],
     },
   ];
 
@@ -313,17 +431,126 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     relationshipOwnerId: owner as string | null,
     isFounding: founding as boolean,
     createdAt: at((startedDays as number) * 24),
+    kind: memberId === DEMO_IDS.member ? ("household" as const) : ("individual" as const),
+    annualFee: null,
+    initiationFee: null,
+    pricingNote: null,
+    invitationAllowance: null,
+    foundingNumber:
+      memberId === DEMO_IDS.member
+        ? 7
+        : memberId === DEMO_IDS.member2
+          ? 12
+          : memberId === DEMO_IDS.member3
+            ? 15
+            : null,
+    autoRenew: true,
+    suspendedAt: null,
+    suspensionReason: null,
+    terminatedAt: null,
+    terminationReason: null,
   }));
 
-  const cards: MemberCard[] = [
+  const membershipEvents: MembershipEvent[] = memberships.flatMap((m) => [
     {
       id: id(),
+      membershipId: m.id,
+      kind: "created" as const,
+      detail: { tier: "membership" },
+      note: null,
+      actorId: null,
+      createdAt: m.createdAt,
+    },
+    ...(m.status === "active"
+      ? [
+          {
+            id: id(),
+            membershipId: m.id,
+            kind: "activated" as const,
+            detail: {},
+            note: null,
+            actorId: DEMO_IDS.admin,
+            createdAt: m.startedAt ?? m.createdAt,
+          },
+        ]
+      : []),
+    ...(m.foundingNumber
+      ? [
+          {
+            id: id(),
+            membershipId: m.id,
+            kind: "founding_assigned" as const,
+            detail: { number: m.foundingNumber },
+            note: null,
+            actorId: DEMO_IDS.admin,
+            createdAt: m.startedAt ?? m.createdAt,
+          },
+        ]
+      : []),
+  ]);
+
+  const membershipPeople: MembershipPerson[] = [
+    {
+      id: id(),
+      membershipId: memberships[0]!.id,
+      profileId: null,
+      fullName: "Julien Voss",
+      email: null,
+      relationship: "Husband",
+      role: "household",
+      status: "active",
+      canRequest: true,
+      canViewRequests: true,
+      canViewJourneys: true,
+      canApprove: false,
+      approvalLimitMinor: 0,
+      createdAt: at(-24 * 120),
+      revokedAt: null,
+    },
+  ];
+
+  const cardId = id();
+  const cards: MemberCard[] = [
+    {
+      id: cardId,
       memberId: DEMO_IDS.member,
       programId: cardProgramId,
-      status: "not_issued",
+      status: "shipped",
       lastFour: null,
-      requestedAt: null,
+      requestedAt: at(-24 * 12),
       issuedAt: null,
+      serial: "BX-0007-K4T9",
+      finish: "obsidian",
+      activatedAt: null,
+      shippingCarrier: "Private courier",
+      trackingReference: "PC-41022",
+      shippedAt: at(-24 * 2),
+      deliveredAt: null,
+      expiresAt: at(24 * 365 * 5),
+      revokedAt: null,
+      revocationReason: null,
+      replacesCardId: null,
+      createdAt: at(-24 * 12),
+    },
+  ];
+  const cardEvents: CardEvent[] = [
+    {
+      id: id(),
+      cardId,
+      fromStatus: null,
+      toStatus: "in_production",
+      note: null,
+      actorId: DEMO_IDS.admin,
+      createdAt: at(-24 * 12),
+    },
+    {
+      id: id(),
+      cardId,
+      fromStatus: "in_production",
+      toStatus: "shipped",
+      note: null,
+      actorId: DEMO_IDS.admin,
+      createdAt: at(-24 * 2),
     },
   ];
 
@@ -804,8 +1031,33 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
       applicationId: null,
       expiresAt: at(24 * 45),
       createdAt: at(-24 * 15),
+      kind: "member",
+      personalMessage: null,
+      senderDisplay: "Elena",
+      openedAt: null,
+      acceptedAt: null,
+    },
+    {
+      id: DEMO_FOUNDER_INVITATION_ID,
+      inviterId: DEMO_IDS.admin,
+      email: "s.ashworth@example.com",
+      inviteeName: "Sebastian Ashworth",
+      code: "••••1D20",
+      status: "issued",
+      applicationId: null,
+      expiresAt: at(24 * 28),
+      createdAt: at(-24 * 2),
+      kind: "founder",
+      personalMessage:
+        "We are opening Biluxr to a small number of people in Miami this season, and you were the first name on our list. There is no form to fill in until you would like there to be.",
+      senderDisplay: "Rhea Linden",
+      openedAt: null,
+      acceptedAt: null,
     },
   ];
+  const invitationCodes: Record<string, string> = {
+    [DEMO_FOUNDER_INVITATION_ID]: DEMO_FOUNDER_INVITATION_CODE,
+  };
 
   const applications: Application[] = [
     [
@@ -835,7 +1087,7 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
       "miami",
       "Family office principal",
       "Heard through a friend",
-      "conversation",
+      "introduction_scheduled",
       72,
     ],
   ].map(([fullName, email, city, marketSlug, occupation, referral, status, hoursAgo]) => ({
@@ -859,6 +1111,27 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     decisionNote: null,
     submittedAt: at(-(hoursAgo as number)),
     decidedAt: null,
+    destinations: city === "Miami" ? ["Paris", "Aspen", "St. Barts"] : ["London", "Mykonos"],
+    interests: ["Private dining", "Travel", "Celebrations"],
+    membershipIntent: city === "Miami" ? ("household" as const) : ("individual" as const),
+    preferredContact: "phone" as const,
+    introduction: null,
+    referralName: referral === "Referred by a member" ? "A founding member" : null,
+    ownerId: status === "submitted" ? null : DEMO_IDS.concierge,
+    introductionAt: status === "introduction_scheduled" ? at(48) : null,
+    infoRequest: null,
+    foundingCandidate: status !== "submitted",
+  }));
+  const applicationNotes: ApplicationNote[] = [];
+  const applicationEvents: ApplicationEvent[] = applications.map((a) => ({
+    id: id(),
+    applicationId: a.id,
+    kind: "submitted" as const,
+    fromStatus: null,
+    toStatus: "submitted" as const,
+    note: null,
+    actorId: null,
+    createdAt: a.submittedAt,
   }));
 
   const partnerApplications: PartnerApplication[] = [
@@ -994,12 +1267,19 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     templates,
     profiles,
     memberships,
+    membershipEvents,
+    membershipPeople,
     cards,
+    cardEvents,
     preferences,
     people,
     applications,
+    applicationNotes,
+    applicationEvents,
     partnerApplications,
     invitations,
+    invitationCodes,
+    founding: { capacity: 25, marketSlug: "miami" },
     providers,
     requests,
     messages,

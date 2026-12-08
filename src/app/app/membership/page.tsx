@@ -1,30 +1,39 @@
+import {
+  activateCardAction,
+  addHouseholdPersonAction,
+  revokeHouseholdPersonAction,
+} from "@/app/app/actions";
 import { MembershipCard, membershipStatusLine } from "@/components/member/membership-card";
-import { TiltSurface } from "@/components/motion/tilt";
 import { MemberContainer, MemberPageHeader, SectionHeading } from "@/components/member/page-header";
+import { TiltSurface } from "@/components/motion/tilt";
+import { ActionForm } from "@/components/ui/action-form";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Checkbox, Field, Input, Select } from "@/components/ui/field";
+import { StatusPill } from "@/components/ui/status";
 import { requireMember } from "@/lib/auth/session";
 import { memberRepository } from "@/lib/data";
+import {
+  CARD_STATUS_LABEL,
+  CARD_TONE,
+  PERSON_ROLE_LABEL,
+  foundingDesignation,
+} from "@/lib/domain/membership";
+import { MEMBERSHIP_PERSON_ROLES } from "@/lib/domain/types";
 import { formatDateLong } from "@/lib/format";
 
 export const metadata = { title: "Membership" };
 
-const CARD_STATUS: Record<string, string> = {
-  not_issued: "Not yet issued",
-  requested: "Requested",
-  in_production: "Being made",
-  issued: "Issued",
-  suspended: "Suspended",
-};
-
 export default async function MembershipPage() {
   const identity = await requireMember();
   const repo = await memberRepository(identity);
-  const [detail, bundle, home] = await Promise.all([
+  const [detail, bundle, home, household] = await Promise.all([
     repo.membership(),
     repo.profile(),
     repo.home(),
+    repo.household().catch(() => null),
   ]);
   const { membership, tier } = detail;
+  const card = detail.cards.find((c) => !["replaced", "revoked", "expired"].includes(c.status));
 
   return (
     <MemberContainer>
@@ -51,28 +60,206 @@ export default async function MembershipPage() {
                   {membershipStatusLine(membership)}
                 </dd>
               </div>
+              {foundingDesignation(membership) && (
+                <div>
+                  <dt className="text-label text-bone-500">Designation</dt>
+                  <dd className="mt-1.5 text-body text-bone-100">
+                    {foundingDesignation(membership)}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt className="text-label text-bone-500">Member since</dt>
                 <dd className="mt-1.5 text-body text-bone-100">
                   {membership.startedAt ? formatDateLong(membership.startedAt) : "On activation"}
                 </dd>
               </div>
+              {membership.renewsAt && (
+                <div>
+                  <dt className="text-label text-bone-500">Renews</dt>
+                  <dd className="mt-1.5 text-body text-bone-100">
+                    {formatDateLong(membership.renewsAt)}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt className="text-label text-bone-500">Concierge</dt>
                 <dd className="mt-1.5 text-body text-bone-100">
                   {home.relationshipOwner?.name ?? "Being assigned"}
                 </dd>
               </div>
-              {detail.cards.map((c) => (
-                <div key={c.id}>
-                  <dt className="text-label text-bone-500">{c.program.name}</dt>
-                  <dd className="mt-1.5 text-body text-bone-100">
-                    {c.program.isActive ? CARD_STATUS[c.status] : "Not yet available"}
-                  </dd>
-                </div>
-              ))}
             </dl>
           </div>
+
+          <section className="mt-16" aria-labelledby="card">
+            <SectionHeading>
+              <span id="card">Your card</span>
+            </SectionHeading>
+            <div className="rounded-card bg-ink-900 p-5 shadow-[inset_0_0_0_1px_var(--line-subtle)] sm:p-6">
+              {!card ? (
+                <p className="text-body-sm text-bone-400">
+                  {membership.status === "active"
+                    ? "Your card has not been issued yet. Your concierge will let you know when it is being made."
+                    : "Your card is made once your membership is active."}
+                </p>
+              ) : (
+                <div className="grid gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-body text-bone-100">
+                      {card.finish[0]!.toUpperCase() + card.finish.slice(1)}
+                    </p>
+                    <StatusPill tone={CARD_TONE[card.status]}>
+                      {CARD_STATUS_LABEL[card.status]}
+                    </StatusPill>
+                  </div>
+                  {(card.status === "shipped" || card.status === "delivered") && (
+                    <>
+                      <p className="text-body-sm text-bone-400">
+                        {card.shippingCarrier
+                          ? `With ${card.shippingCarrier}${card.trackingReference ? ` (${card.trackingReference})` : ""}. `
+                          : ""}
+                        When it is in your hand, activate it with the serial printed on the back.
+                      </p>
+                      <ActionForm
+                        action={activateCardAction}
+                        submit="Activate my card"
+                        variant="primary"
+                        pendingLabel="Activating"
+                        inline
+                      >
+                        <div className="min-w-0 flex-1">
+                          <label htmlFor="serial" className="sr-only">
+                            Serial
+                          </label>
+                          <Input
+                            id="serial"
+                            name="serial"
+                            dense
+                            placeholder="BX-0000-XXXX"
+                            autoComplete="off"
+                            className="font-mono uppercase"
+                          />
+                        </div>
+                      </ActionForm>
+                    </>
+                  )}
+                  {card.status === "active" && card.activatedAt && (
+                    <p className="text-body-sm text-bone-400">
+                      Active since {formatDateLong(card.activatedAt)}.
+                    </p>
+                  )}
+                  {card.status === "in_production" && (
+                    <p className="text-body-sm text-bone-400">
+                      Being made by hand. We will tell you when it is on its way.
+                    </p>
+                  )}
+                </div>
+              )}
+              <p className="mt-4 text-caption text-bone-500">
+                Your card identifies you to Biluxr partners. It is not a payment card and carries no
+                account number.
+              </p>
+            </div>
+          </section>
+
+          {household && (
+            <section className="mt-16" aria-labelledby="household">
+              <SectionHeading>
+                <span id="household">Household and delegates</span>
+              </SectionHeading>
+              <p className="mb-5 max-w-xl text-body-sm text-bone-400">
+                Your membership includes {household.maxHousehold} household member
+                {household.maxHousehold === 1 ? "" : "s"} and {household.maxDelegates} delegate
+                {household.maxDelegates === 1 ? "" : "s"} — an assistant or house manager who can
+                act within the limits you set. Nothing is shared with anyone until your concierge
+                has arranged their access.
+              </p>
+              {household.people.length > 0 && (
+                <ul className="mb-6 grid gap-px overflow-hidden rounded-card bg-white/[0.05]">
+                  {household.people.map((p) => (
+                    <li
+                      key={p.id}
+                      className="flex flex-wrap items-center justify-between gap-3 bg-ink-900 px-5 py-4"
+                    >
+                      <div>
+                        <p className="text-body text-bone-100">{p.fullName}</p>
+                        <p className="text-caption text-bone-500">
+                          {PERSON_ROLE_LABEL[p.role]}
+                          {p.relationship ? ` · ${p.relationship}` : ""} ·{" "}
+                          {p.status === "invited" ? "Access being arranged" : "Has access"}
+                        </p>
+                      </div>
+                      {household.canManage && (
+                        <ActionForm
+                          action={revokeHouseholdPersonAction}
+                          hidden={{ personId: p.id }}
+                          submit="Remove"
+                          variant="quiet"
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {household.canManage && (
+                <details className="disclosure group rounded-card shadow-[inset_0_0_0_1px_var(--line-subtle)] [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none px-5 py-4 text-body-sm text-bone-200 hover:text-bone-50">
+                    Add someone
+                  </summary>
+                  <div className="px-5 pb-5">
+                    <ActionForm
+                      action={addHouseholdPersonAction}
+                      submit="Add"
+                      pendingLabel="Adding"
+                      variant="primary"
+                    >
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <Field label="Name" htmlFor="hp-name">
+                          <Input id="hp-name" name="fullName" required />
+                        </Field>
+                        <Field label="Role" htmlFor="hp-role">
+                          <Select id="hp-role" name="role">
+                            {MEMBERSHIP_PERSON_ROLES.map((r) => (
+                              <option key={r} value={r}>
+                                {PERSON_ROLE_LABEL[r]}
+                              </option>
+                            ))}
+                          </Select>
+                        </Field>
+                        <Field label="Email" htmlFor="hp-email" optional>
+                          <Input id="hp-email" name="email" type="email" />
+                        </Field>
+                        <Field label="Relationship" htmlFor="hp-rel" optional>
+                          <Input
+                            id="hp-rel"
+                            name="relationship"
+                            placeholder="Husband, chief of staff…"
+                          />
+                        </Field>
+                      </div>
+                      <fieldset className="grid gap-2 sm:grid-cols-2">
+                        <legend className="mb-2 text-body-sm font-medium text-bone-200">
+                          What they may do
+                        </legend>
+                        <Checkbox name="canRequest" label="Make requests" />
+                        <Checkbox name="canViewRequests" label="See requests" />
+                        <Checkbox name="canViewJourneys" label="See journeys" />
+                        <Checkbox name="canApprove" label="Approve spending" />
+                      </fieldset>
+                      <Field
+                        label="Approval limit (USD)"
+                        htmlFor="hp-limit"
+                        optional
+                        hint="Only if they may approve spending."
+                      >
+                        <Input id="hp-limit" name="approvalLimitMinor" inputMode="numeric" />
+                      </Field>
+                    </ActionForm>
+                  </div>
+                </details>
+              )}
+            </section>
+          )}
 
           {tier && tier.privileges.length > 0 && (
             <section className="mt-16" aria-labelledby="privileges">

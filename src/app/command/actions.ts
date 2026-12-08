@@ -11,7 +11,6 @@ import { publicRepository, staffRepository } from "@/lib/data";
 import { DomainError, ForbiddenError, NotFoundError } from "@/lib/data/repository";
 import { canTransition } from "@/lib/domain/requests";
 import {
-  applicationDecisionSchema,
   fieldErrors,
   formToObject,
   newOptionSchema,
@@ -256,16 +255,6 @@ export async function summarizeMemberAction(form: FormData): Promise<void> {
 
 /* -------------------------------- Members -------------------------------- */
 
-export async function activateMembershipAction(form: FormData): Promise<void> {
-  const identity = await requireStaff();
-  const memberId = uuid.parse(form.get("memberId"));
-  const repo = await staffRepository(identity);
-  await repo.activateMembership(memberId);
-  await track("membership.activated", {}, identity.userId);
-  revalidatePath(`/command/members/${memberId}`);
-  revalidatePath("/command/members");
-}
-
 export async function assignOwnerAction(form: FormData): Promise<void> {
   const identity = await requireStaff();
   const memberId = uuid.parse(form.get("memberId"));
@@ -301,36 +290,6 @@ export async function addMemberPreferenceAction(
 }
 
 /* ------------------------------ Applications ------------------------------ */
-
-export async function decideApplicationAction(
-  _prev: FormState,
-  form: FormData,
-): Promise<FormState> {
-  const identity = await requireStaff();
-  const values = formToObject(form);
-  const parsed = applicationDecisionSchema.safeParse(values);
-  if (!parsed.success) return { status: "error", fieldErrors: fieldErrors(parsed.error), values };
-  try {
-    const repo = await staffRepository(identity);
-    await repo.decideApplication(parsed.data.applicationId, parsed.data.status, parsed.data.note);
-    await track("application.decided", { status: parsed.data.status }, identity.userId);
-  } catch (error) {
-    return failure(error, values);
-  }
-  revalidatePath("/command/applications");
-  revalidatePath(`/command/applications/${parsed.data.applicationId}`);
-  return {
-    status: "success",
-    message:
-      parsed.data.status === "approved"
-        ? dataMode() === "supabase"
-          ? "Approved. When they sign in with this email, their membership will be created awaiting activation."
-          : "Approved."
-        : "Decision recorded.",
-  };
-}
-
-/* -------------------------------- Providers ------------------------------- */
 
 export async function createProviderAction(_prev: FormState, form: FormData): Promise<FormState> {
   const identity = await requireStaff();

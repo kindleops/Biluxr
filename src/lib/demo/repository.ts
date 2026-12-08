@@ -12,7 +12,6 @@ import type {
   AiEvent,
   AiReviewStatus,
   Application,
-  ApplicationStatus,
   Invitation,
   Journey,
   MessageVisibility,
@@ -28,6 +27,7 @@ import { STAFF_ROLES } from "@/lib/domain/types";
 import type {
   ApplicationInput,
   ContactInput,
+  HouseholdPersonInput,
   NewOptionInput,
   NewRequestInput,
   PartnerApplicationInput,
@@ -47,6 +47,7 @@ import {
   type Member360,
   type MemberHome,
   type MemberListItem,
+  type HouseholdView,
   type MemberRepository,
   type MemberRequestDetail,
   type MembershipDetail,
@@ -87,14 +88,14 @@ export function resetDemoStore(): void {
 const newId = () => crypto.randomUUID();
 const nowIso = () => new Date().toISOString();
 
-function summary(p: Profile): PersonSummary {
+export function summary(p: Profile): PersonSummary {
   const name = p.preferredName
     ? `${p.preferredName} ${p.fullName.split(" ").slice(1).join(" ")}`.trim()
     : p.fullName;
   return { id: p.id, name, initials: initials(p.fullName) };
 }
 
-function tierWithPrivileges(s: DemoStore, tierId: UUID): TierWithPrivileges | null {
+export function tierWithPrivileges(s: DemoStore, tierId: UUID): TierWithPrivileges | null {
   const tier = s.tiers.find((t) => t.id === tierId);
   if (!tier) return null;
   return {
@@ -113,7 +114,7 @@ export class DemoPublicRepository implements PublicRepository {
   }
   async listPublicTiers() {
     return this.s.tiers
-      .filter((t) => t.isActive)
+      .filter((t) => t.isActive && t.isPublic && !t.isHypothesis)
       .map((t) => tierWithPrivileges(this.s, t.id))
       .filter((t): t is TierWithPrivileges => t !== null);
   }
@@ -133,14 +134,66 @@ export class DemoPublicRepository implements PublicRepository {
       invitationCode: input.invitationCode
         ? `••••${input.invitationCode.slice(-4).toUpperCase()}`
         : null,
-      answers: { lifeInMotion: input.lifeInMotion, whatWouldHelp: input.whatWouldHelp },
+      answers: {
+        lifeInMotion: input.lifeInMotion,
+        ...(input.whatWouldHelp ? { whatWouldHelp: input.whatWouldHelp } : {}),
+      },
       status: "submitted",
       reviewerId: null,
       decisionNote: null,
       submittedAt: nowIso(),
       decidedAt: null,
+      destinations: input.destinations,
+      interests: input.interests,
+      membershipIntent: input.membershipIntent,
+      preferredContact: input.preferredContact,
+      introduction: input.introduction,
+      referralName: input.referralName,
+      ownerId: null,
+      introductionAt: null,
+      infoRequest: null,
+      foundingCandidate: false,
     };
     this.s.applications.unshift(app);
+    this.s.applicationEvents.push({
+      id: newId(),
+      applicationId: app.id,
+      kind: "submitted",
+      fromStatus: null,
+      toStatus: "submitted",
+      note: null,
+      actorId: null,
+      createdAt: app.submittedAt,
+    });
+    // Link an invitation, as the database trigger does.
+    const inv = input.invitationCode ? this.findInvitation(input.invitationCode) : null;
+    if (inv) {
+      inv.status = "accepted";
+      inv.acceptedAt = nowIso();
+      inv.applicationId = app.id;
+      if (inv.kind === "founder") app.foundingCandidate = true;
+      this.s.applicationEvents.push({
+        id: newId(),
+        applicationId: app.id,
+        kind: "invitation_linked",
+        fromStatus: null,
+        toStatus: null,
+        note: inv.kind,
+        actorId: null,
+        createdAt: nowIso(),
+      });
+    }
+  }
+  private findInvitation(code: string) {
+    const normalized = code.trim().toUpperCase();
+    const id = Object.entries(this.s.invitationCodes).find(([, c]) => c === normalized)?.[0];
+    const inv = id ? this.s.invitations.find((i) => i.id === id) : undefined;
+    if (!inv || inv.status !== "issued") return null;
+    if (new Date(inv.expiresAt).getTime() <= Date.now()) {
+      inv.status = "expired";
+      return null;
+    }
+    return inv;
   }
   async submitPartnerApplication(input: PartnerApplicationInput) {
     const app: PartnerApplication = {
@@ -155,11 +208,43 @@ export class DemoPublicRepository implements PublicRepository {
     this.s.contact.unshift({ id: newId(), ...input, createdAt: nowIso() });
   }
   async checkInvitation(code: string) {
-    const normalized = code.trim().toUpperCase();
-    return (
-      normalized.length >= 6 &&
-      this.s.invitations.some((i) => i.status === "issued" && i.code.endsWith(normalized.slice(-4)))
+    return this.findInvitation(code) !== null;
+  }
+  async listServiceLevels() {
+    return [...this.s.slas];
+  }
+  async foundingProgramme() {
+    const market = this.s.markets.find((m) => m.slug === this.s.founding.marketSlug);
+    return { capacity: this.s.founding.capacity, marketName: market?.name ?? null };
+  }
+  async invitationPreview(code: string) {
+    const inv = this.findInvitation(code);
+    if (!inv) return null;
+    inv.openedAt ??= nowIso();
+    return {
+      inviteeName: inv.inviteeName,
+      senderDisplay: inv.senderDisplay,
+      personalMessage: inv.personalMessage,
+      kind: inv.kind,
+      expiresAt: inv.expiresAt,
+    };
+  }
+  async verifyCredential(serial: string) {
+    const normalized = serial.trim().toUpperCase();
+    const card = this.s.cards.find(
+      (c) =>
+        c.serial === normalized &&
+        c.status === "active" &&
+        (!c.expiresAt || new Date(c.expiresAt).getTime() > Date.now()),
     );
+    const m = card ? this.s.memberships.find((x) => x.memberId === card.memberId) : null;
+    if (!card || !m || m.status !== "active")
+      return { valid: false, designation: null, memberSince: null };
+    return {
+      valid: true,
+      designation: m.foundingNumber ? "Founding member" : "Member",
+      memberSince: m.startedAt ? new Date(m.startedAt).getFullYear() : null,
+    };
   }
 }
 
@@ -424,14 +509,15 @@ export class DemoMemberRepository implements MemberRepository {
     const used = this.s.invitations.filter(
       (i) => i.inviterId === this.viewerId && (i.status === "issued" || i.status === "accepted"),
     ).length;
-    if (!tier || used >= tier.invitationAllowance)
-      throw new DomainError("You have used all of your invitations.");
-    const code = Array.from(crypto.getRandomValues(new Uint8Array(6)))
+    const allowance = viewer.membership!.invitationAllowance ?? tier?.invitationAllowance ?? 0;
+    if (!tier || used >= allowance) throw new DomainError("You have used all of your invitations.");
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(12)))
       .map((b) => b.toString(16).padStart(2, "0"))
       .join("")
       .toUpperCase();
+    const id = newId();
     this.s.invitations.unshift({
-      id: newId(),
+      id,
       inviterId: this.viewerId,
       email,
       inviteeName: name,
@@ -440,7 +526,13 @@ export class DemoMemberRepository implements MemberRepository {
       applicationId: null,
       expiresAt: new Date(Date.now() + 60 * 86_400_000).toISOString(),
       createdAt: nowIso(),
+      kind: "member",
+      personalMessage: null,
+      senderDisplay: viewer.profile.preferredName ?? viewer.profile.fullName.split(" ")[0] ?? null,
+      openedAt: null,
+      acceptedAt: null,
     });
+    this.s.invitationCodes[id] = code;
     return { code };
   }
 
@@ -495,6 +587,57 @@ export class DemoMemberRepository implements MemberRepository {
     const idx = this.s.preferences.findIndex((p) => p.id === id && p.memberId === this.viewerId);
     if (idx === -1) throw new NotFoundError();
     this.s.preferences.splice(idx, 1);
+  }
+
+  async household(): Promise<HouseholdView> {
+    const { membership } = this.viewer();
+    const tier = membership ? this.s.tiers.find((t) => t.id === membership.tierId) : null;
+    return {
+      people: membership
+        ? this.s.membershipPeople.filter(
+            (p) => p.membershipId === membership.id && p.status !== "revoked",
+          )
+        : [],
+      maxHousehold: tier?.maxHouseholdMembers ?? 0,
+      maxDelegates: tier?.maxDelegates ?? 0,
+      canManage: membership?.status === "active",
+    };
+  }
+
+  async addHouseholdPerson(input: HouseholdPersonInput) {
+    const { membership } = this.viewer();
+    if (!membership || membership.status !== "active")
+      throw new DomainError("An active membership is required.");
+    const { demoAddPerson } = await import("./ops/membership");
+    demoAddPerson(this.s, membership, input);
+  }
+
+  async revokeHouseholdPerson(id: UUID) {
+    const { membership } = this.viewer();
+    const p = this.s.membershipPeople.find((x) => x.id === id && x.membershipId === membership?.id);
+    if (!p) throw new NotFoundError("Person not found");
+    p.status = "revoked";
+    p.revokedAt = nowIso();
+  }
+
+  async activateCard(serial: string) {
+    const normalized = serial.trim().toUpperCase();
+    const c = this.s.cards.find((x) => x.serial === normalized && x.memberId === this.viewerId);
+    if (!c) throw new NotFoundError("That serial does not match a card issued to you.");
+    if (!["shipped", "delivered", "issued"].includes(c.status))
+      throw new DomainError("This card cannot be activated in its current state.");
+    const from = c.status;
+    c.status = "active";
+    c.activatedAt = nowIso();
+    this.s.cardEvents.push({
+      id: newId(),
+      cardId: c.id,
+      fromStatus: from,
+      toStatus: "active",
+      note: null,
+      actorId: this.viewerId,
+      createdAt: nowIso(),
+    });
   }
 
   async addPerson(input: PersonInput) {
@@ -731,16 +874,6 @@ export class DemoStaffRepository implements StaffRepository {
     };
   }
 
-  async activateMembership(memberId: UUID) {
-    const m = this.s.memberships.find((x) => x.memberId === memberId);
-    if (!m) throw new NotFoundError("Membership not found");
-    if (m.status !== "pending_activation" && m.status !== "paused")
-      throw new DomainError("Membership is not awaiting activation.");
-    m.status = "active";
-    m.startedAt = nowIso();
-    m.renewsAt = new Date(Date.now() + 365 * 86_400_000).toISOString();
-  }
-
   async assignRelationshipOwner(memberId: UUID, ownerId: UUID | null) {
     const m = this.s.memberships.find((x) => x.memberId === memberId);
     if (!m) throw new NotFoundError("Membership not found");
@@ -803,14 +936,6 @@ export class DemoStaffRepository implements StaffRepository {
     const a = this.s.applications.find((x) => x.id === id);
     if (!a) throw new NotFoundError("Application not found");
     return a;
-  }
-
-  async decideApplication(id: UUID, status: ApplicationStatus, note: string | null) {
-    const a = await this.getApplication(id);
-    a.status = status;
-    a.reviewerId = this.viewerId;
-    a.decisionNote = note;
-    a.decidedAt = ["approved", "declined", "waitlisted"].includes(status) ? nowIso() : null;
   }
 
   async listPartnerApplications() {

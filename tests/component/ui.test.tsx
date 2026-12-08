@@ -107,6 +107,17 @@ describe("MembershipCard", () => {
     relationshipOwnerId: null,
     isFounding: true,
     createdAt: "2026-01-01T00:00:00Z",
+    kind: "individual",
+    annualFee: null,
+    initiationFee: null,
+    pricingNote: null,
+    invitationAllowance: null,
+    foundingNumber: 7,
+    autoRenew: true,
+    suspendedAt: null,
+    suspensionReason: null,
+    terminatedAt: null,
+    terminationReason: null,
   };
 
   it("shows the member number and never claims activity before activation", () => {

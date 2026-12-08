@@ -192,6 +192,93 @@ export type Database = {
         };
         Relationships: [];
       };
+      application_events: {
+        Row: {
+          id: string;
+          application_id: string;
+          kind: string;
+          from_status: Database["public"]["Enums"]["application_status"] | null;
+          to_status: Database["public"]["Enums"]["application_status"] | null;
+          note: string | null;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          application_id: string;
+          kind: string;
+          from_status?: Database["public"]["Enums"]["application_status"] | null;
+          to_status?: Database["public"]["Enums"]["application_status"] | null;
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          application_id?: string;
+          kind?: string;
+          from_status?: Database["public"]["Enums"]["application_status"] | null;
+          to_status?: Database["public"]["Enums"]["application_status"] | null;
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "application_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "application_events_application_id_fkey";
+            columns: ["application_id"];
+            isOneToOne: false;
+            referencedRelation: "applications";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      application_notes: {
+        Row: {
+          id: string;
+          application_id: string;
+          author_id: string | null;
+          body: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          application_id: string;
+          author_id?: string | null;
+          body: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          application_id?: string;
+          author_id?: string | null;
+          body?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "application_notes_application_id_fkey";
+            columns: ["application_id"];
+            isOneToOne: false;
+            referencedRelation: "applications";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "application_notes_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       applications: {
         Row: {
           id: string;
@@ -211,6 +298,16 @@ export type Database = {
           submitted_at: string;
           decided_at: string | null;
           updated_at: string;
+          destinations: string[];
+          interests: string[];
+          membership_intent: string | null;
+          preferred_contact: string | null;
+          introduction: string | null;
+          referral_name: string | null;
+          owner_id: string | null;
+          introduction_at: string | null;
+          info_request: string | null;
+          founding_candidate: boolean;
         };
         Insert: {
           id?: string;
@@ -230,6 +327,16 @@ export type Database = {
           submitted_at?: string;
           decided_at?: string | null;
           updated_at?: string;
+          destinations?: string[];
+          interests?: string[];
+          membership_intent?: string | null;
+          preferred_contact?: string | null;
+          introduction?: string | null;
+          referral_name?: string | null;
+          owner_id?: string | null;
+          introduction_at?: string | null;
+          info_request?: string | null;
+          founding_candidate?: boolean;
         };
         Update: {
           id?: string;
@@ -249,8 +356,25 @@ export type Database = {
           submitted_at?: string;
           decided_at?: string | null;
           updated_at?: string;
+          destinations?: string[];
+          interests?: string[];
+          membership_intent?: string | null;
+          preferred_contact?: string | null;
+          introduction?: string | null;
+          referral_name?: string | null;
+          owner_id?: string | null;
+          introduction_at?: string | null;
+          info_request?: string | null;
+          founding_candidate?: boolean;
         };
         Relationships: [
+          {
+            foreignKeyName: "applications_owner_id_fkey";
+            columns: ["owner_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "applications_reviewer_id_fkey";
             columns: ["reviewer_id"];
@@ -296,6 +420,51 @@ export type Database = {
           created_at?: string;
         };
         Relationships: [];
+      };
+      card_events: {
+        Row: {
+          id: string;
+          card_id: string;
+          from_status: Database["public"]["Enums"]["card_status"] | null;
+          to_status: Database["public"]["Enums"]["card_status"];
+          note: string | null;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          card_id: string;
+          from_status?: Database["public"]["Enums"]["card_status"] | null;
+          to_status: Database["public"]["Enums"]["card_status"];
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          card_id?: string;
+          from_status?: Database["public"]["Enums"]["card_status"] | null;
+          to_status?: Database["public"]["Enums"]["card_status"];
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "card_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "card_events_card_id_fkey";
+            columns: ["card_id"];
+            isOneToOne: false;
+            referencedRelation: "member_cards";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       card_programs: {
         Row: {
@@ -522,6 +691,12 @@ export type Database = {
           application_id: string | null;
           expires_at: string;
           created_at: string;
+          kind: string;
+          personal_message: string | null;
+          sender_display: string | null;
+          opened_at: string | null;
+          accepted_at: string | null;
+          revoked_at: string | null;
         };
         Insert: {
           id?: string;
@@ -534,6 +709,12 @@ export type Database = {
           application_id?: string | null;
           expires_at?: string;
           created_at?: string;
+          kind?: string;
+          personal_message?: string | null;
+          sender_display?: string | null;
+          opened_at?: string | null;
+          accepted_at?: string | null;
+          revoked_at?: string | null;
         };
         Update: {
           id?: string;
@@ -546,6 +727,12 @@ export type Database = {
           application_id?: string | null;
           expires_at?: string;
           created_at?: string;
+          kind?: string;
+          personal_message?: string | null;
+          sender_display?: string | null;
+          opened_at?: string | null;
+          accepted_at?: string | null;
+          revoked_at?: string | null;
         };
         Relationships: [
           {
@@ -723,6 +910,18 @@ export type Database = {
           last_four: string | null;
           requested_at: string | null;
           issued_at: string | null;
+          serial: string | null;
+          finish: string;
+          activated_at: string | null;
+          shipping_carrier: string | null;
+          tracking_reference: string | null;
+          shipped_at: string | null;
+          delivered_at: string | null;
+          expires_at: string | null;
+          revoked_at: string | null;
+          revocation_reason: string | null;
+          replaces_card_id: string | null;
+          created_at: string;
         };
         Insert: {
           id?: string;
@@ -732,6 +931,18 @@ export type Database = {
           last_four?: string | null;
           requested_at?: string | null;
           issued_at?: string | null;
+          serial?: string | null;
+          finish?: string;
+          activated_at?: string | null;
+          shipping_carrier?: string | null;
+          tracking_reference?: string | null;
+          shipped_at?: string | null;
+          delivered_at?: string | null;
+          expires_at?: string | null;
+          revoked_at?: string | null;
+          revocation_reason?: string | null;
+          replaces_card_id?: string | null;
+          created_at?: string;
         };
         Update: {
           id?: string;
@@ -741,6 +952,18 @@ export type Database = {
           last_four?: string | null;
           requested_at?: string | null;
           issued_at?: string | null;
+          serial?: string | null;
+          finish?: string;
+          activated_at?: string | null;
+          shipping_carrier?: string | null;
+          tracking_reference?: string | null;
+          shipped_at?: string | null;
+          delivered_at?: string | null;
+          expires_at?: string | null;
+          revoked_at?: string | null;
+          revocation_reason?: string | null;
+          replaces_card_id?: string | null;
+          created_at?: string;
         };
         Relationships: [
           {
@@ -755,6 +978,13 @@ export type Database = {
             columns: ["program_id"];
             isOneToOne: false;
             referencedRelation: "card_programs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "member_cards_replaces_card_id_fkey";
+            columns: ["replaces_card_id"];
+            isOneToOne: false;
+            referencedRelation: "member_cards";
             referencedColumns: ["id"];
           },
         ];
@@ -835,6 +1065,130 @@ export type Database = {
           },
         ];
       };
+      membership_events: {
+        Row: {
+          id: string;
+          membership_id: string;
+          kind: Database["public"]["Enums"]["membership_event_kind"];
+          detail: Json;
+          note: string | null;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          membership_id: string;
+          kind: Database["public"]["Enums"]["membership_event_kind"];
+          detail?: Json;
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          membership_id?: string;
+          kind?: Database["public"]["Enums"]["membership_event_kind"];
+          detail?: Json;
+          note?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "membership_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "membership_events_membership_id_fkey";
+            columns: ["membership_id"];
+            isOneToOne: false;
+            referencedRelation: "memberships";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      membership_people: {
+        Row: {
+          id: string;
+          membership_id: string;
+          profile_id: string | null;
+          full_name: string;
+          email: string | null;
+          relationship: string | null;
+          role: Database["public"]["Enums"]["membership_person_role"];
+          status: Database["public"]["Enums"]["membership_person_status"];
+          can_request: boolean;
+          can_view_requests: boolean;
+          can_view_journeys: boolean;
+          can_approve: boolean;
+          approval_limit_minor: number;
+          created_by: string | null;
+          created_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          membership_id: string;
+          profile_id?: string | null;
+          full_name: string;
+          email?: string | null;
+          relationship?: string | null;
+          role: Database["public"]["Enums"]["membership_person_role"];
+          status?: Database["public"]["Enums"]["membership_person_status"];
+          can_request?: boolean;
+          can_view_requests?: boolean;
+          can_view_journeys?: boolean;
+          can_approve?: boolean;
+          approval_limit_minor?: number;
+          created_by?: string | null;
+          created_at?: string;
+          revoked_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          membership_id?: string;
+          profile_id?: string | null;
+          full_name?: string;
+          email?: string | null;
+          relationship?: string | null;
+          role?: Database["public"]["Enums"]["membership_person_role"];
+          status?: Database["public"]["Enums"]["membership_person_status"];
+          can_request?: boolean;
+          can_view_requests?: boolean;
+          can_view_journeys?: boolean;
+          can_approve?: boolean;
+          approval_limit_minor?: number;
+          created_by?: string | null;
+          created_at?: string;
+          revoked_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "membership_people_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "membership_people_membership_id_fkey";
+            columns: ["membership_id"];
+            isOneToOne: false;
+            referencedRelation: "memberships";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "membership_people_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       membership_tiers: {
         Row: {
           id: string;
@@ -848,6 +1202,14 @@ export type Database = {
           is_active: boolean;
           sort_order: number;
           created_at: string;
+          positioning: string;
+          is_public: boolean;
+          is_hypothesis: boolean;
+          service_depth: Json;
+          max_household_members: number;
+          max_delegates: number;
+          dedicated_lifestyle_manager: boolean;
+          response_priority: Database["public"]["Enums"]["request_priority"];
         };
         Insert: {
           id?: string;
@@ -861,6 +1223,14 @@ export type Database = {
           is_active?: boolean;
           sort_order?: number;
           created_at?: string;
+          positioning?: string;
+          is_public?: boolean;
+          is_hypothesis?: boolean;
+          service_depth?: Json;
+          max_household_members?: number;
+          max_delegates?: number;
+          dedicated_lifestyle_manager?: boolean;
+          response_priority?: Database["public"]["Enums"]["request_priority"];
         };
         Update: {
           id?: string;
@@ -874,6 +1244,14 @@ export type Database = {
           is_active?: boolean;
           sort_order?: number;
           created_at?: string;
+          positioning?: string;
+          is_public?: boolean;
+          is_hypothesis?: boolean;
+          service_depth?: Json;
+          max_household_members?: number;
+          max_delegates?: number;
+          dedicated_lifestyle_manager?: boolean;
+          response_priority?: Database["public"]["Enums"]["request_priority"];
         };
         Relationships: [];
       };
@@ -891,6 +1269,17 @@ export type Database = {
           organization_id: string | null;
           created_at: string;
           updated_at: string;
+          kind: Database["public"]["Enums"]["membership_kind"];
+          annual_fee_minor: number | null;
+          initiation_fee_minor: number | null;
+          pricing_note: string | null;
+          invitation_allowance: number | null;
+          founding_number: number | null;
+          auto_renew: boolean;
+          suspended_at: string | null;
+          suspension_reason: string | null;
+          terminated_at: string | null;
+          termination_reason: string | null;
         };
         Insert: {
           id?: string;
@@ -905,6 +1294,17 @@ export type Database = {
           organization_id?: string | null;
           created_at?: string;
           updated_at?: string;
+          kind?: Database["public"]["Enums"]["membership_kind"];
+          annual_fee_minor?: number | null;
+          initiation_fee_minor?: number | null;
+          pricing_note?: string | null;
+          invitation_allowance?: number | null;
+          founding_number?: number | null;
+          auto_renew?: boolean;
+          suspended_at?: string | null;
+          suspension_reason?: string | null;
+          terminated_at?: string | null;
+          termination_reason?: string | null;
         };
         Update: {
           id?: string;
@@ -919,6 +1319,17 @@ export type Database = {
           organization_id?: string | null;
           created_at?: string;
           updated_at?: string;
+          kind?: Database["public"]["Enums"]["membership_kind"];
+          annual_fee_minor?: number | null;
+          initiation_fee_minor?: number | null;
+          pricing_note?: string | null;
+          invitation_allowance?: number | null;
+          founding_number?: number | null;
+          auto_renew?: boolean;
+          suspended_at?: string | null;
+          suspension_reason?: string | null;
+          terminated_at?: string | null;
+          termination_reason?: string | null;
         };
         Relationships: [
           {
@@ -1526,14 +1937,47 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      application_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["application_status"];
+          to_status: Database["public"]["Enums"]["application_status"];
+        };
+        Returns: boolean;
+      };
+      card_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["card_status"];
+          to_status: Database["public"]["Enums"]["card_status"];
+        };
+        Returns: boolean;
+      };
       check_invitation: { Args: { code: string }; Returns: boolean };
       current_app_role: {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["app_role"];
       };
+      delegate_can: { Args: { principal: string; capability: string }; Returns: boolean };
+      founding_capacity: { Args: Record<PropertyKey, never>; Returns: number };
       has_active_membership: { Args: { uid: string }; Returns: boolean };
+      hash_invitation_code: { Args: { code: string }; Returns: string };
+      invitation_preview: {
+        Args: { code: string };
+        Returns: {
+          valid: boolean;
+          invitee_name: string;
+          sender_display: string;
+          personal_message: string;
+          kind: string;
+          expires_at: string;
+        }[];
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
+      is_trusted_context: { Args: Record<PropertyKey, never>; Returns: boolean };
+      member_activate_card: {
+        Args: { card_serial: string };
+        Returns: Database["public"]["Enums"]["card_status"];
+      };
       member_cancel_request: { Args: { target: string; reason?: string }; Returns: undefined };
       member_issue_invitation: {
         Args: { invitee_email: string; invitee_name: string };
@@ -1542,6 +1986,44 @@ export type Database = {
       member_respond_to_option: {
         Args: { option_id: string; decision: string };
         Returns: Database["public"]["Enums"]["option_status"];
+      };
+      membership_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["membership_status"];
+          to_status: Database["public"]["Enums"]["membership_status"];
+        };
+        Returns: boolean;
+      };
+      new_invitation_code: { Args: Record<PropertyKey, never>; Returns: string };
+      public_founding_programme: {
+        Args: Record<PropertyKey, never>;
+        Returns: { capacity: number; market_name: string }[];
+      };
+      request_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["request_status"];
+          to_status: Database["public"]["Enums"]["request_status"];
+        };
+        Returns: boolean;
+      };
+      staff_designate_founding: { Args: { target: string }; Returns: number };
+      staff_issue_card: {
+        Args: { member: string; card_finish?: string; replaces?: string };
+        Returns: string;
+      };
+      staff_issue_invitation: {
+        Args: {
+          invitee_email: string;
+          invitee_name: string;
+          personal_message?: string;
+          invitation_kind?: string;
+          valid_days?: number;
+        };
+        Returns: { invitation_id: string; code: string }[];
+      };
+      verify_credential: {
+        Args: { card_serial: string };
+        Returns: { valid: boolean; designation: string; member_since: number }[];
       };
     };
     Enums: {
@@ -1552,12 +2034,25 @@ export type Database = {
       application_status:
         | "submitted"
         | "in_review"
+        | "info_requested"
+        | "introduction_scheduled"
         | "conversation"
         | "approved"
         | "waitlisted"
         | "declined"
         | "withdrawn";
-      card_status: "not_issued" | "requested" | "in_production" | "issued" | "suspended";
+      card_status:
+        | "not_issued"
+        | "requested"
+        | "in_production"
+        | "issued"
+        | "shipped"
+        | "delivered"
+        | "active"
+        | "suspended"
+        | "replaced"
+        | "revoked"
+        | "expired";
       fee_kind: "percentage" | "fixed";
       invitation_status: "issued" | "accepted" | "expired" | "revoked";
       journey_item_kind:
@@ -1565,6 +2060,22 @@ export type Database = {
       journey_item_status: "tentative" | "confirmed" | "cancelled";
       journey_status: "planning" | "confirmed" | "underway" | "completed" | "cancelled";
       market_status: "planned" | "preparing" | "active" | "paused";
+      membership_event_kind:
+        | "created"
+        | "activated"
+        | "renewed"
+        | "tier_changed"
+        | "kind_changed"
+        | "pricing_changed"
+        | "suspended"
+        | "reinstated"
+        | "terminated"
+        | "owner_assigned"
+        | "founding_assigned"
+        | "note";
+      membership_kind: "individual" | "household" | "family" | "private_office";
+      membership_person_role: "household" | "delegate" | "assistant" | "representative";
+      membership_person_status: "invited" | "active" | "revoked";
       membership_status: "pending_activation" | "active" | "paused" | "lapsed" | "cancelled";
       message_author_kind: "member" | "concierge" | "system" | "ai";
       message_visibility: "member" | "internal";

@@ -8,6 +8,7 @@ const JUMPS: Record<string, string> = {
   m: "/command/members",
   a: "/command/applications",
   p: "/command/providers",
+  b: "/command/membership",
   c: "/command/cohort",
   n: "/command/analytics",
   s: "/command/settings",

@@ -1,10 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  activateMembershipAction,
-  assignOwnerAction,
-  summarizeMemberAction,
-} from "@/app/command/actions";
+import { assignOwnerAction, summarizeMemberAction } from "@/app/command/actions";
+import { MembershipPanel } from "@/components/command/membership-panel";
 import { AddMemberPreference } from "@/components/command/member-tools";
 import { CommandPage, KeyValue, Panel } from "@/components/command/page";
 import { Button } from "@/components/ui/button";
@@ -13,7 +10,7 @@ import { StatusPill } from "@/components/ui/status";
 import { parseSummary } from "@/lib/ai/schemas";
 import { aiAvailable } from "@/lib/ai/service";
 import { requireStaff } from "@/lib/auth/session";
-import { staffRepository } from "@/lib/data";
+import { membershipOps, staffRepository } from "@/lib/data";
 import { NotFoundError } from "@/lib/data/repository";
 import { REQUEST_STATUS_PRESENTATION } from "@/lib/domain/requests";
 import { formatDateLong, formatDateRange, formatRelative } from "@/lib/format";
@@ -28,6 +25,9 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
     if (e instanceof NotFoundError) notFound();
     throw e;
   });
+  const record = m.membership
+    ? await (await membershipOps(identity)).membershipRecord(id).catch(() => null)
+    : null;
   const latestSummary = m.summaries.find((s) => s.status !== "dismissed" && s.status !== "failed");
   const summary = latestSummary ? parseSummary(latestSummary.output) : null;
 
@@ -45,16 +45,6 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
             <span className="text-bone-500"> · “{m.profile.preferredName}”</span>
           )}
         </>
-      }
-      actions={
-        m.membership?.status === "pending_activation" ? (
-          <form action={activateMembershipAction}>
-            <input type="hidden" name="memberId" value={m.profile.id} />
-            <Button type="submit" size="sm">
-              Activate membership
-            </Button>
-          </form>
-        ) : undefined
       }
     >
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
@@ -102,6 +92,8 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
               </p>
             )}
           </Panel>
+
+          {record && <MembershipPanel record={record} />}
 
           <Panel title={`Requests (${m.requests.length})`}>
             {m.requests.length === 0 ? (
@@ -173,24 +165,13 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
         </div>
 
         <aside className="grid content-start gap-6">
-          <Panel title="Membership">
+          <Panel title="Contact">
             <KeyValue
               items={[
-                [
-                  "Number",
-                  m.membership ? (
-                    <span className="font-mono">№ {m.membership.memberNumber}</span>
-                  ) : (
-                    "—"
-                  ),
-                ],
-                ["Status", m.membership?.status.replace("_", " ") ?? "None"],
-                ["Tier", m.tier?.name ?? "—"],
-                ["Since", m.membership?.startedAt ? formatDateLong(m.membership.startedAt) : "—"],
-                ["Renews", m.membership?.renewsAt ? formatDateLong(m.membership.renewsAt) : "—"],
-                ["Founding", m.membership?.isFounding ? "Yes" : "No"],
                 ["Email", m.profile.email],
+                ["Phone", m.profile.phone],
                 ["Time zone", m.profile.timezone],
+                ["Membership", m.membership ? `№ ${m.membership.memberNumber}` : "None"],
               ]}
             />
           </Panel>

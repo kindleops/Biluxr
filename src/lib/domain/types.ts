@@ -25,6 +25,8 @@ export type MembershipStatus = (typeof MEMBERSHIP_STATUSES)[number];
 export const APPLICATION_STATUSES = [
   "submitted",
   "in_review",
+  "info_requested",
+  "introduction_scheduled",
   "conversation",
   "approved",
   "waitlisted",
@@ -112,7 +114,13 @@ export const CARD_STATUSES = [
   "requested",
   "in_production",
   "issued",
+  "shipped",
+  "delivered",
+  "active",
   "suspended",
+  "replaced",
+  "revoked",
+  "expired",
 ] as const;
 export type CardStatus = (typeof CARD_STATUSES)[number];
 
@@ -149,6 +157,48 @@ export const PREFERENCE_DOMAINS = [
 ] as const;
 export type PreferenceDomain = (typeof PREFERENCE_DOMAINS)[number];
 
+export const MEMBERSHIP_KINDS = ["individual", "household", "family", "private_office"] as const;
+export type MembershipKind = (typeof MEMBERSHIP_KINDS)[number];
+
+export const MEMBERSHIP_PERSON_ROLES = [
+  "household",
+  "delegate",
+  "assistant",
+  "representative",
+] as const;
+export type MembershipPersonRole = (typeof MEMBERSHIP_PERSON_ROLES)[number];
+
+export const MEMBERSHIP_PERSON_STATUSES = ["invited", "active", "revoked"] as const;
+export type MembershipPersonStatus = (typeof MEMBERSHIP_PERSON_STATUSES)[number];
+
+export const MEMBERSHIP_EVENT_KINDS = [
+  "created",
+  "activated",
+  "renewed",
+  "tier_changed",
+  "kind_changed",
+  "pricing_changed",
+  "suspended",
+  "reinstated",
+  "terminated",
+  "owner_assigned",
+  "founding_assigned",
+  "note",
+] as const;
+export type MembershipEventKind = (typeof MEMBERSHIP_EVENT_KINDS)[number];
+
+export const CARD_FINISHES = ["obsidian", "titanium", "ivory"] as const;
+export type CardFinish = (typeof CARD_FINISHES)[number];
+
+export const INVITATION_KINDS = ["member", "founder", "staff"] as const;
+export type InvitationKind = (typeof INVITATION_KINDS)[number];
+
+export const MEMBERSHIP_INTENTS = ["individual", "household", "family", "private_office"] as const;
+export type MembershipIntent = (typeof MEMBERSHIP_INTENTS)[number];
+
+export const CONTACT_PREFERENCES = ["email", "phone", "message", "in_person"] as const;
+export type ContactPreference = (typeof CONTACT_PREFERENCES)[number];
+
 export type ISODate = string; // YYYY-MM-DD
 export type ISODateTime = string; // RFC 3339
 export type UUID = string;
@@ -182,6 +232,11 @@ export interface Profile {
   createdAt: ISODateTime;
 }
 
+export interface ServiceDepthItem {
+  label: string;
+  value: string;
+}
+
 export interface MembershipTier {
   id: UUID;
   slug: string;
@@ -192,6 +247,16 @@ export interface MembershipTier {
   invitationAllowance: number;
   isActive: boolean;
   sortOrder: number;
+  positioning: string;
+  /** Shown on the public site. */
+  isPublic: boolean;
+  /** Internal pricing model only: never published, never a default tier. */
+  isHypothesis: boolean;
+  serviceDepth: ServiceDepthItem[];
+  maxHouseholdMembers: number;
+  maxDelegates: number;
+  dedicatedLifestyleManager: boolean;
+  responsePriority: RequestPriority;
 }
 
 export interface Privilege {
@@ -213,6 +278,47 @@ export interface Membership {
   relationshipOwnerId: UUID | null;
   isFounding: boolean;
   createdAt: ISODateTime;
+  kind: MembershipKind;
+  /** Negotiated fees; null means the tier's fee applies. */
+  annualFee: Money | null;
+  initiationFee: Money | null;
+  pricingNote: string | null;
+  /** Override of the tier's invitation allowance. */
+  invitationAllowance: number | null;
+  foundingNumber: number | null;
+  autoRenew: boolean;
+  suspendedAt: ISODateTime | null;
+  suspensionReason: string | null;
+  terminatedAt: ISODateTime | null;
+  terminationReason: string | null;
+}
+
+export interface MembershipEvent {
+  id: UUID;
+  membershipId: UUID;
+  kind: MembershipEventKind;
+  detail: Record<string, unknown>;
+  note: string | null;
+  actorId: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export interface MembershipPerson {
+  id: UUID;
+  membershipId: UUID;
+  profileId: UUID | null;
+  fullName: string;
+  email: string | null;
+  relationship: string | null;
+  role: MembershipPersonRole;
+  status: MembershipPersonStatus;
+  canRequest: boolean;
+  canViewRequests: boolean;
+  canViewJourneys: boolean;
+  canApprove: boolean;
+  approvalLimitMinor: number;
+  createdAt: ISODateTime;
+  revokedAt: ISODateTime | null;
 }
 
 export interface Application {
@@ -231,6 +337,41 @@ export interface Application {
   decisionNote: string | null;
   submittedAt: ISODateTime;
   decidedAt: ISODateTime | null;
+  destinations: string[];
+  interests: string[];
+  membershipIntent: MembershipIntent | null;
+  preferredContact: ContactPreference | null;
+  introduction: string | null;
+  referralName: string | null;
+  ownerId: UUID | null;
+  introductionAt: ISODateTime | null;
+  infoRequest: string | null;
+  foundingCandidate: boolean;
+}
+
+export interface ApplicationNote {
+  id: UUID;
+  applicationId: UUID;
+  authorId: UUID | null;
+  body: string;
+  createdAt: ISODateTime;
+}
+
+export interface ApplicationEvent {
+  id: UUID;
+  applicationId: UUID;
+  kind:
+    | "submitted"
+    | "status_changed"
+    | "owner_assigned"
+    | "introduction_scheduled"
+    | "info_requested"
+    | "invitation_linked";
+  fromStatus: ApplicationStatus | null;
+  toStatus: ApplicationStatus | null;
+  note: string | null;
+  actorId: UUID | null;
+  createdAt: ISODateTime;
 }
 
 export interface Invitation {
@@ -243,6 +384,20 @@ export interface Invitation {
   applicationId: UUID | null;
   expiresAt: ISODateTime;
   createdAt: ISODateTime;
+  kind: InvitationKind;
+  personalMessage: string | null;
+  senderDisplay: string | null;
+  openedAt: ISODateTime | null;
+  acceptedAt: ISODateTime | null;
+}
+
+/** What an invitation page may show about a valid invitation. */
+export interface InvitationPreview {
+  inviteeName: string | null;
+  senderDisplay: string | null;
+  personalMessage: string | null;
+  kind: InvitationKind;
+  expiresAt: ISODateTime;
 }
 
 export interface RequestCategory {
@@ -429,6 +584,34 @@ export interface MemberCard {
   lastFour: string | null;
   requestedAt: ISODateTime | null;
   issuedAt: ISODateTime | null;
+  serial: string | null;
+  finish: CardFinish;
+  activatedAt: ISODateTime | null;
+  shippingCarrier: string | null;
+  trackingReference: string | null;
+  shippedAt: ISODateTime | null;
+  deliveredAt: ISODateTime | null;
+  expiresAt: ISODateTime | null;
+  revokedAt: ISODateTime | null;
+  revocationReason: string | null;
+  replacesCardId: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export interface CardEvent {
+  id: UUID;
+  cardId: UUID;
+  fromStatus: CardStatus | null;
+  toStatus: CardStatus;
+  note: string | null;
+  actorId: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export interface CredentialVerification {
+  valid: boolean;
+  designation: string | null;
+  memberSince: number | null;
 }
 
 export interface AiEvent {

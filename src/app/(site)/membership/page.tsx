@@ -9,6 +9,7 @@ import { ClosingCTA, Manifesto } from "@/components/site/cinematic";
 import { PageIntro } from "@/components/site/page-intro";
 import { JOINING_STEPS, MEMBERSHIP_FAQ, MEMBERSHIP_PRIVILEGES } from "@/content/membership";
 import { publicRepository } from "@/lib/data";
+import { PRIORITY_LABEL } from "@/lib/domain/requests";
 import { formatMoney } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -20,7 +21,13 @@ export const metadata: Metadata = {
 
 export default async function MembershipPage() {
   const repo = await publicRepository();
-  const tiers = repo ? await repo.listPublicTiers().catch(() => []) : [];
+  const [tiers, slas, founding] = repo
+    ? await Promise.all([
+        repo.listPublicTiers().catch(() => []),
+        repo.listServiceLevels().catch(() => []),
+        repo.foundingProgramme().catch(() => null),
+      ])
+    : [[], [], null];
   const tier = tiers[0];
   const privileges = tier?.privileges.length ? tier.privileges : MEMBERSHIP_PRIVILEGES;
   const feesPublished = Boolean(tier?.annualFee);
@@ -146,6 +153,66 @@ export default async function MembershipPage() {
         </div>
       </section>
 
+      {/* Response commitments — the same targets the team is measured against */}
+      {slas.length > 0 && (
+        <section
+          data-surface="paper"
+          className="bg-paper-50 text-ink-900"
+          aria-labelledby="commitments"
+        >
+          <div className="page-gutter content-max grid gap-12 py-28 sm:py-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
+            <Reveal bare>
+              <p className="text-label text-ink-700/75">Our commitments</p>
+              <h2
+                id="commitments"
+                className="mt-7 font-display text-headline font-light text-ink-900"
+              >
+                <SplitLines lines={["How quickly", <em key="w">we answer.</em>]} />
+              </h2>
+              <p className="mt-6 max-w-md text-body text-ink-700/80">
+                These are the targets our team is measured against, request by request. A first
+                response is a person, not an automated acknowledgement.
+              </p>
+            </Reveal>
+            <Reveal delay={150}>
+              <table className="w-full border-t border-(--line-paper-strong) text-left">
+                <thead>
+                  <tr className="text-label text-ink-700/70">
+                    <th scope="col" className="py-5 font-normal">
+                      Request
+                    </th>
+                    <th scope="col" className="py-5 font-normal">
+                      First response
+                    </th>
+                    <th scope="col" className="py-5 font-normal">
+                      Options within
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {slas.map((s) => (
+                    <tr key={s.priority} className="border-t border-(--line-paper)">
+                      <th
+                        scope="row"
+                        className="py-6 font-display text-title font-light text-ink-900"
+                      >
+                        {PRIORITY_LABEL[s.priority]}
+                      </th>
+                      <td className="py-6 text-body text-ink-800 tabular-nums">
+                        {duration(s.firstResponseMinutes)}
+                      </td>
+                      <td className="py-6 text-body text-ink-800 tabular-nums">
+                        {duration(s.optionsWithinHours * 60)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* Fees */}
       <section className="bg-ink-900">
         <div className="page-gutter content-max grid gap-12 py-28 sm:py-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
@@ -177,6 +244,13 @@ export default async function MembershipPage() {
               <p className="font-display text-[clamp(1.6rem,1.2rem+1.3vw,2.4rem)] leading-[1.2] font-light text-balance text-bone-100">
                 Founding membership fees are shared personally during our conversation — never as a
                 surprise, and never before you have met the people who will look after you.
+              </p>
+            )}
+            {founding && founding.capacity > 0 && (
+              <p className="max-w-xl border-t border-white/[0.08] pt-8 text-body text-bone-300">
+                The founding membership is limited to {founding.capacity} numbered members
+                {founding.marketName ? ` in ${founding.marketName}` : ""}. A founding number is
+                permanent and is never reissued.
               </p>
             )}
             <p className="max-w-xl border-t border-white/[0.08] pt-8 text-body text-bone-400">
@@ -227,4 +301,12 @@ export default async function MembershipPage() {
       />
     </>
   );
+}
+
+function duration(minutes: number) {
+  if (minutes < 60) return `${minutes} minutes`;
+  const hours = minutes / 60;
+  if (hours < 48)
+    return hours === 1 ? "1 hour" : `${Number.isInteger(hours) ? hours : hours.toFixed(1)} hours`;
+  return `${Math.round(hours / 24)} days`;
 }

@@ -10,6 +10,8 @@ import { memberRepository, publicRepository } from "@/lib/data";
 import { DomainError, ForbiddenError, NotFoundError } from "@/lib/data/repository";
 import { recordSystemAiEvent } from "@/lib/data/system";
 import {
+  cardActivationSchema,
+  householdPersonSchema,
   cancelRequestSchema,
   fieldErrors,
   formToObject,
@@ -215,4 +217,58 @@ export async function removePersonAction(form: FormData): Promise<void> {
   const repo = await memberRepository(identity);
   await repo.removePerson(id);
   revalidatePath("/app/profile");
+}
+
+export async function activateCardAction(_prev: FormState, form: FormData): Promise<FormState> {
+  const identity = await requireMember();
+  const parsed = cardActivationSchema.safeParse(formToObject(form));
+  if (!parsed.success)
+    return { status: "error", message: parsed.error.issues[0]?.message ?? "Check the serial." };
+  try {
+    await (await memberRepository(identity)).activateCard(parsed.data.serial);
+    await track("card.activated", {}, identity.userId);
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath("/app/membership");
+  return { status: "success", message: "Your card is active." };
+}
+
+export async function addHouseholdPersonAction(
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const identity = await requireMember();
+  const parsed = householdPersonSchema.safeParse(formToObject(form));
+  if (!parsed.success)
+    return {
+      status: "error",
+      message: parsed.error.issues[0]?.message ?? "Please check the form.",
+    };
+  try {
+    await (await memberRepository(identity)).addHouseholdPerson(parsed.data);
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath("/app/membership");
+  return {
+    status: "success",
+    message: "Added. Your concierge will arrange their access; nothing is shared until then.",
+  };
+}
+
+export async function revokeHouseholdPersonAction(
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  const identity = await requireMember();
+  const id = form.get("personId");
+  if (typeof id !== "string" || !id) return { status: "error", message: "Invalid request." };
+  try {
+    await (await memberRepository(identity)).revokeHouseholdPerson(id);
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath("/app/membership");
+  return { status: "success", message: "Access removed." };
 }

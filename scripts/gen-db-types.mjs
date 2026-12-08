@@ -54,7 +54,9 @@ const functions = (
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prokind = 'f'
       and format_type(p.prorettype, null) <> 'trigger'
-      and p.proname in ('check_invitation','member_issue_invitation','member_respond_to_option','member_cancel_request','current_app_role','is_staff','is_admin','has_active_membership')
+      -- Every function exposed to the API: executable by anon or authenticated.
+      and (has_function_privilege('authenticated', p.oid, 'execute')
+           or has_function_privilege('anon', p.oid, 'execute'))
     order by p.proname`)
 ).rows;
 

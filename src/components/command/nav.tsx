@@ -15,6 +15,11 @@ interface Item {
   adminOnly?: boolean;
 }
 
+interface Group {
+  label: string;
+  items: Item[];
+}
+
 export function CommandNav({
   name,
   initials,
@@ -28,46 +33,75 @@ export function CommandNav({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const items: Item[] = [
-    { href: "/command", label: "Queue", badge: counts.queue },
-    { href: "/command/members", label: "Members" },
-    { href: "/command/applications", label: "Applications", badge: counts.applications },
-    { href: "/command/providers", label: "Providers" },
-    { href: "/command/cohort", label: "Founding cohort" },
-    { href: "/command/analytics", label: "Analytics" },
-    { href: "/command/settings", label: "Configuration", adminOnly: true },
-  ];
-  const visible = items.filter((i) => !i.adminOnly || role === "admin");
+  const groups: Group[] = (
+    [
+      {
+        label: "Service",
+        items: [
+          { href: "/command", label: "Queue", badge: counts.queue },
+          { href: "/command/members", label: "Members" },
+          { href: "/command/applications", label: "Applications", badge: counts.applications },
+        ],
+      },
+      {
+        label: "Network",
+        items: [{ href: "/command/providers", label: "Providers" }],
+      },
+      {
+        label: "Business",
+        items: [
+          { href: "/command/membership", label: "Membership" },
+          { href: "/command/cohort", label: "Founding cohort" },
+          { href: "/command/analytics", label: "Intelligence" },
+        ],
+      },
+      {
+        label: "System",
+        items: [{ href: "/command/settings", label: "Configuration", adminOnly: true }],
+      },
+    ] as Group[]
+  )
+    .map((g) => ({ ...g, items: g.items.filter((i) => !i.adminOnly || role === "admin") }))
+    .filter((g) => g.items.length > 0);
   const active = (href: string) =>
     href === "/command"
       ? pathname === "/command" || pathname.startsWith("/command/requests")
       : pathname.startsWith(href);
 
   const list = (
-    <ul className="grid gap-0.5">
-      {visible.map((item) => (
-        <li key={item.href}>
-          <Link
-            href={item.href}
-            onClick={() => setOpen(false)}
-            aria-current={active(item.href) ? "page" : undefined}
-            className={cn(
-              "duration-quick flex items-center justify-between rounded-sm px-3 py-2 text-body-sm transition-colors",
-              active(item.href)
-                ? "bg-white/[0.07] text-bone-50"
-                : "text-bone-400 hover:bg-white/[0.03] hover:text-bone-100",
-            )}
-          >
-            {item.label}
-            {item.badge ? (
-              <span className="font-mono text-caption text-bone-400 tabular-nums">
-                {item.badge}
-              </span>
-            ) : null}
-          </Link>
-        </li>
+    <div className="grid gap-4">
+      {groups.map((g) => (
+        <div key={g.label}>
+          <p className="px-3 pb-1.5 text-[0.5625rem] tracking-[0.24em] text-bone-600 uppercase">
+            {g.label}
+          </p>
+          <ul className="grid gap-0.5">
+            {g.items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active(item.href) ? "page" : undefined}
+                  className={cn(
+                    "duration-quick flex items-center justify-between rounded-sm px-3 py-2 text-body-sm transition-colors",
+                    active(item.href)
+                      ? "bg-white/[0.07] text-bone-50"
+                      : "text-bone-400 hover:bg-white/[0.03] hover:text-bone-100",
+                  )}
+                >
+                  {item.label}
+                  {item.badge ? (
+                    <span className="font-mono text-caption text-bone-400 tabular-nums">
+                      {item.badge}
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 
   return (

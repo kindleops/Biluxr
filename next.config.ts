@@ -52,6 +52,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Private codes and serials travel in these addresses: never pass them on.
+      // A later match overrides the same key from the rule above.
+      {
+        source: "/invitation/:code*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
+      { source: "/verify", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+      { source: "/apply", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
       {
         source: "/geo/:file*",
         headers: [

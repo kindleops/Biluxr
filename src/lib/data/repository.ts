@@ -3,7 +3,9 @@ import type {
   AiEvent,
   AiReviewStatus,
   Application,
-  ApplicationStatus,
+  CredentialVerification,
+  InvitationPreview,
+  MembershipPerson,
   CardProgram,
   FeeRule,
   FoundingMember,
@@ -39,6 +41,7 @@ import type {
 import type {
   ApplicationInput,
   ContactInput,
+  HouseholdPersonInput,
   NewOptionInput,
   NewRequestInput,
   PartnerApplicationInput,
@@ -122,6 +125,18 @@ export interface MembershipDetail {
   cards: (MemberCard & { program: CardProgram })[];
   invitationAllowance: number;
   invitationsUsed: number;
+}
+
+export interface HouseholdView {
+  people: MembershipPerson[];
+  maxHousehold: number;
+  maxDelegates: number;
+  canManage: boolean;
+}
+
+export interface FoundingProgramme {
+  capacity: number;
+  marketName: string | null;
 }
 
 export interface ProfileBundle {
@@ -248,6 +263,10 @@ export interface PublicRepository {
   submitPartnerApplication(input: PartnerApplicationInput): Promise<void>;
   submitContact(input: ContactInput): Promise<void>;
   checkInvitation(code: string): Promise<boolean>;
+  listServiceLevels(): Promise<ServiceLevelTarget[]>;
+  foundingProgramme(): Promise<FoundingProgramme | null>;
+  invitationPreview(code: string): Promise<InvitationPreview | null>;
+  verifyCredential(serial: string): Promise<CredentialVerification>;
 }
 
 export interface MemberRepository {
@@ -270,6 +289,10 @@ export interface MemberRepository {
   removePreference(id: UUID): Promise<void>;
   addPerson(input: PersonInput): Promise<void>;
   removePerson(id: UUID): Promise<void>;
+  household(): Promise<HouseholdView>;
+  addHouseholdPerson(input: HouseholdPersonInput): Promise<void>;
+  revokeHouseholdPerson(id: UUID): Promise<void>;
+  activateCard(serial: string): Promise<void>;
 }
 
 export interface StaffRepository {
@@ -281,7 +304,6 @@ export interface StaffRepository {
   setOptionStatus(optionId: UUID, status: "presented" | "withdrawn"): Promise<void>;
   listMembers(): Promise<MemberListItem[]>;
   member360(id: UUID): Promise<Member360>;
-  activateMembership(memberId: UUID): Promise<void>;
   assignRelationshipOwner(memberId: UUID, ownerId: UUID | null): Promise<void>;
   listProviders(): Promise<Provider[]>;
   getProvider(id: UUID): Promise<Provider>;
@@ -289,7 +311,6 @@ export interface StaffRepository {
   updateProviderStatus(id: UUID, status: ProviderStatus): Promise<void>;
   listApplications(): Promise<Application[]>;
   getApplication(id: UUID): Promise<Application>;
-  decideApplication(id: UUID, status: ApplicationStatus, note: string | null): Promise<void>;
   listPartnerApplications(): Promise<PartnerApplication[]>;
   cohort(): Promise<CohortView>;
   settings(): Promise<SettingsView>;

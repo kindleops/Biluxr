@@ -19,8 +19,9 @@ export default async function ApplyPage({
   const { invitation } = await searchParams;
   const repo = await publicRepository();
   const markets = repo ? await repo.listMarkets().catch(() => []) : [];
-  const invited =
-    invitation && repo ? await repo.checkInvitation(invitation).catch(() => false) : false;
+  const preview =
+    invitation && repo ? await repo.invitationPreview(invitation).catch(() => null) : null;
+  const invited = Boolean(preview);
 
   return (
     <div className="grid min-h-[calc(100dvh-var(--nav-height))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -81,6 +82,7 @@ export default async function ApplyPage({
           <ApplicationForm
             markets={markets.map((m) => ({ slug: m.slug, name: m.name }))}
             invitationCode={invited ? invitation : undefined}
+            invitedBy={preview?.senderDisplay ?? null}
             available={repo !== null}
           />
         </div>
