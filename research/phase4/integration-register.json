@@ -1,0 +1,549 @@
+{
+  "verified_on": "2026-12-09",
+  "integrations": [
+    {
+      "id": "expedia-rapid",
+      "name": "Expedia Group Rapid API (lodging)",
+      "category": "hotel",
+      "commercial_agreement_required": "Yes. Expedia Group partner agreement; 'You'll need to become a partner to integrate with Rapid API.' Applications 'reviewed case by case'.",
+      "approved_account_required": "Yes. Partner approval precedes any API key; keys appear in the partner Portal (Connectivity > API key) only after approval.",
+      "api_credentials": "API key + shared secret. Header: Authorization: EAN APIKey={key},Signature={SHA-512(key+secret+unixTimestamp)},timestamp={unixTimestamp}. Test host https://test.ean.com, production https://api.ean.com.",
+      "sandbox_without_commitment": {
+        "available": false,
+        "how": "No self-serve sandbox. The test endpoint is usable only with a key issued after partner approval; the key stays in 'restricted development mode' until site review.",
+        "signup_url": "https://partner.expediagroup.com/en-us/join-us/rapid-api",
+        "steps": [
+          "Submit partner enquiry form (case-by-case review)",
+          "If approved, receive Portal access and development key",
+          "Test against test.ean.com"
+        ],
+        "acceptance_is_contractual": "The enquiry form is not contractual; partner approval involves a commercial agreement (requires founder authorization)."
+      },
+      "documentation_url": "https://developers.expediagroup.com/rapid/setup",
+      "licensing_prerequisites": "None published by Expedia for Rapid. Property Collect bookings require PCI compliance by the partner. Cross-cutting: Florida Seller of Travel registration with FDACS (Fla. Stat. 559.927-559.929) likely applies to Biluxr's advance-fee membership regardless of supplier (see research/regulatory.json fl-seller-of-travel); counsel to confirm.",
+      "fees": "Requires direct discussion (no published fees; rates described as commissionable).",
+      "security_review_certification": "Site review against Lodging API launch requirements (display of total price with tax/fee breakdown, check-in and fee info, SSL for personal data, etc.) before the business development manager enables production.",
+      "production_access_steps": [
+        "Become a partner",
+        "Review launch requirements",
+        "Build and test on test.ean.com",
+        "Request site review from business development manager",
+        "Manager enables key for api.ean.com (no code change other than host)"
+      ],
+      "restrictions_for_concierge": "UI/disclosure rules set by launch requirements and site review; rate limits plus automatic action against anomalous traffic; performance testing must be pre-agreed with the Rapid consultant. OTA/bedbank inventory carries no brand advisor amenities. Resale and data-use terms not public (Requires direct discussion). No AI/automation clause found in public pages.",
+      "estimated_time_to_activate": "Unpublished. Estimate 2-6 months (approval + build + site review); approval of a pre-launch concierge is uncertain.",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "Requires a full booking front-end and merchant-of-record decision; inventory duplicates what a host agency gives with better perks; approval unlikely before launch volume."
+      },
+      "registry_notes": "Registry requirements text is accurate.",
+      "sources": [
+        "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api",
+        "https://partner.expediagroup.com/en-us/join-us/rapid-api",
+        "https://developers.expediagroup.com/rapid/setup",
+        "https://developers.expediagroup.com/rapid/setup/launch-requirements/lodging-launch-reqs"
+      ]
+    },
+    {
+      "id": "hotelbeds",
+      "name": "HBX Group (Hotelbeds) APItude - Hotel Booking API",
+      "category": "hotel",
+      "commercial_agreement_required": "Yes for production. Evaluation key is free and generic ('without specific pricing or commission rules'); live keys are issued by HBX Group after certification; pricing model (Net or Commissionable) set with an HBX sales manager. Commercial terms: Requires direct discussion.",
+      "approved_account_required": "Not for evaluation (self-registration). Yes for certification environment and live keys.",
+      "api_credentials": "Api-key header + X-Signature header = hex SHA-256 of apiKey + secret + current Unix timestamp in seconds (no separators). One key/secret pair per suite (Hotel, Activities, Transfers).",
+      "sandbox_without_commitment": {
+        "available": true,
+        "how": "Self-serve free registration gives evaluation keys immediately on the dashboard; quota 50 requests/day; test endpoint makes no real reservations or charges.",
+        "signup_url": "https://developer.hotelbeds.com/register",
+        "steps": [
+          "Open https://developer.hotelbeds.com/register",
+          "Enter email, username, password",
+          "Tick 'I have read and agree to the Privacy Policy / Terms of Use / Cookie Policy'",
+          "Read Api-key and secret for the Hotel suite on https://developer.hotelbeds.com/dashboard",
+          "Call GET https://api.test.hotelbeds.com/hotel-api/1.0/status"
+        ],
+        "acceptance_is_contractual": "Yes - registration accepts the API Terms of Use (Hotelbeds Developer Network agreement: mutual confidentiality, IP assignment of inventions derived from Hotelbeds confidential information, suspension for abuse, Spanish law, courts of Palma de Mallorca). Requires founder authorization."
+      },
+      "documentation_url": "https://developer.hotelbeds.com/documentation/getting-started/",
+      "licensing_prerequisites": "None published for the API. Commercial onboarding criteria for a new US agency: Requires direct discussion. Cross-cutting: Florida Seller of Travel registration with FDACS (Fla. Stat. 559.927-559.929) likely applies to Biluxr's advance-fee membership regardless of supplier (see research/regulatory.json fl-seller-of-travel); counsel to confirm.",
+      "fees": "Evaluation key free. Commercial setup, recurring costs, credit/payment terms: Requires direct discussion.",
+      "security_review_certification": "Mandatory certification by email to apitude@hotelbeds.com covering six areas: technical (incl. GZIP), workflow (Availability -> CheckRate only for RECHECK -> Booking; up to 2,000 hotels per availability call; up to 10 rates per CheckRate), availability/checkrate/confirmation display (cancellation policies, rate comments, source market, >=60 s booking timeout), voucher (mandatory per booking, 'Payable through ... acting as agent' wording), content (HBX content stored and refreshed at least weekly), and a live test booking + cancellation.",
+      "production_access_steps": [
+        "Register (evaluation key)",
+        "Upgrade to certification environment via dashboard 'profile progression' (higher quota; exact quota unconfirmed)",
+        "Agree commercial terms and pricing model with HBX sales manager",
+        "Email certification request with workflow, test URL and credentials",
+        "Pass review",
+        "Receive live API keys; make and cancel a live test booking (non-refundable rates excluded)"
+      ],
+      "restrictions_for_concierge": "Net model allows own markup unless hotelMandatory=true (then sellingRate must be respected); Commissionable model prices are final. Voucher wording mandatory. Cancellation policies supplied by HBX must be applied. Abuse or excessive requests can suspend access. Confidentiality clauses cover all non-public information. Bedbank rates carry no brand advisor amenities. No AI/automation clause found.",
+      "estimated_time_to_activate": "Sandbox: same day. Production: unpublished; estimate 2-4 months (commercial approval + build + certification).",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "Wholesale inventory without amenities and weak fit for a high-touch Miami membership; useful as a free technical rehearsal of the hotel adapter, not as early revenue."
+      },
+      "registry_notes": "Registry requirements text is accurate.",
+      "sources": [
+        "https://developer.hotelbeds.com/documentation/getting-started/",
+        "https://developer.hotelbeds.com/register",
+        "https://developer.hotelbeds.com/api-terms-use",
+        "https://developer.hotelbeds.com/documentation/hotels/booking-api/",
+        "https://developer.hotelbeds.com/documentation/hotels/booking-api/workflow",
+        "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/certification-process/",
+        "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/pricing-models/",
+        "https://d2gsjv9lq0esbh.cloudfront.net/open-api-documentation/OpenAPI-Hotel-BookingAPI-3.0.yaml",
+        "https://www.hbxgroup.com/register"
+      ]
+    },
+    {
+      "id": "ratehawk",
+      "name": "RateHawk / Emerging Travel Group (ETG) B2B API",
+      "category": "hotel",
+      "commercial_agreement_required": "Yes. ETG docs: 'Before using the API, the relevant agreement must be signed.' Production key only after certification and 'API partnership formalisation'.",
+      "approved_account_required": "Yes. Keys sit in the API section of contract settings, visible only to the Master account of a RateHawk contract.",
+      "api_credentials": "HTTP Basic auth, KEY_ID as username and API_KEY as password. Sandbox https://api-sandbox.ratehawk.com; test/production https://api.ratehawk.com (old worldota.net hosts deprecated). Separate sandbox, test (real financial responsibility, test hotel only) and production keys.",
+      "sandbox_without_commitment": {
+        "available": false,
+        "how": "Not confirmed as self-serve. Sandbox keys exist but the docs require the agreement to be signed before API use; how a sandbox key is issued is not stated publicly (unconfirmed). RateHawk B2B account registration is free.",
+        "signup_url": "https://www.ratehawk.com/lp/en-us/API",
+        "steps": [
+          "Register a RateHawk B2B account",
+          "Request API access / sign API agreement",
+          "Obtain sandbox key from contract settings (Master account)"
+        ],
+        "acceptance_is_contractual": "Yes - account registration and API agreement are contractual (requires founder authorization)."
+      },
+      "documentation_url": "https://docs.emergingtravel.com/docs/",
+      "licensing_prerequisites": "None published. Cross-cutting: Florida Seller of Travel registration with FDACS (Fla. Stat. 559.927-559.929) likely applies to Biluxr's advance-fee membership regardless of supplier (see research/regulatory.json fl-seller-of-travel); counsel to confirm.",
+      "fees": "Requires direct discussion (earlier research quoted a free key; current docs do not state fees).",
+      "security_review_certification": "Written certification, approx. 14-30 days: mandatory test cases, access to test site or booking logs, pre-certification checklist, QA sign-off. Each product certified separately.",
+      "production_access_steps": [
+        "Sign agreement",
+        "Build in sandbox (map test hotels 10004834 and 8819557)",
+        "Certification (14-30 days)",
+        "API partnership formalisation",
+        "Production key issued in contract settings"
+      ],
+      "restrictions_for_concierge": "Sandbox: no 3DS/card flows; fixed field values. Resale, display and data terms: Requires direct discussion. No AI clause found.",
+      "estimated_time_to_activate": "Estimate 1-3 months (agreement + build + 14-30 day certification).",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "Wholesale inventory without amenities, low brand fit; same role as Hotelbeds with less public clarity."
+      },
+      "registry_notes": "Registry text accurate; note the agreement is required before any API use, contrary to earlier 'free API key' research.",
+      "sources": [
+        "https://www.ratehawk.com/lp/en-us/API",
+        "https://docs.emergingtravel.com/docs/",
+        "https://docs.emergingtravel.com/docs/fundamentals/authorization/",
+        "https://docs.emergingtravel.com/docs/fundamentals/sandbox/",
+        "https://docs.emergingtravel.com/docs/certification/"
+      ]
+    },
+    {
+      "id": "avinode",
+      "name": "Avinode Marketplace + Avinode API",
+      "category": "aviation",
+      "commercial_agreement_required": "Yes. Paid membership on a 6- or 12-month prepaid contract plus a separate monthly API subscription (amount unpublished).",
+      "approved_account_required": "Yes. Broker membership after KYB; API only for 'members in good standing'.",
+      "api_credentials": "Issued by Avinode tech team after membership; sandbox user accounts created when an integration starts.",
+      "sandbox_without_commitment": {
+        "available": false,
+        "how": "Sandbox is granted only when a member starts an API integration; credentials reset weekly (Mondays 06:00-08:00 UTC).",
+        "signup_url": "https://avinode.com/join/",
+        "steps": [
+          "Apply for broker membership (~30 days, KYB)",
+          "Subscribe to a tier with API access (Ultimate; Advanced with paid add-on)",
+          "Contact Avinode with integration idea",
+          "Sandbox issued"
+        ],
+        "acceptance_is_contractual": "Yes - membership contract and API subscription (requires founder authorization and spend)."
+      },
+      "documentation_url": "https://developer.avinodegroup.com/docs/sandbox",
+      "licensing_prerequisites": "Broker eligibility: acts for end clients; charter a 'significant and public component' of the business; live website showing charter business; active business registration; not insolvent; full legal/regulatory compliance; KYB. ACA/ACANA membership preferred, not required. DOT 14 CFR Part 295 air charter broker obligations apply if Biluxr holds out or arranges charters.",
+      "fees": "Broker tiers: Starter $740/mo, Advanced $1,058/mo, Ultimate $2,119/mo (1 user each; extra user $128/mo), 6- or 12-month prepaid; pricing may vary by location. API subscription: Requires direct discussion.",
+      "security_review_certification": "Go-live checklist with Avinode (details not public). Testing in production strictly prohibited.",
+      "production_access_steps": [
+        "Membership approval",
+        "API subscription",
+        "4-6 months planning, development, testing (Avinode estimate)",
+        "Avinode go-live approval"
+      ],
+      "restrictions_for_concierge": "No seller names, tail numbers or identifying images in end-client apps without Avinode approval; search results must not be stored or used to build a database; empty legs are not scheduled flights and must be confirmed with the operator; end clients cannot RFQ operators directly.",
+      "estimated_time_to_activate": "6-7+ months and only after Biluxr has charter history; not eligible pre-launch.",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "High fixed cost (from ~$8.9k for 12 months Starter, no API) and eligibility not met; aviation should run through licensed brokers by referral first."
+      },
+      "registry_notes": "Registry text accurate.",
+      "sources": [
+        "https://avinode.com/join/",
+        "https://avinode.com/pricing/",
+        "https://avinode.com/api/",
+        "https://developer.avinodegroup.com/docs/sandbox"
+      ]
+    },
+    {
+      "id": "avi-go",
+      "name": "Avi-Go Empty Leg API",
+      "category": "aviation",
+      "commercial_agreement_required": "Yes for production: one-time setup fee plus monthly subscription tailored to use case (amounts unpublished).",
+      "approved_account_required": "Yes. 'API access is available only to verified organizations'; access begins by sharing use case with Avi-Go.",
+      "api_credentials": "X-API-Key header. Production base openapi.avi-go.com (paths /open/v1/...); sandbox sandbox.avi-go.com with keys prefixed ag_test_. Empty legs: GET /open/v1/empty-legs?page=&size=.",
+      "sandbox_without_commitment": {
+        "available": "partial",
+        "how": "7-day free sandbox trial, 'No credit card needed', but requested through Avi-Go after use-case verification - not instant self-serve. Sandbox data is synthetic.",
+        "signup_url": "https://hub.avi-go.com/empty-leg-api",
+        "steps": [
+          "Submit use case, audience and workflow to Avi-Go",
+          "Organisation verified",
+          "Receive ag_test_ key for 7 days"
+        ],
+        "acceptance_is_contractual": "Trial terms not published (unconfirmed); assume trial terms require founder authorization."
+      },
+      "documentation_url": "https://avi-go.com/api-docs",
+      "licensing_prerequisites": "None published by Avi-Go. DOT Part 295 broker obligations if Biluxr presents or arranges charters.",
+      "fees": "Setup fee and monthly subscription: Requires direct discussion.",
+      "security_review_certification": "None published.",
+      "production_access_steps": [
+        "Trial",
+        "Agree setup fee and subscription",
+        "Production key"
+      ],
+      "restrictions_for_concierge": "Prices set by operators; 'final pricing and availability are confirmed by the operator before booking'. Licence terms for display, caching and redistribution not published (Requires direct discussion). Requires custom development.",
+      "estimated_time_to_activate": "Trial within days of request (unconfirmed); production weeks after commercial agreement.",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "Data only, no booking or commission; any member-facing use needs Part 295 review; at most a staff-only alert tool."
+      },
+      "registry_notes": "Docs URL redirects to https://hub.avi-go.com/empty-leg-api.",
+      "sources": [
+        "https://hub.avi-go.com/empty-leg-api",
+        "https://avi-go.com/api-docs"
+      ]
+    },
+    {
+      "id": "viator",
+      "name": "Viator Partner API (Affiliate Basic / Full / Full+Booking; Merchant)",
+      "category": "experience",
+      "commercial_agreement_required": "Affiliate: no negotiated contract; free sign-up to the Viator Partner Program (click-through terms). Full and Full+Booking access require approval and certification at no cost. Merchant: qualification by Viator, deposit before live bookings (no setup fee).",
+      "approved_account_required": "Basic Access: no approval ('By creating an affiliate account, you'll immediately get Basic Access'). Full / Full+Booking / Merchant: approval required.",
+      "api_credentials": "Single API key per organisation in header exp-api-key; Accept: application/json;version=2.0 (required, 400 if missing); Accept-Language required on most endpoints. Key generated at Tools > Affiliate API > Start your development after email verification.",
+      "sandbox_without_commitment": {
+        "available": true,
+        "how": "Free affiliate sign-up gives an API key immediately with Basic Access (content/search endpoints, redirect to viator.com). Docs say all testing must be done on api.sandbox.viator.com; whether the Basic key is accepted on sandbox is unconfirmed (the Basic Access Postman collection targets the sandbox host; the golden path says go live with the same key).",
+        "signup_url": "https://partners.viator.com/signup?program=affiliate",
+        "steps": [
+          "Sign up at partners.viator.com (affiliate programme)",
+          "Verify email",
+          "Tools > Affiliate API > Start your development",
+          "Copy API key",
+          "Import Basic Access Postman collection; set your-api-key"
+        ],
+        "acceptance_is_contractual": "Yes - sign-up accepts Viator Partner Program terms; payout details are required for commission. Requires founder authorization."
+      },
+      "documentation_url": "https://docs.viator.com/partner-api/technical/",
+      "licensing_prerequisites": "None for affiliates. Merchant must show infrastructure for customer support, cancellations and refunds; certification includes PCI DSS. Cross-cutting: Florida Seller of Travel registration with FDACS (Fla. Stat. 559.927-559.929) likely applies to Biluxr's advance-fee membership regardless of supplier (see research/regulatory.json fl-seller-of-travel); counsel to confirm.",
+      "fees": "Free; 'no costs to get additional API access'. Affiliate commission 8% on completed bookings, 30-day cookie; payouts monthly by bank ($50 minimum) or weekly by PayPal. (Awin-network listing shows 4% default - separate channel.) Merchant: deposit set at qualification.",
+      "security_review_certification": "Full+Booking affiliates and Merchants: back-end and front-end certification forms to affiliateapi@tripadvisor.com; 'a couple of days' for first feedback. Full Access 'requires approval and certification'. Basic Access: none stated.",
+      "production_access_steps": [
+        "Basic: use key on production api.viator.com for content (no bookings on API)",
+        "Request Full / Full+Booking in Partner dashboard (Tools - Affiliate API)",
+        "Pass certification",
+        "Merchant: register, qualification, development, certification, deposit"
+      ],
+      "restrictions_for_concierge": "Affiliate sales complete on viator.com (Viator is merchant of record; affiliate must show RRP). Reviews and viatorUniqueContent must not be indexable by search engines; caching cadences prescribed (destinations weekly, product responses up to 1 hour, etc.). Affiliate network terms bar brand-term bidding and require approval for email promotions. Staff booking on members' behalf fits the separate Viator Travel Agent Program better than the affiliate cookie model (commission rate there unconfirmed). No AI/automation clause found in public docs.",
+      "estimated_time_to_activate": "Basic: same day. Full / Full+Booking: approval plus certification, estimate 2-6 weeks.",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "Mass-market inventory and 8% on low tickets; redirect model hands the transaction to viator.com. Useful only as fallback content behind staff review."
+      },
+      "registry_notes": "Registry says 'merchant tier for booking'; Full+Booking affiliate tier also allows cart booking via Viator payments without becoming merchant of record.",
+      "sources": [
+        "https://partnerresources.viator.com/",
+        "https://partnerresources.viator.com/travel-commerce/affiliate/",
+        "https://partnerresources.viator.com/travel-commerce/levels-of-access/",
+        "https://partnerresources.viator.com/travel-commerce/affiliate/basic-access/golden-path/",
+        "https://partnerresources.viator.com/travel-commerce/certification/",
+        "https://partnerresources.viator.com/travel-commerce/merchant/",
+        "https://partnerresources.viator.com/travel-commerce/technical-guide/",
+        "https://docs.viator.com/partner-api/",
+        "https://docs.viator.com/partner-api/technical/",
+        "https://ui.awin.com/merchant-profile-terms/11018"
+      ]
+    },
+    {
+      "id": "blacklane",
+      "name": "Blacklane for Travel Agencies (portal) / Business Integrations (API)",
+      "category": "mobility",
+      "commercial_agreement_required": "Portal: self-registered agency account under Blacklane terms (no negotiated contract). API: partner-gated via contact form; terms Requires direct discussion.",
+      "approved_account_required": "Portal: self-registration 'in minutes'. API: Blacklane decides after form submission.",
+      "api_credentials": "Portal login (no API). API credentials only after Blacklane onboarding; documentation shared then.",
+      "sandbox_without_commitment": {
+        "available": false,
+        "how": "No public API sandbox. The agency portal itself is free and usable without commitment.",
+        "signup_url": "https://www.blacklane.com/en/agency-direct-registration/",
+        "steps": [
+          "Register agency account",
+          "Add payment method (client card, agency card) or request invoicing",
+          "Book rides for members in the portal"
+        ],
+        "acceptance_is_contractual": "Yes - agency registration accepts Blacklane terms (requires founder authorization)."
+      },
+      "documentation_url": "https://blacklane.com/en/travel-agencies",
+      "licensing_prerequisites": "None stated (IATA not mentioned). Cross-cutting: Florida Seller of Travel registration with FDACS (Fla. Stat. 559.927-559.929) likely applies to Biluxr's advance-fee membership regardless of supplier (see research/regulatory.json fl-seller-of-travel); counsel to confirm.",
+      "fees": "No fees stated. Commission: 'All agencies are eligible for 10% standard commission' (2024 handbook: 10% of net ride price excl. VAT).",
+      "security_review_certification": "None for portal. API: not published.",
+      "production_access_steps": [
+        "Portal: register and book",
+        "API: submit business-integrations form, compatibility check, onboarding with API documents"
+      ],
+      "restrictions_for_concierge": "Fares all-inclusive and fixed at booking; free change/cancel up to 1 hour before pickup; vehicle models illustrative, not guaranteed. Whether Biluxr may add its own service fee: Requires direct discussion.",
+      "estimated_time_to_activate": "Portal: same day. API: unpublished, weeks to months.",
+      "commercial_value": {
+        "rating": "high",
+        "reason": "Airport and city transfers are the most frequent early member request; zero cost, no build, 10% commission, consistent chauffeur standard. Miami local supply depth still to be confirmed with a test booking quote."
+      },
+      "registry_notes": "Registry text accurate (method portal).",
+      "sources": [
+        "https://blacklane.com/en/travel-agencies",
+        "https://help.blacklane.com/en/articles/13161939-how-does-my-travel-agency-benefit-from-blacklane",
+        "https://help.blacklane.com/en/articles/13162003-how-much-is-my-commission-as-a-travel-agent",
+        "https://www.blacklane.com/en/business-integrations/"
+      ]
+    },
+    {
+      "id": "opentable",
+      "name": "OpenTable Partner APIs (Consumer Booking API, Directory API)",
+      "category": "dining",
+      "commercial_agreement_required": "Yes for production. Portal flow: Request API -> Sandbox Access Granted -> Request in-review -> Sign contract -> Production Access Granted. Production review 'within 2-4 weeks'.",
+      "approved_account_required": "Yes for production; Directory API is 'only available to our Consumer Partners'. How a developer-portal account is created and whether it is gated: unconfirmed.",
+      "api_credentials": "OAuth client ID and secret (sandbox and production); Bearer token. QA host seen in docs: platform.otqa.com.",
+      "sandbox_without_commitment": {
+        "available": "partial",
+        "how": "Developer portal text says 'Request an API to gain instant Sandbox access and start building' - but portal account eligibility and the terms accepted at that step are unconfirmed (portal is JavaScript-only; text read from the portal bundle).",
+        "signup_url": "https://dev.opentable.com",
+        "steps": [
+          "Log in to dev.opentable.com partner portal",
+          "Request an API (e.g. Consumer Booking API)",
+          "Sandbox keys issued",
+          "Request production (2-4 weeks review)",
+          "Sign contract"
+        ],
+        "acceptance_is_contractual": "Production requires a signed contract; portal Platform Policy applies to any API use (requires founder authorization)."
+      },
+      "documentation_url": "https://dev.opentable.com",
+      "licensing_prerequisites": "None published.",
+      "fees": "Requires direct discussion.",
+      "security_review_certification": "Production request review (2-4 weeks); partner integration path includes beta testing for at least two weeks before launch; HTTPS only; subscribe to API status dashboard.",
+      "production_access_steps": [
+        "Sandbox",
+        "Production request review",
+        "Sign contract",
+        "Beta (min. 2 weeks)",
+        "Go live"
+      ],
+      "restrictions_for_concierge": "Platform Policy: may not 'Distribute, sell or sublicense the APIs or use them on behalf of third parties (unless expressly permitted in the Terms)'; no scraping; no credential sharing; usage limits at OpenTable's discretion; data use only as the Terms permit. Make-reservation supports an optional concierge login_name ('Users must have an active OTConcierge login name'). Affiliates must follow OpenTable brand guidelines.",
+      "estimated_time_to_activate": "Sandbox: possibly same day (unconfirmed). Production: 1-3 months.",
+      "commercial_value": {
+        "rating": "low",
+        "reason": "No published commission; hard-to-get tables are not released through the API; booking on behalf of members needs explicit permission in the contract."
+      },
+      "registry_notes": "Registry says 'no public booking API'; portal now advertises a Consumer Booking API with instant sandbox and contract-gated production.",
+      "sources": [
+        "https://dev.opentable.com",
+        "https://dev.opentable.com/partner-portal/faqs",
+        "https://gc-cdn.otstatic.com/gc-microapps-v2/ot4r-microapp-partner-portal/Master-239/microapp-bundle.js"
+      ]
+    }
+  ],
+  "technical": {
+    "hotelbeds": {
+      "programme": "HBX Group APItude Hotel Booking API 1.0 (evaluation environment)",
+      "base_urls": {
+        "test": "https://api.test.hotelbeds.com/hotel-api/1.0",
+        "test_card_payment": "https://api-secure.test.hotelbeds.com",
+        "content_test": "https://api.test.hotelbeds.com/hotel-content-api/1.0",
+        "live": "unconfirmed (not stated in official docs; third-party catalogues list https://api.hotelbeds.com - confirm with HBX when live keys are issued)"
+      },
+      "authentication": {
+        "headers": {
+          "Api-key": "<api key>",
+          "X-Signature": "<hex SHA-256 of apiKey + secret + unixTimestampSeconds>"
+        },
+        "signature": "SHA256(apiKey + secret + floor(now_ms/1000)) as lowercase hex, plain concatenation, no separators. Official example: echo -n ${apiKey}${secret}$(date +%s)|sha256sum",
+        "node_example": "crypto.createHash('sha256').update(apiKey + secret + Math.floor(Date.now()/1000)).digest('hex')",
+        "illustrative_vector": "apiKey='yourApiKey', secret='yourSecret', ts=1765300000 -> 2e29538b96a37e8a2d10971ef0e1fa0624bc3f0585b6be64a7d3cd6025add2cb (computed locally)",
+        "other_required_headers": {
+          "Accept": "application/json",
+          "Accept-Encoding": "gzip",
+          "Content-Type": "application/json (POST)"
+        },
+        "clock_tolerance": "unconfirmed",
+        "doc": "https://developer.hotelbeds.com/documentation/getting-started/"
+      },
+      "status_endpoint": {
+        "method": "GET",
+        "url": "https://api.test.hotelbeds.com/hotel-api/1.0/status",
+        "doc": "https://developer.hotelbeds.com/documentation/getting-started/",
+        "note": "Not in the OpenAPI file; shown in the getting-started curl example. Response shape unconfirmed."
+      },
+      "availability": {
+        "method": "POST",
+        "path": "/hotel-api/1.0/hotels",
+        "timeout": "5 seconds (per spec)",
+        "required_fields": "stay.checkIn, stay.checkOut, occupancies[].rooms/adults/children, plus one of hotels.hotel[] (max 2,000 codes), geolocation {latitude, longitude, radius, unit}, or keywords",
+        "minimal_request_body": {
+          "stay": {
+            "checkIn": "2027-03-15",
+            "checkOut": "2027-03-17"
+          },
+          "occupancies": [
+            {
+              "rooms": 1,
+              "adults": 2,
+              "children": 0
+            }
+          ],
+          "geolocation": {
+            "latitude": 25.7907,
+            "longitude": -80.13,
+            "radius": 10,
+            "unit": "km"
+          }
+        },
+        "minimal_request_note": "Body shape from spec example Ex3; Miami Beach coordinates are Biluxr's choice, not from docs.",
+        "key_response_fields": [
+          "auditData",
+          "hotels.hotels[].code",
+          "hotels.hotels[].name",
+          "categoryName",
+          "destinationCode",
+          "latitude/longitude",
+          "rooms[].code/name",
+          "rooms[].rates[].rateKey",
+          "rates[].rateType (BOOKABLE | RECHECK)",
+          "rates[].net",
+          "rates[].sellingRate",
+          "rates[].hotelMandatory",
+          "rates[].paymentType (AT_WEB | AT_HOTEL)",
+          "rates[].boardCode/boardName",
+          "rates[].cancellationPolicies[].amount/from",
+          "rates[].taxes",
+          "rates[].rateCommentsId",
+          "minRate",
+          "maxRate",
+          "currency",
+          "hotels.total"
+        ],
+        "next_steps": "POST /hotel-api/1.0/checkrates only when rateType=RECHECK (max 10 rates); POST /hotel-api/1.0/bookings to confirm (60 s timeout).",
+        "doc": "https://d2gsjv9lq0esbh.cloudfront.net/open-api-documentation/OpenAPI-Hotel-BookingAPI-3.0.yaml"
+      },
+      "rate_limits": "Evaluation: 50 requests/day; exceeding returns 403. No per-second limit published. Certification-environment quota: unconfirmed ('better quotas').",
+      "test_key_quota": "50 requests per day per evaluation key",
+      "support": "apitude@hotelbeds.com"
+    },
+    "viator": {
+      "programme": "Viator Partner API v2.0 - Basic-access Affiliate",
+      "base_urls": {
+        "sandbox": "https://api.sandbox.viator.com/partner",
+        "production": "https://api.viator.com/partner"
+      },
+      "authentication": {
+        "headers": {
+          "exp-api-key": "<organisation API key>",
+          "Accept": "application/json;version=2.0",
+          "Accept-Language": "en-US",
+          "Content-Type": "application/json (POST)",
+          "Accept-Encoding": "gzip (recommended)"
+        },
+        "note": "Missing version in Accept returns 400 INVALID_HEADER_VALUE. One key per organisation. Whether the Basic key works on the sandbox host: unconfirmed.",
+        "doc": "https://docs.viator.com/partner-api/technical/"
+      },
+      "status_endpoint": {
+        "method": "GET",
+        "url": "/partner/destinations",
+        "note": "No dedicated health endpoint exists (unconfirmed absence); GET /destinations (Basic-access allowed, cache weekly) or GET /products/tags is the lightest authenticated smoke test.",
+        "doc": "https://docs.viator.com/partner-api/technical/"
+      },
+      "search": {
+        "method": "POST",
+        "path": "/partner/products/search",
+        "required_fields": "filtering.destination (string destination ID), currency",
+        "minimal_request_body": {
+          "filtering": {
+            "destination": "<Miami destination id from GET /destinations>"
+          },
+          "currency": "USD",
+          "pagination": {
+            "start": 1,
+            "count": 10
+          }
+        },
+        "minimal_request_note": "Miami's destination ID is not given in the docs; resolve it from /destinations (unconfirmed value).",
+        "key_response_fields": [
+          "products[].productCode",
+          "title",
+          "description",
+          "images[].variants[].url",
+          "reviews.totalReviews / combinedAverageRating",
+          "duration",
+          "pricing.summary.fromPrice",
+          "pricing.currency",
+          "productUrl (affiliate tracking link to viator.com)",
+          "destinations[].ref",
+          "tags",
+          "flags",
+          "translationInfo",
+          "totalCount"
+        ],
+        "doc": "https://docs.viator.com/partner-api/technical/"
+      },
+      "availability": {
+        "basic_access": {
+          "method": "GET",
+          "path": "/partner/availability/schedules/{product-code}",
+          "key_response_fields": [
+            "productCode",
+            "bookableItems[]",
+            "currency (supplier currency)",
+            "summary.fromPrice (RRP)"
+          ]
+        },
+        "full_access_only": {
+          "method": "POST",
+          "path": "/partner/availability/check",
+          "minimal_request_body": {
+            "productCode": "5010SYDNEY",
+            "travelDate": "2027-03-15",
+            "currency": "USD",
+            "paxMix": [
+              {
+                "ageBand": "ADULT",
+                "numberOfTravelers": 2
+              }
+            ]
+          }
+        },
+        "doc": "https://docs.viator.com/partner-api/technical/"
+      },
+      "basic_access_endpoints": [
+        "/products/{product-code}",
+        "/products/tags",
+        "/products/search",
+        "/attractions/search",
+        "/attractions/{attraction-id}",
+        "/availability/schedules/{product-code}",
+        "/bookings/modified-since",
+        "/search/freetext",
+        "/destinations",
+        "/locations/bulk",
+        "/exchange-rates"
+      ],
+      "rate_limits": "Per-endpoint allowance over a rolling 10-second window, counted per partner account, plus an overall cap per originating IP. Allowance shown in RateLimit-Limit/Remaining/Reset headers; 429 with Retry-After when exceeded; without headers use exponential backoff from 10 s. Numeric limits not published (doc example shows 150). /reviews/product: 30 requests per minute requested.",
+      "test_key_quota": "unconfirmed (no published sandbox quota)",
+      "rules": "All testing must be done in sandbox; production endpoints for live bookings only. Reviews and viatorUniqueContent must not be indexable.",
+      "support": "affiliateapi@tripadvisor.com; apitechsupport@viator.com"
+    }
+  },
+  "first_recommendation": "Activate the Blacklane travel-agency portal account first (high value, no cost, no build; 10% standard commission on chauffeured transfers, the most frequent early member request). It is a portal, not an API: staff book and record each ride through the existing desk-mobility flow. For the first API sandbox, register a Hotelbeds evaluation key (free, 50 requests/day, no commercial contract) to rehearse the hotel adapter end to end without spend. Treat it as engineering only: production needs an HBX commercial agreement, certification, a merchant-of-record decision and counsel's Florida Seller of Travel view. Viator Basic Access is also free but adds little for members. Expedia Rapid, RateHawk, Avinode, Avi-Go and OpenTable all need approval, contracts or paid subscriptions before they can earn anything. Every sign-up here accepts terms and requires founder authorization."
+}

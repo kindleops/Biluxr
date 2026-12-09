@@ -1,0 +1,566 @@
+{
+  "verified_on": "2026-12-09",
+  "categories": [
+    {
+      "category": "Hotels and resorts (distribution route: host agency)",
+      "primary": {
+        "name": "Gifted Travel Network (GTN)",
+        "url": "https://www.giftedtravelnetwork.com",
+        "application_url": "https://www.giftedtravelnetwork.com/apply-now",
+        "contact": {
+          "email": null,
+          "channel": "https://www.giftedtravelnetwork.com/apply-now (online application; GTN's site publishes no email or phone. Directory lists 704-585-7732, 197 Medical Park Rd, Suite 202, Mooresville, NC 28117 - third-party, confirm before use)",
+          "source_url": "https://www.giftedtravelnetwork.com/hosting"
+        },
+        "eligibility": "Host for advisors focused on high-end travel 'at every stage', including those building from scratch. Each application is reviewed on professional background, industry experience and sales history. Directory: accepting beginner and experienced agents (USA, home-based); no minimum sales listed. Whether a company with its own client-facing brand and several concierges is accepted: Requires direct discussion.",
+        "costs": "Not published on GTN's site. Directory: start-up fee $0-$10,000; annual fee $0-$2,500. Biluxr's tier: Requires direct discussion. Separate Biluxr costs regardless of host: Florida Seller of Travel registration $300/yr plus bond (if counsel confirms it applies).",
+        "earnings": "Directory: 70%-90% split of supplier commission; GTN states commissions are tracked in real time and paid twice monthly when received. Hotel commission itself is set by each hotel or programme. Biluxr's split: Requires direct discussion.",
+        "commercial_questions": [
+          "Do you host a company that keeps its own client-facing brand, with several concierges under one account?",
+          "Which start-up fee, annual fee and split apply with zero prior production?",
+          "Who owns client records and leads during and after the agreement; any non-solicit?",
+          "Which hotel amenity programmes (Four Seasons, Rosewood, Marriott STARS, Hyatt Prive) can a newly hosted advisor book from day one?",
+          "Does GTN's E&O cover Biluxr advisors, and what does it exclude (non-travel concierge work)?",
+          "How does GTN's Florida Seller of Travel registration interact with Biluxr's own obligation?",
+          "Is there a minimum annual production or a probation period?"
+        ],
+        "implementation": [
+          "Founder (or a hired advisor) completes the application; disclose that Biluxr has no booking history.",
+          "Host agreement reviewed by counsel for client/data ownership, brand use, fees, exit terms and E&O scope.",
+          "Each Biluxr concierge onboarded as a GTN advisor (training via Travel Business University if required).",
+          "Bookings made in GTN's tools; Biluxr app records requests, confirmations and confirmed amenities only (no live integration).",
+          "Florida Seller of Travel registration or written exemption for Biluxr before selling memberships.",
+          "W-9 / 1099 handling for commission flows."
+        ],
+        "evidence": [
+          {
+            "claim": "GTN holds Virtuoso membership, membership in hotel amenity programmes and 150+ preferred partners; commissions paid twice monthly when received; designed for high-end advisors at every stage.",
+            "source_url": "https://www.giftedtravelnetwork.com/hosting"
+          },
+          {
+            "claim": "Applications reviewed on professional background, industry experience and sales history; no fees or contact details on the page.",
+            "source_url": "https://www.giftedtravelnetwork.com/apply-now"
+          },
+          {
+            "claim": "Partner page lists 23 hotel programmes including Four Seasons, Rosewood, Marriott Stars, Hyatt Prive, Belmond Bellini, Fan Club Mandarin Oriental and The Peninsula; footer shows Florida, California and Washington Seller of Travel registration numbers.",
+            "source_url": "https://www.giftedtravelnetwork.com/our-partners"
+          },
+          {
+            "claim": "Directory: start-up $0-$10,000, annual $0-$2,500, split 70%-90%, Virtuoso, ARC/CLIA/IATA, E&O included, accepting beginner and experienced agents, minimum sales not listed.",
+            "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+          }
+        ]
+      },
+      "secondary": {
+        "name": "Fora Travel",
+        "url": "https://www.foratravel.com",
+        "application_url": "https://www.foratravel.com/join",
+        "contact": {
+          "email": null,
+          "channel": "https://www.foratravel.com/join (online sign-up)",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303041-how-commission-works-at-fora"
+        },
+        "eligibility": "Open to new advisors; no minimum booking requirements, sales quotas or volume (Fora help centre). A host-agency directory reports a requirement of at least 2 unique outside clients per six-month period, which conflicts with Fora's own statement; confirm. Advisors book under Fora's IATA credentials; operating under a separate company brand (Biluxr) is not offered on published pages: Requires direct discussion.",
+        "costs": "US$299/year or US$99/quarter per advisor (Fora help centre, via search index; the page returned HTTP 429 on direct fetch on 2026-12-09, so confirm). 14-day full refund, none after. Optional tools, advertising and conferences extra.",
+        "earnings": "70/30 split (advisor keeps 70%); 80/20 after US$300,000 commissionable travel in a calendar year (re-earned annually); advisor keeps 95% of planning fees (5% to Stripe).",
+        "commercial_questions": [
+          "Can a company present bookings to its members under its own name while its staff are Fora advisors?",
+          "Is the 2-unique-clients-per-six-months rule current?",
+          "Who owns the client record if a Biluxr concierge leaves Fora?",
+          "Which Four Seasons, Rosewood, Marriott STARS and Fora Reserve benefits are bookable from day one?",
+          "Can several Biluxr concierges be grouped under one company relationship and one payout?"
+        ],
+        "implementation": [
+          "Each concierge signs up individually and completes Fora's Essentials course and test.",
+          "Confirm brand-use and client-ownership rules in writing before relying on Fora as the hotel route.",
+          "Same product-truth rule: amenities shown only when the hotel confirms them."
+        ],
+        "evidence": [
+          {
+            "claim": "Starting split 70/30; 80/20 after $300,000 commissionable travel in a calendar year; no minimum booking requirements or quotas; advisors book using Fora's credentials; planning fees 95% to advisor.",
+            "source_url": "https://intercom.help/join-us-help-center/en/articles/14303041-how-commission-works-at-fora"
+          },
+          {
+            "claim": "US pricing $99/quarter or $299/year; 14-day refund (search-index excerpt; direct fetch returned HTTP 429).",
+            "source_url": "https://www.foratravel.com/help/en/articles/14303582-what-does-it-cost-to-join-fora"
+          },
+          {
+            "claim": "Fora states it is part of the Four Seasons Preferred Partner programme and runs its own Fora Reserve perks programme (Fora marketing pages).",
+            "source_url": "https://www.foratravel.com/partners"
+          },
+          {
+            "claim": "Directory reports a requirement of at least 2 unique outside clients every six months (conflicts with Fora help centre).",
+            "source_url": "https://hostagencyreviews.com/hosts/fora-travel/reviews"
+          }
+        ]
+      },
+      "backup": {
+        "name": "OutsideAgents.com (Opulence division)",
+        "url": "https://outsideagents.com",
+        "application_url": "https://outsideagents.com/opulence-luxury-travel-advisor-division/",
+        "contact": {
+          "email": "support@outsideagents.com",
+          "channel": "(866) 208-5604 or the Opulence application form",
+          "source_url": "https://outsideagents.com/opulence-luxury-travel-advisor-division/"
+        },
+        "eligibility": "Opulence is described for experienced advisors managing a successful business; its form asks for annual sales, top three suppliers and current host or consortium. Base OutsideAgents membership requires only a valid state-issued ID. Acceptance of Biluxr into Opulence with zero production: Requires direct discussion.",
+        "costs": "Base membership US$26/month (Advanced, plus one-time $50 domain mapping) or US$46/month (Unlimited). Opulence fees: Requires direct discussion.",
+        "earnings": "Requires direct discussion (no split published for base membership or Opulence).",
+        "commercial_questions": [
+          "Will Opulence accept a company with no production, or must Biluxr start on base membership?",
+          "Opulence split, fees and minimum sales?",
+          "Which Travel Leaders Network hotel programmes are bookable through OutsideAgents?",
+          "Client ownership and exit terms?"
+        ],
+        "implementation": [
+          "Apply to Opulence via its form; if declined, base membership is self-serve with ID verification.",
+          "Membership includes $1M E&O with the agent as named insured (confirm scope).",
+          "Use only if GTN and Fora cannot meet Biluxr's brand and client-ownership conditions."
+        ],
+        "evidence": [
+          {
+            "claim": "Opulence: 'Maintain your agency brand, just strengthen what's behind it'; aimed at experienced advisors; form asks for annual sales, top suppliers, current host/consortia; contacts (866) 208-5604 and support@outsideagents.com.",
+            "source_url": "https://outsideagents.com/opulence-luxury-travel-advisor-division/"
+          },
+          {
+            "claim": "Membership $26/month (Advanced) or $46/month (Unlimited); $50 domain mapping for Advanced; $1M E&O with agent as named insured; valid state ID required.",
+            "source_url": "https://outsideagents.com/membership-options-2-2/"
+          }
+        ]
+      },
+      "rationale": "Route chosen: a Virtuoso-member host agency, because brand amenity programmes are what members would value and they are invitation- or production-gated for anyone applying alone (see hospitality.md). GTN is primary: it is the only shortlisted host that combines Virtuoso, 23 listed hotel programmes, published Florida Seller of Travel registration and stated openness to beginners. The risk is that GTN screens on background and sales history, which Biluxr does not have. Fora is secondary because it is the most certain to accept: no minimums, published split and low published fee, live in days. Its weakness is brand fit, since advisors work as Fora advisors under Fora's credentials. OutsideAgents is the backup because it publishes that agencies keep their own brand and has the lowest published fixed cost, but Opulence screens on sales and its terms are unpublished. Sequence: apply to GTN first; if GTN has not accepted on acceptable client-ownership and brand terms within 3 weeks, activate Fora. The separate host-agency comparison memo should override this ranking if it finds better terms. Departure Lounge (US$160,000 minimum per directory) and KHM (agency programme needs two years of production) were not selected."
+    },
+    {
+      "category": "Private aviation (referral / agency programme)",
+      "primary": {
+        "name": "Linear Air (Air Taxi Service and Support LLC) - Travel Partner Program",
+        "url": "https://www.linearair.com",
+        "application_url": "https://www.linearair.com/travel-partners/#apply",
+        "contact": {
+          "email": "Hello@linearair.com",
+          "channel": "Travel Partner form at https://www.linearair.com/travel-partners/#apply; phone 1-877-254-6327",
+          "source_url": "https://www.linearair.com/travel-partners/"
+        },
+        "eligibility": "Qualified travel agencies, corporate travel advisors, executive travel planners and high-end travel advisors booking for their own clients; Linear reviews and approves. Whether a membership concierge qualifies: Requires direct discussion.",
+        "costs": "No partner fees stated. Signed Travel Partner Agreement, tax form and ACH details required.",
+        "earnings": "5% of eligible completed charter revenue up to $24,999 in a calendar year; 6% from $25,000; 7% from $75,000; 8% from $150,000; tier carries into the next year. Paid by ACH within 30 days after flight completion and cleared client payment. Commission on cancellations/credits: Requires direct discussion.",
+        "commercial_questions": [
+          "Does a membership concierge qualify?",
+          "In what Part 295 capacity does Linear contract with each traveller (terms say ATSS is an indirect air carrier)?",
+          "Is commission paid on trips cancelled >48h and converted to credit?",
+          "Can Linear share the operator's AOC, D085 page and certificate of insurance for a specific quote?",
+          "Does Linear require ARGUS, Wyvern or IS-BAO for any operator, and can a member request audited operators only?",
+          "Approved wording for Biluxr's referral disclosure; can Biluxr show Linear quotes in its member app?",
+          "Staff-only empty-leg alerts for MIA/OPF/FLL/FXE routes?"
+        ],
+        "implementation": [
+          "Sign Travel Partner Agreement after counsel review; provide W-9 and ACH details.",
+          "Add the 14 CFR 295.23-style statement to every Biluxr aviation page and message; disclose the referral fee to members.",
+          "Run the sourcing workflow in aviation-model.md: Biluxr passes the brief; Linear quotes, contracts and takes payment; Biluxr never collects charter funds.",
+          "Explain Linear's cancellation terms (credit >48h, 50% at 24-48h, 100% <24h) to the member before acceptance.",
+          "Track referrals and commission reconciliation in the partner record."
+        ],
+        "evidence": [
+          {
+            "claim": "Programme open to qualified travel agencies, corporate travel advisors, executive travel planners and high-end travel advisors; tiers 5-8%; ACH within 30 days; agreement, tax form and ACH required; Linear handles payment and operator due diligence; contacts 1-877-254-6327 and Hello@linearair.com.",
+            "source_url": "https://www.linearair.com/travel-partners/"
+          },
+          {
+            "claim": "ATSS d/b/a Linear Air is an indirect air carrier under 14 CFR Part 295; $2,000,000 CSL non-owned aircraft liability; cancellation >48h credit valid 12 months, 24-48h half price, <24h full price; terms version 2026-08-06.",
+            "source_url": "https://linearair.com/terms/"
+          },
+          {
+            "claim": "Linear collects COI, air carrier certificate and D085 from each operator and checks the aircraft is on the D085; ARGUS/Wyvern not stated as a requirement.",
+            "source_url": "https://www.linearair.com/trust-and-safety/"
+          }
+        ]
+      },
+      "secondary": {
+        "name": "Wheels Up - travel agency programme (via Delta Pro)",
+        "url": "https://wheelsup.com",
+        "application_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html",
+        "contact": {
+          "email": "agency@wheelsup.com",
+          "channel": "agency@wheelsup.com or the form on the Delta Pro charter page",
+          "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html"
+        },
+        "eligibility": "Travel management companies and travel agents; charter quote requests (16 passengers or fewer) by email or form. Eligibility of a non-accredited membership concierge: Requires direct discussion.",
+        "costs": "Requires direct discussion (none published).",
+        "earnings": "'Incentive programs for agents selling Wheels Up private charters or memberships'; rates not published (Requires direct discussion). Clients may earn Delta SkyMiles Diamond Medallion status with qualifying charter spend (per Wheels Up terms).",
+        "commercial_questions": [
+          "Can a membership concierge without IATA/CLIA enrol as an agency?",
+          "Incentive amount, trigger and payment timing?",
+          "Which Wheels Up entity contracts with the member in each case (bona fide agent vs direct air carrier)?",
+          "Cancellation terms passed to the member?",
+          "Conditions of the Diamond Medallion offer?"
+        ],
+        "implementation": [
+          "Email agency@wheelsup.com after Linear's response; same diligence and disclosure steps as primary.",
+          "Use as the second sourcing route for each brief, and for members who value Wheels Up's own fleet or Delta status."
+        ],
+        "evidence": [
+          {
+            "claim": "Benefits: incentive programmes for agents, Diamond Medallion status with qualifying charter spend, dedicated sales team for TMCs and agents, agent training; contact agency@wheelsup.com.",
+            "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html"
+          },
+          {
+            "claim": "Flights arranged by Wheels Up Partners LLC, Wheels Up Private Jets LLC or Air Partner LLC as bona fide agent for charterer; broker disclosed in Trip Quote; Wheels Up entities are the direct air carrier when they operate.",
+            "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html"
+          },
+          {
+            "claim": "Wheels Up Private Jets LLC appears on the FAA Part 135 operator list (designator CVGA) (research of 2026-12-08).",
+            "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx"
+          }
+        ]
+      },
+      "backup": {
+        "name": "Air Charter Service (Florida) Inc.",
+        "url": "https://www.aircharterservice.com",
+        "application_url": "https://www.aircharterservice.com/specialist-solutions/travel-companies",
+        "contact": {
+          "email": null,
+          "channel": "+1 786 661 2302 (Miami number); 4000 Hollywood Boulevard, Suite 450-N, Hollywood, FL 33021; quote form /forms/fast-quote/",
+          "source_url": "https://www.aircharterservice.com/specialist-solutions/travel-companies"
+        },
+        "eligibility": "ACS arranges charters for travel agents, travel management companies and tour operators. No published agent or referral programme or eligibility criteria.",
+        "costs": "Requires direct discussion (none published).",
+        "earnings": "Requires direct discussion (no agent compensation published).",
+        "commercial_questions": [
+          "Does ACS pay referral commission or agent fees to concierge firms, and on what basis?",
+          "In which Part 295 capacity does ACS contract with the member?",
+          "Operator vetting standard and audit providers used?",
+          "Empty-leg route alerts for staff: which routes and how fast?"
+        ],
+        "implementation": [
+          "Contact the Hollywood, FL office by phone; request written agent terms before any referral.",
+          "Use for large-cabin, group and international trips that the primary and secondary cannot cover."
+        ],
+        "evidence": [
+          {
+            "claim": "ACS arranges aircraft charters for travel agents, TMCs and tour operators; Florida office address and Miami phone; ACS is not an aircraft operator or direct air carrier; the direct air carrier holds operational control.",
+            "source_url": "https://www.aircharterservice.com/specialist-solutions/travel-companies"
+          },
+          {
+            "claim": "Empty legs are offered by registering routes with a specialist for notification.",
+            "source_url": "https://www.aircharterservice.com/private-charter/empty-legs"
+          }
+        ]
+      },
+      "rationale": "Verified who actually accepts advisors or concierges: Linear publishes an open programme with rates and no fees, and contracts with the traveller itself as an indirect air carrier, so funds and Part 295 contracting stay with Linear. Wheels Up publishes an agency programme with a dedicated email and unpublished incentives. ACS sells to travel agents and has a South Florida office but publishes no agent compensation. Not selected: NetJets (no referral, agent or affiliate programme found); Flexjet (partnerships are owner-benefit brand deals, not distribution); FXAIR/PrivateFly (no public agent programme); Victor (an undated interview describes a trade partner programme and commission, but no current terms page could be retrieved); Jettly (programme pages describe a travel partner track for high-end advisors and concierge firms, but the page blocks retrieval and shows placeholder commission fields); Magellan Certified Advisor (aimed at independent brokers, terms unknown); Avinode (subscription, not a referral route; see aviation-model.md)."
+    },
+    {
+      "category": "Villas and residences",
+      "primary": {
+        "name": "Le Collectionist - Travel Partners",
+        "url": "https://lecollectionist.com",
+        "application_url": "https://lecollectionist.com/en/travel-partners",
+        "contact": {
+          "email": null,
+          "channel": "Travel Partners form (#travelPartnersForm) or +33 1 73 03 02 02 (daily 08:00-23:00)",
+          "source_url": "https://lecollectionist.com/en/travel-partners"
+        },
+        "eligibility": "No criteria or accreditation stated; form asks for company name, company activity, website and a description.",
+        "costs": "None stated.",
+        "earnings": "Commission shared with partners; page says this 'frequently leads to 10% commission for you, or more, according to the situation'. Exact rate and payment timing: Requires direct discussion.",
+        "commercial_questions": [
+          "Is a membership concierge without IATA/CLIA eligible?",
+          "Contracted commission and when it is paid?",
+          "Merchant of record, deposit and damage-deposit handling, refund owner on owner cancellation?",
+          "Can villas be presented to members under the Biluxr name?",
+          "Lead registration and protection rules?",
+          "Any Florida or Caribbean inventory for partners?"
+        ],
+        "implementation": [
+          "Submit the Travel Partners form (leave marketing opt-in unticked); 24-hour callback promised.",
+          "Partner agreement reviewed by counsel; record merchant of record and cancellation owner per booking.",
+          "Show villa stays as 'requested' until Le Collectionist confirms in writing."
+        ],
+        "evidence": [
+          {
+            "claim": "Callback within 24 hours; commission 'frequently 10% or more'; over 100 travel partners; destination counts by country; form fields; phone +33 1 73 03 02 02.",
+            "source_url": "https://lecollectionist.com/en/travel-partners"
+          }
+        ]
+      },
+      "secondary": {
+        "name": "Rental Escapes - Travel Advisor programme",
+        "url": "https://www.rentalescapes.com",
+        "application_url": "https://www.rentalescapes.com/travel-advisors",
+        "contact": {
+          "email": null,
+          "channel": "Travel Advisor account registration; phone 1-800-208-5097 (email shown on page is obfuscated)",
+          "source_url": "https://www.rentalescapes.com/travel-advisors"
+        },
+        "eligibility": "Travel Advisor account: name, agency name, number of advisors, ID type and ID number; accept terms. Accepted ID types not listed; commission is paid to a host agency, so it is practical only after the host affiliation exists.",
+        "costs": "None stated; Preferred Partner described as 'no obligation and no cost'.",
+        "earnings": "10% commission, paid by check to the advisor's host agency. Time-limited bonuses have been offered (status: Requires direct discussion).",
+        "commercial_questions": [
+          "Which ID types are accepted (host agency IATA, CLIA, TRUE)?",
+          "Any Florida inventory?",
+          "Refund liability on owner cancellation?",
+          "White-label site terms and branding rules?"
+        ],
+        "implementation": [
+          "Register once GTN (or Fora) gives Biluxr a host ID; commission flows via the host.",
+          "Use for Caribbean and Mexico villa requests; 50% deposit at booking per published process."
+        ],
+        "evidence": [
+          {
+            "claim": "10% commission paid by check to host agency; white-label website; 50% deposit by wire, e-check or card; Preferred Partner no obligation or cost; form asks ID type and number; phone 1-800-208-5097.",
+            "source_url": "https://www.rentalescapes.com/travel-advisors"
+          }
+        ]
+      },
+      "backup": {
+        "name": "The Thinking Traveller - contracted travel partners",
+        "url": "https://www.thethinkingtraveller.com",
+        "application_url": "https://www.thethinkingtraveller.com/travel-agents",
+        "contact": {
+          "email": "trade@thethinkingtraveller.com",
+          "channel": "trade@thethinkingtraveller.com",
+          "source_url": "https://www.thethinkingtraveller.com/travel-agents"
+        },
+        "eligibility": "Contracted travel partners; criteria not published (contact trade team).",
+        "costs": "None stated.",
+        "earnings": "10% of villa rental price for contracted partners, only if The Thinking Traveller has had no prior direct contact with the client; no commission on Experiences unless agreed; paid after the stay, usually within 4 weeks of invoice.",
+        "commercial_questions": [
+          "Partner agreement terms and any exclusivity?",
+          "How clients are registered to protect commission?",
+          "Who handles in-stay issues on partner bookings?",
+          "Branding rules?"
+        ],
+        "implementation": [
+          "Email the trade team to request the partner agreement; register each member before they contact the company directly.",
+          "30% deposit; balance 9 weeks before arrival (published)."
+        ],
+        "evidence": [
+          {
+            "claim": "10% to contracted partners if no prior client contact; no commission on Experiences; 30% deposit, balance 9 weeks prior; invoice to accountspayable after stay, ~4 weeks; trade@thethinkingtraveller.com.",
+            "source_url": "https://www.thethinkingtraveller.com/travel-agents"
+          }
+        ]
+      },
+      "rationale": "Le Collectionist is primary because it is the only shortlisted villa company with an open partner form, no stated accreditation requirement, a published commission indication and its own on-site teams. Rental Escapes is secondary: 10% is published, but commission goes to a host agency, so it becomes usable once the hotel route is in place. The Thinking Traveller is the backup, with the clearest written terms but narrower Mediterranean coverage. Not selected: Villas of Distinction (site returned 403; base commission unpublished); onefinestay (portfolio restructured in 2026, partner-portal status unconfirmed); Inspirato (no advisor programme found; it is a competing membership club); Villazzo (the Miami operator's trade programme was last seen in a 2021 post, and its featured Miami home requires a stay of six months plus one day; approach later as a local, property-level conversation, with short-stay legality confirmed). No verified South Florida villa company with a current published advisor programme was found."
+    },
+    {
+      "category": "Private transportation (chauffeured)",
+      "primary": {
+        "name": "Carey International - Travel Partners",
+        "url": "https://www.carey.com",
+        "application_url": "https://www.carey.com/business/travel-partners/#partner",
+        "contact": {
+          "email": null,
+          "channel": "Partner inquiry form (travel-partners page; account inquiry at https://www.carey.com/business/#account); 24/7 partner support 800-336-4646",
+          "source_url": "https://www.carey.com/business/travel-partners/"
+        },
+        "eligibility": "Agencies with ARC, IATA, TRUE or CLIA numbers are recognised without application; agencies without a recognised ID use the partner inquiry form.",
+        "costs": "None stated; no minimum volume; corporate accounts have no mandatory minimum spend.",
+        "earnings": "Commission on every booking made or referred; structure agreed at onboarding (Requires direct discussion); one monthly statement; commission shown on each confirmation.",
+        "commercial_questions": [
+          "Commission rate for a partner without an industry number?",
+          "Can Biluxr book under its own account before the host affiliation exists?",
+          "Miami fulfilment: Carey-owned or affiliate operator, and affiliate standards?",
+          "Cancellation and no-show windows by vehicle class?",
+          "Commission paid to Biluxr directly or via host?",
+          "API access criteria?"
+        ],
+        "implementation": [
+          "Submit partner inquiry; sales director contact promised within one business day for account inquiries.",
+          "Book by category (executive sedan, SUV, van), never by model.",
+          "Confirm Miami-Dade for-hire licensing of the performing operator for local rides."
+        ],
+        "evidence": [
+          {
+            "claim": "ARC/IATA/TRUE/CLIA recognised; others use partner inquiry form; earn on every booking; no minimum; monthly statement; CareyConnect, SAP Concur, phone, direct API; 800-336-4646.",
+            "source_url": "https://www.carey.com/business/travel-partners/"
+          },
+          {
+            "claim": "Account inquiry: sales director contacts within one business day; no commitment required.",
+            "source_url": "https://www.carey.com/business/"
+          },
+          {
+            "claim": "No mandatory minimum spend, chauffeur vetting, $5M liability per reservation, 1,000+ cities.",
+            "source_url": "https://www.carey.com/travel-management-services/"
+          }
+        ]
+      },
+      "secondary": {
+        "name": "Blacklane - travel agency account",
+        "url": "https://www.blacklane.com",
+        "application_url": "https://www.blacklane.com/en/agency-direct-registration/",
+        "contact": {
+          "email": "business@blacklane.com",
+          "channel": "Self-registration at the agency registration page; business@blacklane.com for account support",
+          "source_url": "https://www.blacklane.com/en/travel-agencies/"
+        },
+        "eligibility": "Self-serve agency account ('in minutes'); no eligibility criteria stated.",
+        "costs": "None stated.",
+        "earnings": "10% commission on every reservation (help centre); payout timing not stated (Requires direct discussion).",
+        "commercial_questions": [
+          "Depth of Miami local supply and MIA/FLL/OPF/PBI-DJT coverage?",
+          "Commission payout timing and method?",
+          "Can Biluxr add its own service fee?",
+          "API eligibility threshold?"
+        ],
+        "implementation": [
+          "Open the agency account (no cost stated); test one internal ride before any member booking.",
+          "Use for global city transfers; free changes and cancellation up to 1 hour before pickup."
+        ],
+        "evidence": [
+          {
+            "claim": "Travel agencies earn 10% commission on every reservation; free change/cancel up to one hour before pickup; pay by client card, agency card or invoice.",
+            "source_url": "https://help.blacklane.com/en/articles/13161939-how-does-my-travel-agency-benefit-from-blacklane"
+          },
+          {
+            "claim": "Agency account registration at /en/agency-direct-registration/; classes Business, First, Business Van/SUV; business@blacklane.com.",
+            "source_url": "https://www.blacklane.com/en/travel-agencies/"
+          }
+        ]
+      },
+      "backup": {
+        "name": "Aventura Limo (South Florida operator)",
+        "url": "https://www.aventuralimo.com",
+        "application_url": "https://www.aventuralimo.com/contact-us",
+        "contact": {
+          "email": null,
+          "channel": "Reservations (305) 306-5466; contact form at /contact-us",
+          "source_url": "https://www.aventuralimo.com/contact-us"
+        },
+        "eligibility": "No published corporate, affiliate or travel-agent programme; mentions corporate travel. Referral or account terms: Requires direct discussion.",
+        "costs": "Requires direct discussion.",
+        "earnings": "Requires direct discussion (no referral or commission terms published).",
+        "commercial_questions": [
+          "Corporate account and referral terms?",
+          "Miami-Dade limousine licence and vehicle operating permit numbers, and chauffeur registrations?",
+          "Insurance limits and certificate naming Biluxr as certificate holder?",
+          "Relationship between the Aventura Limo brand and 'OD Transportation' shown in association listings?"
+        ],
+        "implementation": [
+          "Request licence numbers, insurance certificate and a site visit before any member ride.",
+          "Use for local group moves and as Miami fallback when global networks cannot fulfil."
+        ],
+        "evidence": [
+          {
+            "claim": "In service since 1992; fully owned fleet from sedans to 61-passenger coaches; 24/7 Miami-based dispatch; Miami-Dade, Broward, Palm Beach; NLA and Florida Limousine Association member.",
+            "source_url": "https://www.aventuralimo.com/"
+          },
+          {
+            "claim": "Contact page: phone 305.306.5466; no email or address published; association listings use the name OD Transportation.",
+            "source_url": "https://www.aventuralimo.com/contact-us"
+          },
+          {
+            "claim": "Miami-Dade requires a licence per limousine, vehicle inspection, operating permits and registered chauffeurs (Chapter 31).",
+            "source_url": "https://www.miamidade.gov/licenses/limousine.asp"
+          }
+        ]
+      },
+      "rationale": "Carey is primary: published commission on every booking, no minimum, a defined entry route for non-accredited agencies, and published vetting and liability cover suitable for a member-facing standard. Blacklane is secondary: the most accessible (self-serve, 10% published), but Miami local depth is unconfirmed. Aventura Limo is the South Florida backup: long-running, owned fleet and local dispatch, but no programme and no published licence or insurance details, so diligence comes before use. Key Transportation (self-reported licensing) and EmpireCLS (network, not local operator) were considered."
+    },
+    {
+      "category": "Experiences (premium programmes and DMC)",
+      "primary": {
+        "name": "F1 Experiences Reseller Programme (QuintEvents International)",
+        "url": "https://f1experiences.com",
+        "application_url": "https://f1experiences.com/reseller-program",
+        "contact": {
+          "email": "Resellers@F1Experiences.com",
+          "channel": "Resellers@F1Experiences.com; +1 704-926-2727; form on the page",
+          "source_url": "https://f1experiences.com/reseller-program"
+        },
+        "eligibility": "Travel agents, event companies, agencies, VIP concierge services, DMCs and tour operators; no requirements stated.",
+        "costs": "Requires direct discussion (none published).",
+        "earnings": "Requires direct discussion (commission or net pricing not published).",
+        "commercial_questions": [
+          "Approval criteria; does a pre-launch membership concierge qualify?",
+          "Commission or net pricing, payment and cancellation rules?",
+          "Merchant of record and refund handling if an event changes?",
+          "Miami 2027 reseller inventory release timing?",
+          "Permitted public wording and use of marks; can packages be combined with stays and transport arranged by Biluxr?"
+        ],
+        "implementation": [
+          "Email the reseller address (draft prepared).",
+          "No use of Formula 1 marks in Biluxr copy without written permission.",
+          "Show tickets as 'requested' until F1 Experiences confirms the order."
+        ],
+        "evidence": [
+          {
+            "claim": "Reseller Programme for travel agents, event companies, agencies, VIP concierge services, DMCs and tour operators; Resellers@F1Experiences.com; +1 704-926-2727; no commission stated.",
+            "source_url": "https://f1experiences.com/reseller-program"
+          },
+          {
+            "claim": "Operated by QuintEvents International, LLC, authorised by Formula One Digital Media Limited.",
+            "source_url": "https://f1experiences.com/authorized-sales-agents"
+          },
+          {
+            "claim": "2027 Miami Grand Prix: 30 April - 2 May 2027.",
+            "source_url": "https://www.formula1.com/en/results/2027/races/1315/miami/race-result"
+          }
+        ]
+      },
+      "secondary": {
+        "name": "Context Travel - Travel Advisor programme",
+        "url": "https://www.contexttravel.com",
+        "application_url": "https://advisors.contexttravel.com/how-to-sign-up",
+        "contact": {
+          "email": "info@contexttravel.com",
+          "channel": "Sign up on contexttravel.com (Travel Advisor or Partner tab); info@contexttravel.com for advisor questions",
+          "source_url": "https://advisors.contexttravel.com/advisor-toolkit-faqs"
+        },
+        "eligibility": "Open sign-up; agency found by name or IATA/industry ID, or added with an accounts-payable email (host agency's accounting for hosted advisors). No formal requirements listed.",
+        "costs": "None stated.",
+        "earnings": "Commission starting at 10% on tours, car, boat, concierge services and digital products; tickets and tasting fees not commissionable.",
+        "commercial_questions": [
+          "Miami or US coverage?",
+          "Commission payment timing?",
+          "Can commission be paid to Biluxr directly or only via host?"
+        ],
+        "implementation": [
+          "Sign up once a host or accounts-payable route exists.",
+          "Use for members' city travel abroad (private expert-led tours); cancellation: 100% refund 30+ days, 50% 29 days-48h, final within 48h (minus tickets)."
+        ],
+        "evidence": [
+          {
+            "claim": "Commission starting at 10%; tickets and tasting fees not commissionable; cancellation tiers; info@contexttravel.com.",
+            "source_url": "https://advisors.contexttravel.com/advisor-toolkit-faqs"
+          },
+          {
+            "claim": "Sign-up steps via Travel Advisor or Partner tab; agency search by name or IATA/industry ID; accounts-payable email if unlisted.",
+            "source_url": "https://advisors.contexttravel.com/how-to-sign-up"
+          }
+        ]
+      },
+      "backup": {
+        "name": "Global DMC Partners",
+        "url": "https://www.globaldmcpartners.com",
+        "application_url": "https://www.globaldmcpartners.com/contact/",
+        "contact": {
+          "email": "info@globaldmcpartners.com",
+          "channel": "info@globaldmcpartners.com; 1-855-517-2432; programme enquiry form",
+          "source_url": "https://www.globaldmcpartners.com/contact/"
+        },
+        "eligibility": "Serves meeting, event, incentive and conference planners; the enquiry form asks for programme type, dates, destinations, services and attendee count. Fit for individual member requests is limited: Requires direct discussion.",
+        "costs": "Requires direct discussion (cost to planners not stated).",
+        "earnings": "Requires direct discussion (no fee or commission published).",
+        "commercial_questions": [
+          "Fee or commission model for a non-corporate client?",
+          "Minimum group size?",
+          "Which member DMC covers Miami?"
+        ],
+        "implementation": [
+          "Use only for group or milestone-event briefs (private celebrations, family gatherings abroad) once a real brief exists."
+        ],
+        "evidence": [
+          {
+            "claim": "Dedicated advisor from sourcing to debrief; 500+ destinations, 100+ DMCs; serves meeting, event, conference and incentive planners.",
+            "source_url": "https://www.globaldmcpartners.com/"
+          },
+          {
+            "claim": "Contact: info@globaldmcpartners.com, 1-855-517-2432, 15 Rhode Island Ave NW, Washington, DC 20001; form for meetings, events, incentives, conferences.",
+            "source_url": "https://www.globaldmcpartners.com/contact/"
+          }
+        ]
+      },
+      "rationale": "F1 Experiences is primary: it is the authorised rights-holder channel, it names VIP concierge services as eligible, and Miami 2027 (30 April - 2 May) is the clearest local flagship. The same channel serves every Grand Prix members may travel to. Context Travel is secondary: open sign-up, published commission, and private scholar-led tours that suit the brand tone, mainly for members abroad. Global DMC Partners is the backup for group and event briefs, with published contacts but MICE-oriented terms. Not selected: Viator and GetYourGuide (mass-market); On Location (its travel-advisor form is currently the Milan-Cortina 2026 hospitality quote form and asks for an IATA/CLIA identifier; revisit for NFL or FIFA events); Access DMC (Miami and Palm Beach markets, but positioned for organisational events and publishes no Miami contact)."
+    }
+  ]
+}

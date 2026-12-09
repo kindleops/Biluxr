@@ -416,7 +416,7 @@ describe("negotiation, agreement and benefits", () => {
     assert.equal(before.length, 0);
     await as(staff, () =>
       db.query(
-        "update public.member_benefits set status = 'active', agreement_id = $2 where id = $1",
+        "update public.member_benefits set status = 'active', agreement_id = $2, evidence_ref = 'Agreement §4.2', redemption_instructions = 'Mention Biluxr at check-in.' where id = $1",
         [benefit, agreement],
       ),
     );

@@ -102,6 +102,28 @@ describe("request plans", () => {
       ),
       /cannot depend on itself/,
     );
+    // Biluxr does not fly aircraft: a flight names its operator before a member sees it.
+    await rejects(
+      as(staff, () =>
+        db.query("update public.request_plan_steps set state = 'awaiting_member' where id = $1", [flight]),
+      ),
+      /verify the operating carrier/,
+    );
+    await rejects(
+      as(staff, () =>
+        db.query(
+          "update public.request_plan_steps set operator_verified_at = now() where id = $1",
+          [flight],
+        ),
+      ),
+      /name the operator/,
+    );
+    await as(staff, () =>
+      db.query(
+        "update public.request_plan_steps set operator_name = 'Example Air Charter', operator_certificate = 'EXAC123X', operator_verified_at = now() where id = $1",
+        [flight],
+      ),
+    );
   });
 
   test("members never see drafts, and see a step once it is shown", async () => {
