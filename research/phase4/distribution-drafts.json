@@ -1,0 +1,377 @@
+[
+  {
+    "queue": "distribution",
+    "rank": 1,
+    "source_file": "hospitality-distribution.json",
+    "source_id": "fora",
+    "organization": "Fora Travel",
+    "category": "Host agency (Virtuoso member; individual-advisor membership)",
+    "why_selected": "Ranked first in the weighted matrix (73/100): the lowest-cost route to Virtuoso, Four Seasons Preferred Partner and Rosewood amenities ($299 a year, no minimums), with published terms on client payments, cancellation and branding. Its eligibility page does not address concierge companies, so the first step is the eligibility question prepared in the matrix, sent before any application.",
+    "decision_maker_role": "Advisor recruitment / join team (named contact not published)",
+    "contact": {
+      "email": "joinus@foratravel.com",
+      "channel": "Email joinus@foratravel.com (published on Fora's eligibility page for clarification questions); application afterwards at https://www.foratravel.com/join",
+      "source_url": "https://intercom.help/join-us-help-center/en/articles/14302386-who-can-join-fora",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Step 0 eligibility question by email, adapted from the prepared Fora material in hospitality-distribution.md section 5.1, sent before applying. No application, signup, payment or acceptance of terms until the founder authorizes it; Fora takes payment and terms only at signup after approval.",
+    "subject": "Eligibility question before applying: membership concierge company in Miami",
+    "body": "Hello,\n\nBefore I apply, I would like to confirm whether Fora is the right fit. Your eligibility page does not mention concierge companies and invites questions to this address. I am the founder of Biluxr, a private membership concierge founded in Miami. It is pre-launch, and membership will open by invitation to a small founding cohort. Biluxr coordinates stays, transport, dining and experiences for its members. Hotel bookings will be made through a travel-advisor affiliation that we are now choosing.\n\nFive questions:\n1. Can Biluxr LLC be the contracting business and payee, with me as the advisor and possibly other Biluxr staff later?\n2. Can members' relationships and data remain Biluxr's, including if we later leave Fora?\n3. Your E&O guidance asks for a visible Fora affiliation. Would \"Biluxr, affiliated with Fora\" meet that, with our name in front of members?\n4. Can we keep member requests in the platform we built ourselves, and use AI-assisted drafting for itineraries and messages that a person reviews, with no automated connection to the Fora Portal?\n5. Can a newly certified advisor book Virtuoso, Four Seasons Preferred Partner and Rosewood amenities from the first booking, or only at Pro tier?\n\nWe have no production history and will not suggest otherwise.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Written confirmation that Biluxr, as a company, can use Fora as its hotel-booking host while keeping its name in front of members and its member relationships and data, so that a single Fora application by the founder becomes a workable company arrangement.",
+    "proposed_structure": "Standard Fora membership: US $299 a year (or $99 a quarter), no application fee; advisor keeps 70% of commission until $300,000 commissionable booking value in a calendar year, then 80%; clients pay suppliers directly; payouts can go to Biluxr LLC once linked. No separate referral or fee arrangement is sought.",
+    "proposed_member_benefits": [
+      "Virtuoso, Four Seasons Preferred Partner or Rosewood amenities on qualifying stays, shown to the member only once the hotel confirms them for that reservation",
+      "Upgrades and early check-in described as 'requested, subject to availability' until the hotel confirms",
+      "Payment made by the member directly to the hotel, with Biluxr never holding member travel funds"
+    ],
+    "negotiation_objectives": [
+      "Written confirmation that Biluxr LLC can be the contracting party and payee, with more than one Biluxr advisor over time",
+      "Member relationships and data remain Biluxr's on exit, with no non-solicit over Biluxr's own members",
+      "Agreed wording for the Fora affiliation statement that keeps E&O cover while Biluxr's name leads",
+      "Permission to keep member data in Biluxr's platform and use reviewed AI-assisted drafting",
+      "Clarity on which amenity programmes are bookable before Pro tier"
+    ],
+    "qualification_questions": [
+      "Does Fora contract with a membership concierge company, or only with the founder as an individual advisor?",
+      "Who owns member relationships and data if Biluxr or the advisor leaves Fora?",
+      "What affiliation wording satisfies the E&O condition when Biluxr's name is client-facing?",
+      "Is Biluxr's own platform, and AI-assisted drafting reviewed by a person, consistent with Fora's data policy?",
+      "Are Virtuoso, Four Seasons and Rosewood amenities bookable from Certified tier, or only after Pro ($100,000 a year)?",
+      "Does Biluxr's paid membership take it outside Fora's Florida Seller of Travel registration ('substantially separate business entity')?",
+      "Is the US price still $299 a year for 2027?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Eligibility: 18+, joining as a 1099 contractor or through a legal entity; exclusivity with Fora; concierge companies not mentioned; joinus@foratravel.com published for clarification.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14302386-who-can-join-fora"
+      },
+      {
+        "claim": "An advisor may brand under a business name but must keep a clear Fora affiliation in client-facing materials or risk losing E&O cover.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303979-am-i-covered-by-e-o-insurance"
+      },
+      {
+        "claim": "An LLC is not required and can be linked to the Fora account for payouts.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14304388-should-i-form-an-llc"
+      },
+      {
+        "claim": "Membership is $299 a year or $99 a quarter in the US, with no application fee; charged only after approval.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303582-what-does-it-cost-to-join-fora"
+      },
+      {
+        "claim": "Advisor keeps 70% by default, 80% after $300,000 commissionable booking value in a calendar year.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303041-how-commission-works-at-fora"
+      },
+      {
+        "claim": "No minimums, quotas or required booking volume; cancel any time and owe nothing; a pattern of only personal bookings with no client activity in the first 6 months may trigger review.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14304407-what-are-fora-s-contract-terms"
+      },
+      {
+        "claim": "Clients pay suppliers directly; the supplier is the merchant; advisors never handle client money.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303791-how-do-client-payments-work"
+      },
+      {
+        "claim": "Fora is a Virtuoso member and its pages state Four Seasons Preferred Partner and Rosewood programme access; individual preferred-partner logins are a Pro-tier benefit.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303861-what-booking-platforms-will-i-use"
+      },
+      {
+        "claim": "Pro tier is tied to $100,000 a year in bookings.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14301990-advisor-tiers"
+      },
+      {
+        "claim": "Bookings run through the Fora Portal (CRM, quotes, itinerary builder); outside tools not addressed.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303883-what-is-the-fora-portal"
+      },
+      {
+        "claim": "When bringing clients, 'the relationship remains with you' (the individual advisor).",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14302822-bringing-existing-clients"
+      },
+      {
+        "claim": "Application is free and takes 5 to 10 minutes; payment and terms come only at signup after approval.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14302447-how-do-i-apply"
+      }
+    ],
+    "risks": "Exclusivity: no parallel host relationship while on Fora. Lead ownership: the client relationship is framed as the individual advisor's ('the relationship remains with you'), and ownership on exit, non-solicit and data use are unpublished; Biluxr must secure ownership in its own staff contracts. Minimums: none published, but personal-only booking patterns in the first 6 months may trigger review, and preferred-partner logins are a Pro-tier ($100,000) benefit. Fees: $299 a year, 30% of commission retained by Fora below $300,000, and a $10,000 E&O deductible. Branding: Fora affiliation must stay visible or E&O may not apply. Virtuoso's new member agreement reportedly sets an average of US$200,000 in preferred-partner sales per advisor by 31 Dec 2027 (trade press, recorded in hospitality-distribution.json), so a host may screen or charge low-producing new advisors. Biluxr's advance membership fee probably requires its own Florida Seller of Travel registration and bond regardless of the host (Fla. Stat. 559.927); counsel to confirm before any membership fee is taken. Fora facts come from its help centre; foratravel.com rate-limited automated fetches. CAN-SPAM requires a valid postal address if this is sent as email."
+  },
+  {
+    "queue": "distribution",
+    "rank": 2,
+    "source_file": "hospitality-distribution.json",
+    "source_id": "departure-lounge",
+    "organization": "Departure Lounge",
+    "category": "Host agency (Virtuoso member; independent-contractor advisors)",
+    "why_selected": "Ranked second in the weighted matrix (65/100): it officially names Four Seasons Preferred, Marriott STARS, Belmond Bellini Club and Rosewood's programme, publishes the fullest fee schedule of the Virtuoso hosts, and offers a commission split for teams under one contract, which suits a company that may add concierges.",
+    "decision_maker_role": "Advisor recruitment team (named contact not published)",
+    "contact": {
+      "email": "info@departurelounge.com",
+      "channel": "New to Industry application form https://form.jotform.com/KeithWaldon/prospective-advisor-newtoindustry (linked from the join page); phone (512) 322-9399",
+      "source_url": "https://departurelounge.com/join-our-travel-advisor-team/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Cover email adapted from the prepared Departure Lounge material in hospitality-distribution.md section 5.2, sent to the address published on Departure Lounge's own join and FAQ pages. The opening says the application has not yet been completed; if the founder authorizes and submits the form first, change that line. join@departurelounge.com (2022 directory post) is not used because it is not shown on the official site.",
+    "subject": "Biluxr, Miami: question about joining as a team",
+    "body": "Hello,\n\nI am preparing to complete your New to Industry application and would like to ask a few questions first. Biluxr is a private membership concierge founded in Miami. It is pre-launch, and membership will open by invitation to a small founding cohort. We coordinate stays, transport, dining and experiences for members and want hotel bookings to go through a Virtuoso host. The programmes you name, Four Seasons Preferred, Marriott STARS, Belmond Bellini Club and Rosewood's, are the ones our members would use most, and your commission split for teams under one contract fits a company that may add concierges.\n\nBefore we go further:\n1. Can Biluxr, as a company, hold that team contract, and what is the Florida split for an individual and for a team?\n2. Does the $160,000 minimum shown on Host Agency Reviews still apply to a first-year advisor, or do your admin-fee thresholds replace it?\n3. Can Biluxr keep its own name with members, and keep its member relationships and data if we part ways?\n4. May we keep member requests in our own platform and use AI-assisted drafting that a person reviews, alongside Travefy and SION?\n5. Can a new advisor book those programme benefits from the first booking?\n\nWe have no production history yet.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Learn whether Departure Lounge will host Biluxr as a company on a team contract, with Biluxr's name and member ownership intact, and what the real first-year cost and split would be for an advisor with no production history.",
+    "proposed_structure": "Departure Lounge hosting on a team contract if available: $500 one-time onboarding (plus $500 per additional team advisor), $100 a quarter technology fee, admin fees below published thresholds; split percentages unpublished (directory range 70%-100%); commissions paid monthly by direct deposit.",
+    "proposed_member_benefits": [
+      "Four Seasons Preferred, Marriott STARS, Belmond Bellini Club or Rosewood programme amenities on qualifying stays, shown only once the hotel confirms them",
+      "Virtuoso amenities where the property participates, presented as property-dependent",
+      "One Biluxr concierge relationship for the stay, with the booking made through Departure Lounge's tools"
+    ],
+    "negotiation_objectives": [
+      "A team contract naming Biluxr as the contracting company",
+      "Written member and data ownership for Biluxr, including on exit, and no non-solicit over Biluxr's members",
+      "Biluxr's name client-facing, rather than a Departure Lounge-branded client experience",
+      "A first-year grace on the $300 quarterly and $600 half-yearly admin fees",
+      "The Florida split percentages in writing before any application fee is paid"
+    ],
+    "qualification_questions": [
+      "Can Biluxr, as a company, be the party to a team contract?",
+      "What are the Florida commission splits for an individual and for a team?",
+      "Is the $160,000 directory minimum current, or replaced by the FAQ admin-fee thresholds?",
+      "Can Biluxr keep its name with members and keep member relationships and data on exit?",
+      "Are Biluxr's own platform and AI-assisted drafting reviewed by a person permitted alongside Travefy and SION?",
+      "Which programme benefits can a new advisor book from the first booking?",
+      "How does Virtuoso's per-advisor sales average affect a first-year advisor?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Departure Lounge offers U.S. compensation options including a commission split for teams working under one contract; New to Industry and Veteran application forms; phone (512) 322-9399; info@departurelounge.com published (email-protected link).",
+        "source_url": "https://departurelounge.com/join-our-travel-advisor-team/"
+      },
+      {
+        "claim": "Virtuoso member naming Four Seasons Preferred, Ritz-Carlton and Marriott STARS, Belmond Bellini Club, Rosewood's programme and more than a dozen comparable programmes.",
+        "source_url": "https://departurelounge.com/how-why-to-work-with-us/"
+      },
+      {
+        "claim": "$500 onboarding fee ($500 per additional team advisor); $100 a quarter technology fee covering Travefy, SION and a booking platform; admin fee $600 bi-annually under $8,000 gross commission; $300 quarterly admin charge in year one unless $40,000 booked that quarter; split varies by location with incentive tiers.",
+        "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+      },
+      {
+        "claim": "Directory lists a $160,000 minimum, a 70%-100% split, and leads belonging to the host agency.",
+        "source_url": "https://hostagencyreviews.com/hosts/departure-lounge"
+      },
+      {
+        "claim": "The New to Industry form is a published JotForm linked from the join page.",
+        "source_url": "https://form.jotform.com/KeithWaldon/prospective-advisor-newtoindustry"
+      }
+    ],
+    "risks": "Lead ownership: the directory says host-generated leads belong to Departure Lounge, and ownership of advisor-sourced clients on exit is unpublished; the client-facing site is Departure Lounge-branded. Minimums: a $160,000 directory minimum and a $250,000-$500,000 first-year sales target in the FAQ. Fees: about $900 in year one at minimum, plus $300 a quarter and $600 a half-year in admin fees for a slow start (roughly $1,800-$2,400 more). Split percentages unpublished. Exclusivity and exit terms unpublished; air must be ticketed through the agency. The $160,000 figure comes from a third-party directory and is cited as such in the body. Virtuoso's new member agreement reportedly sets an average of US$200,000 in preferred-partner sales per advisor by 31 Dec 2027 (trade press, recorded in hospitality-distribution.json), so a host may screen or charge low-producing new advisors. Biluxr's advance membership fee probably requires its own Florida Seller of Travel registration and bond regardless of the host (Fla. Stat. 559.927); counsel to confirm before any membership fee is taken. CAN-SPAM requires a valid postal address if this is sent as email."
+  },
+  {
+    "queue": "distribution",
+    "rank": 3,
+    "source_file": "hospitality-distribution.json",
+    "source_id": "gifted-travel-network",
+    "organization": "Gifted Travel Network (GTN)",
+    "category": "Host agency (Virtuoso member) with Travel MBA programme for new advisors",
+    "why_selected": "Ranked third in the weighted matrix (62/100): GTN's partners page lists the widest set of hotel programmes of any candidate, and its Travel MBA is an explicit path for advisors without sales history. Tuition, ownership and branding terms are unpublished, which the enquiry asks about directly.",
+    "decision_maker_role": "Advisor recruitment / onboarding team (named contact not published)",
+    "contact": {
+      "email": "joinus@giftedtravelnetwork.com",
+      "channel": "Email joinus@giftedtravelnetwork.com; application form at https://www.giftedtravelnetwork.com/apply-now",
+      "source_url": "https://www.giftedtravelnetwork.com/blog/gifted-travel-network-announces-the-launch-of-ascend-a-new-growth-program-for-experienced-travel-advisors",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Intake enquiry by email to the joining address GTN publishes, before using the Apply Now form. Applications are reviewed on background, experience and sales history, so the note states plainly that Biluxr has no booking history and asks about the Travel MBA route.",
+    "subject": "Before applying: a Miami concierge company and the Travel MBA",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and opens with a small founding cohort. For members we coordinate stays, transport, dining and experiences, and we are establishing a travel-advisor affiliation for hotel bookings.\n\nYour partners page lists the widest set of hotel programmes we have found, including Four Seasons, Rosewood, Marriott STARS, Mandarin Oriental Fan Club and Hyatt Privé. Your Travel MBA sets out a path for advisors without a sales history, which describes us: we have no booking history and would rather say so now.\n\nBefore applying, we would value answers to five questions:\n1. Do you contract with a company, with one principal enrolling in the Travel MBA and other staff joining later? What is the current tuition?\n2. Who owns member relationships and data, during the agreement and on exit?\n3. Can bookings be presented to members under the Biluxr name?\n4. May we keep member requests in our own platform and use AI-assisted drafting that a person reviews, alongside Sion and Travefy?\n5. Which hotel programme benefits can a Travel MBA advisor book from the first booking?\n\nAn introductory call would be welcome. Nothing needs to be committed at this stage.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Establish whether GTN will admit Biluxr as a company, at what real cost (Travel MBA tuition and fee tier), and with which ownership and branding terms, so it can be compared fairly with Fora and Departure Lounge.",
+    "proposed_structure": "GTN hosting via the Travel MBA: 70/30 split for the 12-month programme, then 80%-95% depending on qualifications; commissions paid twice monthly when received. Tuition unpublished; directory lists start-up $0-$10,000 and annual $0-$2,500.",
+    "proposed_member_benefits": [
+      "Hotel programme amenities (for example Four Seasons, Rosewood, Marriott STARS, Hyatt Privé) on qualifying stays, shown only once the hotel confirms them",
+      "Virtuoso amenities where the property participates, presented as property-dependent",
+      "One Biluxr concierge relationship for the stay, with escalation support from GTN on preferred-partner bookings"
+    ],
+    "negotiation_objectives": [
+      "Company enrolment: one principal in the Travel MBA, with staff joining later under Biluxr",
+      "Published tuition and the lowest fee tier before any commitment",
+      "Written member and data ownership for Biluxr, including on exit",
+      "Right to present bookings under the Biluxr name",
+      "Remote attendance or flexibility on the 3-day kickoff in Mooresville, NC"
+    ],
+    "qualification_questions": [
+      "Does GTN contract with a company, and can one principal enrol while staff join later?",
+      "What is the current Travel MBA tuition, and which start-up and annual fee tier applies?",
+      "Who owns client records and leads during the agreement and after it ends?",
+      "Can bookings be presented under the Biluxr name?",
+      "Are Biluxr's own platform and AI-assisted drafting reviewed by a person permitted?",
+      "Which hotel programmes can a Travel MBA advisor book from day one?",
+      "How does Virtuoso's per-advisor sales average affect GTN's acceptance of new advisors?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "GTN's 2026 Ascend announcement gives joinus@giftedtravelnetwork.com as the contact for more information or to apply.",
+        "source_url": "https://www.giftedtravelnetwork.com/blog/gifted-travel-network-announces-the-launch-of-ascend-a-new-growth-program-for-experienced-travel-advisors"
+      },
+      {
+        "claim": "Partners page lists Virtuoso and hotel programmes including Four Seasons, Rosewood, Marriott Stars, Fan Club Mandarin Oriental, Hyatt Privé and Belmond Bellini.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners"
+      },
+      {
+        "claim": "Travel MBA: 12 months, 20+ hours a week, 3-day kickoff in Mooresville, NC; 70/30 during the programme, 80%-95% after.",
+        "source_url": "https://www.giftedtravelnetwork.com/travel-mba"
+      },
+      {
+        "claim": "Applications are reviewed on professional background, industry experience and sales history; qualified applicants may be considered for the Travel MBA or membership, then interviewed.",
+        "source_url": "https://www.giftedtravelnetwork.com/apply-now"
+      },
+      {
+        "claim": "GTN provides Atriis, Sion and Travefy; commissions paid twice monthly when received.",
+        "source_url": "https://www.giftedtravelnetwork.com/hosting"
+      },
+      {
+        "claim": "Directory: start-up fee $0-$10,000, annual fee $0-$2,500; brand and lead-ownership fields blank; Florida Seller of Travel ST39093.",
+        "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+      }
+    ],
+    "risks": "Fees: Travel MBA tuition is unpublished (older third-party reports cite about $5,000-$10,000) and the directory fee ranges are wide. Commitment: 12 months at 20+ hours a week with an in-person kickoff, at a 70/30 split. Lead ownership, branding, exclusivity, non-solicit and exit terms are all unpublished. Minimums: none published. GTN may decline a company with no travel booking history. Virtuoso's new member agreement reportedly sets an average of US$200,000 in preferred-partner sales per advisor by 31 Dec 2027 (trade press, recorded in hospitality-distribution.json), so a host may screen or charge low-producing new advisors. Biluxr's advance membership fee probably requires its own Florida Seller of Travel registration and bond regardless of the host (Fla. Stat. 559.927); counsel to confirm before any membership fee is taken. CAN-SPAM requires a valid postal address if this is sent as email."
+  },
+  {
+    "queue": "distribution",
+    "rank": 4,
+    "source_file": "hospitality-distribution.json",
+    "source_id": "nexion",
+    "organization": "Nexion Travel Group (Internova)",
+    "category": "Host agency (Internova Travel Group)",
+    "why_selected": "Ranked fourth in the weighted matrix (57/100): the clearest published brand freedom ('operate under your own name and image'), low monthly plans and a multi-agent agency path. It names no hotel amenity programmes, which is the question that decides whether it can serve Biluxr's members, so it is a fallback.",
+    "decision_maker_role": "New-member sales team (named contact not published)",
+    "contact": {
+      "email": "sales@nexion.com",
+      "channel": "Phone 800-747-6813 (information on joining, Mon-Fri 8:30am-5:00pm Central); contact page https://nexion.com/contact-us/",
+      "source_url": "https://nexion.com/contact-us/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Intake enquiry to the address Nexion publishes for information on joining. The point is to learn which hotel programmes Nexion advisors can book before considering any plan or onboarding fee.",
+    "subject": "Joining enquiry: a Miami concierge company and hotel programmes",
+    "body": "Hello,\n\nI am writing for information on joining Nexion. Biluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and opens with a small founding cohort. We coordinate stays, transport, dining and experiences for members, and we are choosing a host for hotel bookings. We have no booking history.\n\nYour FAQ says members can operate under their own name and image, which matters to us. What we could not find is which hotel amenity programmes Nexion advisors can book, and that decides whether we could offer members confirmed hotel benefits.\n\nFive questions:\n1. Is your multi-agent agency path open to a company with no production history, or would we start with NEXSTART or NEXSTART LITE?\n2. Who owns member relationships and data if we leave Nexion?\n3. Does serving clients under our own brand extend to the Biluxr company name on member communications and itineraries?\n4. May we keep member requests in our own platform and use AI-assisted drafting that a person reviews?\n5. Which hotel programmes, for example Internova SELECT, can a new advisor book from the first booking?\n\nA short call would help. Nothing needs to be committed at this stage.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Find out whether Nexion gives a new, company-based advisor access to hotel amenity programmes; if not, close it out as a candidate.",
+    "proposed_structure": "New-seller route: NEXSTART $1,900 (4 x $475) or NEXSTART LITE $790 plus $19 a month, at 70% on hotels; experienced plans $0-$39 a month with unconfirmed splits; commissions usually paid after travel.",
+    "proposed_member_benefits": [
+      "Hotel programme amenities (if Internova SELECT or similar applies) on qualifying stays, shown only once the hotel confirms them",
+      "Bookings presented under the Biluxr name, consistent with Nexion's own-brand policy",
+      "One Biluxr concierge relationship for the stay"
+    ],
+    "negotiation_objectives": [
+      "Written list of hotel amenity programmes available to Nexion advisors from day one",
+      "Company (multi-agent agency) contract naming Biluxr",
+      "Member and data ownership for Biluxr on exit",
+      "Lowest onboarding cost for a company with no production history"
+    ],
+    "qualification_questions": [
+      "Is Internova SELECT, or any other hotel amenity programme, available to Nexion advisors?",
+      "Can Biluxr join through the multi-agent agency path, or only as individual sellers on NEXSTART?",
+      "Who owns member relationships and data on exit?",
+      "Does the own-brand policy cover the Biluxr name on all member communications?",
+      "Are Biluxr's own platform and AI-assisted drafting reviewed by a person permitted?",
+      "What are the experienced-plan splits and any onboarding or activation fees?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Contact page: for information on joining Nexion, call 800-747-6813 or email sales@nexion.com, Monday-Friday 8:30am-5:00pm Central.",
+        "source_url": "https://nexion.com/contact-us/"
+      },
+      {
+        "claim": "Advisors can operate under their own name and image; Nexion encourages members to maintain and promote their own brands; multiple booking engines and a customizable client platform; no AI stance published.",
+        "source_url": "https://nexion.com/travel-advisor-faqs/"
+      },
+      {
+        "claim": "Four paths: new to industry, experienced, multi-agent agency, corporate agent.",
+        "source_url": "https://nexion.com/"
+      },
+      {
+        "claim": "NEXSTART $1,900 (4 x $475) or NEXSTART LITE $790; 70% on hotels; LITE $19 a month.",
+        "source_url": "https://nexion.com/plans-nexstart"
+      },
+      {
+        "claim": "Experienced plans from $0 to $39 a month; no minimum stated.",
+        "source_url": "https://nexion.com/experienced-agent/"
+      }
+    ],
+    "risks": "Programme access: no hotel amenity programme is named on Nexion's official pages, and Internova SELECT access is inferred from trade press only; without it, members would receive no confirmed hotel benefits. Fees: $790-$1,900 new-seller course, plus monthly fees; experienced onboarding fees unpublished. Lead ownership, exclusivity, non-solicit and exit terms unpublished. Minimums: none stated. Commissions are usually paid only after travel. Biluxr's advance membership fee probably requires its own Florida Seller of Travel registration and bond regardless of the host (Fla. Stat. 559.927); counsel to confirm before any membership fee is taken. CAN-SPAM requires a valid postal address if this is sent as email."
+  },
+  {
+    "queue": "distribution",
+    "rank": 5,
+    "source_file": "hospitality-distribution.json",
+    "source_id": "travel-edge",
+    "organization": "Travel Edge",
+    "category": "Agency with independent-advisor programme (Ensemble consortium per directory)",
+    "why_selected": "Ranked fifth in the weighted matrix (55/100): it has a Venture track built for people new to the business and shows Belmond Bellini, Rosewood and Hyatt Privé among its partners. It does not show Four Seasons Preferred Partner or Marriott STARS, and almost no terms are published, so the enquiry tests those gaps first.",
+    "decision_maker_role": "Advisor recruitment team (named contact not published)",
+    "contact": {
+      "email": null,
+      "channel": "'Book a discovery call' / 'Submit your contact info' form on https://www.traveledge.com/join-us-1 (no email or phone published on the official join or contact pages)",
+      "source_url": "https://www.traveledge.com/join-us-1",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Text for the Venture track contact form (or for the discovery call it books). Nothing is submitted until the founder authorizes it.",
+    "subject": "Venture track enquiry: a Miami membership concierge company",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and opens with a small founding cohort. We coordinate stays, transport, dining and experiences for members and are choosing a host for hotel bookings. We have no booking history, so your Venture track for people new to the business looks like the relevant one.\n\nYour joining page shows partners including Belmond Bellini, Rosewood, Hyatt Privé and Kempinski. Many of our members' stays will be in Miami, so we would also like to know whether Four Seasons Preferred Partner and Marriott STARS are available.\n\nFive questions before we book a discovery call:\n1. Do you contract with a company, with one advisor first and colleagues later, and what does Venture cost in the first year, at which split?\n2. Who owns member relationships and data during the agreement and on exit, and is there a non-solicit?\n3. Can bookings be presented to members under the Biluxr name?\n4. May we keep member requests in our own platform and use AI-assisted drafting that a person reviews?\n5. Which hotel programme benefits can a Venture advisor book from the first booking?\n\nNothing needs to be committed at this stage.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Confirm Venture-track cost, split, company eligibility and hotel programme coverage (especially Four Seasons and Marriott STARS); if those two programmes are unavailable, close it out as a candidate.",
+    "proposed_structure": "Travel Edge Venture track: directory lists $0 start-up and $0 annual fees and a 70%-95% split paid monthly; Venture-specific cost and split unpublished (a competitor's unverified claim of over $3,500 in year one to be tested).",
+    "proposed_member_benefits": [
+      "Belmond Bellini, Rosewood or Hyatt Privé amenities on qualifying stays, shown only once the hotel confirms them",
+      "One Biluxr concierge relationship for the stay, with the booking made through Travel Edge's tools"
+    ],
+    "negotiation_objectives": [
+      "Written Venture-track cost and split before any commitment",
+      "Company contract naming Biluxr, with more than one advisor over time",
+      "Member and data ownership for Biluxr on exit, with no non-solicit over Biluxr's members",
+      "Right to present bookings under the Biluxr name",
+      "Confirmation of Four Seasons Preferred Partner and Marriott STARS access"
+    ],
+    "qualification_questions": [
+      "Does Travel Edge contract with a company rather than an individual advisor?",
+      "What does Venture cost in year one, and at what split?",
+      "Who owns member relationships and data on exit, and is there a non-solicit?",
+      "Can bookings be presented under the Biluxr name?",
+      "Are Biluxr's own platform and AI-assisted drafting reviewed by a person permitted?",
+      "Is Four Seasons Preferred Partner or Marriott STARS available to Venture advisors from day one?",
+      "How do a Toronto-headquartered host's US and Florida registrations apply to a Miami advisor?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Two tracks: Venture for people starting as travel advisors (book a discovery call) and Experienced (connect with the team); contact is by form, with no email or phone shown.",
+        "source_url": "https://www.traveledge.com/join-us-1"
+      },
+      {
+        "claim": "Joining-opportunities page defines experienced as over $250,000 in sales; partner logos include Belmond Bellini, Rosewood, Hyatt Privé, Langham and Kempinski; Four Seasons Preferred Partner and Marriott STARS not shown; personalized websites and integrated technology offered.",
+        "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+      },
+      {
+        "claim": "Directory: Ensemble consortium; $0 start-up and annual fees; 70%-95% split paid monthly; Toronto headquarters.",
+        "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+      },
+      {
+        "claim": "Contact page shows a Toronto office address and no email or phone.",
+        "source_url": "https://www.traveledge.com/contact-us"
+      }
+    ],
+    "risks": "Programme access: not a Virtuoso agency per the directory, with no Four Seasons Preferred Partner or Marriott STARS shown. Fees: directory says $0, but Venture costs are unpublished and a competitor claims over $3,500 in year one (unverified). Lead ownership, branding, exclusivity, non-solicit, minimums and exit terms are all unpublished. Headquartered in Canada; US and Florida registration arrangements to confirm. Biluxr's advance membership fee probably requires its own Florida Seller of Travel registration and bond regardless of the host (Fla. Stat. 559.927); counsel to confirm before any membership fee is taken. CAN-SPAM requires a valid postal address if this is sent as email."
+  }
+]

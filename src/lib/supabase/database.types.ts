@@ -4310,6 +4310,7 @@ export type Database = {
       partner_submit_document: { Args: { p_kind: Database["public"]["Enums"]["provider_document_kind"]; p_title: string; p_issuer?: string; p_issued_on?: string; p_expires_on?: string; p_reference?: string }; Returns: string };
       partnership_has_interaction: { Args: { p_prospect: string; p_kinds: string }; Returns: boolean };
       payments_live_authorized: { Args: Record<PropertyKey, never>; Returns: boolean };
+      payments_reconciliation: { Args: Record<PropertyKey, never>; Returns: { month: string; source: string; mode: string; currency: string; collected_minor: number; items: number }[] };
       plan_step_transition_allowed: { Args: { from_state: string; to_state: string }; Returns: boolean };
       provider_transition_allowed: { Args: { p_from: Database["public"]["Enums"]["provider_status"]; p_to: Database["public"]["Enums"]["provider_status"] }; Returns: boolean };
       provider_vetting_gaps: { Args: { p_provider: string }; Returns: string };

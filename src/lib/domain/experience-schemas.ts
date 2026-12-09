@@ -73,12 +73,25 @@ export const stepSchema = z
       .default("request"),
     estimateMajor: amountMajor,
     currency,
+    quoteExpiresAt: localDateTime,
     dependsOn: z.array(z.uuid()).default([]),
   })
   .refine((v) => !v.startsAt || !v.endsAt || v.endsAt >= v.startsAt, {
     message: "A step cannot end before it starts.",
     path: ["endsAt"],
   });
+
+export const operatorSchema = z.object({
+  stepId: z.uuid(),
+  requestId: z.uuid(),
+  name: z.string().trim().min(2, "Name the operating carrier.").max(200),
+  certificate: z
+    .string()
+    .trim()
+    .min(3, "Enter the operator's air carrier certificate number.")
+    .max(60),
+  checked: z.literal("on", { error: "Confirm you checked the certificate against the regulator's record." }),
+});
 
 export const stepMoveSchema = z.discriminatedUnion("to", [
   z.object({

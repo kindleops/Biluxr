@@ -7,6 +7,11 @@ import type { NetworkOpsRepository, PartnerRepository } from "./ops/network";
 import type { CommercialOpsRepository, MemberBenefitsRepository } from "./ops/commercial";
 import type { AgentGateway, AgentOpsRepository } from "./ops/agents";
 import type { ExperienceMemberRepository, ExperienceStaffRepository } from "./ops/experience";
+import type {
+  LaunchOpsRepository,
+  MemberCredentialRepository,
+  PartnerCredentialRepository,
+} from "./ops/launch";
 import {
   ForbiddenError,
   type MemberRepository,
@@ -154,4 +159,38 @@ export async function experienceMember(identity: Identity): Promise<ExperienceMe
   }
   const { DemoExperienceMember } = await import("@/lib/demo/ops/experience");
   return new DemoExperienceMember(identity.userId);
+}
+
+/** Phase IV: Activation Desk, outreach batches, payments, AI budget. Staff only. */
+export async function launchOps(identity: Identity): Promise<LaunchOpsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseLaunchOps } = await import("@/lib/supabase/ops/launch");
+    return new SupabaseLaunchOps(await supabaseServer());
+  }
+  const { DemoLaunchOps } = await import("@/lib/demo/ops/launch");
+  return new DemoLaunchOps(identity.userId);
+}
+
+/** A member's one-time credential codes and their own invoices. */
+export async function memberCredentials(identity: Identity): Promise<MemberCredentialRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseMemberCredentials } = await import("@/lib/supabase/ops/launch");
+    return new SupabaseMemberCredentials(await supabaseServer(), identity.userId);
+  }
+  const { DemoMemberCredentials } = await import("@/lib/demo/ops/launch");
+  return new DemoMemberCredentials(identity.userId);
+}
+
+/** A signed-in partner redeeming a member's one-time code. */
+export async function partnerCredentials(identity: Identity): Promise<PartnerCredentialRepository> {
+  if (identity.role !== "provider") throw new ForbiddenError();
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabasePartnerCredentials } = await import("@/lib/supabase/ops/launch");
+    return new SupabasePartnerCredentials(await supabaseServer());
+  }
+  const { DemoPartnerCredentials } = await import("@/lib/demo/ops/launch");
+  return new DemoPartnerCredentials(identity.userId);
 }

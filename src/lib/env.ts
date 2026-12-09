@@ -17,6 +17,7 @@ export const env = {
   aiModel: () => read("BILUXR_AI_MODEL") ?? "claude-opus-5",
   analyticsSalt: () => read("BILUXR_ANALYTICS_SALT"),
   stripeSecretKey: () => read("STRIPE_SECRET_KEY"),
+  stripeWebhookSecret: () => read("STRIPE_WEBHOOK_SECRET"),
   demoRequested: () => read("BILUXR_DEMO_MODE") === "true",
   vercelEnv: () => read("VERCEL_ENV"),
   declaredEnv: () => read("BILUXR_ENV"),
@@ -114,9 +115,10 @@ export function integrationStatus(): IntegrationStatus[] {
     {
       key: "stripe",
       label: "Payments (Stripe)",
-      configured: Boolean(env.stripeSecretKey()),
+      configured: Boolean(env.stripeSecretKey() && env.stripeWebhookSecret()),
       requiredEnv: ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"],
-      purpose: "Membership fees and payment authorization. Not yet integrated.",
+      purpose:
+        "Hosted checkout for membership invoices; test mode until the founder authorizes live payments.",
     },
   ];
 }

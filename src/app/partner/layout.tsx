@@ -19,11 +19,16 @@ export default async function PartnerLayout({ children }: { children: React.Reac
             <BiluxrWordmark weight="light" className="h-2.5" />
             <span className="text-label ml-1 text-bone-500">Partners</span>
           </Link>
-          <form action="/auth/signout" method="post">
-            <button type="submit" className="text-body-sm text-bone-400 hover:text-bone-100">
-              Sign out
-            </button>
-          </form>
+          <div className="flex items-center gap-5">
+            <Link href="/partner/verify" className="text-body-sm text-bone-300 hover:text-bone-50">
+              Check a member code
+            </Link>
+            <form action="/auth/signout" method="post">
+              <button type="submit" className="text-body-sm text-bone-400 hover:text-bone-100">
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
       </header>
       <main id="main" className="mx-auto max-w-5xl px-4 pt-10 pb-24 sm:px-8">

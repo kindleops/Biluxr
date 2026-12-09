@@ -65,6 +65,17 @@ export function PlanSection({
                   {s.provider && ` · ${s.provider}`}
                   {s.estimate && ` · about ${formatMoney(s.estimate)}`}
                 </p>
+                {s.operator && (
+                  <p className="mt-1 text-caption text-bone-400">
+                    Operated by {s.operator.name}. Biluxr arranges the flight; it does not operate
+                    aircraft.
+                  </p>
+                )}
+                {s.quoteExpiresAt && s.state === "awaiting_member" && (
+                  <p className="mt-1 text-caption text-bone-400">
+                    Quote valid until {formatDateTime(s.quoteExpiresAt, timezone)}
+                  </p>
+                )}
                 {s.detail && <p className="mt-2 text-body-sm text-bone-300">{s.detail}</p>}
                 {s.dependsOn.length > 0 && (
                   <p className="mt-1 text-caption text-bone-600">

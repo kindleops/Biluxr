@@ -6,6 +6,7 @@ import type {
   ExperienceMemberRepository,
   ExperienceStaffRepository,
   MemberValueEntry,
+  OperatorInput,
   PlanEvent,
   ProactivePreferences,
   RequestPlanStep,
@@ -52,6 +53,11 @@ const toStep = (r: StepRow): RequestPlanStep => ({
   needsReview: r.needs_review,
   reviewReason: r.review_reason,
   position: r.position,
+  operator:
+    r.operator_name && r.operator_certificate
+      ? { name: r.operator_name, certificate: r.operator_certificate, verifiedAt: r.operator_verified_at }
+      : null,
+  quoteExpiresAt: r.quote_expires_at,
 });
 
 const toEvent = (r: EventRow): PlanEvent => ({
@@ -121,6 +127,7 @@ const stepFields = (input: Omit<StepInput, "requestId">) => ({
   provider_label: input.provider ?? null,
   estimate_minor: input.estimate?.amountMinor ?? null,
   currency: input.estimate?.currency ?? null,
+  quote_expires_at: input.quoteExpiresAt ?? null,
 });
 
 async function loadPlan(db: BiluxrSupabase, requestId: UUID) {
@@ -186,6 +193,18 @@ export class SupabaseExperienceStaff implements ExperienceStaffRepository {
           ? { state: move.to, confirmation_number: move.confirmationNumber }
           : { state: move.to },
       )
+      .eq("id", id);
+    if (error) fail(error);
+  }
+
+  async verifyOperator(id: UUID, operator: OperatorInput) {
+    const { error } = await this.db
+      .from("request_plan_steps")
+      .update({
+        operator_name: operator.name,
+        operator_certificate: operator.certificate,
+        operator_verified_at: new Date().toISOString(),
+      })
       .eq("id", id);
     if (error) fail(error);
   }

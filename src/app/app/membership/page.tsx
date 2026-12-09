@@ -11,7 +11,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Checkbox, Field, Input, Select } from "@/components/ui/field";
 import { StatusPill } from "@/components/ui/status";
 import { requireMember } from "@/lib/auth/session";
-import { memberRepository } from "@/lib/data";
+import { memberBenefits, memberCredentials, memberRepository } from "@/lib/data";
+import { payInvoiceAction } from "@/app/app/credential-actions";
+import { CredentialCode } from "@/components/member/credential-code";
 import {
   CARD_STATUS_LABEL,
   CARD_TONE,
@@ -19,18 +21,26 @@ import {
   foundingDesignation,
 } from "@/lib/domain/membership";
 import { MEMBERSHIP_PERSON_ROLES } from "@/lib/domain/types";
-import { formatDateLong } from "@/lib/format";
+import { formatDateLong, formatMoney } from "@/lib/format";
 
 export const metadata = { title: "Membership" };
 
-export default async function MembershipPage() {
+export default async function MembershipPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ paid?: string }>;
+}) {
   const identity = await requireMember();
   const repo = await memberRepository(identity);
-  const [detail, bundle, home, household] = await Promise.all([
+  const credentials = await memberCredentials(identity);
+  const [detail, bundle, home, household, invoices, benefits, { paid }] = await Promise.all([
     repo.membership(),
     repo.profile(),
     repo.home(),
     repo.household().catch(() => null),
+    credentials.invoices(),
+    (await memberBenefits(identity)).mine(),
+    searchParams,
   ]);
   const { membership, tier } = detail;
   const card = detail.cards.find((c) => !["replaced", "revoked", "expired"].includes(c.status));
@@ -161,6 +171,60 @@ export default async function MembershipPage() {
               </p>
             </div>
           </section>
+
+          {membership.status === "active" && (
+            <section className="mt-16" aria-labelledby="verify">
+              <SectionHeading>
+                <span id="verify">Confirm your membership to a partner</span>
+              </SectionHeading>
+              <CredentialCode
+                benefits={benefits.map((b) => ({ id: b.id, label: `${b.partner} — ${b.title}` }))}
+              />
+            </section>
+          )}
+
+          {invoices.length > 0 && (
+            <section className="mt-16" aria-labelledby="invoices">
+              <SectionHeading>
+                <span id="invoices">Invoices</span>
+              </SectionHeading>
+              {paid && (
+                <p className="mb-4 text-body-sm text-bone-300" role="status">
+                  Thank you. The payment shows as paid once the processor confirms it, usually within
+                  a minute.
+                </p>
+              )}
+              <ul className="grid gap-3" data-testid="member-invoices">
+                {invoices.map((i) => (
+                  <li
+                    key={i.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-ink-900 px-4 py-3 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-body-sm text-bone-100">
+                        {i.description} · {formatMoney({ amountMinor: i.amountMinor, currency: i.currency })}
+                      </p>
+                      <p className="text-caption text-bone-500">
+                        {i.status === "paid" && i.paidAt
+                          ? `Paid ${formatDateLong(i.paidAt)}`
+                          : i.status === "open"
+                            ? "Open"
+                            : i.status.replace("_", " ")}
+                        {i.mode === "test" && " · test invoice, no money is taken"}
+                      </p>
+                    </div>
+                    {i.status === "open" && i.processor === "stripe" && (
+                      <ActionForm action={payInvoiceAction} hidden={{ invoiceId: i.id }} submit="Pay securely" inline />
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-caption text-bone-500">
+                Payment is taken on the processor&apos;s secure page. Biluxr never sees your card
+                details.
+              </p>
+            </section>
+          )}
 
           {household && (
             <section className="mt-16" aria-labelledby="household">

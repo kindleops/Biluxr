@@ -472,7 +472,7 @@ describe("payments", () => {
       ),
     );
     const rec = await as(admin, () =>
-      all("select * from public.payments_reconciliation where source = 'membership_fee' and mode = 'test'"),
+      all("select * from public.payments_reconciliation() where source = 'membership_fee' and mode = 'test'"),
     );
     assert.equal(Number(rec[0].collected_minor), 400000);
   });

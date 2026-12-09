@@ -1,0 +1,226 @@
+[
+  {
+    "source_id": "ariete",
+    "status": "corrected",
+    "finding": "Operating, not closed (the summary listed it as closed): the official site shows current hours and a 10th-anniversary press release ran in January 2026; the Greater Miami CVB 2026 list (dated 29 May 2026) names Ariete among Miami's one-star restaurants. The official page still carries injected online-casino/gambling links and two conflicting info@ addresses (displayed info@arietecoconutgrove.com, mailto info@arietehospitality.com). Safe contacts: phone (305) 363-7993 and the Tripleseat private-events form (arietehospitalitygroup.tripleseat.com/party_request/13975). Do not use the site emails or link to the page until the site is cleaned. Not selected for this round.",
+    "source_url": "https://www.arietecoconutgrove.com/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "vineta-hotel-palm-beach",
+    "status": "confirmed",
+    "finding": "Reopened in early 2026 (AFAR gives 2 March 2026; other coverage says late February) as Oetker Hotels' first US property, 41 keys, 363 Cocoanut Row. Contacts still unverifiable: the Oetker page returns HTTP 429 and vinetahotel.com does not resolve (proxy: host unreachable). Hold until a sales or advisor contact can be confirmed by hand.",
+    "source_url": "https://www.afar.com/hotels/historic-vineta-hotel-reopens-in-palm-beach-florida",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "ocean-drive-limousines",
+    "status": "doubtful",
+    "finding": "Cannot confirm it currently operates. The official site shows a 2021 copyright and COVID-19 notice and now gives 305-374-5466 and reservations@oceandrivelimo.com, which conflicts with the CVB phone (305) 374-7182. An FMCSA-derived carrier directory shows operating status 'NOT AUTHORIZED' (interstate authority). Fleet page reset the connection. Exclude until confirmed by phone and Miami-Dade for-hire licence.",
+    "source_url": "https://oceandrivelimo.com/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "guardian-professional-security",
+    "status": "doubtful",
+    "finding": "FDACS Division of Licensing lookup (licensing.fdacs.gov) was unreachable (connection reset / HTTP 503). The official site served only a bot-verification page, so no Class B licence number could be read. Directory listings (BBB, NAICS) place an LLC at 8201 Peters Rd, Plantation. Class B status unverified; do not refer members until checked on the FDACS lookup by hand.",
+    "source_url": "https://www.guardiansworld.com/contact-free-quote/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "hk-defense-solutions",
+    "status": "doubtful",
+    "finding": "The official contact page self-publishes 'Florida Security Agency License Class B 3500148', address 1500 N Florida Mango Rd, West Palm Beach, Info@hkdef.com, +1 561 510 8221 (meta description gives a different number, +1 561 946-9843). The FDACS lookup was unreachable, so the licence is not independently verified. Hold until verified.",
+    "source_url": "https://hkdef.com/contact-us/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "tlc-jet",
+    "status": "corrected",
+    "finding": "Relationship confirmed: TLC Jet acquired Privaira (closing reported Nov/Dec 2025) and merged it into the TLC Jet brand in August 2026, which explains the privaira.com redirect. The official site states all flights are operated by Sky One Holdings, LLC dba TLC Jet under FAA air carrier certificate 1KSA590N; bases at FXE (TLC Jet Center) and a Miami office; fly@tlcjet.com, +1 877-852-5387. Still verify the certificate on FAA records. Kept as an aviation reserve.",
+    "source_url": "https://www.ch-aviation.com/news/170240-uss-tlc-jet-merges-privaira-into-unified-brand",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "the-surf-club-restaurant",
+    "status": "corrected",
+    "finding": "thesurfclubrestaurant.com now returns a parking redirect to '/lander' (domain appears parked). The restaurant still operates inside the Four Seasons Surf Club (Four Seasons dining pages, Town of Surfside business page) and is on the CVB 2026 one-star list. Approach only through Four Seasons Surf Club; do not use the old domain.",
+    "source_url": "https://www.townofsurfsidefl.gov/departments-services/visit-surfside/business-page/the-surf-club-restaurant",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "four-seasons-surf-club",
+    "status": "confirmed",
+    "finding": "Exists and active (press site lists 2026 news: new four-bedroom Beach Villa 27 Mar 2026, Lido chef appointment 30 Jul 2026). fourseasons.com still returns HTTP 403 to automated requests, so no sales contact could be verified on the official site; the press site gives only PR contacts. Deferred: best approached through Four Seasons Preferred Partner once the host-agency affiliation is in place.",
+    "source_url": "https://press.fourseasons.com/surfside/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "four-seasons-palm-beach",
+    "status": "confirmed",
+    "finding": "Official press site live (title 'Four Seasons Resort Palm Beach'); fourseasons.com still 403, so sales contact not verified. Deferred to the Preferred Partner route.",
+    "source_url": "https://press.fourseasons.com/palmbeach/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "four-seasons-fort-lauderdale",
+    "status": "confirmed",
+    "finding": "Official press site live (title 'Four Seasons Fort Lauderdale'); fourseasons.com still 403, sales contact not verified. Deferred to the Preferred Partner route.",
+    "source_url": "https://press.fourseasons.com/fortlauderdale/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "four-seasons-miami",
+    "status": "confirmed",
+    "finding": "Official press site live (title 'Four Seasons Hotel Miami'); fourseasons.com still 403, sales contact not verified. Deferred.",
+    "source_url": "https://press.fourseasons.com/miami/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "maass",
+    "status": "confirmed",
+    "finding": "Depends on Four Seasons Fort Lauderdale, whose official pages still return 403; no direct contact verified. Deferred with the Four Seasons group.",
+    "source_url": "https://press.fourseasons.com/fortlauderdale/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "ritz-carlton-bal-harbour",
+    "status": "exclude",
+    "finding": "Closed for renovation: the official Ritz-Carlton page says 'Our resort is undergoing a transformation with plans to welcome you again starting February 2027' (plans include a chef-led restaurant, a Members Club and an expanded spa). Address 10295 Collins Ave. Exclude for now; revisit before the February 2027 reopening.",
+    "source_url": "https://www.ritzcarlton.com/de/hotels/miami/bal-harbour/hotel-overview",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "st-regis-bal-harbour",
+    "status": "doubtful",
+    "finding": "marriott.com still returns HTTP 403 (Retry-After 28800); no property sales contact could be verified. Hotel itself is not in doubt, but no contact can be confirmed; check by hand before any approach.",
+    "source_url": "https://www.marriott.com/en-us/hotels/miaxr-the-st-regis-bal-harbour-resort/overview/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "signature-opf",
+    "status": "corrected",
+    "finding": "Location page now readable: FBO email OPF@signatureaviation.com, phone +1 305 687 8410; on-site customs and immigration and concierge services listed. FBO services only; the page does not offer charter. (Individual staff emails on the page were not collected.)",
+    "source_url": "https://www.signatureaviation.com/locations/opf",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "signature-mia",
+    "status": "corrected",
+    "finding": "Location page now readable: 5700 NW 36th Street, Miami; open 24/7; phone +1 305 874 1477; FBO email MIA@signatureaviation.com.",
+    "source_url": "https://www.signatureaviation.com/locations/mia",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "signature-fll",
+    "status": "corrected",
+    "finding": "Location page now readable: FBO email FLL@signatureaviation.com (phone numbers on the page were ambiguous, so they were not recorded).",
+    "source_url": "https://www.signatureaviation.com/locations/fll",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "signature-djt",
+    "status": "corrected",
+    "finding": "Location page lists FBO email DJT@signatureaviation.com.",
+    "source_url": "https://www.signatureaviation.com/locations/DJT-S",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "banyan-air-service",
+    "status": "confirmed",
+    "finding": "FBO customer-support contact page loads (HTTP 200); no business email visible in page source, so use the page's form or phone.",
+    "source_url": "https://www.banyanair.com/contact-fbo-customer-support/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "white-elephant-palm-beach",
+    "status": "confirmed",
+    "finding": "Operating: the page offers booking; 13 deluxe rooms and 19 suites (32 keys); Lola 41 restaurant; hotel 561-832-7050, reservations (844) 462-9483, Inquiries@WhiteElephantPalmBeach.com. No dedicated events or sales contact. Not selected (small inventory, general inbox only).",
+    "source_url": "https://www.whiteelephantpalmbeach.com/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "stubborn-seed",
+    "status": "confirmed",
+    "finding": "Listed with one star on the CVB 2026 list; the official site still returns HTTP 403 to automated requests, so no private-events contact was verified. Not selected.",
+    "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "emelina",
+    "status": "corrected",
+    "finding": "Located in West Palm Beach (424 Park Pl #101, Flamingo Park), not the town of Palm Beach; a 16-seat tasting-menu restaurant and a new one-star entry in the 2026 guide (reported by Discover The Palm Beaches and WPTV). Still no official website found; reservations via Tock only. Not selected.",
+    "source_url": "https://www.wptv.com/shining-a-light/10-palm-beach-county-restaurants-earn-michelin-honors-as-emelina-makes-history-with-star",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "pamm",
+    "status": "confirmed",
+    "finding": "Official site now loads (HTTP 200) with 'Host an Event' and 'Join' links; rental and corporate pages not individually confirmed.",
+    "source_url": "https://www.pamm.org/en/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "norton-museum",
+    "status": "doubtful",
+    "finding": "Official site returned HTTP 403 to both automated clients today; rental and corporate contacts remain unverified. The institution is not in doubt, but no contact can be confirmed; check by hand.",
+    "source_url": "https://www.norton.org/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "vizcaya",
+    "status": "confirmed",
+    "finding": "Official site loads; corporate partner program page ($5,000 to $50,000+, curator-led tours, dedicated facility-rental concierge, named contact 305-860-8454) and executive events page (base fee $23,000 for up to 100 guests; maximum 300) both verified.",
+    "source_url": "https://vizcaya.org/corporate-partner-program/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "mph-club",
+    "status": "confirmed",
+    "finding": "Official site loads (HTTP 200); phone 888-674-4044 and quote form; a chauffeurs section is listed. Not selected.",
+    "source_url": "https://mphclub.com/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "the-setai-miami-beach",
+    "status": "confirmed",
+    "finding": "Contact page loaded: separate published inboxes for sales, groups, events, concierge and reservations (sales@thesetaihotel.com).",
+    "source_url": "https://www.thesetaihotel.com/contact",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "heliflite",
+    "status": "doubtful",
+    "finding": "Site lists South Florida departure points (Watson Island, OPF, MIA, FXE, DJT), info@heliflite.com and 1.877.FLY.HELI, but names no certificate holder or Part 135 number. Operating carrier unconfirmed; not selected.",
+    "source_url": "https://www.heliflite.com/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "hop-a-jet",
+    "status": "corrected",
+    "finding": "Operator confirmed (Ace Aviation Services Corporation, Part 135 certificate V6NA918J; FXE base; empty-leg page and notifications). The info@hopajet.com address in the record is no longer shown on the homepage or contact page: use the contact form, request-a-quote page or 954.771.5779 / 800.556.6633.",
+    "source_url": "https://www.hopajetworldwide.com/contact-us/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "fyi-yachts",
+    "status": "corrected",
+    "finding": "Charter page confirms charters@fyiyachts.com and +1-305-306-8462; the 105' Azimut departs Bayshore Landing (Coconut Grove) and the 80' Azimut S8 'XTREME' departs the Miami River; up to 13 guests; from $6,000 (XTREME) and $7,000 (105') for 4 hours. The page has inconsistent rate and gratuity statements. The homepage now also publishes sales@fyiyachts.com and +1 305-854-6020 (2424 Coral Way).",
+    "source_url": "https://fyiyachts.com/charter/",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "carbone-miami",
+    "status": "corrected",
+    "finding": "The events@majorfood.com address in the record is no longer published: majorfood.com private-events and contact pages give only info@majorfood.com and a contact form with a 'Private Events' option; the Carbone Miami page returned HTTP 500. Not selected this round.",
+    "source_url": "https://www.majorfood.com/contact",
+    "checked_on": "2026-12-09"
+  },
+  {
+    "source_id": "cote-miami",
+    "status": "corrected",
+    "finding": "Events page displays events@cotemiami.com, but the mailto link sends to event@cotemiami.com (the address in the record). Tripleseat request form also published. Use the form or the mailto address and confirm by phone if it bounces.",
+    "source_url": "https://www.cotekoreansteakhouse.com/events",
+    "checked_on": "2026-12-09"
+  }
+]

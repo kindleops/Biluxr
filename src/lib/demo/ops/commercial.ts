@@ -33,6 +33,7 @@ import type {
   TermsRow,
 } from "@/lib/data/ops/commercial";
 import { demoStore, summary } from "../repository";
+import { checkBatchRules } from "./launch";
 
 const newId = () => crypto.randomUUID();
 const nowIso = () => new Date().toISOString();
@@ -280,6 +281,7 @@ export class DemoCommercialOps implements CommercialOpsRepository {
       throw new DomainError("This message is closed.");
     if (decision === "approved") {
       if (m.status !== "draft") throw new DomainError("Only a draft can be approved.");
+      checkBatchRules(m, "approved", this.s.commercialSettings.outreachAuthorized);
       const sender = this.s.senders.find((x) => x.id === m.senderId);
       if (!sender || sender.status !== "approved")
         throw new DomainError("Choose an approved sender identity.");
@@ -314,8 +316,7 @@ export class DemoCommercialOps implements CommercialOpsRepository {
       m.approvedAt = nowIso();
     } else if (decision === "sent") {
       if (m.status !== "approved") throw new DomainError("Only an approved message can be sent.");
-      if (!this.s.commercialSettings.outreachAuthorized)
-        throw new DomainError("Outreach has not been authorized by the founder.");
+      checkBatchRules(m, "sent", this.s.commercialSettings.outreachAuthorized);
       const sup = this.suppressed(m.prospectId, m.recipientEmail);
       if (sup) throw new DomainError(`This recipient is suppressed (${sup}).`);
       m.status = "sent";

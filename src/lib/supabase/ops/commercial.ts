@@ -175,6 +175,7 @@ const toMessage = (r: Tables<"outreach_messages">): OutreachMessage => ({
   cancelledReason: r.cancelled_reason,
   createdBy: r.created_by,
   createdAt: r.created_at,
+  batchId: r.batch_id,
 });
 
 const toIntroduction = (r: Tables<"referral_introductions">): ReferralIntroduction => ({

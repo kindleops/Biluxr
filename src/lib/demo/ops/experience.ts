@@ -6,6 +6,7 @@ import type {
   ExperienceMemberRepository,
   ExperienceStaffRepository,
   MemberValueEntry,
+  OperatorInput,
   PlanEvent,
   ProactivePreferences,
   RequestPlanStep,
@@ -16,7 +17,7 @@ import type {
 import { DEFAULT_PROACTIVE } from "@/lib/data/ops/experience";
 import { DomainError, ForbiddenError, NotFoundError } from "@/lib/data/repository";
 import { STAFF_ROLES, type UUID } from "@/lib/domain/types";
-import { STEP_TRANSITIONS, type StepState } from "@/lib/orchestration/plan";
+import { STEP_TRANSITIONS, sourcingBlock, type StepState } from "@/lib/orchestration/plan";
 import { demoStore } from "../repository";
 
 /**
@@ -184,6 +185,8 @@ export class DemoExperienceStaff implements ExperienceStaffRepository {
       needsReview: false,
       reviewReason: null,
       position: st.steps.filter((s) => s.requestId === input.requestId).length,
+      operator: null,
+      quoteExpiresAt: input.quoteExpiresAt ?? null,
     };
     st.steps.push(step);
     log(step, null, "proposed", this.viewerId);
@@ -209,6 +212,7 @@ export class DemoExperienceStaff implements ExperienceStaffRepository {
       dependsOn: input.dependsOn ?? [],
       provider: input.provider ?? null,
       estimate: input.estimate ?? null,
+      quoteExpiresAt: input.quoteExpiresAt ?? null,
     });
     if (timesChanged) flagDependents(s, `${s.title} changed`);
   }
@@ -219,6 +223,10 @@ export class DemoExperienceStaff implements ExperienceStaffRepository {
     const to = move.to;
     if (!STEP_TRANSITIONS[from].includes(to))
       throw new DomainError(`A step cannot move from ${from} to ${to}.`);
+    if (to === "awaiting_member" || to === "requested" || (to === "confirmed" && s.category === "aviation")) {
+      const blocked = sourcingBlock(to === "confirmed" ? { ...s, quoteExpiresAt: null } : s);
+      if (blocked) throw new DomainError(blocked);
+    }
     if (to === "requested") {
       if (!s.memberApprovedAt) throw new DomainError("The member has not approved this step.");
       const waiting = state()
@@ -240,6 +248,13 @@ export class DemoExperienceStaff implements ExperienceStaffRepository {
     s.state = to;
     log(s, from, to, this.viewerId);
     if (to === "cancelled" || to === "declined") flagDependents(s, `${s.title} was ${to}`);
+  }
+
+  async verifyOperator(id: UUID, operator: OperatorInput) {
+    const s = this.step(id);
+    if (s.state !== "proposed" && s.state !== "declined")
+      throw new DomainError("Return the step to a proposal before changing the operator or quote.");
+    s.operator = { name: operator.name, certificate: operator.certificate, verifiedAt: nowIso() };
   }
 
   async clearReview(id: UUID) {
@@ -351,6 +366,8 @@ export class DemoExperienceMember implements ExperienceMemberRepository {
     this.ownRequest(s.requestId);
     if (s.state !== "awaiting_member") throw new DomainError("This step is not waiting for you.");
     const to = decision === "approve" ? "approved" : "proposed";
+    if (to === "approved" && s.quoteExpiresAt && new Date(s.quoteExpiresAt) <= new Date())
+      throw new DomainError("This quote expired; your concierge will ask for a fresh one.");
     if (to === "approved") {
       s.memberApprovedAt = nowIso();
       s.approvedBy = this.viewerId;

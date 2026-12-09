@@ -35,6 +35,19 @@ export interface PlanStep {
   /** Set when a step this one depends on changed, was cancelled or declined. */
   needsReview?: boolean;
   reviewReason?: string | null;
+  /** Aviation: the carrier that flies it. Biluxr never operates aircraft. */
+  operator?: { name: string; certificate: string; verifiedAt: string | null } | null;
+  /** When the supplier's quote lapses; an expired quote cannot go further. */
+  quoteExpiresAt?: string | null;
+}
+
+/** Why a step cannot go to the member or the supplier yet, or null. */
+export function sourcingBlock(s: PlanStep, now = new Date()): string | null {
+  if (s.quoteExpiresAt && new Date(s.quoteExpiresAt) <= now)
+    return "This quote expired; ask the supplier for a fresh one.";
+  if (s.category === "aviation" && !s.operator?.verifiedAt)
+    return "Name and verify the operating carrier before this flight goes further.";
+  return null;
 }
 
 export const STEP_TRANSITIONS: Record<StepState, readonly StepState[]> = {

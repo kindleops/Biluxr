@@ -54,7 +54,9 @@ export function CommandNav({
       {
         label: "Business",
         items: [
+          { href: "/command/activation", label: "Activation" },
           { href: "/command/membership", label: "Membership" },
+          { href: "/command/payments", label: "Payments" },
           { href: "/command/cohort", label: "Founding cohort" },
           { href: "/command/analytics", label: "Intelligence" },
           { href: "/command/economics", label: "Economics", adminOnly: true },

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import Link from "next/link";
+import { rateLimit } from "@/lib/rate-limit";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { publicRepository } from "@/lib/data";
@@ -24,7 +27,10 @@ export default async function VerifyPage({
   const { serial: raw } = await searchParams;
   const serial = raw ? normalizeSerial(raw) : "";
   const wellFormed = CARD_SERIAL.test(serial);
-  const repo = serial && wellFormed ? await publicRepository() : null;
+  // Serials are short; limit lookups per address so they cannot be enumerated.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const limited = Boolean(serial && wellFormed) && !rateLimit(`verify:${ip}`, 20, 10 * 60_000);
+  const repo = serial && wellFormed && !limited ? await publicRepository() : null;
   const result = repo ? await repo.verifyCredential(serial).catch(() => null) : null;
 
   return (
@@ -64,7 +70,11 @@ export default async function VerifyPage({
 
         {serial && (
           <div role="status" aria-live="polite" className="mt-12 border-t border-white/10 pt-8">
-            {!wellFormed ? (
+            {limited ? (
+              <p className="text-body text-bone-300">
+                Too many checks from this connection. Please try again in a few minutes.
+              </p>
+            ) : !wellFormed ? (
               <p className="text-body text-bone-300">
                 That does not look like a Biluxr serial. Serials read BX, four digits, then four
                 letters or numbers.
@@ -80,6 +90,15 @@ export default async function VerifyPage({
                   {result.memberSince ? `, since ${result.memberSince}` : ""}.
                 </p>
                 <p className="text-body-sm text-bone-500">Serial {serial}</p>
+                <p className="mt-2 text-body-sm text-bone-400">
+                  A current serial is not proof that the person presenting it is the member. To
+                  honour a benefit, ask the member for a one-time code from their app and check it
+                  in the{" "}
+                  <Link href="/partner/verify" className="text-bone-200 underline underline-offset-4">
+                    partner portal
+                  </Link>
+                  .
+                </p>
               </div>
             ) : (
               <div className="grid gap-2">

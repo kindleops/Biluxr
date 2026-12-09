@@ -478,6 +478,14 @@ test.describe("experience: plans, discovery, value, suggestions", () => {
     await panel.getByRole("button", { name: "Add as proposal" }).click();
     await expect(steps).toHaveCount(2);
     await expect(steps.getByText("After Flight to Nice")).toBeVisible();
+    // A flight goes nowhere until its operating carrier is named and checked.
+    const flightStep = steps.filter({ hasText: "Flight to Nice" }).first();
+    await expect(flightStep.getByText(/verify the operating carrier/)).toBeVisible();
+    await flightStep.getByLabel("Operating carrier").fill("Example Air Charter");
+    await flightStep.getByLabel("Air carrier certificate").fill("EXAC123X");
+    await flightStep.getByRole("checkbox", { name: /Checked against/ }).check();
+    await flightStep.getByRole("button", { name: "Record verified operator" }).click();
+    await expect(flightStep.getByText(/Operated by Example Air Charter/)).toBeVisible();
     for (let i = 0; i < 2; i++) {
       await panel.getByRole("button", { name: "Send for approval" }).first().click();
       await expect(steps.getByText("With the member")).toHaveCount(i + 1);

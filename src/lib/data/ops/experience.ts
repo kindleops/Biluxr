@@ -38,6 +38,12 @@ export interface StepInput {
   availabilityClass?: AvailabilityClass;
   provider?: string | null;
   estimate?: Money | null;
+  quoteExpiresAt?: string | null;
+}
+
+export interface OperatorInput {
+  name: string;
+  certificate: string;
 }
 
 export type StepMove =
@@ -139,6 +145,8 @@ export interface ExperienceStaffRepository {
   /** Details change only while a step is a proposal (or was declined). */
   editStep(id: UUID, input: Omit<StepInput, "requestId">): Promise<void>;
   moveStep(id: UUID, move: StepMove): Promise<void>;
+  /** Records the operating carrier as checked now, by the signed-in staff member. */
+  verifyOperator(id: UUID, operator: OperatorInput): Promise<void>;
   clearReview(id: UUID): Promise<void>;
 
   memberValue(memberId: UUID): Promise<MemberValueEntry[]>;

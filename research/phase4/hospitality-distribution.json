@@ -1,0 +1,1213 @@
+{
+  "verified_on": "2026-12-09",
+  "scope": "Initial hotel distribution structure for Biluxr (pre-launch, Miami). Builds on research/hospitality.json (2026-12-08); figures re-checked against current official pages where reachable.",
+  "weights": {
+    "luxury_programme_access": 25,
+    "client_ownership_branding": 20,
+    "cost": 15,
+    "commission_economics": 15,
+    "technology_ai_freedom": 10,
+    "payment_simplicity": 10,
+    "termination_flexibility": 5
+  },
+  "scoring_method": "Each scored criterion 0-5; weighted_total = sum(score x weight / 5), max 100. Unpublished terms score 2 (unverified, not assumed good). Ranking: candidates a pre-launch applicant can apply to now, by weighted_total; then candidates behind an eligibility gate (see eligibility_gate), by weighted_total.",
+  "source_notes": [
+    "foratravel.com returned HTTP 429 to automated fetches; Fora facts come from its help centre mirror (intercom.help/join-us-help-center), Host Agency Reviews, and search-index excerpts of foratravel.com pages (flagged in values).",
+    "virtuoso.com join pages redirect to login; Virtuoso facts from Host Agency Reviews and LATTE trade press.",
+    "expediataap.com agreement served a bot check; TAAP eligibility from Expedia partner page and a third-party summary.",
+    "ARC participation page is JavaScript-rendered and CLIA returned 403; their fees are from search-index excerpts of the official pages.",
+    "travelpulse.com and travelweekly.com returned 403.",
+    "Host Agency Reviews (HAR) is a third-party directory populated by hosts; treat as secondary."
+  ],
+  "criteria": [
+    {
+      "id": "application_eligibility",
+      "label": "Application eligibility",
+      "kind": "fact"
+    },
+    {
+      "id": "business_entity",
+      "label": "Business entity requirements",
+      "kind": "fact"
+    },
+    {
+      "id": "accreditation",
+      "label": "Accreditation requirements",
+      "kind": "fact"
+    },
+    {
+      "id": "initial_costs",
+      "label": "Initial costs",
+      "kind": "fact"
+    },
+    {
+      "id": "recurring_costs",
+      "label": "Recurring costs",
+      "kind": "fact"
+    },
+    {
+      "id": "commission_split",
+      "label": "Commission split",
+      "kind": "fact"
+    },
+    {
+      "id": "minimum_production",
+      "label": "Minimum production",
+      "kind": "fact"
+    },
+    {
+      "id": "luxury_programme_access",
+      "label": "Luxury hotel programme access",
+      "kind": "fact"
+    },
+    {
+      "id": "member_benefits",
+      "label": "Member / guest benefits",
+      "kind": "fact"
+    },
+    {
+      "id": "biluxr_branding",
+      "label": "Ability to operate under Biluxr branding",
+      "kind": "fact"
+    },
+    {
+      "id": "client_ownership",
+      "label": "Ownership of customer relationships",
+      "kind": "fact"
+    },
+    {
+      "id": "own_technology",
+      "label": "Ability to use Biluxr's own technology",
+      "kind": "fact"
+    },
+    {
+      "id": "ai_position",
+      "label": "Stated position on AI-assisted workflows",
+      "kind": "fact"
+    },
+    {
+      "id": "api_or_portal",
+      "label": "API or booking portal access",
+      "kind": "fact"
+    },
+    {
+      "id": "payment_responsibilities",
+      "label": "Payment responsibilities (merchant of record, client funds)",
+      "kind": "fact"
+    },
+    {
+      "id": "supplier_restrictions",
+      "label": "Supplier / platform restrictions",
+      "kind": "fact"
+    },
+    {
+      "id": "termination_exit",
+      "label": "Termination, non-solicit, client ownership on exit",
+      "kind": "fact"
+    },
+    {
+      "id": "luxury_programme_access",
+      "label": "Luxury programme access",
+      "kind": "scored",
+      "weight": 25
+    },
+    {
+      "id": "client_ownership_branding",
+      "label": "Client ownership & branding",
+      "kind": "scored",
+      "weight": 20
+    },
+    {
+      "id": "cost",
+      "label": "Cost (initial + recurring)",
+      "kind": "scored",
+      "weight": 15
+    },
+    {
+      "id": "commission_economics",
+      "label": "Commission economics",
+      "kind": "scored",
+      "weight": 15
+    },
+    {
+      "id": "technology_ai_freedom",
+      "label": "Technology / AI freedom",
+      "kind": "scored",
+      "weight": 10
+    },
+    {
+      "id": "payment_simplicity",
+      "label": "Payment simplicity",
+      "kind": "scored",
+      "weight": 10
+    },
+    {
+      "id": "termination_flexibility",
+      "label": "Termination flexibility",
+      "kind": "scored",
+      "weight": 5
+    }
+  ],
+  "candidates": [
+    {
+      "id": "fora",
+      "name": "Fora Travel",
+      "type": "Host agency (tech-led, individual-advisor membership; Virtuoso member)",
+      "url": "https://www.foratravel.com/join",
+      "facts": {
+        "application_eligibility": {
+          "value": "Age 18+; join 'as a 1099 independent contractor or through a legal entity'; no experience required. Exclusivity: cannot work simultaneously with another host agency or book under multiple IATA numbers. Concierge businesses booking for their own customers are not addressed; Fora directs such cases to joinus@foratravel.com.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14302386-who-can-join-fora"
+        },
+        "business_entity": {
+          "value": "LLC 'Not required—most new advisors start as 1099 individuals'; an LLC can be linked to the Fora account for payouts. EIN not mentioned.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14304388-should-i-form-an-llc"
+        },
+        "accreditation": {
+          "value": "None needed by the advisor: advisors book under Fora's IATA number and state Seller of Travel registrations (CA, FL, WA). Personal IATA card at Pro tier ($100k/yr bookings).",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303582-what-does-it-cost-to-join-fora"
+        },
+        "initial_costs": {
+          "value": "$0 application fee; charged only after approval. US membership $99/quarter or $299/year (full refund within 14 days).",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303582-what-does-it-cost-to-join-fora"
+        },
+        "recurring_costs": {
+          "value": "US $299/year (or $99/quarter). 'No hidden fees'. E&O carries a $10,000 per-incident deductible.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303582-what-does-it-cost-to-join-fora"
+        },
+        "commission_split": {
+          "value": "70/30 (advisor keeps 70%) by default; 80/20 after $300,000 commissionable booking value in a calendar year (re-earned yearly). 90/10 at $2m per the commission article; the tier table ties 90/10 to Fora X ($500k) - inconsistent, verify. Concierge/planning fees: advisor keeps 95% (5% to payment processor) if Fora invoices.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303041-how-commission-works-at-fora"
+        },
+        "minimum_production": {
+          "value": "'No minimums, quotas, or required booking volume.' A pattern of exclusively personal bookings with no client activity in the first 6 months may trigger review.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14304407-what-are-fora-s-contract-terms"
+        },
+        "luxury_programme_access": {
+          "value": "Virtuoso member agency since 27 Aug 2018 (Virtuoso directory, via search index). Fora pages state it is part of Four Seasons Preferred Partner and Rosewood Elite, plus in-house Fora Reserve (5,000+ partners incl. Virtuoso network). Individual preferred-partner logins and TA rates are listed as Pro-tier benefits. Other programmes (STARS, Bellini, Fan Club, PenClub, Privé) not verified this session.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303861-what-booking-platforms-will-i-use"
+        },
+        "member_benefits": {
+          "value": "Per Fora partner pages: Four Seasons - typically breakfast, upgrades, hotel credit; Rosewood Elite - breakfast daily and $100 F&B credit at featured properties; Virtuoso - breakfast, upgrade, early check-in, varying by property. Fora's own pages flag perks vary by property. [foratravel.com rate-limited automated fetches (HTTP 429); figures from search-index excerpts of these official pages]",
+          "source_url": "https://www.foratravel.com/partners/four-seasons/travis-tanner"
+        },
+        "biluxr_branding": {
+          "value": "Allowed with condition: an advisor may brand under a business name, but must keep a clear Fora affiliation (e.g. 'Affiliated with Fora Travel') in client-facing materials or risk losing E&O coverage; an LLC marketed independently of Fora 'is likely not covered'.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303979-am-i-covered-by-e-o-insurance"
+        },
+        "client_ownership": {
+          "value": "When bringing clients: 'The relationship remains with you.' Directory lists 'lead belongs to agent'. Ownership on exit is not addressed. Note: the relationship is framed as the individual advisor's, not a company's - Biluxr must secure ownership in its own staff contracts.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14302822-bringing-existing-clients"
+        },
+        "own_technology": {
+          "value": "Bookings run through the Fora Portal (built-in CRM, bookable quotes, itinerary builder) and supplier portals. Use of outside CRMs/integrations not addressed. Requires direct discussion.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303883-what-is-the-fora-portal"
+        },
+        "ai_position": {
+          "value": "Fora ships its own AI assistant (Sidekick) in the Portal. Fora's resource guidance tells advisors to check their host agency's data policy before connecting a third-party AI tool. No published rule on advisors using external AI. [search-index excerpt; official page rate-limited]",
+          "source_url": "https://www.foratravel.com/join/resources/ai-uses-for-travel-agents"
+        },
+        "api_or_portal": {
+          "value": "Advisor Portal: search and book 175,000+ hotels with preferred-partner perks shown alongside rates. No member/partner API published.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303883-what-is-the-fora-portal"
+        },
+        "payment_responsibilities": {
+          "value": "'Your clients pay suppliers directly.' 'The supplier is the merchant.' Advisor 'never handle[s] client money'; using the advisor's own card for client bookings is a 'strict policy violation'.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14303791-how-do-client-payments-work"
+        },
+        "supplier_restrictions": {
+          "value": "Exclusivity with Fora; booking outside the Portal not addressed; Fora cannot collect a lump sum or pay multiple vendors for a client. Restrictions on a member-facing platform displaying Fora rates/perks: Requires direct discussion.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14304407-what-are-fora-s-contract-terms"
+        },
+        "termination_exit": {
+          "value": "Cancel anytime in the portal, 'you owe nothing'. Personal supplier certifications stay with the advisor. Non-solicit, non-compete and client ownership on exit: not published - Requires direct discussion.",
+          "source_url": "https://intercom.help/join-us-help-center/en/articles/14304407-what-are-fora-s-contract-terms"
+        }
+      },
+      "score": {
+        "luxury_programme_access": 4,
+        "client_ownership_branding": 3,
+        "cost": 5,
+        "commission_economics": 2,
+        "technology_ai_freedom": 3,
+        "payment_simplicity": 5,
+        "termination_flexibility": 4
+      },
+      "score_notes": {
+        "luxury_programme_access": "Virtuoso + Four Seasons Preferred Partner + Rosewood Elite verified from Fora sources; wider programme list not verified; some perks/logins Pro-tier.",
+        "client_ownership_branding": "Own brand allowed only with visible Fora affiliation; relationship framed as the advisor's; exit terms unpublished.",
+        "cost": "$299/yr, $0 start-up - lowest of the luxury-capable options.",
+        "commission_economics": "70% until $300k booking value in a calendar year.",
+        "technology_ai_freedom": "Strong own tooling incl. AI; outside tools/integration unaddressed.",
+        "payment_simplicity": "Explicit: supplier is merchant, no client funds.",
+        "termination_flexibility": "Cancel anytime, nothing owed; non-solicit unknown."
+      },
+      "fit_summary": "Lowest-cost, no-minimum route to Virtuoso, Four Seasons Preferred Partner and Rosewood Elite amenities, with the clearest published terms of any candidate (payments, cancellation, branding conditions). The structure is built for individual advisors: the founder would join personally (payouts can go to the Biluxr LLC), and Biluxr may use its name only alongside a visible Fora affiliation.",
+      "deal_breakers": [
+        "If Fora will not accept a membership concierge company (or its founder) booking for that company's paying members, this route fails - eligibility for 'concierge businesses' is unaddressed and must be confirmed in writing.",
+        "Exclusivity: no parallel host relationship while on Fora.",
+        "Any contract clause giving Fora or the individual advisor rights over Biluxr member relationships on exit."
+      ],
+      "open_questions": [
+        "Can a company (Biluxr LLC) be the contracting party, with several staff concierges as advisors, and own the client relationships?",
+        "Full membership agreement: non-solicit, client data export on exit, data use by Fora.",
+        "Is Virtuoso / Four Seasons / Rosewood amenity booking available from Certified tier, or only after Pro ($100k)?",
+        "Are Biluxr's own platform and external AI tools permitted for client data handling (privacy/data policy)?",
+        "Does Biluxr's paid membership take it outside Fora's Florida SoT umbrella (see 'substantially separate business entity')?",
+        "Is the US price still $299/year in 2027 (a June 2026 trade article cited $399, likely Canada)?"
+      ],
+      "weighted_total": 73.0
+    },
+    {
+      "id": "departure-lounge",
+      "name": "Departure Lounge",
+      "type": "Luxury host agency (Virtuoso member), independent-contractor advisors",
+      "url": "https://departurelounge.com/join-our-travel-advisor-team/",
+      "facts": {
+        "application_eligibility": {
+          "value": "Independent contractors in the US, Mexico and Europe; seeks 'established sellers of luxury travel' and people starting a travel career; ideal profile has '50-100+ affluent households'. Separate 'New to Industry' and 'Veteran Advisor' application forms; DL contacts applicants it considers a fit.",
+          "source_url": "https://departurelounge.com/join-our-travel-advisor-team/"
+        },
+        "business_entity": {
+          "value": "Not stated. Options include 'a commission split for teams under one contract'. Requires direct discussion.",
+          "source_url": "https://departurelounge.com/join-our-travel-advisor-team/"
+        },
+        "accreditation": {
+          "value": "Hosted under DL credentials (directory: IATA; ASTA member). Personal IATA ID card $48 after $50,000 commissionable sales.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "initial_costs": {
+          "value": "One-time onboarding fee $500 (covers paperwork, platform registrations, training, 12-month website profile); $500 per additional team advisor.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "recurring_costs": {
+          "value": "Technology fee $100/quarter (Travefy, SION, booking platform). Admin fee $600 bi-annually if under $8,000 gross commission recorded (180-day grace). Quarterly admin charge $300 in year one unless $40,000 booked that quarter. Flat-fee option $650/month.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "commission_split": {
+          "value": "Split 'varies by advisor location' with 'incentive tiers' - percentages not published (directory: 70%-100%). Flat-fee option: keep 100% of commission on self-sourced bookings, only at $100k+ gross commissions/yr.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "minimum_production": {
+          "value": "Directory lists $160,000 minimum sales. Official FAQ instead uses admin-fee thresholds ($8,000 GC per half-year; $40,000 per quarter in year one) and a first-year sales target of $250,000-$500,000.",
+          "source_url": "https://hostagencyreviews.com/hosts/departure-lounge"
+        },
+        "luxury_programme_access": {
+          "value": "Virtuoso member; names Four Seasons Preferred, Ritz-Carlton & Marriott Luxury STARS, Belmond Bellini Club, Rosewood Elite and 'more than a dozen other comparable programs'. FAQ: preferred status with 35+ programmes; DL VIP programme 140+ partners.",
+          "source_url": "https://departurelounge.com/how-why-to-work-with-us/"
+        },
+        "member_benefits": {
+          "value": "Programme amenities via Virtuoso and named brand programmes; DL does not publish per-programme benefit terms. 'Many properties offer travel agent rates' (advisor travel).",
+          "source_url": "https://departurelounge.com/how-why-to-work-with-us/"
+        },
+        "biluxr_branding": {
+          "value": "No formal policy published; testimonials cite 'freedom to build my own brand'. Client-facing site and leads are Departure Lounge-branded. Requires direct discussion.",
+          "source_url": "https://departurelounge.com/join-our-travel-advisor-team/"
+        },
+        "client_ownership": {
+          "value": "Directory: lead belongs to host agency (for host-generated leads). Flat-fee terms refer to 'clients you have sourced'. Ownership of advisor-sourced clients and on exit not published.",
+          "source_url": "https://hostagencyreviews.com/hosts/departure-lounge"
+        },
+        "own_technology": {
+          "value": "Uses Travefy, SION and a booking platform (bundled in the $100/quarter fee). Use of external CRM/platform not addressed. Requires direct discussion.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "ai_position": {
+          "value": "None published. Requires direct discussion.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "api_or_portal": {
+          "value": "SION back office and DL booking platform logins; GDS Sabre (directory). No API published.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "payment_responsibilities": {
+          "value": "Commissions paid monthly by direct deposit by the 17th for funds received by month-end. Client-facing planning fee $250 for custom trips (DL policy); merchant of record not stated - standard supplier-collect assumed, confirm.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        },
+        "supplier_restrictions": {
+          "value": "Air must be ticketed through the agency (DL cannot assist with flights booked elsewhere). Code of Conduct applies. Platform/automation restrictions: Requires direct discussion.",
+          "source_url": "https://departurelounge.com/how-why-to-work-with-us/"
+        },
+        "termination_exit": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": "https://departurelounge.com/departure-lounge-travel-advisor-faqs/"
+        }
+      },
+      "score": {
+        "luxury_programme_access": 5,
+        "client_ownership_branding": 2,
+        "cost": 3,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "Virtuoso + officially named Four Seasons, STARS, Bellini, Rosewood Elite, 35+ programmes.",
+        "client_ownership_branding": "Host-owned leads; DL-branded client experience; own-brand use unconfirmed.",
+        "cost": "Published: ~$900 minimum year one; up to ~$3,300 if under production thresholds.",
+        "commission_economics": "Tiered split unpublished (70-100% directory); 100% flat-fee needs $100k GC.",
+        "technology_ai_freedom": "Bundled tools; no stance on outside tech/AI.",
+        "payment_simplicity": "Commission model; MoR not explicitly stated.",
+        "termination_flexibility": "Unpublished."
+      },
+      "fit_summary": "The most transparent Virtuoso host on fees, with officially named Four Seasons, STARS, Bellini and Rosewood access and a team-contract option suited to a company with several concierges. The admin-fee thresholds penalise a slow first year, and the model assumes the advisor brings an existing affluent network and accepts a Departure Lounge-branded client experience.",
+      "deal_breakers": [
+        "If DL requires its brand to be client-facing and does not allow Biluxr to own its member relationships.",
+        "A firm $160k minimum with no first-year grace for a pre-launch applicant."
+      ],
+      "open_questions": [
+        "Commission split percentages for Florida, individual and team contracts.",
+        "Is the $160k directory minimum current, or replaced by the FAQ admin-fee thresholds?",
+        "Can Biluxr contract as a team (company) and keep member ownership and its name client-facing?",
+        "Exit terms, non-solicit, client data export.",
+        "Effect of Virtuoso's $200k-per-advisor average (by 31 Dec 2027) on new advisors."
+      ],
+      "weighted_total": 65.0
+    },
+    {
+      "id": "gifted-travel-network",
+      "name": "Gifted Travel Network (GTN)",
+      "type": "Luxury host agency (Virtuoso member) with Travel MBA programme for new advisors",
+      "url": "https://www.giftedtravelnetwork.com/hosting",
+      "facts": {
+        "application_eligibility": {
+          "value": "For 'luxury travel advisors who are passionate about selling high-end trips'; 'Not every advisor is the right fit'. Applications reviewed on professional background, industry experience and sales history; selected applicants interviewed. New-to-industry or under-$200k advisors are routed to the 12-month Travel MBA (20+ hours/week; 3-day kickoff in Mooresville, NC).",
+          "source_url": "https://www.giftedtravelnetwork.com/travel-mba"
+        },
+        "business_entity": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": "https://www.giftedtravelnetwork.com/apply-now"
+        },
+        "accreditation": {
+          "value": "Hosted under GTN credentials (directory: ARC, CLIA, IATA). Seller of Travel: Florida ST39093, California, Washington.",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "initial_costs": {
+          "value": "Directory: start-up fee range $0-$10,000. Travel MBA tuition not published on the official page (third-party reports from 2019-2022 cite $4,997 to ~$10,000 - outdated). Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "recurring_costs": {
+          "value": "Directory: annual fee $0-$2,500. Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "commission_split": {
+          "value": "During Travel MBA 'the commission structure is 70/30'; after completion 80%-95% 'depending on qualifications'. Commissions paid twice monthly when received.",
+          "source_url": "https://www.giftedtravelnetwork.com/travel-mba"
+        },
+        "minimum_production": {
+          "value": "None published (directory lists none).",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "luxury_programme_access": {
+          "value": "Virtuoso member. Hotel Elite Programs listed: Accor, Belmond Bellini, Couture, Diamond Plus, Four Seasons, Hartling, Hilton for Luxury, Hyatt Privé, IHG, Jumeirah, Kempinski, Leading Hotels of the World, Fan Club Mandarin Oriental, Marriott Stars, Pan Pacific, The Peninsula, Preferred Platinum, Relais & Châteaux, Rocco Forte, Rosewood, The Set, Shangri-La, withIN; plus Gifted Hotel Collection (incl. Ritz-Carlton South Beach, Acqualina). Dorchester Diamond Club not listed.",
+          "source_url": "https://www.giftedtravelnetwork.com/our-partners"
+        },
+        "member_benefits": {
+          "value": "'Hotel elite programs, giving GTN advisors access to exclusive benefits for their clients'; per-programme terms not published. Escalation support on Preferred Partner and Virtuoso bookings.",
+          "source_url": "https://www.giftedtravelnetwork.com/our-partners"
+        },
+        "biluxr_branding": {
+          "value": "Not published (directory 'Required to use Franchise Brand' blank). Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "client_ownership": {
+          "value": "Not published (directory 'Lead belongs to' blank). Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network"
+        },
+        "own_technology": {
+          "value": "Provides Atriis (air), Sion (booking/commission/reporting), Travefy (itineraries). Use of outside platforms not addressed. Requires direct discussion.",
+          "source_url": "https://www.giftedtravelnetwork.com/hosting"
+        },
+        "ai_position": {
+          "value": "None published. Requires direct discussion.",
+          "source_url": "https://www.giftedtravelnetwork.com/hosting"
+        },
+        "api_or_portal": {
+          "value": "Sion back office, Atriis air platform, GDS Sabre (directory). No API.",
+          "source_url": "https://www.giftedtravelnetwork.com/hosting"
+        },
+        "payment_responsibilities": {
+          "value": "Commissions paid twice monthly by direct deposit 'at the time commissions are received'. Merchant of record not stated - standard supplier-collect assumed, confirm.",
+          "source_url": "https://www.giftedtravelnetwork.com/hosting"
+        },
+        "supplier_restrictions": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 5,
+        "client_ownership_branding": 2,
+        "cost": 2,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "Broadest officially listed programme set (23 hotel programmes + Virtuoso).",
+        "client_ownership_branding": "Nothing published.",
+        "cost": "Wide unpublished range ($0-$10k start-up); likely MBA tuition for a new entrant.",
+        "commission_economics": "70/30 for 12 months, then 80-95%.",
+        "technology_ai_freedom": "Bundled tools; no stance on outside tech/AI.",
+        "payment_simplicity": "Commission model; MoR not explicitly stated.",
+        "termination_flexibility": "Unpublished."
+      },
+      "fit_summary": "Widest officially listed hotel-programme portfolio (including Four Seasons, Rosewood, Marriott Stars, Fan Club, Peninsula, Hyatt Privé, Bellini) and an explicit new-advisor path. For a new entrant the published path is a 12-month, 20+ hour/week Travel MBA at 70/30 with unpublished tuition, so true cost and brand/ownership terms are the least transparent of the top three.",
+      "deal_breakers": [
+        "Mandatory Travel MBA (tuition, in-person kickoff, 20+ hrs/week) if GTN will not admit Biluxr at the experienced-advisor level.",
+        "Any requirement that client relationships or branding belong to GTN."
+      ],
+      "open_questions": [
+        "Travel MBA tuition and whether a company can enrol one principal while staff join later.",
+        "Fee tier inside the $0-$10,000 / $0-$2,500 ranges for Biluxr.",
+        "Client ownership, branding, non-solicit, exit terms.",
+        "Effect of Virtuoso's $200k-per-advisor average on GTN's acceptance of new advisors."
+      ],
+      "weighted_total": 62.0
+    },
+    {
+      "id": "coastline-travel-advisors",
+      "name": "Coastline Travel Advisors / Coastline Travel Group",
+      "type": "Virtuoso national-account agency with independent advisor and affiliate-agency hosting",
+      "url": "https://coastlinetravelgroup.com/hosting-with-ctg/",
+      "facts": {
+        "application_eligibility": {
+          "value": "Directory: minimum sales $250,000; lists 'Experienced Agents'; new-agent acceptance unclear. Official page: contact info@coastlinetravel.com to discuss joining.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "business_entity": {
+          "value": "Hosts 'independent advisors and affiliate agencies'. Entity requirements not published. Requires direct discussion.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "accreditation": {
+          "value": "Hosted (directory: ARC, CLIA, IATA). SoT: CA, FL, HI, WA.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "initial_costs": {
+          "value": "Directory: start-up fee $0-$50.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "recurring_costs": {
+          "value": "Directory: annual fee $0. Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "commission_split": {
+          "value": "Directory: 70%-100%.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "minimum_production": {
+          "value": "Directory: $250,000.",
+          "source_url": "https://hostagencyreviews.com/hosts/coastline-travel-advisors"
+        },
+        "luxury_programme_access": {
+          "value": "'One of the first members of Virtuoso' (member since 1998; national account). Preferred Partner logos: Four Seasons, Mandarin Oriental, Belmond, Rosewood, Relais & Châteaux, Preferred Hotels & Resorts.",
+          "source_url": "https://coastlinetravel.com/"
+        },
+        "member_benefits": {
+          "value": "Programme amenities per brand; not published by Coastline. Requires direct discussion.",
+          "source_url": "https://coastlinetravel.com/"
+        },
+        "biluxr_branding": {
+          "value": "Encourages advisors to 'maintain their company identity'.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "client_ownership": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "own_technology": {
+          "value": "Back office incl. SION, accounting, commission chasing. Outside tech not addressed.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "api_or_portal": {
+          "value": "SION; no API published.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "payment_responsibilities": {
+          "value": "Back-office accounting and commission chasing provided; MoR not stated. Requires direct discussion.",
+          "source_url": "https://coastlinetravelgroup.com/hosting-with-ctg/"
+        },
+        "supplier_restrictions": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 4,
+        "client_ownership_branding": 3,
+        "cost": 3,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "Virtuoso + logos for FS, MO, Belmond, Rosewood; programme list shorter than GTN/DL.",
+        "client_ownership_branding": "Explicitly supports advisors keeping their company identity.",
+        "cost": "Directory shows near-zero fees; unverified officially.",
+        "commission_economics": "70-100% (directory).",
+        "technology_ai_freedom": "No stance.",
+        "payment_simplicity": "Back-office support; MoR not stated.",
+        "termination_flexibility": "Unpublished."
+      },
+      "eligibility_gate": "Not currently eligible: directory lists a $250,000 minimum and experienced advisors.",
+      "fit_summary": "The best stated brand fit of the Virtuoso hosts (affiliate agencies keep their company identity), with strong programme logos. It appears to be closed to a pre-launch applicant because of the $250k minimum and its preference for experienced advisors. Revisit after a year of production.",
+      "deal_breakers": [
+        "$250,000 minimum production (directory) with no production history."
+      ],
+      "open_questions": [
+        "Is there a new-advisor or affiliate-agency path below $250k?",
+        "Fees, split, ownership, exit terms."
+      ],
+      "weighted_total": 64.0
+    },
+    {
+      "id": "travel-edge",
+      "name": "Travel Edge (independent advisor network)",
+      "type": "Luxury agency with independent-advisor programme (Ensemble consortium per directory; not Virtuoso)",
+      "url": "https://www.traveledge.com/join-us-1",
+      "facts": {
+        "application_eligibility": {
+          "value": "Two tracks: 'Venture' (new to the business) and Experienced; joining-opportunities page defines experienced as >$250,000 sales, new as <$250,000. Onboarding: submit contact info, book a conversation, set up profile, 'Start booking within days!'",
+          "source_url": "https://www.traveledge.com/join-us-1"
+        },
+        "business_entity": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": "https://www.traveledge.com/join-us-1"
+        },
+        "accreditation": {
+          "value": "Hosted (directory: CLIA, TICO, ARC, IATA). HQ Toronto; CST #1008676-10.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "initial_costs": {
+          "value": "Directory: $0 start-up. Competitor (Fora) claims Venture advisors pay over $3,500 in year one - unverified. Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "recurring_costs": {
+          "value": "Directory: $0 annual. Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "commission_split": {
+          "value": "Directory: 70%-95%, paid monthly.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "minimum_production": {
+          "value": "Not published (directory lists none).",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "luxury_programme_access": {
+          "value": "Consortium Ensemble (directory). Partner logos include Belmond Bellini, Rosewood, Hyatt Privé, Langham, Kempinski, Viceroy, IHG Destined, Jumeirah, Hilton. Four Seasons Preferred Partner and Marriott STARS not shown.",
+          "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+        },
+        "member_benefits": {
+          "value": "Not published per programme. Requires direct discussion.",
+          "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+        },
+        "biluxr_branding": {
+          "value": "Offers 'personalized websites and campaigns'; own-brand policy not published. Requires direct discussion.",
+          "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+        },
+        "client_ownership": {
+          "value": "Not published. Requires direct discussion.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "own_technology": {
+          "value": "'Integrated technology' - unnamed. Requires direct discussion.",
+          "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": "https://traveledge.com/become-an-advisor/joining-opportunities"
+        },
+        "api_or_portal": {
+          "value": "GDS Sabre and Amadeus (directory); no API published.",
+          "source_url": "https://hostagencyreviews.com/hosts/travel-edge"
+        },
+        "payment_responsibilities": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "supplier_restrictions": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 3,
+        "client_ownership_branding": 2,
+        "cost": 3,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "Ensemble + several brand programmes; no verified Virtuoso, FS Preferred or STARS.",
+        "client_ownership_branding": "Unpublished.",
+        "cost": "Directory $0; competitor claims >$3.5k year one.",
+        "commission_economics": "70-95% (directory).",
+        "technology_ai_freedom": "No stance.",
+        "payment_simplicity": "Not stated; standard model assumed.",
+        "termination_flexibility": "Unpublished."
+      },
+      "fit_summary": "A credible luxury network with a new-advisor 'Venture' track, but it is an Ensemble agency, not Virtuoso, and it does not show Four Seasons Preferred Partner or Marriott STARS, the two programmes most relevant to Miami. It is headquartered in Canada. Almost no terms are published.",
+      "deal_breakers": [
+        "No verified access to Four Seasons Preferred Partner or Marriott STARS."
+      ],
+      "open_questions": [
+        "Venture programme cost and split",
+        "Full hotel programme list",
+        "Ownership/branding/exit terms."
+      ],
+      "weighted_total": 55.0
+    },
+    {
+      "id": "nexion",
+      "name": "Nexion Travel Group (Internova)",
+      "type": "Host agency (Internova Travel Group)",
+      "url": "https://nexion.com/",
+      "facts": {
+        "application_eligibility": {
+          "value": "Four paths: new to industry, experienced, multi-agent agency, corporate agent; US and Canada.",
+          "source_url": "https://nexion.com/"
+        },
+        "business_entity": {
+          "value": "Not published. Multi-agent agency path exists. Requires direct discussion.",
+          "source_url": "https://nexion.com/"
+        },
+        "accreditation": {
+          "value": "Hosted. FL ST # ST38545, CST # 2071045-50, WA UBI 603 046 768. 'We do not sell travel to the general public.'",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "initial_costs": {
+          "value": "New sellers: NEXSTART $1,900 (4 x $475) or NEXSTART LITE $790; optional TAP materials $250. Experienced: onboarding/activation fees may apply - amounts not published.",
+          "source_url": "https://nexion.com/plans-nexstart"
+        },
+        "recurring_costs": {
+          "value": "Experienced plans: Nexion 90 $39/mo, Nexion 80 $15/mo, Nexion 70 $0/mo (single agent), Nexion 100 'Contact us'. NEXSTART: monthly fee waived 2 years; LITE $19/mo.",
+          "source_url": "https://nexion.com/experienced-agent/"
+        },
+        "commission_split": {
+          "value": "NEXSTART/LITE: 70% on hotels, cruise, tours, cars, insurance and service fees; 50% on air. Experienced plan splits not stated (plan names suggest 70/80/90/100% but unconfirmed).",
+          "source_url": "https://nexion.com/plans-nexstart"
+        },
+        "minimum_production": {
+          "value": "None stated.",
+          "source_url": "https://nexion.com/experienced-agent/"
+        },
+        "luxury_programme_access": {
+          "value": "140+ preferred partners incl. hotels; no luxury hotel programme named on official pages. Internova SELECT Hotels & Resorts access is inferred (trade press), not confirmed for Nexion.",
+          "source_url": "https://www.travelpulse.com/news/travel-agents/internova-adds-105-properties-to-its-select-hotels-resorts-collection.html"
+        },
+        "member_benefits": {
+          "value": "If SELECT applies: typically breakfast for two, upgrades, $100 credits (trade press). Unconfirmed for Nexion.",
+          "source_url": "https://www.travelpulse.com/news/travel-agents/internova-adds-105-properties-to-its-select-hotels-resorts-collection.html"
+        },
+        "biluxr_branding": {
+          "value": "Advisors can 'operate under your own name and image' and 'continue to serve your clients under your own brand'.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "client_ownership": {
+          "value": "Not stated beyond serving clients under own brand. Requires direct discussion.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "own_technology": {
+          "value": "Multiple booking engines, website programme, customizable client platform; 'freedom to book with the suppliers they know and trust'.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "api_or_portal": {
+          "value": "Members-only portal, SNAP air tool (no GDS needed). No API.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "payment_responsibilities": {
+          "value": "Commissions 'usually paid after the client completes their travel'. MoR not stated.",
+          "source_url": "https://nexion.com/travel-advisor-faqs/"
+        },
+        "supplier_restrictions": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 2,
+        "client_ownership_branding": 3,
+        "cost": 4,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "No named luxury hotel programmes.",
+        "client_ownership_branding": "Explicit own-brand operation.",
+        "cost": "Low monthly plans; new-seller course $790-$1,900.",
+        "commission_economics": "70% new; experienced unknown.",
+        "technology_ai_freedom": "Supplier freedom; no AI stance.",
+        "payment_simplicity": "Standard commission model; paid after travel.",
+        "termination_flexibility": "Unpublished."
+      },
+      "fit_summary": "Good brand freedom and low cost, but no published access to the luxury hotel programmes that make up Biluxr's member benefit. It is a fallback only.",
+      "deal_breakers": [
+        "No verified Virtuoso / Four Seasons / Rosewood / STARS access."
+      ],
+      "open_questions": [
+        "Is Internova SELECT available to Nexion members?",
+        "Experienced plan splits and fees."
+      ],
+      "weighted_total": 57.0
+    },
+    {
+      "id": "khm",
+      "name": "KHM Travel Group",
+      "type": "Host agency (individual membership; agency programme gated by production)",
+      "url": "https://khmtravel.com/individual-membership/",
+      "facts": {
+        "application_eligibility": {
+          "value": "Individual: 'Only U.S. citizens living in the U.S.'; valid ID and a credit card in own name; no certification required. Agency Program: Bronze Pinnacle ($10k-$24,999 commission) for 2 consecutive years + $15,000 traveled commissions prior year.",
+          "source_url": "https://enroll.khmtravel.com/programs"
+        },
+        "business_entity": {
+          "value": "Individual independent contractor; Agency Program requires state business licence where applicable and the director pays associates and issues 1099s.",
+          "source_url": "https://khmtravel.com/agency-program/"
+        },
+        "accreditation": {
+          "value": "Hosted under KHM (CLIA & IATA booking credentials per KHM site). SoT: CA, FL, HI, WA.",
+          "source_url": "https://khmtravel.com/individual-membership/"
+        },
+        "initial_costs": {
+          "value": "Monthly option: $149 registration (non-refundable) + $64.95 = $213.95; Annual option: $50 + $649 = $699.",
+          "source_url": "https://enroll.khmtravel.com/programs"
+        },
+        "recurring_costs": {
+          "value": "$64.95/month or $649/year. A $200 cancellation fee within 12 months is reported by a KHM-owned brand's FAQ (secondary).",
+          "source_url": "https://enroll.khmtravel.com/programs"
+        },
+        "commission_split": {
+          "value": "80%, rising to 90% after $5,000 gross commissions in a calendar year.",
+          "source_url": "https://khmtravel.com/individual-membership/"
+        },
+        "minimum_production": {
+          "value": "'There are no sales minimums to hit to maintain your membership.'",
+          "source_url": "https://enroll.khmtravel.com/programs"
+        },
+        "luxury_programme_access": {
+          "value": "No luxury hotel programme or consortium named; supplier logos include Hilton, Iberostar, Riu, Sandals, a Ritz logo, and luxury cruise lines; Travel Leaders Network logo shown.",
+          "source_url": "https://khmtravel.com/travel-partners"
+        },
+        "member_benefits": {
+          "value": "Not published.",
+          "source_url": "https://khmtravel.com/travel-partners"
+        },
+        "biluxr_branding": {
+          "value": "Not addressed for individuals; Agency Program operates 'while maintaining one agency brand'. Requires direct discussion.",
+          "source_url": "https://khmtravel.com/agency-program/"
+        },
+        "client_ownership": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "own_technology": {
+          "value": "myTravelCRM, MyTravelAgentPortal, Travel Agent Connection website. Outside tech not addressed.",
+          "source_url": "https://khmtravel.com/individual-membership/"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": "https://khmtravel.com/individual-membership/"
+        },
+        "api_or_portal": {
+          "value": "Supplier booking engines and agent portals; no API.",
+          "source_url": "https://khmtravel.com/individual-membership/"
+        },
+        "payment_responsibilities": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "supplier_restrictions": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Not published officially; $200 cancellation fee within 12 months per secondary source.",
+          "source_url": "https://levartetravel.freshdesk.com/support/solutions/articles/69000874061-membership"
+        }
+      },
+      "score": {
+        "luxury_programme_access": 1,
+        "client_ownership_branding": 2,
+        "cost": 4,
+        "commission_economics": 5,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "No luxury hotel programmes evidenced.",
+        "client_ownership_branding": "Unpublished; individual-only entry.",
+        "cost": "~$700-$930/yr.",
+        "commission_economics": "Best published split (80->90%).",
+        "technology_ai_freedom": "No stance.",
+        "payment_simplicity": "Standard model assumed.",
+        "termination_flexibility": "Possible $200 early cancellation fee."
+      },
+      "fit_summary": "Best published commission split with low fees, but no evidence of the luxury hotel programmes Biluxr's members would value. Entry is for individuals only, and the agency route needs two years of production.",
+      "deal_breakers": [
+        "No luxury hotel programme access evidenced."
+      ],
+      "open_questions": [
+        "Which hotel programmes (if any) KHM agents can book with amenities?"
+      ],
+      "weighted_total": 54.0
+    },
+    {
+      "id": "avoya",
+      "name": "Avoya Travel (Independent Agency network)",
+      "type": "Host agency network, Fort Lauderdale FL (Travel Leaders Network member)",
+      "url": "https://www.avoyanetwork.com/",
+      "facts": {
+        "application_eligibility": {
+          "value": "Open to new entrepreneurs, experienced planners and agency owners; application asks last-12-month commission band.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "business_entity": {
+          "value": "Members run an 'Independent Agency'. Entity requirements not published. Requires direct discussion.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "accreditation": {
+          "value": "Hosted under Avoya (IATAN logo; Fla. Seller of Travel Ref. No. ST36781; CST # 2085569-40).",
+          "source_url": "https://www.avoyanetwork.com/resources/faqs/"
+        },
+        "initial_costs": {
+          "value": "Initial affiliation $299 or less + $79 licence fee ($100 veteran discount).",
+          "source_url": "https://www.avoyanetwork.com/resources/faqs/"
+        },
+        "recurring_costs": {
+          "value": "$79/month licence; $150 annual renewal; $120 per added associate; $0 lead, marketing, training and booking fees.",
+          "source_url": "https://www.avoyanetwork.com/resources/network-cost-comparison/"
+        },
+        "commission_split": {
+          "value": "Not published officially ('highest commissions'). Trade press reports an 80/20 split on self-sourced bookings and an opt-in 'Elite 100' 100% programme for top producers ($50k departed commission) - dated (2024 or earlier).",
+          "source_url": "https://www.travelmarketreport.com/retail-strategies/articles/headquarter-happenings-avoya-travel-tackles-100-commission-splits"
+        },
+        "minimum_production": {
+          "value": "None stated.",
+          "source_url": "https://www.avoyanetwork.com/resources/faqs/"
+        },
+        "luxury_programme_access": {
+          "value": "No luxury hotel programme published; partner logos are cruise/tour (Silversea, Regent, Oceania, etc.). TLN membership may give TLN hotel programmes - unconfirmed.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "member_benefits": {
+          "value": "Not published.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "biluxr_branding": {
+          "value": "Agent pages are labelled 'An Independent Agency in the Avoya Travel Network'; own-name policy not published. Requires direct discussion.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "client_ownership": {
+          "value": "Official: 'Own Your Own Client List And Customers.' Directory: lead belongs to host agency (Live Leads).",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "own_technology": {
+          "value": "Agent Power SaaS technology. Outside tech not addressed.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "api_or_portal": {
+          "value": "Agent Power SaaS; no API.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "payment_responsibilities": {
+          "value": "Commissions paid weekly as received from suppliers by direct deposit; optional Instant Commission.",
+          "source_url": "https://www.avoyanetwork.com/resources/faqs/"
+        },
+        "supplier_restrictions": {
+          "value": "Avoya routes its own consumer leads by algorithm; agent restrictions not published.",
+          "source_url": "https://www.avoyanetwork.com/"
+        },
+        "termination_exit": {
+          "value": "Initial agreement 1 year, 1-year renewals, non-exclusive; termination clauses not published.",
+          "source_url": "https://www.avoyanetwork.com/resources/network-cost-comparison/"
+        }
+      },
+      "score": {
+        "luxury_programme_access": 1,
+        "client_ownership_branding": 3,
+        "cost": 3,
+        "commission_economics": 3,
+        "technology_ai_freedom": 2,
+        "payment_simplicity": 4,
+        "termination_flexibility": 3
+      },
+      "score_notes": {
+        "luxury_programme_access": "Cruise-led; no luxury hotel programmes evidenced.",
+        "client_ownership_branding": "Official 'own your client list'; Avoya network labelling.",
+        "cost": "~$1,250/yr.",
+        "commission_economics": "Reported 80/20 (dated).",
+        "technology_ai_freedom": "No stance.",
+        "payment_simplicity": "Weekly commission payments.",
+        "termination_flexibility": "1-year non-exclusive term published."
+      },
+      "fit_summary": "A local, low-cost, non-exclusive network that says advisors own their client list. Its strength is cruise and vacations, with no published luxury hotel programmes, so it is weak for Biluxr's hotel benefits.",
+      "deal_breakers": [
+        "No luxury hotel programme access evidenced."
+      ],
+      "open_questions": [
+        "Current split; TLN hotel programme access; branding policy."
+      ],
+      "weighted_total": 50.0
+    },
+    {
+      "id": "self-accreditation",
+      "name": "Biluxr as its own accredited agency (IATAN / ARC / CLIA / TRUE + consortium)",
+      "type": "Independent accreditation route",
+      "url": "https://www.iata.org/globalassets/iatan/documents/iatan-accreditation-requirements.pdf",
+      "facts": {
+        "application_eligibility": {
+          "value": "IATAN: 'Proof of two years of experience for QMP/QTA'; home-based or <1-year businesses must show $10,000 available capital (a Florida SoT bond can count). TRUE: six months' experience selling travel, background screening, state SoT compliance, business bank account (secondary). ARC: designated manager + ARC Specialist exam (search-index excerpt).",
+          "source_url": "https://www.iata.org/globalassets/iatan/documents/iatan-accreditation-requirements.pdf"
+        },
+        "business_entity": {
+          "value": "TRUE: corporation, LLC or sole proprietor (secondary). IATAN/ARC: legal entity documentation, US location. EIN needed in practice for entity banking.",
+          "source_url": "https://www.ccra.com/knowledge-base/category/true"
+        },
+        "accreditation": {
+          "value": "Full set: IATAN (or ARC) number, CLIA agency membership, optional TRUE; Florida Seller of Travel registration.",
+          "source_url": "https://www.iata.org/globalassets/iatan/documents/iatan-accreditation-requirements.pdf"
+        },
+        "initial_costs": {
+          "value": "IATAN head office $280 (from 1 Jan 2026); ARC full accreditation $2,300 + $20,000 bond/LOC (VTC route $195, no bond) [ARC page JS-rendered; search-index excerpt]; CLIA agency dues $429 (2026, search-index excerpt; page blocked 403); TRUE $399 initial (secondary); Florida SoT $300 + bond up to $25,000; E&O premium Requires direct discussion.",
+          "source_url": "https://www.iata.org/globalassets/iatan/documents/iatan-accreditation-requirements.pdf"
+        },
+        "recurring_costs": {
+          "value": "CLIA $429/yr; TRUE $375 renewal; ARC annual participation + quarterly transaction fees; FL SoT $300/yr + bond renewal; E&O; GDS/booking tools - Requires direct discussion.",
+          "source_url": "https://www.fdacs.gov/Business-Services/Sellers-of-Travel"
+        },
+        "commission_split": {
+          "value": "100% of supplier commission to Biluxr.",
+          "source_url": null
+        },
+        "minimum_production": {
+          "value": "Virtuoso: $2,000,000 agency minimum (directory) and US$200,000 average preferred-partner sales per advisor by 31 Dec 2027. Signature: $2M preferred supplier sales + ASTA.",
+          "source_url": "https://latteluxurynews.com/2026/08/27/revealed-virtuoso-sets-minimum-sales-goal-for-every-advisor/"
+        },
+        "luxury_programme_access": {
+          "value": "None on day one. Consortia gated by production; brand programmes (e.g. Mandarin Oriental Fan Club) are invitation-only for producing agencies.",
+          "source_url": "https://hostagencyreviews.com/consortia/virtuoso"
+        },
+        "member_benefits": {
+          "value": "Only what individual hotels grant by direct relationship; no consortium amenities.",
+          "source_url": "https://www.mandarinoriental.com/en/fan-club"
+        },
+        "biluxr_branding": {
+          "value": "Full Biluxr branding.",
+          "source_url": null
+        },
+        "client_ownership": {
+          "value": "Biluxr owns all relationships and data.",
+          "source_url": null
+        },
+        "own_technology": {
+          "value": "Full freedom, subject to each supplier's/GDS contract.",
+          "source_url": null
+        },
+        "ai_position": {
+          "value": "Biluxr's own policy; subject to supplier/GDS terms.",
+          "source_url": null
+        },
+        "api_or_portal": {
+          "value": "Hotel trade portals and GDS by contract; Amadeus self-service closed (prior research).",
+          "source_url": null
+        },
+        "payment_responsibilities": {
+          "value": "Biluxr bears full responsibility; if it collects client funds it needs bonding/trust handling and PCI compliance.",
+          "source_url": "https://www.fdacs.gov/Business-Services/Sellers-of-Travel"
+        },
+        "supplier_restrictions": {
+          "value": "Each supplier's agency terms apply directly.",
+          "source_url": null
+        },
+        "termination_exit": {
+          "value": "Not applicable - Biluxr holds its own credentials.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 1,
+        "client_ownership_branding": 5,
+        "cost": 1,
+        "commission_economics": 5,
+        "technology_ai_freedom": 5,
+        "payment_simplicity": 2,
+        "termination_flexibility": 5
+      },
+      "score_notes": {
+        "luxury_programme_access": "No consortium or brand programme access until production qualifies.",
+        "client_ownership_branding": "Full control.",
+        "cost": "Thousands in fees plus up to $25k (FL) and $20k (ARC) bonds, E&O, tools.",
+        "commission_economics": "100%.",
+        "technology_ai_freedom": "Full freedom.",
+        "payment_simplicity": "Biluxr carries all compliance.",
+        "termination_flexibility": "No host to exit."
+      },
+      "eligibility_gate": "Not currently eligible: IATAN needs a qualifying person with two years' experience; TRUE needs six months.",
+      "fit_summary": "The long-term destination for margin and control. It is not available now (no qualifying experience), it is expensive to bond, and on day one it gives members none of the hotel amenities that are the point of the offer.",
+      "deal_breakers": [
+        "No qualifying 2-year experienced person (IATAN).",
+        "No luxury programme access without production."
+      ],
+      "open_questions": [
+        "Hire or partner with an experienced QMP?",
+        "Counsel: Biluxr's own FL SoT registration is likely required regardless."
+      ],
+      "weighted_total": 62.0
+    },
+    {
+      "id": "b2b-bedbank",
+      "name": "B2B bedbank / OTA route (HBX Group, Expedia TAAP, Expedia Rapid)",
+      "type": "Wholesale / B2B distribution (comparison)",
+      "url": "https://developer.hotelbeds.com/",
+      "facts": {
+        "application_eligibility": {
+          "value": "HBX: free evaluation key, then profile, certification and commercial approval; registration for 'B2B Travel Solutions' partners. Rapid: 'You'll need to become a partner'; production only after site review. TAAP: 'built specifically for travel agents and agencies'; third-party summary says IATA/ARC/CLIA/TRUE credentials required.",
+          "source_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api"
+        },
+        "business_entity": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "accreditation": {
+          "value": "TAAP: IATA, ARC, CLIA or TRUE (third-party; TAAP agreement page blocked by bot check). HBX/Rapid: Requires direct discussion.",
+          "source_url": "https://www.altexsoft.com/blog/expedia-taap-rapid-api-partner-solutions/"
+        },
+        "initial_costs": {
+          "value": "HBX evaluation free; build/certification cost borne by Biluxr. Commercial terms Requires direct discussion.",
+          "source_url": "https://developer.hotelbeds.com/"
+        },
+        "recurring_costs": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        },
+        "commission_split": {
+          "value": "HBX: Net (add markup unless hotelMandatory=true, then sell at sellingRate) or Commissionable. Rapid: 'commissionable, competitive'. TAAP: commission on total booking value incl. taxes and fees. Rates Requires direct discussion.",
+          "source_url": "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/pricing-models/"
+        },
+        "minimum_production": {
+          "value": "TAAP: no minimum (third-party). Others Requires direct discussion.",
+          "source_url": "https://www.altexsoft.com/blog/expedia-taap-rapid-api-partner-solutions/"
+        },
+        "luxury_programme_access": {
+          "value": "None - wholesale/OTA rates carry no advisor-programme amenities (inference; no programme named on any page).",
+          "source_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api"
+        },
+        "member_benefits": {
+          "value": "Price only; TAAP package rates average 20% off consumer rates (packages only).",
+          "source_url": "https://www.expediataap.com/"
+        },
+        "biluxr_branding": {
+          "value": "Partner owns front end; HBX vouchers must state 'Payable through [supplier], acting as agent'; Rapid launch requirements/site review govern UI.",
+          "source_url": "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/certification-process/"
+        },
+        "client_ownership": {
+          "value": "Biluxr owns the end customer; supplier and property also receive guest data.",
+          "source_url": "https://developers.expediagroup.com/rapid/setup"
+        },
+        "own_technology": {
+          "value": "Yes - APIs designed for partner front ends (subject to certification/launch review).",
+          "source_url": "https://developers.expediagroup.com/rapid/setup"
+        },
+        "ai_position": {
+          "value": "None published.",
+          "source_url": null
+        },
+        "api_or_portal": {
+          "value": "HBX and Rapid APIs with sandboxes; TAAP is a portal (no API).",
+          "source_url": "https://developer.hotelbeds.com/"
+        },
+        "payment_responsibilities": {
+          "value": "Rapid: Expedia Collect or Property Collect (partner handles card data, PCI required). HBX: prepaid net rates collected by partner; some AT_HOTEL rates.",
+          "source_url": "https://developers.expediagroup.com/rapid/lodging/booking/property-collect"
+        },
+        "supplier_restrictions": {
+          "value": "HBX certification checks source-market pricing, rate comments and vouchers; hotelMandatory price rule. TAAP agreement terms could not be retrieved (bot check).",
+          "source_url": "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/certification-process/"
+        },
+        "termination_exit": {
+          "value": "Requires direct discussion.",
+          "source_url": null
+        }
+      },
+      "score": {
+        "luxury_programme_access": 0,
+        "client_ownership_branding": 3,
+        "cost": 2,
+        "commission_economics": 2,
+        "technology_ai_freedom": 4,
+        "payment_simplicity": 2,
+        "termination_flexibility": 2
+      },
+      "score_notes": {
+        "luxury_programme_access": "No amenities.",
+        "client_ownership_branding": "Own front end, but supplier-mandated voucher wording and launch review.",
+        "cost": "High build and certification cost.",
+        "commission_economics": "Unpublished; thin on luxury.",
+        "technology_ai_freedom": "Real APIs.",
+        "payment_simplicity": "Biluxr may become merchant; PCI.",
+        "termination_flexibility": "Unpublished."
+      },
+      "eligibility_gate": "Not currently eligible / not ready: TAAP needs credentials Biluxr lacks; Rapid/HBX need commercial approval and a certified booking flow Biluxr has not built.",
+      "fit_summary": "A technology-friendly route with no member value for hotel stays. Keep it for phase 2 fill-in inventory only.",
+      "deal_breakers": [
+        "No hotel programme amenities.",
+        "Biluxr has no booking flow to certify."
+      ],
+      "open_questions": [
+        "TAAP agreement text (blocked)",
+        "Whether luxury chain rates in Rapid/HBX may be sold to a membership audience."
+      ],
+      "weighted_total": 38.0
+    }
+  ],
+  "ranking": [
+    "fora",
+    "departure-lounge",
+    "gifted-travel-network",
+    "nexion",
+    "travel-edge",
+    "khm",
+    "avoya",
+    "coastline-travel-advisors",
+    "self-accreditation",
+    "b2b-bedbank"
+  ],
+  "recommendation": "Run intake conversations with Fora (first) and Departure Lounge (second) in parallel, keep Gifted Travel Network as the close third, and sign none of them until the written contract settles four things: (1) Biluxr, the company, may be the contracting party, or at least the payee, and owns its member relationships and data, including on exit; (2) the Biluxr name may be used client-facing, with whatever affiliation statement the host's E&O requires; (3) Biluxr may keep member data and requests in its own platform and use AI-assisted drafting, with no automated booking against host systems; (4) Virtuoso, Four Seasons Preferred Partner, Rosewood Elite and Marriott STARS amenities can be booked from day one, not only after a production tier. Fora scores highest (cost $299/yr, no minimum, explicit supplier-collect payments and cancel-anytime terms, Virtuoso + Four Seasons + Rosewood) but is built for individuals and requires exclusivity and visible Fora affiliation. Departure Lounge has the most transparent luxury-host fee schedule and a team contract, but host-owned leads, a DL-branded client experience and fees that bite in a slow first year. In parallel, and independent of the host: register Biluxr as a Florida Seller of Travel (counsel to confirm). A paid membership offering travel services appears to fall within the statutory definition, and an 'independent agent' may not take fees directly from purchasers."
+}

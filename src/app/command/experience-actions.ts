@@ -6,6 +6,7 @@ import { experienceStaff } from "@/lib/data";
 import {
   discoverySchema,
   discoveryStatusSchema,
+  operatorSchema,
   stepMoveSchema,
   stepSchema,
   valueSchema,
@@ -45,6 +46,7 @@ export async function addStepAction(_: FormState, form: FormData): Promise<FormS
       provider: v.provider,
       availabilityClass: v.availabilityClass,
       dependsOn: v.dependsOn,
+      quoteExpiresAt: v.quoteExpiresAt,
       estimate:
         v.estimateMajor !== null ? { amountMinor: v.estimateMajor, currency: v.currency } : null,
     });
@@ -82,6 +84,21 @@ export async function moveStepAction(_: FormState, form: FormData): Promise<Form
   }
   refreshRequest(v.requestId);
   return { status: "success", message: MOVE_MESSAGE[v.to] };
+}
+
+export async function verifyOperatorAction(_: FormState, form: FormData): Promise<FormState> {
+  const identity = await requireStaff();
+  const parsed = operatorSchema.safeParse(formToObject(form));
+  if (!parsed.success) return invalid(parsed.error);
+  const v = parsed.data;
+  try {
+    const repo = await experienceStaff(identity);
+    await repo.verifyOperator(v.stepId, { name: v.name, certificate: v.certificate });
+  } catch (e) {
+    return failure(e);
+  }
+  refreshRequest(v.requestId);
+  return { status: "success", message: `Recorded ${v.name} as the verified operator.` };
 }
 
 export async function clearReviewAction(_: FormState, form: FormData): Promise<FormState> {

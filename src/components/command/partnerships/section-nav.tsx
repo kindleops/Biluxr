@@ -14,6 +14,7 @@ export const SECTIONS = [
   { href: "/command/partnerships/strategic", label: "Strategic accounts" },
   { href: "/command/partnerships/referrals", label: "Referral relationships" },
   { href: "/command/partnerships/outreach", label: "Outreach" },
+  { href: "/command/partnerships/outreach/batches", label: "Outreach batches" },
   { href: "/command/partnerships/negotiations", label: "Negotiations" },
   { href: "/command/partnerships/agreements", label: "Agreements" },
   { href: "/command/partnerships/integrations", label: "Integrations" },
@@ -27,7 +28,9 @@ export function PartnershipSectionNav() {
   const active = (href: string) =>
     href === "/command/partnerships"
       ? pathname === href
-      : pathname === href || pathname.startsWith(`${href}/`);
+      : pathname === href ||
+        (pathname.startsWith(`${href}/`) &&
+          !(href.endsWith("/outreach") && pathname.startsWith(`${href}/batches`)));
   // A relationship record sits under Opportunities.
   const onRecord =
     /^\/command\/partnerships\/[0-9a-f-]{36}/.test(pathname) || pathname.endsWith("/new");

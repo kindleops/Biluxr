@@ -208,7 +208,13 @@ create trigger supplier_commissions_touch before update on public.supplier_commi
 
 -- Reconciliation in one place: cash actually collected, by month. Expected
 -- commissions and open invoices are reported separately and never summed in.
-create or replace view public.payments_reconciliation with (security_invoker = true) as
+create or replace function public.payments_reconciliation()
+returns table (month date, source text, mode text, currency text, collected_minor bigint, items integer)
+language sql
+stable
+security invoker
+set search_path = ''
+as $$
   select date_trunc('month', paid_at)::date as month, 'membership_fee'::text as source, processor_mode as mode,
          currency, sum(amount_minor - refunded_minor)::bigint as collected_minor, count(*)::integer as items
   from public.membership_invoices where status in ('paid', 'partially_refunded', 'refunded') and paid_at is not null
@@ -218,6 +224,7 @@ create or replace view public.payments_reconciliation with (security_invoker = t
          sum(received_minor)::bigint, count(*)::integer
   from public.supplier_commissions where status = 'received'
   group by 1, 2, 3, 4;
+$$;
 
 alter table public.membership_invoices enable row level security;
 alter table public.payment_events enable row level security;
@@ -232,7 +239,9 @@ create policy "staff see commissions" on public.supplier_commissions for select 
 create policy "staff write commissions" on public.supplier_commissions for insert with check (public.is_staff());
 create policy "staff update commissions" on public.supplier_commissions for update using (public.is_staff()) with check (public.is_staff());
 grant select, insert, update on public.membership_invoices, public.supplier_commissions to authenticated;
-grant select on public.payment_events, public.payments_reconciliation to authenticated;
+grant select on public.payment_events to authenticated;
+revoke all on function public.payments_reconciliation() from public, anon;
+grant execute on function public.payments_reconciliation() to authenticated;
 
 revoke all on function public.apply_payment_event(text, text, text, text, uuid, bigint, text, text) from public, anon, authenticated;
 grant execute on function public.apply_payment_event(text, text, text, text, uuid, bigint, text, text) to service_role;

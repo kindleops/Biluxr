@@ -1,4 +1,9 @@
-import { addStepAction, clearReviewAction, moveStepAction } from "@/app/command/experience-actions";
+import {
+  addStepAction,
+  clearReviewAction,
+  moveStepAction,
+  verifyOperatorAction,
+} from "@/app/command/experience-actions";
 import { ActionForm } from "@/components/ui/action-form";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/field";
 import { StatusPill } from "@/components/ui/status";
@@ -11,6 +16,7 @@ import {
   STEP_TONE,
   nextActions,
   planState,
+  sourcingBlock,
   validatePlan,
 } from "@/lib/orchestration/plan";
 import { AVAILABILITY_LABEL, SUPPLIER_CATEGORIES } from "@/lib/suppliers/types";
@@ -109,6 +115,19 @@ export function PlanPanel({
                       {` · ${AVAILABILITY_LABEL[s.availabilityClass]}`}
                       {s.confirmationNumber && ` · ref ${s.confirmationNumber}`}
                     </p>
+                    {s.operator && (
+                      <p className="mt-0.5 text-caption text-bone-500">
+                        Operated by {s.operator.name} · certificate {s.operator.certificate}
+                        {s.operator.verifiedAt
+                          ? ` · checked ${formatDateTime(s.operator.verifiedAt, timezone)}`
+                          : " · not checked"}
+                      </p>
+                    )}
+                    {s.quoteExpiresAt && (
+                      <p className="mt-0.5 text-caption text-bone-500">
+                        Quote valid until {formatDateTime(s.quoteExpiresAt, timezone)}
+                      </p>
+                    )}
                     {s.dependsOn.length > 0 && (
                       <p className="mt-0.5 text-caption text-bone-600">
                         After {s.dependsOn.map(title).join(", ")}
@@ -130,6 +149,34 @@ export function PlanPanel({
                       inline
                     />
                   </div>
+                )}
+                {open && ["proposed", "approved"].includes(s.state) && sourcingBlock(s) && (
+                  <p className="mt-3 text-caption text-status-amber">{sourcingBlock(s)}</p>
+                )}
+                {open && s.category === "aviation" && ["proposed", "declined"].includes(s.state) && (
+                  <ActionForm
+                    action={verifyOperatorAction}
+                    hidden={hidden(s)}
+                    submit="Record verified operator"
+                    variant="quiet"
+                    inline
+                  >
+                    <Input
+                      name="name"
+                      aria-label="Operating carrier"
+                      placeholder="Operating carrier"
+                      defaultValue={s.operator?.name ?? ""}
+                      className="w-48"
+                    />
+                    <Input
+                      name="certificate"
+                      aria-label="Air carrier certificate"
+                      placeholder="Certificate no."
+                      defaultValue={s.operator?.certificate ?? ""}
+                      className="w-36"
+                    />
+                    <Checkbox name="checked" label="Checked against the regulator's record" />
+                  </ActionForm>
                 )}
                 {open && s.state !== "cancelled" && (
                   <div className="mt-3 flex flex-wrap items-end gap-2">
@@ -283,6 +330,9 @@ export function PlanPanel({
                 </Field>
                 <Field label="Currency" htmlFor="step-currency">
                   <Input id="step-currency" name="currency" defaultValue="USD" maxLength={3} />
+                </Field>
+                <Field label="Quote valid until" htmlFor="step-quote" hint="If the supplier gave one">
+                  <Input id="step-quote" name="quoteExpiresAt" type="datetime-local" />
                 </Field>
               </div>
               <Field label="Detail" htmlFor="step-detail">

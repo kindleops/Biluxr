@@ -887,6 +887,15 @@ export interface OutreachMessage {
   cancelledReason: string | null;
   createdBy: UUID | null;
   createdAt: ISODateTime;
+  /** Phase IV: the founder-authorized batch this message belongs to, and its brief. */
+  batchId?: UUID | null;
+  queue?: "distribution" | "provider" | "referral" | null;
+  objective?: string | null;
+  researchSummary?: string | null;
+  followUpPlan?: string | null;
+  ownerLabel?: string | null;
+  rank?: number | null;
+  brief?: Record<string, unknown>;
 }
 
 export const INTRODUCTION_STATUSES = [
