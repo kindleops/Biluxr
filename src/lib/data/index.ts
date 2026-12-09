@@ -8,6 +8,7 @@ import type { CommercialOpsRepository, MemberBenefitsRepository } from "./ops/co
 import type { AgentGateway, AgentOpsRepository } from "./ops/agents";
 import type { ExperienceMemberRepository, ExperienceStaffRepository } from "./ops/experience";
 import type {
+  AiLedgerRepository,
   LaunchOpsRepository,
   MemberCredentialRepository,
   PartnerCredentialRepository,
@@ -193,4 +194,22 @@ export async function partnerCredentials(identity: Identity): Promise<PartnerCre
   }
   const { DemoPartnerCredentials } = await import("@/lib/demo/ops/launch");
   return new DemoPartnerCredentials(identity.userId);
+}
+
+/**
+ * The AI spend ledger for whoever is signed in (the database records the
+ * actor). Null when there is no backend.
+ */
+export async function aiLedger(): Promise<AiLedgerRepository | null> {
+  const mode = dataMode();
+  if (mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseAiLedger } = await import("@/lib/supabase/ops/launch");
+    return new SupabaseAiLedger(await supabaseServer());
+  }
+  if (mode === "demo") {
+    const { DemoAiLedger } = await import("@/lib/demo/ops/launch");
+    return new DemoAiLedger();
+  }
+  return null;
 }

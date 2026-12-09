@@ -94,7 +94,10 @@ export default async function VerifyPage({
                   A current serial is not proof that the person presenting it is the member. To
                   honour a benefit, ask the member for a one-time code from their app and check it
                   in the{" "}
-                  <Link href="/partner/verify" className="text-bone-200 underline underline-offset-4">
+                  <Link
+                    href="/partner/verify"
+                    className="text-bone-200 underline underline-offset-4"
+                  >
                     partner portal
                   </Link>
                   .

@@ -223,7 +223,11 @@ export class DemoExperienceStaff implements ExperienceStaffRepository {
     const to = move.to;
     if (!STEP_TRANSITIONS[from].includes(to))
       throw new DomainError(`A step cannot move from ${from} to ${to}.`);
-    if (to === "awaiting_member" || to === "requested" || (to === "confirmed" && s.category === "aviation")) {
+    if (
+      to === "awaiting_member" ||
+      to === "requested" ||
+      (to === "confirmed" && s.category === "aviation")
+    ) {
       const blocked = sourcingBlock(to === "confirmed" ? { ...s, quoteExpiresAt: null } : s);
       if (blocked) throw new DomainError(blocked);
     }

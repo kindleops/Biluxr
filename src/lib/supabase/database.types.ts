@@ -480,9 +480,7 @@ export type Database = {
           properties?: Json;
           occurred_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       app_settings: {
         Row: {
@@ -503,9 +501,7 @@ export type Database = {
           description?: string | null;
           updated_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       application_events: {
         Row: {
@@ -734,9 +730,7 @@ export type Database = {
           meta?: Json;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       card_events: {
         Row: {
@@ -808,9 +802,7 @@ export type Database = {
           is_active?: boolean;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       category_requirements: {
         Row: {
@@ -866,9 +858,7 @@ export type Database = {
           handled?: boolean;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       credential_codes: {
         Row: {
@@ -1115,9 +1105,7 @@ export type Database = {
           is_active?: boolean;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       founding_members: {
         Row: {
@@ -1456,9 +1444,7 @@ export type Database = {
           sort_order?: number;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       member_benefits: {
         Row: {
@@ -2109,9 +2095,7 @@ export type Database = {
           dedicated_lifestyle_manager?: boolean;
           response_priority?: Database["public"]["Enums"]["request_priority"];
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       memberships: {
         Row: {
@@ -2248,9 +2232,7 @@ export type Database = {
           is_active?: boolean;
           updated_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       organizations: {
         Row: {
@@ -2271,9 +2253,7 @@ export type Database = {
           kind?: string;
           created_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       outreach_batches: {
         Row: {
@@ -2626,9 +2606,7 @@ export type Database = {
           status?: string;
           submitted_at?: string;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       partner_programs: {
         Row: {
@@ -3626,9 +3604,7 @@ export type Database = {
           is_active?: boolean;
           sort_order?: number;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       request_events: {
         Row: {
@@ -4185,9 +4161,7 @@ export type Database = {
           first_response_minutes?: number;
           options_within_hours?: number;
         };
-        Relationships: [
-
-        ];
+        Relationships: [];
       };
       supplier_commissions: {
         Row: {
@@ -4272,79 +4246,341 @@ export type Database = {
       agent_call: { Args: { p_token: string; p_tool: string; p_args?: Json }; Returns: Json };
       agent_tool_level: { Args: { p_tool: string }; Returns: string };
       agreement_transition_allowed: { Args: { p_from: string; p_to: string }; Returns: boolean };
-      ai_budget_status: { Args: Record<PropertyKey, never>; Returns: { spent_micros: number; cap_micros: number; calls: number }[] };
-      application_transition_allowed: { Args: { from_status: Database["public"]["Enums"]["application_status"]; to_status: Database["public"]["Enums"]["application_status"] }; Returns: boolean };
-      card_transition_allowed: { Args: { from_status: Database["public"]["Enums"]["card_status"]; to_status: Database["public"]["Enums"]["card_status"] }; Returns: boolean };
+      ai_budget_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: { spent_micros: number; cap_micros: number; calls: number }[];
+      };
+      application_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["application_status"];
+          to_status: Database["public"]["Enums"]["application_status"];
+        };
+        Returns: boolean;
+      };
+      card_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["card_status"];
+          to_status: Database["public"]["Enums"]["card_status"];
+        };
+        Returns: boolean;
+      };
       check_invitation: { Args: { code: string }; Returns: boolean };
-      current_app_role: { Args: Record<PropertyKey, never>; Returns: Database["public"]["Enums"]["app_role"] };
+      current_app_role: {
+        Args: Record<PropertyKey, never>;
+        Returns: Database["public"]["Enums"]["app_role"];
+      };
       delegate_can: { Args: { principal: string; capability: string }; Returns: boolean };
-      engagement_transition_allowed: { Args: { p_from: Database["public"]["Enums"]["engagement_status"]; p_to: Database["public"]["Enums"]["engagement_status"] }; Returns: boolean };
+      engagement_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["engagement_status"];
+          p_to: Database["public"]["Enums"]["engagement_status"];
+        };
+        Returns: boolean;
+      };
       founding_capacity: { Args: Record<PropertyKey, never>; Returns: number };
       has_active_membership: { Args: { uid: string }; Returns: boolean };
       hash_invitation_code: { Args: { code: string }; Returns: string };
-      invitation_preview: { Args: { code: string }; Returns: { valid: boolean; invitee_name: string; sender_display: string; personal_message: string; kind: string; expires_at: string }[] };
+      invitation_preview: {
+        Args: { code: string };
+        Returns: {
+          valid: boolean;
+          invitee_name: string;
+          sender_display: string;
+          personal_message: string;
+          kind: string;
+          expires_at: string;
+        }[];
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_trusted_context: { Args: Record<PropertyKey, never>; Returns: boolean };
-      member_activate_card: { Args: { card_serial: string }; Returns: Database["public"]["Enums"]["card_status"] };
+      member_activate_card: {
+        Args: { card_serial: string };
+        Returns: Database["public"]["Enums"]["card_status"];
+      };
       member_cancel_request: { Args: { target: string; reason?: string }; Returns: undefined };
-      member_decide_plan_step: { Args: { step: string; decision: string; decision_note?: string }; Returns: undefined };
-      member_issue_credential_code: { Args: { p_benefit?: string; p_share_name?: boolean }; Returns: { code: string; expires_at: string }[] };
-      member_issue_invitation: { Args: { invitee_email: string; invitee_name: string }; Returns: { invitation_id: string; code: string }[] };
-      member_respond_to_option: { Args: { option_id: string; decision: string }; Returns: Database["public"]["Enums"]["option_status"] };
+      member_decide_plan_step: {
+        Args: { step: string; decision: string; decision_note?: string };
+        Returns: undefined;
+      };
+      member_issue_credential_code: {
+        Args: { p_benefit?: string; p_share_name?: boolean };
+        Returns: { code: string; expires_at: string }[];
+      };
+      member_issue_invitation: {
+        Args: { invitee_email: string; invitee_name: string };
+        Returns: { invitation_id: string; code: string }[];
+      };
+      member_respond_to_option: {
+        Args: { option_id: string; decision: string };
+        Returns: Database["public"]["Enums"]["option_status"];
+      };
       member_revoke_credential_code: { Args: { p_code_id: string }; Returns: undefined };
-      membership_transition_allowed: { Args: { from_status: Database["public"]["Enums"]["membership_status"]; to_status: Database["public"]["Enums"]["membership_status"] }; Returns: boolean };
-      my_benefits: { Args: Record<PropertyKey, never>; Returns: { id: string; partner: string; division: string; title: string; description: string; restrictions: string; valid_until: string; availability_dependent: boolean; confirmation_required: boolean; redemption_instructions: string; verified_at: string }[] };
-      my_discovery: { Args: Record<PropertyKey, never>; Returns: { id: string; title: string; summary: string; division: string; place: string; availability_class: string; starts_on: string; ends_on: string; source_label: string; verified_at: string; expires_at: string }[] };
+      membership_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["membership_status"];
+          to_status: Database["public"]["Enums"]["membership_status"];
+        };
+        Returns: boolean;
+      };
+      my_benefits: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          partner: string;
+          division: string;
+          title: string;
+          description: string;
+          restrictions: string;
+          valid_until: string;
+          availability_dependent: boolean;
+          confirmation_required: boolean;
+          redemption_instructions: string;
+          verified_at: string;
+        }[];
+      };
+      my_discovery: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          title: string;
+          summary: string;
+          division: string;
+          place: string;
+          availability_class: string;
+          starts_on: string;
+          ends_on: string;
+          source_label: string;
+          verified_at: string;
+          expires_at: string;
+        }[];
+      };
       my_provider_id: { Args: Record<PropertyKey, never>; Returns: string };
       new_invitation_code: { Args: Record<PropertyKey, never>; Returns: string };
       opportunity_scores_valid: { Args: { p: Json }; Returns: boolean };
       outreach_authorized: { Args: Record<PropertyKey, never>; Returns: boolean };
       outreach_batch_authorized: { Args: { p_batch: string }; Returns: boolean };
       outreach_suppressed: { Args: { p_prospect: string; p_email: string }; Returns: string };
-      partner_documents: { Args: Record<PropertyKey, never>; Returns: { id: string; kind: Database["public"]["Enums"]["provider_document_kind"]; title: string; issuer: string; issued_on: string; expires_on: string; status: Database["public"]["Enums"]["provider_document_status"]; rejection_reason: string; created_at: string }[] };
-      partner_engagements: { Args: Record<PropertyKey, never>; Returns: { id: string; reference: string; brief: string; service_date: string; service_window: string; party_size: number; guest_display: string; status: Database["public"]["Enums"]["engagement_status"]; quote_minor: number; currency: string; partner_note: string; confirmation_reference: string; responded_at: string; created_at: string }[] };
-      partner_profile: { Args: Record<PropertyKey, never>; Returns: { provider_id: string; name: string; category_slug: string; market_name: string; status: Database["public"]["Enums"]["provider_status"]; contracted: boolean; vetting_gaps: string }[] };
-      partner_redeem_credential_code: { Args: { p_code: string }; Returns: { valid: boolean; outcome: string; designation: string; member_since: number; benefit_title: string; benefit_restrictions: string; member_name: string }[] };
-      partner_respond: { Args: { p_engagement: string; p_status: Database["public"]["Enums"]["engagement_status"]; p_quote_minor?: number; p_note?: string; p_confirmation?: string }; Returns: undefined };
-      partner_submit_document: { Args: { p_kind: Database["public"]["Enums"]["provider_document_kind"]; p_title: string; p_issuer?: string; p_issued_on?: string; p_expires_on?: string; p_reference?: string }; Returns: string };
-      partnership_has_interaction: { Args: { p_prospect: string; p_kinds: string }; Returns: boolean };
+      partner_documents: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          kind: Database["public"]["Enums"]["provider_document_kind"];
+          title: string;
+          issuer: string;
+          issued_on: string;
+          expires_on: string;
+          status: Database["public"]["Enums"]["provider_document_status"];
+          rejection_reason: string;
+          created_at: string;
+        }[];
+      };
+      partner_engagements: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          reference: string;
+          brief: string;
+          service_date: string;
+          service_window: string;
+          party_size: number;
+          guest_display: string;
+          status: Database["public"]["Enums"]["engagement_status"];
+          quote_minor: number;
+          currency: string;
+          partner_note: string;
+          confirmation_reference: string;
+          responded_at: string;
+          created_at: string;
+        }[];
+      };
+      partner_profile: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          provider_id: string;
+          name: string;
+          category_slug: string;
+          market_name: string;
+          status: Database["public"]["Enums"]["provider_status"];
+          contracted: boolean;
+          vetting_gaps: string;
+        }[];
+      };
+      partner_redeem_credential_code: {
+        Args: { p_code: string };
+        Returns: {
+          valid: boolean;
+          outcome: string;
+          designation: string;
+          member_since: number;
+          benefit_title: string;
+          benefit_restrictions: string;
+          member_name: string;
+        }[];
+      };
+      partner_respond: {
+        Args: {
+          p_engagement: string;
+          p_status: Database["public"]["Enums"]["engagement_status"];
+          p_quote_minor?: number;
+          p_note?: string;
+          p_confirmation?: string;
+        };
+        Returns: undefined;
+      };
+      partner_submit_document: {
+        Args: {
+          p_kind: Database["public"]["Enums"]["provider_document_kind"];
+          p_title: string;
+          p_issuer?: string;
+          p_issued_on?: string;
+          p_expires_on?: string;
+          p_reference?: string;
+        };
+        Returns: string;
+      };
+      partnership_has_interaction: {
+        Args: { p_prospect: string; p_kinds: string };
+        Returns: boolean;
+      };
       payments_live_authorized: { Args: Record<PropertyKey, never>; Returns: boolean };
-      payments_reconciliation: { Args: Record<PropertyKey, never>; Returns: { month: string; source: string; mode: string; currency: string; collected_minor: number; items: number }[] };
-      plan_step_transition_allowed: { Args: { from_state: string; to_state: string }; Returns: boolean };
-      provider_transition_allowed: { Args: { p_from: Database["public"]["Enums"]["provider_status"]; p_to: Database["public"]["Enums"]["provider_status"] }; Returns: boolean };
+      payments_reconciliation: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          month: string;
+          source: string;
+          mode: string;
+          currency: string;
+          collected_minor: number;
+          items: number;
+        }[];
+      };
+      plan_step_transition_allowed: {
+        Args: { from_state: string; to_state: string };
+        Returns: boolean;
+      };
+      provider_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["provider_status"];
+          p_to: Database["public"]["Enums"]["provider_status"];
+        };
+        Returns: boolean;
+      };
       provider_vetting_gaps: { Args: { p_provider: string }; Returns: string };
-      public_founding_programme: { Args: Record<PropertyKey, never>; Returns: { capacity: number; market_name: string }[] };
-      record_ai_usage: { Args: { p_feature: string; p_model: string; p_input: number; p_output: number; p_cost_micros: number; p_outcome: string }; Returns: undefined };
+      public_founding_programme: {
+        Args: Record<PropertyKey, never>;
+        Returns: { capacity: number; market_name: string }[];
+      };
+      record_ai_usage: {
+        Args: {
+          p_feature: string;
+          p_model: string;
+          p_input: number;
+          p_output: number;
+          p_cost_micros: number;
+          p_outcome: string;
+        };
+        Returns: undefined;
+      };
       relationship_has_signed_agreement: { Args: { p_prospect: string }; Returns: boolean };
-      relationship_transition_allowed: { Args: { p_from: Database["public"]["Enums"]["relationship_stage"]; p_to: Database["public"]["Enums"]["relationship_stage"] }; Returns: boolean };
-      request_transition_allowed: { Args: { from_status: Database["public"]["Enums"]["request_status"]; to_status: Database["public"]["Enums"]["request_status"] }; Returns: boolean };
+      relationship_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["relationship_stage"];
+          p_to: Database["public"]["Enums"]["relationship_stage"];
+        };
+        Returns: boolean;
+      };
+      request_transition_allowed: {
+        Args: {
+          from_status: Database["public"]["Enums"]["request_status"];
+          to_status: Database["public"]["Enums"]["request_status"];
+        };
+        Returns: boolean;
+      };
       staff_assign_batch_sender: { Args: { p_batch: string; p_sender: string }; Returns: number };
       staff_convert_prospect: { Args: { p_prospect: string }; Returns: string };
-      staff_decide_agent_action: { Args: { p_action: string; p_decision: string; p_note?: string }; Returns: undefined };
+      staff_decide_agent_action: {
+        Args: { p_action: string; p_decision: string; p_note?: string };
+        Returns: undefined;
+      };
       staff_designate_founding: { Args: { target: string }; Returns: number };
-      staff_grant_provider_access: { Args: { p_provider: string; p_user: string; p_role?: string }; Returns: undefined };
-      staff_issue_card: { Args: { member: string; card_finish?: string; replaces?: string }; Returns: string };
-      staff_issue_invitation: { Args: { invitee_email: string; invitee_name: string; personal_message?: string; invitation_kind?: string; valid_days?: number }; Returns: { invitation_id: string; code: string }[] };
-      staff_record_opt_out: { Args: { p_prospect: string; p_email: string; p_note: string }; Returns: undefined };
-      verify_credential: { Args: { card_serial: string }; Returns: { valid: boolean; designation: string; member_since: number }[] };
+      staff_grant_provider_access: {
+        Args: { p_provider: string; p_user: string; p_role?: string };
+        Returns: undefined;
+      };
+      staff_issue_card: {
+        Args: { member: string; card_finish?: string; replaces?: string };
+        Returns: string;
+      };
+      staff_issue_invitation: {
+        Args: {
+          invitee_email: string;
+          invitee_name: string;
+          personal_message?: string;
+          invitation_kind?: string;
+          valid_days?: number;
+        };
+        Returns: { invitation_id: string; code: string }[];
+      };
+      staff_record_opt_out: {
+        Args: { p_prospect: string; p_email: string; p_note: string };
+        Returns: undefined;
+      };
+      verify_credential: {
+        Args: { card_serial: string };
+        Returns: { valid: boolean; designation: string; member_since: number }[];
+      };
     };
     Enums: {
       access_offer_status: "draft" | "published" | "archived";
       ai_event_kind: "intent_extraction" | "clarification" | "summary";
       ai_review_status: "proposed" | "accepted" | "edited" | "dismissed" | "failed";
       app_role: "applicant" | "member" | "concierge" | "admin" | "provider";
-      application_status: "submitted" | "in_review" | "info_requested" | "introduction_scheduled" | "conversation" | "approved" | "waitlisted" | "declined" | "withdrawn";
-      card_status: "not_issued" | "requested" | "in_production" | "issued" | "shipped" | "delivered" | "active" | "suspended" | "replaced" | "revoked" | "expired";
+      application_status:
+        | "submitted"
+        | "in_review"
+        | "info_requested"
+        | "introduction_scheduled"
+        | "conversation"
+        | "approved"
+        | "waitlisted"
+        | "declined"
+        | "withdrawn";
+      card_status:
+        | "not_issued"
+        | "requested"
+        | "in_production"
+        | "issued"
+        | "shipped"
+        | "delivered"
+        | "active"
+        | "suspended"
+        | "replaced"
+        | "revoked"
+        | "expired";
       draft_status: "draft" | "approved" | "discarded";
-      engagement_status: "requested" | "accepted" | "declined" | "quoted" | "confirmed" | "completed" | "cancelled";
+      engagement_status:
+        "requested" | "accepted" | "declined" | "quoted" | "confirmed" | "completed" | "cancelled";
       fee_kind: "percentage" | "fixed";
       invitation_status: "issued" | "accepted" | "expired" | "revoked";
-      journey_item_kind: "flight" | "stay" | "dining" | "transfer" | "experience" | "event" | "note";
+      journey_item_kind:
+        "flight" | "stay" | "dining" | "transfer" | "experience" | "event" | "note";
       journey_item_status: "tentative" | "confirmed" | "cancelled";
       journey_status: "planning" | "confirmed" | "underway" | "completed" | "cancelled";
       market_status: "planned" | "preparing" | "active" | "paused";
-      membership_event_kind: "created" | "activated" | "renewed" | "tier_changed" | "kind_changed" | "pricing_changed" | "suspended" | "reinstated" | "terminated" | "owner_assigned" | "founding_assigned" | "note";
+      membership_event_kind:
+        | "created"
+        | "activated"
+        | "renewed"
+        | "tier_changed"
+        | "kind_changed"
+        | "pricing_changed"
+        | "suspended"
+        | "reinstated"
+        | "terminated"
+        | "owner_assigned"
+        | "founding_assigned"
+        | "note";
       membership_kind: "individual" | "household" | "family" | "private_office";
       membership_person_role: "household" | "delegate" | "assistant" | "representative";
       membership_person_status: "invited" | "active" | "revoked";
@@ -4352,16 +4588,62 @@ export type Database = {
       message_author_kind: "member" | "concierge" | "system" | "ai";
       message_visibility: "member" | "internal";
       notification_channel: "email" | "sms" | "push";
-      onboarding_status: "not_started" | "welcome_call" | "preferences" | "first_request" | "established";
+      onboarding_status:
+        "not_started" | "welcome_call" | "preferences" | "first_request" | "established";
       option_status: "draft" | "presented" | "accepted" | "declined" | "expired" | "withdrawn";
-      partnership_interaction_kind: "note" | "call" | "meeting" | "email_logged" | "proposal_shared" | "agreement_shared" | "site_visit";
-      preference_domain: "travel" | "stays" | "dining" | "wellness" | "family" | "communication" | "gifting" | "other";
-      provider_document_kind: "insurance" | "operating_certificate" | "license" | "agreement" | "tax_form" | "safety_audit" | "other";
+      partnership_interaction_kind:
+        | "note"
+        | "call"
+        | "meeting"
+        | "email_logged"
+        | "proposal_shared"
+        | "agreement_shared"
+        | "site_visit";
+      preference_domain:
+        | "travel"
+        | "stays"
+        | "dining"
+        | "wellness"
+        | "family"
+        | "communication"
+        | "gifting"
+        | "other";
+      provider_document_kind:
+        | "insurance"
+        | "operating_certificate"
+        | "license"
+        | "agreement"
+        | "tax_form"
+        | "safety_audit"
+        | "other";
       provider_document_status: "pending" | "verified" | "rejected";
       provider_status: "prospect" | "vetting" | "approved" | "preferred" | "paused" | "removed";
-      relationship_stage: "discovered" | "researched" | "qualified" | "outreach_prepared" | "contacted" | "discussion" | "negotiation" | "vetting" | "agreement" | "integration" | "active" | "inactive" | "paused" | "declined" | "terminated";
+      relationship_stage:
+        | "discovered"
+        | "researched"
+        | "qualified"
+        | "outreach_prepared"
+        | "contacted"
+        | "discussion"
+        | "negotiation"
+        | "vetting"
+        | "agreement"
+        | "integration"
+        | "active"
+        | "inactive"
+        | "paused"
+        | "declined"
+        | "terminated";
       request_priority: "standard" | "priority" | "urgent";
-      request_status: "received" | "clarifying" | "sourcing" | "options_ready" | "confirmed" | "in_progress" | "completed" | "cancelled";
+      request_status:
+        | "received"
+        | "clarifying"
+        | "sourcing"
+        | "options_ready"
+        | "confirmed"
+        | "in_progress"
+        | "completed"
+        | "cancelled";
       vertical: "concierge" | "aviation" | "residences" | "private" | "enterprise";
     };
     CompositeTypes: { [_ in never]: never };
@@ -4370,6 +4652,8 @@ export type Database = {
 
 type PublicSchema = Database["public"];
 export type Tables<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Row"];
-export type TablesInsert<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Insert"];
-export type TablesUpdate<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Update"];
+export type TablesInsert<T extends keyof PublicSchema["Tables"]> =
+  PublicSchema["Tables"][T]["Insert"];
+export type TablesUpdate<T extends keyof PublicSchema["Tables"]> =
+  PublicSchema["Tables"][T]["Update"];
 export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T];

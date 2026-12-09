@@ -1824,6 +1824,9 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
       confirmationRequired: true,
       status: "active",
       createdAt: at(-24 * 9),
+      redemptionInstructions: "Your concierge sends your preferences with the booking.",
+      evidenceRef: "Agreement clause 3.1 (demo)",
+      verifiedAt: at(-24 * 9),
     },
     {
       id: id(),
@@ -1839,6 +1842,9 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
       confirmationRequired: true,
       status: "active",
       createdAt: at(-24 * 9),
+      redemptionInstructions: "Ask your concierge; confirmed the day before arrival.",
+      evidenceRef: "Agreement clause 3.2 (demo)",
+      verifiedAt: at(-24 * 9),
     },
   ];
   const suppressions: OutreachSuppression[] = [

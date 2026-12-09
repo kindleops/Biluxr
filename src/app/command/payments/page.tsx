@@ -20,7 +20,11 @@ const TONE: Record<InvoiceStatus, "neutral" | "active" | "positive" | "muted" | 
   refunded: "muted",
   void: "muted",
 };
-const KIND_LABEL = { initiation: "Initiation", annual: "Annual membership", service_fee: "Service fee" };
+const KIND_LABEL = {
+  initiation: "Initiation",
+  annual: "Annual membership",
+  service_fee: "Service fee",
+};
 
 /**
  * Membership invoices and what was actually collected. Biluxr bills only its
@@ -47,10 +51,15 @@ export default async function PaymentsPage() {
   return (
     <CommandPage eyebrow="Business" title="Payments">
       <Panel title="Mode" className="mb-6">
-        <dl className="grid gap-1.5 text-body-sm sm:grid-cols-[12rem_1fr]" data-testid="payments-mode">
+        <dl
+          className="grid gap-1.5 text-body-sm sm:grid-cols-[12rem_1fr]"
+          data-testid="payments-mode"
+        >
           <dt className="text-bone-500">Live payments</dt>
           <dd className="text-bone-200">
-            {liveAuthorized ? "Authorized by the founder" : "Not authorized — every invoice is test mode"}
+            {liveAuthorized
+              ? "Authorized by the founder"
+              : "Not authorized — every invoice is test mode"}
           </dd>
           <dt className="text-bone-500">Processor key</dt>
           <dd className="text-bone-200">
@@ -63,9 +72,13 @@ export default async function PaymentsPage() {
                 : "Not configured — hosted checkout is unavailable"}
           </dd>
           <dt className="text-bone-500">Webhook secret</dt>
-          <dd className="text-bone-200">{webhook ? "Set" : "Not set — payments cannot be confirmed"}</dd>
+          <dd className="text-bone-200">
+            {webhook ? "Set" : "Not set — payments cannot be confirmed"}
+          </dd>
           <dt className="text-bone-500">Card data</dt>
-          <dd className="text-bone-200">Never handled by Biluxr: members pay on the processor&apos;s hosted page.</dd>
+          <dd className="text-bone-200">
+            Never handled by Biluxr: members pay on the processor&apos;s hosted page.
+          </dd>
         </dl>
       </Panel>
 
@@ -77,40 +90,85 @@ export default async function PaymentsPage() {
             ) : (
               <ul className="grid gap-2" data-testid="invoice-list">
                 {invoices.map((i) => (
-                  <li key={i.id} className="rounded-md bg-ink-950 px-4 py-3 shadow-[inset_0_0_0_1px_var(--line-subtle)]">
+                  <li
+                    key={i.id}
+                    className="rounded-md bg-ink-950 px-4 py-3 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+                  >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="text-body-sm text-bone-100">
-                          {i.memberName ?? "Member"} · {KIND_LABEL[i.kind]} · {formatMoney({ amountMinor: i.amountMinor, currency: i.currency })}
+                          {i.memberName ?? "Member"} · {KIND_LABEL[i.kind]} ·{" "}
+                          {formatMoney({ amountMinor: i.amountMinor, currency: i.currency })}
                         </p>
                         <p className="mt-0.5 text-caption text-bone-500">
-                          {i.description} · {i.mode} mode · {i.processor === "stripe" ? "card (hosted checkout)" : "bank transfer"}
+                          {i.description} · {i.mode} mode ·{" "}
+                          {i.processor === "stripe" ? "card (hosted checkout)" : "bank transfer"}
                           {i.paidAt && ` · paid ${formatDateTime(i.paidAt, "America/New_York")}`}
                           {i.paymentReference && ` · ref ${i.paymentReference}`}
-                          {i.refundedMinor > 0 && ` · refunded ${formatMoney({ amountMinor: i.refundedMinor, currency: i.currency })}`}
+                          {i.refundedMinor > 0 &&
+                            ` · refunded ${formatMoney({ amountMinor: i.refundedMinor, currency: i.currency })}`}
                         </p>
                       </div>
                       <StatusPill tone={TONE[i.status]}>{i.status.replace("_", " ")}</StatusPill>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {i.status === "draft" && (
-                        <ActionForm action={moveInvoiceAction} hidden={{ invoiceId: i.id, to: "open" }} submit="Open for payment" inline />
+                        <ActionForm
+                          action={moveInvoiceAction}
+                          hidden={{ invoiceId: i.id, to: "open" }}
+                          submit="Open for payment"
+                          inline
+                        />
                       )}
                       {i.status === "open" && i.processor === "bank_transfer" && isFounder && (
-                        <ActionForm action={moveInvoiceAction} hidden={{ invoiceId: i.id, to: "paid" }} submit="Record transfer" inline>
-                          <Input name="reference" aria-label="Bank reference" placeholder="Bank reference" className="w-40" />
+                        <ActionForm
+                          action={moveInvoiceAction}
+                          hidden={{ invoiceId: i.id, to: "paid" }}
+                          submit="Record transfer"
+                          inline
+                        >
+                          <Input
+                            name="reference"
+                            aria-label="Bank reference"
+                            placeholder="Bank reference"
+                            className="w-40"
+                          />
                         </ActionForm>
                       )}
                       {i.status === "paid" && isFounder && (
                         <>
-                          <ActionForm action={moveInvoiceAction} hidden={{ invoiceId: i.id, to: "partially_refunded" }} submit="Partial refund" variant="quiet" inline>
-                            <Input name="refundMajor" aria-label="Refunded amount" placeholder="Amount" inputMode="decimal" className="w-28" />
+                          <ActionForm
+                            action={moveInvoiceAction}
+                            hidden={{ invoiceId: i.id, to: "partially_refunded" }}
+                            submit="Partial refund"
+                            variant="quiet"
+                            inline
+                          >
+                            <Input
+                              name="refundMajor"
+                              aria-label="Refunded amount"
+                              placeholder="Amount"
+                              inputMode="decimal"
+                              className="w-28"
+                            />
                           </ActionForm>
-                          <ActionForm action={moveInvoiceAction} hidden={{ invoiceId: i.id, to: "refunded" }} submit="Full refund" variant="quiet" inline />
+                          <ActionForm
+                            action={moveInvoiceAction}
+                            hidden={{ invoiceId: i.id, to: "refunded" }}
+                            submit="Full refund"
+                            variant="quiet"
+                            inline
+                          />
                         </>
                       )}
                       {(i.status === "draft" || i.status === "open") && isFounder && (
-                        <ActionForm action={moveInvoiceAction} hidden={{ invoiceId: i.id, to: "void" }} submit="Void" variant="quiet" inline />
+                        <ActionForm
+                          action={moveInvoiceAction}
+                          hidden={{ invoiceId: i.id, to: "void" }}
+                          submit="Void"
+                          variant="quiet"
+                          inline
+                        />
                       )}
                     </div>
                   </li>
@@ -135,11 +193,18 @@ export default async function PaymentsPage() {
               </thead>
               <tbody>
                 {[...collectedLive, ...collectedTest].map((r) => (
-                  <tr key={`${r.month}-${r.source}-${r.mode}-${r.currency}`} className="text-bone-200">
+                  <tr
+                    key={`${r.month}-${r.source}-${r.mode}-${r.currency}`}
+                    className="text-bone-200"
+                  >
                     <td className="py-1">{r.month.slice(0, 7)}</td>
-                    <td className="py-1">{r.source === "membership_fee" ? "Membership fees" : "Supplier commissions"}</td>
+                    <td className="py-1">
+                      {r.source === "membership_fee" ? "Membership fees" : "Supplier commissions"}
+                    </td>
                     <td className="py-1">{r.mode === "test" ? "Test (not money)" : "Live"}</td>
-                    <td className="py-1 text-right">{formatMoney({ amountMinor: r.collectedMinor, currency: r.currency })}</td>
+                    <td className="py-1 text-right">
+                      {formatMoney({ amountMinor: r.collectedMinor, currency: r.currency })}
+                    </td>
                   </tr>
                 ))}
                 {reconciliation.length === 0 && (
@@ -176,7 +241,11 @@ export default async function PaymentsPage() {
               </Select>
             </Field>
             <Field label="Description" htmlFor="inv-desc">
-              <Input id="inv-desc" name="description" defaultValue="Founding membership — initiation" />
+              <Input
+                id="inv-desc"
+                name="description"
+                defaultValue="Founding membership — initiation"
+              />
             </Field>
             <Field label="Request (service fees)" htmlFor="inv-request" hint="The request's id">
               <Input id="inv-request" name="requestId" />

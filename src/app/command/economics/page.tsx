@@ -3,6 +3,8 @@ import { CommandPage, Panel } from "@/components/command/page";
 import { requireAdmin } from "@/lib/auth/session";
 import { SCENARIOS, runScenario, sensitivity, type Assumptions } from "@/lib/economics/scenarios";
 import { cn } from "@/lib/cn";
+import { LaunchEconomics } from "@/components/command/launch-economics";
+import { launchOps } from "@/lib/data";
 
 export const metadata = { title: "Economics" };
 
@@ -38,7 +40,17 @@ export default async function EconomicsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  await requireAdmin();
+  const identity = await requireAdmin();
+  const liveCashMinor = await (
+    await launchOps(identity)
+  )
+    .reconciliation()
+    .then((rows) =>
+      rows
+        .filter((r) => r.mode === "live" && r.currency === "USD")
+        .reduce((t, r) => t + r.collectedMinor, 0),
+    )
+    .catch(() => null);
   const sp = await searchParams;
   const chosen = SCENARIOS.find((s) => s.id === sp.s) ?? SCENARIOS[2]!;
   const a = override(chosen.a, sp);
@@ -49,6 +61,8 @@ export default async function EconomicsPage({
 
   return (
     <CommandPage eyebrow="Business" title="Economics">
+      <LaunchEconomics liveCashMinor={liveCashMinor} />
+      <h2 className="mb-2 font-display text-xl text-bone-50">Scale scenarios</h2>
       <p className="mb-6 max-w-3xl text-body-sm text-bone-400">
         Modelled annual run rates from stated assumptions — not forecasts, bookings or revenue.
         Spend per member is an assumption Biluxr sets; no member&rsquo;s financial information is

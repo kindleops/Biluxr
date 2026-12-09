@@ -14,9 +14,14 @@ export interface VerifyState extends FormState {
 /** A partner checks a member's one-time code. Single use; every attempt is audited. */
 export async function redeemCodeAction(_: VerifyState, form: FormData): Promise<VerifyState> {
   const identity = await requirePartner();
-  const code = String(form.get("code") ?? "").trim().toUpperCase();
+  const code = String(form.get("code") ?? "")
+    .trim()
+    .toUpperCase();
   if (!/^BXV-[0-9A-F]{5}-[0-9A-F]{5}$/.test(code))
-    return { status: "error", message: "Enter the code as the member shows it, for example BXV-1A2B3-C4D5E." };
+    return {
+      status: "error",
+      message: "Enter the code as the member shows it, for example BXV-1A2B3-C4D5E.",
+    };
   // A second, in-process limit in front of the database's own hourly limit.
   if (!rateLimit(`credential-redeem:${identity.userId}`, 20, 10 * 60_000))
     return { status: "error", message: "Too many checks. Please wait a few minutes." };

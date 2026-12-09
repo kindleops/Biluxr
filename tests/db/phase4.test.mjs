@@ -32,7 +32,12 @@ async function createPartner(email, name) {
     "insert into public.providers (name, status) values ($1, 'vetting') returning id",
     [name],
   );
-  await db.query("update public.providers set status = 'approved', test_request_status = 'passed' where id = $1", [id]).catch(() => {});
+  await db
+    .query(
+      "update public.providers set status = 'approved', test_request_status = 'passed' where id = $1",
+      [id],
+    )
+    .catch(() => {});
   await db.query("insert into public.provider_users (provider_id, user_id) values ($1, $2)", [
     id,
     user,
@@ -47,12 +52,17 @@ before(async () => {
   admin = await createStaff("founder@phase4.test", "admin");
   member = await createMember("principal@phase4.test");
   lapsed = await createMember("lapsed@phase4.test");
-  ({ user: partnerUser, id: provider } = await createPartner("frontdesk@phase4.test", "Harbor House"));
+  ({ user: partnerUser, id: provider } = await createPartner(
+    "frontdesk@phase4.test",
+    "Harbor House",
+  ));
   ({ user: otherPartnerUser, id: otherProvider } = await createPartner(
     "desk@other4.test",
     "Other Hotel",
   ));
-  await db.query("update public.app_settings set value = 'false' where key = 'outreach_authorized'");
+  await db.query(
+    "update public.app_settings set value = 'false' where key = 'outreach_authorized'",
+  );
 });
 
 after(async () => {
@@ -104,7 +114,10 @@ describe("outreach batches", () => {
         prospects[0],
         "Dear team, a specific note about Harbor House. {{sender_name}}, {{sender_title}}. If you would rather not hear from us, reply and we will not write again.",
       ),
-      await draft(prospects[1], "Dear team, a note about Bay Villas without an opt-out. {{sender_name}}"),
+      await draft(
+        prospects[1],
+        "Dear team, a note about Bay Villas without an opt-out. {{sender_name}}",
+      ),
     ];
     await rejects(
       as(staff, () => db.query("select public.staff_assign_batch_sender($1, $2)", [batch, sender])),
@@ -127,21 +140,29 @@ describe("outreach batches", () => {
   test("each message needs a second person and an opt-out line", async () => {
     await rejects(
       as(staff, () =>
-        db.query("update public.outreach_messages set status = 'approved' where id = $1", [messages[0]]),
+        db.query("update public.outreach_messages set status = 'approved' where id = $1", [
+          messages[0],
+        ]),
       ),
       /second person/,
     );
     await rejects(
       as(second, () =>
-        db.query("update public.outreach_messages set status = 'approved' where id = $1", [messages[1]]),
+        db.query("update public.outreach_messages set status = 'approved' where id = $1", [
+          messages[1],
+        ]),
       ),
       /opt-out line/,
     );
     await as(second, () =>
-      db.query("update public.outreach_messages set status = 'approved' where id = $1", [messages[0]]),
+      db.query("update public.outreach_messages set status = 'approved' where id = $1", [
+        messages[0],
+      ]),
     );
     await rejects(
-      as(staff, () => db.query("update public.outreach_batches set status = 'ready' where id = $1", [batch])),
+      as(staff, () =>
+        db.query("update public.outreach_batches set status = 'ready' where id = $1", [batch]),
+      ),
       /still need a second person/,
     );
     await as(staff, () =>
@@ -150,13 +171,17 @@ describe("outreach batches", () => {
         [messages[1]],
       ),
     );
-    await as(staff, () => db.query("update public.outreach_batches set status = 'ready' where id = $1", [batch]));
+    await as(staff, () =>
+      db.query("update public.outreach_batches set status = 'ready' where id = $1", [batch]),
+    );
   });
 
   test("nothing is recorded as sent until the founder authorizes the batch with a note", async () => {
     await rejects(
       as(staff, () =>
-        db.query("update public.outreach_messages set status = 'sent' where id = $1", [messages[0]]),
+        db.query("update public.outreach_messages set status = 'sent' where id = $1", [
+          messages[0],
+        ]),
       ),
       /not been authorized/,
     );
@@ -198,15 +223,23 @@ describe("outreach batches", () => {
         ),
       )
     ).id;
-    await rejects(draft(prospect, "A late message. If you would rather not hear from us, reply."), /being assembled/);
+    await rejects(
+      draft(prospect, "A late message. If you would rather not hear from us, reply."),
+      /being assembled/,
+    );
     await rejects(
       as(admin, () =>
-        db.query("update public.outreach_batches set authorization_note = 'Changed' where id = $1", [batch]),
+        db.query(
+          "update public.outreach_batches set authorization_note = 'Changed' where id = $1",
+          [batch],
+        ),
       ),
       /only by authorizing/,
     );
     await rejects(
-      as(admin, () => db.query("update public.outreach_batches set name = 'Renamed' where id = $1", [batch])),
+      as(admin, () =>
+        db.query("update public.outreach_batches set name = 'Renamed' where id = $1", [batch]),
+      ),
       /cannot be renamed/,
     );
     await rejects(
@@ -231,7 +264,9 @@ describe("activation desk", () => {
     );
     await rejects(
       as(admin, () =>
-        db.query("insert into public.activation_status (item_id, status) values ('legal-entity', 'done')"),
+        db.query(
+          "insert into public.activation_status (item_id, status) values ('legal-entity', 'done')",
+        ),
       ),
       /check constraint/,
     );
@@ -246,7 +281,9 @@ describe("activation desk", () => {
       ),
     );
     const history = await as(staff, () =>
-      all("select from_status, to_status from public.activation_events where item_id = 'legal-entity' order by id"),
+      all(
+        "select from_status, to_status from public.activation_events where item_id = 'legal-entity' order by id",
+      ),
     );
     assert.deepEqual(
       history.map((h) => [h.from_status, h.to_status]),
@@ -263,12 +300,16 @@ describe("one-time credential codes", () => {
   let code;
 
   test("only an active member issues a code; at most three wait at once", async () => {
-    await db.query("update public.memberships set status = 'lapsed' where member_id = $1", [lapsed]);
+    await db.query("update public.memberships set status = 'lapsed' where member_id = $1", [
+      lapsed,
+    ]);
     await rejects(
       as(lapsed, () => one("select * from public.member_issue_credential_code()")),
       /active membership/,
     );
-    const issued = await as(member, () => one("select * from public.member_issue_credential_code(null, true)"));
+    const issued = await as(member, () =>
+      one("select * from public.member_issue_credential_code(null, true)"),
+    );
     code = issued.code;
     assert.match(code, /^BXV-[0-9A-F]{5}-[0-9A-F]{5}$/);
     const ttl = (new Date(issued.expires_at) - Date.now()) / 60000;
@@ -279,7 +320,10 @@ describe("one-time credential codes", () => {
       as(member, () => one("select * from public.member_issue_credential_code()")),
       /three codes waiting/,
     );
-    const stored = await one("select code_hash from public.credential_codes where member_id = $1 limit 1", [member]);
+    const stored = await one(
+      "select code_hash from public.credential_codes where member_id = $1 limit 1",
+      [member],
+    );
     assert.notEqual(stored.code_hash, code);
     await rejects(
       as(member, () => all("select code_hash from public.credential_codes")),
@@ -336,7 +380,9 @@ describe("one-time credential codes", () => {
       "insert into public.credential_codes (member_id, code_hash, expires_at) values ($1, $2, now() + interval '5 minutes') returning id",
       [member, hash("BXV-EEEEE-FFFFF")],
     );
-    await as(member, () => db.query("select public.member_revoke_credential_code($1)", [revocable]));
+    await as(member, () =>
+      db.query("select public.member_revoke_credential_code($1)", [revocable]),
+    );
     const revoked = await as(partnerUser, () =>
       one("select * from public.partner_redeem_credential_code('BXV-EEEEE-FFFFF')"),
     );
@@ -364,7 +410,9 @@ describe("one-time credential codes", () => {
     const mine = await as(partnerUser, () => all("select * from public.credential_verifications"));
     assert.ok(mine.length >= 4);
     assert.ok(mine.every((v) => v.provider_id === provider));
-    const memberView = await as(member, () => all("select outcome from public.credential_verifications"));
+    const memberView = await as(member, () =>
+      all("select outcome from public.credential_verifications"),
+    );
     assert.ok(memberView.some((v) => v.outcome === "valid"));
   });
 });
@@ -399,11 +447,20 @@ describe("payments", () => {
         ),
       )
     ).id;
-    assert.equal((await as(member, () => all("select id from public.membership_invoices"))).length, 0);
-    await as(staff, () =>
-      db.query("update public.membership_invoices set status = 'open', checkout_session_id = 'cs_test_1' where id = $1", [invoice]),
+    assert.equal(
+      (await as(member, () => all("select id from public.membership_invoices"))).length,
+      0,
     );
-    assert.equal((await as(member, () => all("select id from public.membership_invoices"))).length, 1);
+    await as(staff, () =>
+      db.query(
+        "update public.membership_invoices set status = 'open', checkout_session_id = 'cs_test_1' where id = $1",
+        [invoice],
+      ),
+    );
+    assert.equal(
+      (await as(member, () => all("select id from public.membership_invoices"))).length,
+      1,
+    );
   });
 
   test("a card payment is confirmed only by the processor, once, and only when it matches", async () => {
@@ -446,7 +503,10 @@ describe("payments", () => {
       ),
     );
     assert.equal(dup.r, "duplicate");
-    const paid = await one("select status, payment_reference, paid_at from public.membership_invoices where id = $1", [invoice]);
+    const paid = await one(
+      "select status, payment_reference, paid_at from public.membership_invoices where id = $1",
+      [invoice],
+    );
     assert.equal(paid.status, "paid");
     assert.equal(paid.payment_reference, "pi_1");
     assert.ok(paid.paid_at);
@@ -455,7 +515,9 @@ describe("payments", () => {
   test("refunds are an administrator's; amounts are fixed once issued", async () => {
     await rejects(
       as(staff, () =>
-        db.query("update public.membership_invoices set status = 'refunded' where id = $1", [invoice]),
+        db.query("update public.membership_invoices set status = 'refunded' where id = $1", [
+          invoice,
+        ]),
       ),
       /administrator or the processor/,
     );
@@ -472,7 +534,9 @@ describe("payments", () => {
       ),
     );
     const rec = await as(admin, () =>
-      all("select * from public.payments_reconciliation() where source = 'membership_fee' and mode = 'test'"),
+      all(
+        "select * from public.payments_reconciliation() where source = 'membership_fee' and mode = 'test'",
+      ),
     );
     assert.equal(Number(rec[0].collected_minor), 400000);
   });
@@ -485,7 +549,9 @@ describe("payments", () => {
       ),
     );
     await rejects(
-      as(admin, () => db.query("update public.membership_invoices set status = 'paid' where id = $1", [id])),
+      as(admin, () =>
+        db.query("update public.membership_invoices set status = 'paid' where id = $1", [id]),
+      ),
       /payment reference/,
     );
     await as(admin, () =>
@@ -530,7 +596,9 @@ describe("quote expiry and benefit evidence", () => {
     );
     await rejects(
       as(staff, () =>
-        db.query("update public.request_plan_steps set state = 'awaiting_member' where id = $1", [step]),
+        db.query("update public.request_plan_steps set state = 'awaiting_member' where id = $1", [
+          step,
+        ]),
       ),
       /quote expired/,
     );
@@ -544,7 +612,9 @@ describe("quote expiry and benefit evidence", () => {
 
   test("the AI ledger totals spend against the monthly cap", async () => {
     await as(staff, () =>
-      db.query("select public.record_ai_usage('concierge.triage', 'claude-sonnet-5-5', 1000, 500, 7000, 'ok')"),
+      db.query(
+        "select public.record_ai_usage('concierge.triage', 'claude-sonnet-5-5', 1000, 500, 7000, 'ok')",
+      ),
     );
     const status = await as(member, () => one("select * from public.ai_budget_status()"));
     assert.ok(Number(status.spent_micros) >= 7000);

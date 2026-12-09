@@ -10,8 +10,14 @@ import { normalizeDrafts, type PreparedDraft } from "./prepared";
  * app runs. Staff-only screens read it; nothing here is sent.
  */
 export const PREPARED_SETS = {
-  distribution: { label: "Hotel distribution", drafts: normalizeDrafts("distribution", distribution) },
-  foundational: { label: "Foundational partners", drafts: normalizeDrafts("foundational", foundational) },
+  distribution: {
+    label: "Hotel distribution",
+    drafts: normalizeDrafts("distribution", distribution),
+  },
+  foundational: {
+    label: "Foundational partners",
+    drafts: normalizeDrafts("foundational", foundational),
+  },
   provider: { label: "Priority providers", drafts: normalizeDrafts("provider", providers) },
   referral: { label: "Referral relationships", drafts: normalizeDrafts("referral", referrals) },
 } as const satisfies Record<string, { label: string; drafts: PreparedDraft[] }>;

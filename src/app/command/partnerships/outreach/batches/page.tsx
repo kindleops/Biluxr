@@ -44,7 +44,7 @@ export default async function BatchesPage() {
                     <div className="min-w-0">
                       <Link
                         href={`/command/partnerships/outreach/batches/${b.id}`}
-                        className="text-body-sm text-bone-100 underline decoration-bone-700 underline-offset-4 hover:text-bone-50"
+                        className="decoration-bone-700 text-body-sm text-bone-100 underline underline-offset-4 hover:text-bone-50"
                       >
                         {b.name}
                       </Link>
@@ -85,26 +85,54 @@ export default async function BatchesPage() {
               );
               const blocked = statuses.filter((s) => s === "blocked").length;
               return (
-                <li key={key} className="rounded-md bg-ink-950 p-4 shadow-[inset_0_0_0_1px_var(--line-subtle)]" data-testid="prepared-set">
+                <li
+                  key={key}
+                  className="rounded-md bg-ink-950 p-4 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+                  data-testid="prepared-set"
+                >
                   <p className="text-body-sm text-bone-100">
                     {set.label} · {set.drafts.length} drafts
                   </p>
                   <p className="mt-0.5 text-caption text-bone-500">
-                    {blocked ? `${blocked} need changes before approval` : "No blocking issues before a sender is assigned"}
+                    {blocked
+                      ? `${blocked} need changes before approval`
+                      : "No blocking issues before a sender is assigned"}
                     {" · "}
-                    {set.drafts.slice(0, 3).map((d) => d.organization).join(", ")}
+                    {set.drafts
+                      .slice(0, 3)
+                      .map((d) => d.organization)
+                      .join(", ")}
                     {set.drafts.length > 3 && "…"}
                   </p>
-                  <ActionForm action={importBatchAction} hidden={{ set: key }} submit="Import as a batch" className="mt-3">
+                  <ActionForm
+                    action={importBatchAction}
+                    hidden={{ set: key }}
+                    submit="Import as a batch"
+                    className="mt-3"
+                  >
                     <Field label="Batch name" htmlFor={`name-${key}`}>
-                      <Input id={`name-${key}`} name="name" defaultValue={`${set.label} — ${today}`} />
+                      <Input
+                        id={`name-${key}`}
+                        name="name"
+                        defaultValue={`${set.label} — ${today}`}
+                      />
                     </Field>
                     <div className="grid grid-cols-2 gap-3">
                       <Field label="From rank" htmlFor={`from-${key}`}>
-                        <Input id={`from-${key}`} name="from" inputMode="numeric" defaultValue="1" />
+                        <Input
+                          id={`from-${key}`}
+                          name="from"
+                          inputMode="numeric"
+                          defaultValue="1"
+                        />
                       </Field>
                       <Field label="To rank" htmlFor={`to-${key}`}>
-                        <Input id={`to-${key}`} name="to" inputMode="numeric" defaultValue={String(Math.min(5, set.drafts.length))} />
+                        <Input
+                          id={`to-${key}`}
+                          name="to"
+                          inputMode="numeric"
+                          defaultValue={String(Math.min(5, set.drafts.length))}
+                        />
                       </Field>
                     </div>
                   </ActionForm>

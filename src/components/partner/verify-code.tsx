@@ -14,7 +14,11 @@ export function VerifyCode({ initialCode }: { initialCode: string }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <form action={action} className="grid content-start gap-4">
-        <Field label="Member's code" htmlFor="code" hint="Shown in the member's app; it works once.">
+        <Field
+          label="Member's code"
+          htmlFor="code"
+          hint="Shown in the member's app; it works once."
+        >
           <Input
             id="code"
             name="code"
@@ -61,7 +65,9 @@ export function VerifyCode({ initialCode }: { initialCode: string }) {
               <dt className="text-bone-500">Benefit</dt>
               <dd className="text-bone-100">
                 {r.benefitTitle ?? "None requested with this code"}
-                {r.benefitRestrictions && <span className="block text-caption text-bone-400">{r.benefitRestrictions}</span>}
+                {r.benefitRestrictions && (
+                  <span className="block text-caption text-bone-400">{r.benefitRestrictions}</span>
+                )}
               </dd>
             </dl>
           )}

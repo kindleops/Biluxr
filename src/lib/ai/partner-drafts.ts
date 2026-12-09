@@ -138,6 +138,7 @@ export async function proposeDraft(kind: DraftKind, ctx: Context): Promise<Draft
   if (!aiAvailable()) return fallback;
 
   const run = await runStructured({
+    feature: `partner.${kind}`,
     schema: outputSchema,
     system: SYSTEM,
     user: `Draft: ${DRAFT_KIND_LABEL[kind]}\n\nFacts (label: value):\n${facts.map((f) => `- ${f.label}: ${f.value}`).join("\n")}`,

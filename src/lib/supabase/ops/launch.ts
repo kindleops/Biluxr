@@ -1,6 +1,8 @@
 import "server-only";
 import type {
   AiBudget,
+  AiLedgerRepository,
+  AiUsageEntry,
   BatchMessage,
   BatchStatus,
   CredentialCheck,
@@ -17,7 +19,12 @@ import type {
 } from "@/lib/data/ops/launch";
 import type { OutreachStatus, SenderIdentity, UUID } from "@/lib/domain/types";
 import type { ActivationRecord, ActivationStatus } from "@/lib/launch/activation";
-import { draftBrief, followUpPlan, researchSummary, type PreparedDraft } from "@/lib/outreach/prepared";
+import {
+  draftBrief,
+  followUpPlan,
+  researchSummary,
+  type PreparedDraft,
+} from "@/lib/outreach/prepared";
 import type { Database, Json } from "../database.types";
 import { fail, ok } from "../repository";
 import type { BiluxrSupabase } from "../server";
@@ -31,7 +38,11 @@ type InvoiceRow = Tables["membership_invoices"]["Row"] & {
 };
 type Person = { full_name: string; preferred_name: string | null } | null | undefined;
 const nameOf = (p: Person) =>
-  p ? (p.preferred_name ? `${p.preferred_name} ${p.full_name.split(" ").slice(1).join(" ")}`.trim() : p.full_name) : null;
+  p
+    ? p.preferred_name
+      ? `${p.preferred_name} ${p.full_name.split(" ").slice(1).join(" ")}`.trim()
+      : p.full_name
+    : null;
 
 const toSender = (r: Tables["sender_identities"]["Row"]): SenderIdentity => ({
   id: r.id,
@@ -68,7 +79,9 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
 
   async activation(): Promise<ActivationRecord[]> {
     const rows = ok(
-      await this.db.from("activation_status").select("*, updater:updated_by(full_name, preferred_name)"),
+      await this.db
+        .from("activation_status")
+        .select("*, updater:updated_by(full_name, preferred_name)"),
     );
     return rows.map((r) => ({
       itemId: r.item_id,
@@ -80,7 +93,12 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
     }));
   }
 
-  async setActivation(itemId: string, status: ActivationStatus, note: string | null, evidence: string | null) {
+  async setActivation(
+    itemId: string,
+    status: ActivationStatus,
+    note: string | null,
+    evidence: string | null,
+  ) {
     const { error } = await this.db
       .from("activation_status")
       .upsert({ item_id: itemId, status, note, evidence }, { onConflict: "item_id" });
@@ -90,7 +108,9 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
   private async counts(ids: UUID[]) {
     const map = new Map<UUID, Record<OutreachStatus, number>>();
     if (!ids.length) return map;
-    const rows = ok(await this.db.from("outreach_messages").select("batch_id, status").in("batch_id", ids));
+    const rows = ok(
+      await this.db.from("outreach_messages").select("batch_id, status").in("batch_id", ids),
+    );
     for (const r of rows) {
       const c = map.get(r.batch_id!) ?? { draft: 0, approved: 0, sent: 0, cancelled: 0 };
       c[r.status as OutreachStatus]++;
@@ -185,7 +205,9 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
   }
 
   async senders() {
-    return ok(await this.db.from("sender_identities").select("*").order("display_name")).map(toSender);
+    return ok(await this.db.from("sender_identities").select("*").order("display_name")).map(
+      toSender,
+    );
   }
 
   async importBatch(name: string, purpose: string, drafts: PreparedDraft[]): Promise<ImportResult> {
@@ -241,7 +263,10 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
       });
       if (error) {
         if (error.code === "23505") {
-          skipped.push({ organization: d.organization, reason: "already has an open message or an introduction" });
+          skipped.push({
+            organization: d.organization,
+            reason: "already has an open message or an introduction",
+          });
           continue;
         }
         fail(error);
@@ -353,7 +378,9 @@ export class SupabaseMemberCredentials implements MemberCredentialRepository {
     const rows = ok(
       await this.db
         .from("credential_codes")
-        .select("id, benefit_id, share_name, expires_at, used_at, revoked_at, created_at, benefit:benefit_id(title)")
+        .select(
+          "id, benefit_id, share_name, expires_at, used_at, revoked_at, created_at, benefit:benefit_id(title)",
+        )
         .eq("member_id", this.viewerId)
         .order("created_at", { ascending: false })
         .limit(10),
@@ -417,8 +444,39 @@ export class SupabasePartnerCredentials implements PartnerCredentialRepository {
 
   async recent() {
     const rows = ok(
-      await this.db.from("credential_verifications").select("outcome, at").order("at", { ascending: false }).limit(10),
+      await this.db
+        .from("credential_verifications")
+        .select("outcome, at")
+        .order("at", { ascending: false })
+        .limit(10),
     );
     return rows.map((r) => ({ outcome: r.outcome as CredentialCheck["outcome"], at: r.at }));
+  }
+}
+
+export class SupabaseAiLedger implements AiLedgerRepository {
+  constructor(private db: BiluxrSupabase) {}
+
+  async budget(): Promise<AiBudget> {
+    const { data, error } = await this.db.rpc("ai_budget_status");
+    if (error) fail(error);
+    const r = data?.[0];
+    return {
+      spentMicros: Number(r?.spent_micros ?? 0),
+      capMicros: Number(r?.cap_micros ?? 50_000_000),
+      calls: r?.calls ?? 0,
+    };
+  }
+
+  async record(e: AiUsageEntry): Promise<void> {
+    const { error } = await this.db.rpc("record_ai_usage", {
+      p_feature: e.feature,
+      p_model: e.model,
+      p_input: e.inputTokens,
+      p_output: e.outputTokens,
+      p_cost_micros: e.costMicros,
+      p_outcome: e.outcome,
+    });
+    if (error) fail(error);
   }
 }

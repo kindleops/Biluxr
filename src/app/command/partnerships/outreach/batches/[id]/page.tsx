@@ -16,9 +16,18 @@ import { QUEUE_LABEL } from "@/lib/outreach/prepared";
 
 export const metadata = { title: "Outreach batch" };
 
-const MESSAGE_TONE = { draft: "neutral", approved: "active", sent: "positive", cancelled: "muted" } as const;
+const MESSAGE_TONE = {
+  draft: "neutral",
+  approved: "active",
+  sent: "positive",
+  cancelled: "muted",
+} as const;
 const COMPLIANCE_TONE = { clear: "positive", checks: "attention", blocked: "negative" } as const;
-const COMPLIANCE_LABEL = { clear: "Clear", checks: "Checks to confirm", blocked: "Blocked" } as const;
+const COMPLIANCE_LABEL = {
+  clear: "Clear",
+  checks: "Checks to confirm",
+  blocked: "Blocked",
+} as const;
 
 /**
  * The founder's approval interface for one batch: recipient, organization,
@@ -67,8 +76,8 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
               <>
                 <dt className="text-bone-500">Authorized</dt>
                 <dd className="text-bone-200">
-                  {formatDateTime(batch.authorizedAt, "America/New_York")} by {batch.authorizedByName ?? "the founder"} ·{" "}
-                  {batch.authorizedCount} messages
+                  {formatDateTime(batch.authorizedAt, "America/New_York")} by{" "}
+                  {batch.authorizedByName ?? "the founder"} · {batch.authorizedCount} messages
                 </dd>
                 <dt className="text-bone-500">Authorization</dt>
                 <dd className="text-bone-200">“{batch.authorizationNote}”</dd>
@@ -79,7 +88,12 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         <Panel title="Next step">
           {batch.status === "assembling" && (
             <div className="grid gap-4">
-              <ActionForm action={assignBatchSenderAction} hidden={{ batchId: batch.id }} submit="Assign sender" inline>
+              <ActionForm
+                action={assignBatchSenderAction}
+                hidden={{ batchId: batch.id }}
+                submit="Assign sender"
+                inline
+              >
                 <Field label="Approved sender" htmlFor="sender">
                   <Select id="sender" name="senderId" defaultValue="">
                     <option value="" disabled>
@@ -123,7 +137,9 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                 </Field>
               </ActionForm>
             ) : (
-              <p className="text-body-sm text-bone-400">Waiting for the founder to authorize this batch.</p>
+              <p className="text-body-sm text-bone-400">
+                Waiting for the founder to authorize this batch.
+              </p>
             ))}
           {batch.status === "ready" && (
             <ActionForm
@@ -136,11 +152,13 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
           )}
           {batch.status === "authorized" && (
             <p className="text-body-sm text-bone-300">
-              Send each approved message from {messages[0]?.sender?.displayName ?? "the sender"}&apos;s own
-              mailbox, then record it as sent below. Nothing is sent by Biluxr.
+              Send each approved message from {messages[0]?.sender?.displayName ?? "the sender"}
+              &apos;s own mailbox, then record it as sent below. Nothing is sent by Biluxr.
             </p>
           )}
-          {(batch.status === "assembling" || batch.status === "ready" || batch.status === "authorized") && (
+          {(batch.status === "assembling" ||
+            batch.status === "ready" ||
+            batch.status === "authorized") && (
             <ActionForm
               action={setBatchStatusAction}
               hidden={{ batchId: batch.id, status: "closed" }}
@@ -175,7 +193,9 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                 title={`${m.rank ? `${m.rank}. ` : ""}${m.organization}${m.queue ? ` · ${QUEUE_LABEL[m.queue]}` : ""}`}
                 action={
                   <div className="flex flex-wrap gap-2">
-                    <StatusPill tone={COMPLIANCE_TONE[status]}>{COMPLIANCE_LABEL[status]}</StatusPill>
+                    <StatusPill tone={COMPLIANCE_TONE[status]}>
+                      {COMPLIANCE_LABEL[status]}
+                    </StatusPill>
                     <StatusPill tone={MESSAGE_TONE[m.status]}>{m.status}</StatusPill>
                   </div>
                 }
@@ -184,9 +204,13 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                   <div className="min-w-0">
                     <dl className="grid gap-1.5 text-caption sm:grid-cols-[7rem_1fr]">
                       <dt className="text-bone-500">To</dt>
-                      <dd className="break-words text-bone-200">{m.recipientEmail ?? m.recipientChannel ?? "No contact"}</dd>
+                      <dd className="break-words text-bone-200">
+                        {m.recipientEmail ?? m.recipientChannel ?? "No contact"}
+                      </dd>
                       <dt className="text-bone-500">From</dt>
-                      <dd className="text-bone-200">{m.sender ? `${m.sender.displayName} · ${m.sender.email}` : "No sender yet"}</dd>
+                      <dd className="text-bone-200">
+                        {m.sender ? `${m.sender.displayName} · ${m.sender.email}` : "No sender yet"}
+                      </dd>
                       <dt className="text-bone-500">Subject</dt>
                       <dd className="text-bone-100">{m.subject}</dd>
                     </dl>
@@ -212,12 +236,19 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                     </dl>
                     {evidence.length > 0 && (
                       <details className="mt-3 text-caption text-bone-400">
-                        <summary className="cursor-pointer hover:text-bone-200">Sources ({evidence.length})</summary>
+                        <summary className="cursor-pointer hover:text-bone-200">
+                          Sources ({evidence.length})
+                        </summary>
                         <ul className="mt-2 grid gap-1">
                           {evidence.map((e) => (
                             <li key={e.sourceUrl + e.claim}>
                               {e.claim}{" "}
-                              <a href={e.sourceUrl} target="_blank" rel="noreferrer" className="break-all underline underline-offset-4">
+                              <a
+                                href={e.sourceUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="break-all underline underline-offset-4"
+                              >
                                 source
                               </a>
                             </li>
@@ -232,9 +263,20 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                   <div className="grid content-start gap-3">
                     <ul className="grid gap-1 text-caption" aria-label="Compliance">
                       {checks.map((c) => (
-                        <li key={c.key} className={c.ok ? "text-bone-400" : c.severity === "blocker" ? "text-status-clay" : "text-status-amber"}>
+                        <li
+                          key={c.key}
+                          className={
+                            c.ok
+                              ? "text-bone-400"
+                              : c.severity === "blocker"
+                                ? "text-status-clay"
+                                : "text-status-amber"
+                          }
+                        >
                           {c.ok ? "✓" : c.severity === "blocker" ? "✕" : "!"} {c.label}
-                          {!c.ok && c.detail && <span className="text-bone-500"> — {c.detail}</span>}
+                          {!c.ok && c.detail && (
+                            <span className="text-bone-500"> — {c.detail}</span>
+                          )}
                         </li>
                       ))}
                     </ul>
@@ -246,8 +288,19 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                           submit={ownMessage ? "Approve (needs a second person)" : "Approve"}
                           inline
                         />
-                        <ActionForm action={decideMessageAction} hidden={{ messageId: m.id, decision: "cancelled" }} submit="Cancel" variant="quiet" inline>
-                          <Input name="reason" aria-label="Reason for cancelling" placeholder="Reason" className="w-40" />
+                        <ActionForm
+                          action={decideMessageAction}
+                          hidden={{ messageId: m.id, decision: "cancelled" }}
+                          submit="Cancel"
+                          variant="quiet"
+                          inline
+                        >
+                          <Input
+                            name="reason"
+                            aria-label="Reason for cancelling"
+                            placeholder="Reason"
+                            className="w-40"
+                          />
                         </ActionForm>
                       </>
                     )}

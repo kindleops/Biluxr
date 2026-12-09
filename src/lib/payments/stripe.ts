@@ -27,9 +27,14 @@ export function assertModeAllowed(
   mode: StripeMode | null,
   opts: { production: boolean; liveAuthorized: boolean },
 ): StripeMode {
-  if (!mode) throw new PaymentsRefused("Payments are not configured. Set a Stripe test key to try checkout.");
+  if (!mode)
+    throw new PaymentsRefused(
+      "Payments are not configured. Set a Stripe test key to try checkout.",
+    );
   if (mode === "live" && !(opts.production && opts.liveAuthorized))
-    throw new PaymentsRefused("Live payments are not authorized. Use a test key until the founder authorizes them.");
+    throw new PaymentsRefused(
+      "Live payments are not authorized. Use a test key until the founder authorizes them.",
+    );
   return mode;
 }
 
@@ -75,7 +80,11 @@ export async function createCheckoutSession(
     },
     body: checkoutParams(invoice, urls, opts.customerEmail),
   });
-  const body = (await res.json().catch(() => ({}))) as { id?: string; url?: string; error?: { message?: string } };
+  const body = (await res.json().catch(() => ({}))) as {
+    id?: string;
+    url?: string;
+    error?: { message?: string };
+  };
   if (!res.ok || !body.id || !body.url)
     throw new Error(`Stripe refused the checkout: ${body.error?.message ?? res.status}`);
   return { id: body.id, url: body.url };
@@ -98,7 +107,9 @@ export function verifyStripeSignature(
   if (!Number.isFinite(t) || signatures.length === 0) return false;
   const now = Math.floor((opts.now ?? Date.now()) / 1000);
   if (Math.abs(now - t) > (opts.toleranceSec ?? 300)) return false;
-  const expected = Buffer.from(createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex"));
+  const expected = Buffer.from(
+    createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex"),
+  );
   return signatures.some((s) => {
     const got = Buffer.from(s);
     return got.length === expected.length && timingSafeEqual(got, expected);
@@ -106,7 +117,11 @@ export function verifyStripeSignature(
 }
 
 /** Builds a header the way Stripe does; used by tests and the rehearsal. */
-export function signStripePayload(payload: string, secret: string, t = Math.floor(Date.now() / 1000)) {
+export function signStripePayload(
+  payload: string,
+  secret: string,
+  t = Math.floor(Date.now() / 1000),
+) {
   return `t=${t},v1=${createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex")}`;
 }
 
@@ -131,7 +146,9 @@ export function readEvent(raw: unknown): CompletedCheckout | null {
   if (!e?.id || !e.type) return null;
   const o = e.data?.object ?? {};
   const metadata = (o.metadata ?? {}) as Record<string, string>;
-  const invoiceId = metadata.invoice_id ?? (typeof o.client_reference_id === "string" ? o.client_reference_id : null);
+  const invoiceId =
+    metadata.invoice_id ??
+    (typeof o.client_reference_id === "string" ? o.client_reference_id : null);
   return {
     eventId: e.id,
     type: e.type,
@@ -140,6 +157,10 @@ export function readEvent(raw: unknown): CompletedCheckout | null {
     amountMinor: typeof o.amount_total === "number" ? o.amount_total : null,
     currency: typeof o.currency === "string" ? o.currency : null,
     reference:
-      typeof o.payment_intent === "string" ? o.payment_intent : typeof o.id === "string" ? o.id : null,
+      typeof o.payment_intent === "string"
+        ? o.payment_intent
+        : typeof o.id === "string"
+          ? o.id
+          : null,
   };
 }

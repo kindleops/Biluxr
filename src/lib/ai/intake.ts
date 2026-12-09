@@ -65,6 +65,7 @@ export async function analyzeRequest(input: {
   }).format(new Date());
 
   const run = await runStructured({
+    feature: "intake.intent",
     schema: intentSchema,
     system: INTENT_SYSTEM,
     user: intentUserPrompt({
@@ -115,6 +116,7 @@ export async function summarize(input: {
 }): Promise<AiEventInput | null> {
   if (!aiAvailable()) return null;
   const run = await runStructured({
+    feature: `summary.${input.kind}`,
     schema: summarySchema,
     system: SUMMARY_SYSTEM,
     user: `Prepare a ${input.kind === "member" ? "member briefing" : "request handoff summary"} from these records.\n\n<records>\n${input.records}\n</records>`,

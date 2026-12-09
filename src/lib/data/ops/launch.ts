@@ -112,10 +112,32 @@ export interface AiBudget {
   calls: number;
 }
 
+export type AiOutcome = "ok" | "error" | "refused_budget";
+
+export interface AiUsageEntry {
+  feature: string;
+  model: string;
+  inputTokens: number;
+  outputTokens: number;
+  costMicros: number;
+  outcome: AiOutcome;
+}
+
+/** Monthly AI spend: read before a call, written after it. */
+export interface AiLedgerRepository {
+  budget(): Promise<AiBudget>;
+  record(entry: AiUsageEntry): Promise<void>;
+}
+
 export interface LaunchOpsRepository {
   activation(): Promise<ActivationRecord[]>;
   /** Founder (administrator) only; "done" needs evidence. */
-  setActivation(itemId: string, status: ActivationStatus, note: string | null, evidence: string | null): Promise<void>;
+  setActivation(
+    itemId: string,
+    status: ActivationStatus,
+    note: string | null,
+    evidence: string | null,
+  ): Promise<void>;
 
   batches(): Promise<OutreachBatch[]>;
   batch(id: UUID): Promise<{ batch: OutreachBatch; messages: BatchMessage[] }>;
@@ -147,7 +169,15 @@ export interface MemberCredentialCode {
 
 export interface CredentialCheck {
   valid: boolean;
-  outcome: "valid" | "expired" | "used" | "revoked" | "not_found" | "wrong_partner" | "inactive" | "rate_limited";
+  outcome:
+    | "valid"
+    | "expired"
+    | "used"
+    | "revoked"
+    | "not_found"
+    | "wrong_partner"
+    | "inactive"
+    | "rate_limited";
   designation: string | null;
   memberSince: number | null;
   benefitTitle: string | null;

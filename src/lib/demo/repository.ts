@@ -87,6 +87,7 @@ export function resetDemoStore(): void {
   (globalThis as { __biluxrDemoExperience?: unknown }).__biluxrDemoExperience = undefined;
   // Batches, activation, invoices and credential codes (ops/launch).
   (globalThis as { __biluxrDemoLaunch?: unknown }).__biluxrDemoLaunch = undefined;
+  (globalThis as { __biluxrDemoAi?: unknown }).__biluxrDemoAi = undefined;
 }
 
 function freshStore(): DemoStore {

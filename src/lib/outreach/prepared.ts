@@ -49,7 +49,13 @@ const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null
 const list = (v: unknown) =>
   Array.isArray(v) ? v.map((x) => (typeof x === "string" ? x.trim() : "")).filter(Boolean) : [];
 const text = (v: unknown) =>
-  typeof v === "string" ? v.trim() : Array.isArray(v) ? list(v).join("; ") : v ? JSON.stringify(v) : "";
+  typeof v === "string"
+    ? v.trim()
+    : Array.isArray(v)
+      ? list(v).join("; ")
+      : v
+        ? JSON.stringify(v)
+        : "";
 
 export function normalizeDrafts(set: string, raw: unknown): PreparedDraft[] {
   if (!Array.isArray(raw)) return [];
@@ -60,7 +66,14 @@ export function normalizeDrafts(set: string, raw: unknown): PreparedDraft[] {
     const organization = str(r.organization);
     const subject = str(r.subject);
     const body = str(r.body);
-    if (!OUTREACH_QUEUES.includes(queue) || !sourceFile || sourceId == null || !organization || !subject || !body)
+    if (
+      !OUTREACH_QUEUES.includes(queue) ||
+      !sourceFile ||
+      sourceId == null ||
+      !organization ||
+      !subject ||
+      !body
+    )
       return [];
     const contact = (r.contact ?? {}) as Raw;
     return [
@@ -72,7 +85,12 @@ export function normalizeDrafts(set: string, raw: unknown): PreparedDraft[] {
         prospectRef: slug(`${sourceFile}-${String(sourceId)}`),
         organization,
         category: str(r.category) ?? "",
-        kind: queue === "referral" ? "referral" : queue === "distribution" ? "distribution" : "supplier",
+        kind:
+          queue === "referral"
+            ? "referral"
+            : queue === "distribution"
+              ? "distribution"
+              : "supplier",
         whySelected: text(r.why_selected),
         decisionMakerRole: str(r.decision_maker_role),
         recipientEmail: str(contact.email),

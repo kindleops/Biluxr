@@ -495,6 +495,13 @@ export class DemoCommercialOps implements CommercialOpsRepository {
         );
       if (b.validUntil && b.validUntil < today())
         throw new DomainError("This benefit has already expired.");
+      if (!b.evidenceRef?.trim())
+        throw new DomainError(
+          "A benefit becomes active only with evidence: the agreement clause or written confirmation.",
+        );
+      if (!b.redemptionInstructions?.trim())
+        throw new DomainError("Tell members how to redeem the benefit before it goes live.");
+      b.verifiedAt = nowIso();
     }
     b.agreementId = agreement;
     b.status = status;
@@ -567,6 +574,8 @@ export class DemoMemberBenefits implements MemberBenefitsRepository {
           validUntil: b.validUntil,
           availabilityDependent: b.availabilityDependent,
           confirmationRequired: b.confirmationRequired,
+          redemptionInstructions: b.redemptionInstructions ?? null,
+          verifiedAt: b.verifiedAt ?? null,
         };
       })
       .sort((a, b) => a.partner.localeCompare(b.partner) || a.title.localeCompare(b.title));

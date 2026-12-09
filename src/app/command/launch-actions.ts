@@ -34,7 +34,10 @@ export async function setActivationAction(_: FormState, form: FormData): Promise
   if (!parsed.success) return invalid(parsed.error);
   const v = parsed.data;
   if (v.status === "done" && !v.evidence)
-    return { status: "error", message: "Done is a claim about the real world: record the evidence." };
+    return {
+      status: "error",
+      message: "Done is a claim about the real world: record the evidence.",
+    };
   try {
     await (await launchOps(identity)).setActivation(v.itemId, v.status, v.note, v.evidence);
   } catch (e) {
@@ -61,7 +64,9 @@ export async function importBatchAction(_: FormState, form: FormData): Promise<F
   if (!drafts.length) return { status: "error", message: "No prepared drafts in that range." };
   let batchId: string;
   try {
-    const result = await (await launchOps(identity)).importBatch(
+    const result = await (
+      await launchOps(identity)
+    ).importBatch(
       v.name,
       `${set.label}, ranks ${v.from}–${Math.min(v.to, drafts.at(-1)!.rank)}. Prepared by research; nothing sent.`,
       drafts,
@@ -76,22 +81,30 @@ export async function importBatchAction(_: FormState, form: FormData): Promise<F
 
 export async function assignBatchSenderAction(_: FormState, form: FormData): Promise<FormState> {
   const identity = await requireStaff();
-  const parsed = z.object({ batchId: z.uuid(), senderId: z.uuid("Choose a sender.") }).safeParse(formToObject(form));
+  const parsed = z
+    .object({ batchId: z.uuid(), senderId: z.uuid("Choose a sender.") })
+    .safeParse(formToObject(form));
   if (!parsed.success) return invalid(parsed.error);
   let n: number;
   try {
-    n = await (await launchOps(identity)).assignBatchSender(parsed.data.batchId, parsed.data.senderId);
+    n = await (
+      await launchOps(identity)
+    ).assignBatchSender(parsed.data.batchId, parsed.data.senderId);
   } catch (e) {
     return failure(e);
   }
   revalidatePath(`/command/partnerships/outreach/batches/${parsed.data.batchId}`);
-  return { status: "success", message: `Sender assigned to ${n} draft${n === 1 ? "" : "s"}; signatures filled.` };
+  return {
+    status: "success",
+    message: `Sender assigned to ${n} draft${n === 1 ? "" : "s"}; signatures filled.`,
+  };
 }
 
 const BATCH_MESSAGE = {
   ready: "Marked ready for the founder.",
   assembling: "Reopened for changes.",
-  authorized: "Authorized. Approved messages in this batch may now be sent from the sender's own mailbox.",
+  authorized:
+    "Authorized. Approved messages in this batch may now be sent from the sender's own mailbox.",
   closed: "Batch closed.",
 } as const;
 
@@ -151,7 +164,9 @@ export async function createInvoiceAction(_: FormState, form: FormData): Promise
   if (!parsed.success) return invalid(parsed.error);
   const v = parsed.data;
   try {
-    await (await launchOps(identity)).createInvoice({
+    await (
+      await launchOps(identity)
+    ).createInvoice({
       memberId: v.memberId,
       kind: v.kind,
       description: v.description,
@@ -164,7 +179,10 @@ export async function createInvoiceAction(_: FormState, form: FormData): Promise
     return failure(e);
   }
   revalidatePath("/command/payments");
-  return { status: "success", message: "Draft invoice created in test mode. Open it when it is ready." };
+  return {
+    status: "success",
+    message: "Draft invoice created in test mode. Open it when it is ready.",
+  };
 }
 
 export async function moveInvoiceAction(_: FormState, form: FormData): Promise<FormState> {
@@ -182,11 +200,13 @@ export async function moveInvoiceAction(_: FormState, form: FormData): Promise<F
   try {
     const ops = await launchOps(identity);
     if (v.to === "paid") {
-      if (!v.reference) return { status: "error", message: "A paid invoice needs the payment reference." };
+      if (!v.reference)
+        return { status: "error", message: "A paid invoice needs the payment reference." };
       await ops.moveInvoice(v.invoiceId, { to: "paid", reference: v.reference });
     } else if (v.to === "partially_refunded") {
       const minor = Math.round(Number(v.refundMajor ?? "") * 100);
-      if (!Number.isFinite(minor) || minor <= 0) return { status: "error", message: "Enter the refunded amount." };
+      if (!Number.isFinite(minor) || minor <= 0)
+        return { status: "error", message: "Enter the refunded amount." };
       await ops.moveInvoice(v.invoiceId, { to: "partially_refunded", refundedMinor: minor });
     } else {
       await ops.moveInvoice(v.invoiceId, { to: v.to });

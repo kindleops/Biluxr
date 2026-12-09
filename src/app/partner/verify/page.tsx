@@ -12,7 +12,11 @@ export const metadata = { title: "Check a member code" };
  * one-time code (their consent); the partner learns only what the benefit
  * needs. Every check is recorded.
  */
-export default async function VerifyPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
+export default async function VerifyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string }>;
+}) {
   const identity = await requirePartner();
   const { code } = await searchParams;
   const recent = await (await partnerCredentials(identity)).recent().catch(() => []);
@@ -24,7 +28,9 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
             Partner portal
           </Link>
         </p>
-        <h1 className="mt-2 font-display text-headline font-light text-bone-50">Check a member code</h1>
+        <h1 className="mt-2 font-display text-headline font-light text-bone-50">
+          Check a member code
+        </h1>
         <p className="mt-3 max-w-xl text-body-sm text-bone-400">
           Ask the member to show a one-time code from their Biluxr app, or scan its QR code.
         </p>

@@ -55,7 +55,11 @@ const toStep = (r: StepRow): RequestPlanStep => ({
   position: r.position,
   operator:
     r.operator_name && r.operator_certificate
-      ? { name: r.operator_name, certificate: r.operator_certificate, verifiedAt: r.operator_verified_at }
+      ? {
+          name: r.operator_name,
+          certificate: r.operator_certificate,
+          verifiedAt: r.operator_verified_at,
+        }
       : null,
   quoteExpiresAt: r.quote_expires_at,
 });

@@ -2,6 +2,8 @@ import "server-only";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type {
   AiBudget,
+  AiLedgerRepository,
+  AiUsageEntry,
   BatchMessage,
   BatchStatus,
   CredentialCheck,
@@ -20,7 +22,12 @@ import { DomainError, ForbiddenError, NotFoundError } from "@/lib/data/repositor
 import { STAFF_ROLES, type OutreachStatus, type UUID } from "@/lib/domain/types";
 import type { ActivationRecord, ActivationStatus } from "@/lib/launch/activation";
 import { OPT_OUT_PATTERN } from "@/lib/outreach/compliance";
-import { draftBrief, followUpPlan, researchSummary, type PreparedDraft } from "@/lib/outreach/prepared";
+import {
+  draftBrief,
+  followUpPlan,
+  researchSummary,
+  type PreparedDraft,
+} from "@/lib/outreach/prepared";
 import { demoStore, summary } from "../repository";
 
 /**
@@ -56,14 +63,25 @@ interface CodeRecord {
 interface LaunchState {
   activation: Map<string, ActivationRecord>;
   batches: BatchRecord[];
-  invoices: (Omit<Invoice, "memberName">)[];
+  invoices: Omit<Invoice, "memberName">[];
   codes: CodeRecord[];
-  verifications: { providerId: UUID; codeId: UUID | null; outcome: CredentialCheck["outcome"]; at: string }[];
+  verifications: {
+    providerId: UUID;
+    codeId: UUID | null;
+    outcome: CredentialCheck["outcome"];
+    at: string;
+  }[];
 }
 
 const g = globalThis as unknown as { __biluxrDemoLaunch?: LaunchState };
 export const launchState = (): LaunchState =>
-  (g.__biluxrDemoLaunch ??= { activation: new Map(), batches: [], invoices: [], codes: [], verifications: [] });
+  (g.__biluxrDemoLaunch ??= {
+    activation: new Map(),
+    batches: [],
+    invoices: [],
+    codes: [],
+    verifications: [],
+  });
 
 const nowIso = () => new Date().toISOString();
 const hash = (code: string) => createHash("sha256").update(code.trim().toUpperCase()).digest("hex");
@@ -111,7 +129,12 @@ export class DemoLaunchOps implements LaunchOpsRepository {
     return [...launchState().activation.values()];
   }
 
-  async setActivation(itemId: string, status: ActivationStatus, note: string | null, evidence: string | null) {
+  async setActivation(
+    itemId: string,
+    status: ActivationStatus,
+    note: string | null,
+    evidence: string | null,
+  ) {
     if (!this.isAdmin) throw new ForbiddenError("Only the founder records activation progress.");
     if (!/^[a-z0-9][a-z0-9-]{1,80}$/.test(itemId)) throw new DomainError("Unknown item.");
     if (status === "done" && !evidence?.trim())
@@ -176,7 +199,8 @@ export class DemoLaunchOps implements LaunchOpsRepository {
       .map((m) => ({
         id: m.id,
         prospectId: m.prospectId,
-        organization: this.s.prospects.find((p) => p.id === m.prospectId)?.organization ?? "Unknown",
+        organization:
+          this.s.prospects.find((p) => p.id === m.prospectId)?.organization ?? "Unknown",
         queue: m.queue ?? null,
         rank: m.rank ?? null,
         recipientEmail: m.recipientEmail,
@@ -255,11 +279,19 @@ export class DemoLaunchOps implements LaunchOpsRepository {
         };
         this.s.prospects.push(p);
       }
-      if (this.s.outreach.some((m) => m.prospectId === p.id && (m.status === "draft" || m.status === "approved"))) {
+      if (
+        this.s.outreach.some(
+          (m) => m.prospectId === p.id && (m.status === "draft" || m.status === "approved"),
+        )
+      ) {
         skipped.push({ organization: d.organization, reason: "already has an open message" });
         continue;
       }
-      if (this.s.outreach.some((m) => m.prospectId === p.id && m.purpose === "introduction" && m.status === "sent")) {
+      if (
+        this.s.outreach.some(
+          (m) => m.prospectId === p.id && m.purpose === "introduction" && m.status === "sent",
+        )
+      ) {
         skipped.push({ organization: d.organization, reason: "already received an introduction" });
         continue;
       }
@@ -299,14 +331,17 @@ export class DemoLaunchOps implements LaunchOpsRepository {
   async assignBatchSender(batchId: UUID, senderId: UUID) {
     const b = launchState().batches.find((x) => x.id === batchId);
     if (!b) throw new NotFoundError("Batch not found");
-    if (b.status !== "assembling") throw new DomainError("A sender is assigned while the batch is being assembled.");
+    if (b.status !== "assembling")
+      throw new DomainError("A sender is assigned while the batch is being assembled.");
     const s = this.s.senders.find((x) => x.id === senderId);
     if (!s || s.status !== "approved") throw new DomainError("Choose an approved sender identity.");
     let n = 0;
     for (const m of this.messagesOf(batchId)) {
       if (m.status !== "draft") continue;
       const fill = (t: string) =>
-        t.replaceAll("{{sender_name}}", s.displayName).replaceAll("{{sender_title}}", s.title ?? "Biluxr");
+        t
+          .replaceAll("{{sender_name}}", s.displayName)
+          .replaceAll("{{sender_title}}", s.title ?? "Biluxr");
       m.senderId = s.id;
       m.subject = fill(m.subject);
       m.body = fill(m.body);
@@ -328,12 +363,18 @@ export class DemoLaunchOps implements LaunchOpsRepository {
     const unapproved = live.filter((m) => m.status !== "approved").length;
     if (status === "ready") {
       if (!live.length) throw new DomainError("A batch needs at least one message.");
-      if (unapproved) throw new DomainError(`${unapproved} message(s) still need a second person's approval.`);
+      if (unapproved)
+        throw new DomainError(`${unapproved} message(s) still need a second person's approval.`);
     }
     if (status === "authorized") {
-      if (!this.isAdmin) throw new ForbiddenError("Only the founder (an administrator) authorizes an outreach batch.");
-      if (!note?.trim()) throw new DomainError("Authorizing a batch needs a note of what is authorized.");
-      if (unapproved || !live.length) throw new DomainError("Every message in the batch must be approved first.");
+      if (!this.isAdmin)
+        throw new ForbiddenError(
+          "Only the founder (an administrator) authorizes an outreach batch.",
+        );
+      if (!note?.trim())
+        throw new DomainError("Authorizing a batch needs a note of what is authorized.");
+      if (unapproved || !live.length)
+        throw new DomainError("Every message in the batch must be approved first.");
       const blocked = live
         .filter((m) => {
           const s = this.s.senders.find((x) => x.id === m.senderId);
@@ -341,7 +382,9 @@ export class DemoLaunchOps implements LaunchOpsRepository {
         })
         .map((m) => this.s.prospects.find((p) => p.id === m.prospectId)?.organization);
       if (blocked.length)
-        throw new DomainError(`Not authorizable — sender revoked or recipient suppressed: ${blocked.join(", ")}`);
+        throw new DomainError(
+          `Not authorizable — sender revoked or recipient suppressed: ${blocked.join(", ")}`,
+        );
       b.authorizedBy = this.viewerId;
       b.authorizedAt = nowIso();
       b.authorizationNote = note.trim();
@@ -362,7 +405,8 @@ export class DemoLaunchOps implements LaunchOpsRepository {
       throw new DomainError("Enter an amount greater than zero.");
     if (input.kind === "service_fee" && !input.requestId)
       throw new DomainError("A service fee belongs to a request.");
-    if (!this.s.profiles.some((p) => p.id === input.memberId)) throw new NotFoundError("Member not found");
+    if (!this.s.profiles.some((p) => p.id === input.memberId))
+      throw new NotFoundError("Member not found");
     const id = randomUUID();
     launchState().invoices.push({
       id,
@@ -396,15 +440,20 @@ export class DemoLaunchOps implements LaunchOpsRepository {
       paid: ["partially_refunded", "refunded"],
       partially_refunded: ["refunded"],
     };
-    if (!allowed[from]?.includes(move.to)) throw new DomainError(`An invoice cannot move from ${from} to ${move.to}.`);
+    if (!allowed[from]?.includes(move.to))
+      throw new DomainError(`An invoice cannot move from ${from} to ${move.to}.`);
     if (move.to === "paid") {
       if (inv.processor !== "bank_transfer" || !this.isAdmin)
         throw new ForbiddenError("A card payment is confirmed only by the processor.");
-      if (!move.reference.trim()) throw new DomainError("A paid invoice needs the payment reference.");
+      if (!move.reference.trim())
+        throw new DomainError("A paid invoice needs the payment reference.");
       inv.paymentReference = move.reference.trim();
       inv.paidAt = nowIso();
     }
-    if ((move.to === "refunded" || move.to === "partially_refunded" || move.to === "void") && !this.isAdmin)
+    if (
+      (move.to === "refunded" || move.to === "partially_refunded" || move.to === "void") &&
+      !this.isAdmin
+    )
       throw new ForbiddenError("Refunds and voids are recorded by an administrator.");
     if (move.to === "partially_refunded") {
       if (move.refundedMinor <= 0 || move.refundedMinor >= inv.amountMinor)
@@ -429,7 +478,14 @@ export class DemoLaunchOps implements LaunchOpsRepository {
       if (!i.paidAt || !["paid", "partially_refunded", "refunded"].includes(i.status)) continue;
       const month = `${i.paidAt.slice(0, 7)}-01`;
       const key = `${month}|${i.mode}|${i.currency}`;
-      const r = rows.get(key) ?? { month, source: "membership_fee", mode: i.mode, currency: i.currency, collectedMinor: 0, items: 0 };
+      const r = rows.get(key) ?? {
+        month,
+        source: "membership_fee",
+        mode: i.mode,
+        currency: i.currency,
+        collectedMinor: 0,
+        items: 0,
+      };
       r.collectedMinor += i.amountMinor - i.refundedMinor;
       r.items++;
       rows.set(key, r);
@@ -442,7 +498,7 @@ export class DemoLaunchOps implements LaunchOpsRepository {
   }
 
   async aiBudget(): Promise<AiBudget> {
-    return { spentMicros: 0, capMicros: 50_000_000, calls: 0 };
+    return new DemoAiLedger().budget();
   }
 }
 
@@ -467,13 +523,17 @@ export class DemoMemberCredentials implements MemberCredentialRepository {
   }
 
   async issue(benefitId: UUID | null, shareName: boolean) {
-    const active = this.s.memberships.some((m) => m.memberId === this.viewerId && m.status === "active");
+    const active = this.s.memberships.some(
+      (m) => m.memberId === this.viewerId && m.status === "active",
+    );
     if (!active) throw new ForbiddenError("An active membership is needed.");
     const now = Date.now();
     const live = launchState().codes.filter(
-      (c) => c.memberId === this.viewerId && !c.usedAt && !c.revokedAt && Date.parse(c.expiresAt) > now,
+      (c) =>
+        c.memberId === this.viewerId && !c.usedAt && !c.revokedAt && Date.parse(c.expiresAt) > now,
     );
-    if (live.length >= 3) throw new DomainError("You already have three codes waiting; use or cancel one first.");
+    if (live.length >= 3)
+      throw new DomainError("You already have three codes waiting; use or cancel one first.");
     let providerId: UUID | null = null;
     if (benefitId) {
       const b = this.s.benefits.find((x) => x.id === benefitId && x.status === "active");
@@ -523,9 +583,23 @@ export class DemoPartnerCredentials implements PartnerCredentialRepository {
   async redeem(raw: string): Promise<CredentialCheck> {
     const st = launchState();
     const hourAgo = Date.now() - 3_600_000;
-    const none = { designation: null, memberSince: null, benefitTitle: null, benefitRestrictions: null, memberName: null };
-    if (st.verifications.filter((v) => v.providerId === this.providerId && Date.parse(v.at) > hourAgo).length >= 30) {
-      st.verifications.push({ providerId: this.providerId, codeId: null, outcome: "rate_limited", at: nowIso() });
+    const none = {
+      designation: null,
+      memberSince: null,
+      benefitTitle: null,
+      benefitRestrictions: null,
+      memberName: null,
+    };
+    if (
+      st.verifications.filter((v) => v.providerId === this.providerId && Date.parse(v.at) > hourAgo)
+        .length >= 30
+    ) {
+      st.verifications.push({
+        providerId: this.providerId,
+        codeId: null,
+        outcome: "rate_limited",
+        at: nowIso(),
+      });
       return { valid: false, outcome: "rate_limited", ...none };
     }
     const c = st.codes.find((x) => x.hash === hash(raw));
@@ -537,7 +611,12 @@ export class DemoPartnerCredentials implements PartnerCredentialRepository {
     else if (Date.parse(c.expiresAt) <= Date.now()) outcome = "expired";
     else if (c.providerId && c.providerId !== this.providerId) outcome = "wrong_partner";
     else outcome = membership?.status === "active" ? "valid" : "inactive";
-    st.verifications.push({ providerId: this.providerId, codeId: c?.id ?? null, outcome, at: nowIso() });
+    st.verifications.push({
+      providerId: this.providerId,
+      codeId: c?.id ?? null,
+      outcome,
+      at: nowIso(),
+    });
     if (outcome !== "valid" || !c) return { valid: false, outcome, ...none };
     c.usedAt = nowIso();
     const benefit = this.s.benefits.find((b) => b.id === c.benefitId);
@@ -550,7 +629,10 @@ export class DemoPartnerCredentials implements PartnerCredentialRepository {
       memberSince: membership?.startedAt ? new Date(membership.startedAt).getFullYear() : null,
       benefitTitle: benefit?.title ?? null,
       benefitRestrictions: benefit?.restrictions ?? null,
-      memberName: c.shareName && person ? `${person.preferredName || first} ${last ? last[0] : ""}`.trim() : null,
+      memberName:
+        c.shareName && person
+          ? `${person.preferredName || first} ${last ? last[0] : ""}`.trim()
+          : null,
     };
   }
 
@@ -560,5 +642,30 @@ export class DemoPartnerCredentials implements PartnerCredentialRepository {
       .slice(-10)
       .reverse()
       .map((v) => ({ outcome: v.outcome, at: v.at }));
+  }
+}
+
+type DemoAiState = { entries: (AiUsageEntry & { at: string })[] };
+const aiGlobal = globalThis as typeof globalThis & { __biluxrDemoAi?: DemoAiState };
+
+/** Demo ledger: calls made with a real key in demo mode still count. */
+export class DemoAiLedger implements AiLedgerRepository {
+  private get state(): DemoAiState {
+    aiGlobal.__biluxrDemoAi ??= { entries: [] };
+    return aiGlobal.__biluxrDemoAi;
+  }
+
+  async budget(): Promise<AiBudget> {
+    const month = new Date().toISOString().slice(0, 7);
+    const current = this.state.entries.filter((e) => e.at.startsWith(month));
+    return {
+      spentMicros: current.reduce((sum, e) => sum + e.costMicros, 0),
+      capMicros: 50_000_000,
+      calls: current.filter((e) => e.outcome === "ok").length,
+    };
+  }
+
+  async record(entry: AiUsageEntry): Promise<void> {
+    this.state.entries.push({ ...entry, at: new Date().toISOString() });
   }
 }

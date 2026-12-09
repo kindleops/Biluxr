@@ -825,6 +825,11 @@ export interface MemberBenefit {
   confirmationRequired: boolean;
   status: BenefitStatus;
   createdAt: ISODateTime;
+  /** How a member redeems it; required before it goes live. */
+  redemptionInstructions?: string | null;
+  /** The agreement clause or written confirmation that supports it; required to activate. */
+  evidenceRef?: string | null;
+  verifiedAt?: ISODateTime | null;
 }
 
 /** What a member sees of a benefit: no commercial detail. */
@@ -838,6 +843,8 @@ export interface MyBenefit {
   validUntil: ISODate | null;
   availabilityDependent: boolean;
   confirmationRequired: boolean;
+  redemptionInstructions?: string | null;
+  verifiedAt?: ISODateTime | null;
 }
 
 export interface SenderIdentity {

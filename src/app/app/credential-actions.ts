@@ -9,7 +9,12 @@ import { env, isProduction } from "@/lib/env";
 import { failure } from "@/lib/forms/results";
 import type { FormState } from "@/lib/forms/state";
 import { rateLimit } from "@/lib/rate-limit";
-import { assertModeAllowed, createCheckoutSession, PaymentsRefused, stripeModeOf } from "@/lib/payments/stripe";
+import {
+  assertModeAllowed,
+  createCheckoutSession,
+  PaymentsRefused,
+  stripeModeOf,
+} from "@/lib/payments/stripe";
 
 export interface CodeState extends FormState {
   code?: string;
@@ -30,7 +35,10 @@ export async function issueCodeAction(_: CodeState, form: FormData): Promise<Cod
   const shareName = form.get("shareName") === "on";
   try {
     const repo = await memberCredentials(identity);
-    const { code, expiresAt } = await repo.issue(/^[0-9a-f-]{36}$/i.test(benefit) ? benefit : null, shareName);
+    const { code, expiresAt } = await repo.issue(
+      /^[0-9a-f-]{36}$/i.test(benefit) ? benefit : null,
+      shareName,
+    );
     const url = `${env.siteUrl().replace(/\/$/, "")}/partner/verify?code=${encodeURIComponent(code)}`;
     const qrSvg = await QRCode.toString(url, { type: "svg", margin: 1, errorCorrectionLevel: "M" });
     revalidatePath("/app/membership");
@@ -67,7 +75,9 @@ export async function payInvoiceAction(_: FormState, form: FormData): Promise<Fo
   const invoiceId = String(form.get("invoiceId") ?? "");
   let url: string;
   try {
-    const invoice = (await (await memberCredentials(identity)).invoices()).find((i) => i.id === invoiceId);
+    const invoice = (await (await memberCredentials(identity)).invoices()).find(
+      (i) => i.id === invoiceId,
+    );
     if (!invoice || invoice.status !== "open" || invoice.processor !== "stripe")
       return { status: "error", message: "This invoice is not open for card payment." };
     const key = env.stripeSecretKey();
@@ -76,7 +86,10 @@ export async function payInvoiceAction(_: FormState, form: FormData): Promise<Fo
       liveAuthorized: invoice.mode === "live",
     });
     if (mode !== invoice.mode)
-      return { status: "error", message: `This invoice is ${invoice.mode} mode; the processor key is ${mode} mode.` };
+      return {
+        status: "error",
+        message: `This invoice is ${invoice.mode} mode; the processor key is ${mode} mode.`,
+      };
     const site = env.siteUrl().replace(/\/$/, "");
     const session = await createCheckoutSession(
       invoice,

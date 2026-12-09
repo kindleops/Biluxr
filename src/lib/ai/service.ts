@@ -3,15 +3,25 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
 import { env } from "@/lib/env";
+import { aiLedger } from "@/lib/data";
+import type { AiLedgerRepository, AiOutcome } from "@/lib/data/ops/launch";
+import { costMicros, worstCaseMicros } from "./pricing";
 
 /**
  * Thin, typed boundary around the Claude API. Every call:
  *  - uses structured outputs validated by zod,
  *  - opts into server-side refusal fallbacks,
  *  - reports latency and token usage for the AI event log,
+ *  - checks the monthly spend cap first and records its cost afterwards, so a
+ *    call that could overshoot the cap is refused before it is made,
  *  - never throws: failures come back as { ok: false } so the product degrades
- *    to "no suggestion" rather than an error page.
+ *    to "no suggestion" (the manual path) rather than an error page.
  */
+
+const MAX_TOKENS = 8000;
+
+export const BUDGET_REFUSAL =
+  "This month's AI budget is spent. Continue by hand; nothing was sent to the model.";
 
 export type AiRun<T> =
   | {
@@ -37,7 +47,63 @@ export function aiAvailable(): boolean {
   return Boolean(env.anthropicApiKey());
 }
 
+async function record(
+  ledger: AiLedgerRepository | null,
+  feature: string,
+  model: string,
+  outcome: AiOutcome,
+  usage?: {
+    input_tokens?: number | null;
+    output_tokens?: number | null;
+    cache_creation_input_tokens?: number | null;
+    cache_read_input_tokens?: number | null;
+  },
+) {
+  if (!ledger) return;
+  const input = usage?.input_tokens ?? 0;
+  const output = usage?.output_tokens ?? 0;
+  try {
+    await ledger.record({
+      feature,
+      model,
+      inputTokens: input,
+      outputTokens: output,
+      costMicros: usage
+        ? costMicros(model, {
+            input,
+            output,
+            cacheWrite: usage.cache_creation_input_tokens ?? 0,
+            cacheRead: usage.cache_read_input_tokens ?? 0,
+          })
+        : 0,
+      outcome,
+    });
+  } catch {
+    // A ledger write failure must not hide the result already paid for.
+  }
+}
+
+/**
+ * Whether a call of this size fits in what is left of the month's budget.
+ * An unreadable budget counts as spent: the cap fails closed.
+ */
+export async function budgetAllows(
+  ledger: AiLedgerRepository | null,
+  model: string,
+  inputChars: number,
+): Promise<boolean> {
+  if (!ledger) return false;
+  try {
+    const b = await ledger.budget();
+    return b.spentMicros + worstCaseMicros(model, inputChars, MAX_TOKENS) <= b.capMicros;
+  } catch {
+    return false;
+  }
+}
+
 export async function runStructured<S extends z.ZodType>(opts: {
+  /** Ledger label, e.g. "intake.intent". */
+  feature: string;
   schema: S;
   system: string;
   user: string;
@@ -49,10 +115,16 @@ export async function runStructured<S extends z.ZodType>(opts: {
   if (!anthropic)
     return { ok: false, error: "ANTHROPIC_API_KEY is not configured", model, latencyMs: 0 };
 
+  const ledger = await aiLedger().catch(() => null);
+  if (!(await budgetAllows(ledger, model, opts.system.length + opts.user.length))) {
+    await record(ledger, opts.feature, model, "refused_budget");
+    return { ok: false, error: BUDGET_REFUSAL, model, latencyMs: 0 };
+  }
+
   try {
     const response = await anthropic.beta.messages.parse({
       model,
-      max_tokens: 8000,
+      max_tokens: MAX_TOKENS,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       thinking: { type: "adaptive" },
@@ -61,6 +133,12 @@ export async function runStructured<S extends z.ZodType>(opts: {
       messages: [{ role: "user", content: opts.user }],
     });
     const latencyMs = Date.now() - started;
+    // Billed whatever the outcome, at the rate of the model that answered.
+    const usable =
+      response.stop_reason !== "refusal" &&
+      response.stop_reason !== "max_tokens" &&
+      response.parsed_output != null;
+    await record(ledger, opts.feature, response.model, usable ? "ok" : "error", response.usage);
     if (response.stop_reason === "refusal") {
       return {
         ok: false,
@@ -97,6 +175,7 @@ export async function runStructured<S extends z.ZodType>(opts: {
     else if (error instanceof Anthropic.APIError)
       message = `Model provider error (${error.status ?? "unknown"})`;
     else if (error instanceof Error) message = error.message;
+    await record(ledger, opts.feature, model, "error");
     return { ok: false, error: message, model, latencyMs };
   }
 }

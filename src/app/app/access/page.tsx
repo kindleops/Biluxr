@@ -90,6 +90,12 @@ export default async function AccessPage() {
                     {b.title}
                   </h3>
                   <p className="mt-3 text-body-sm text-bone-400">{b.description}</p>
+                  {b.redemptionInstructions && (
+                    <p className="mt-3 text-body-sm text-bone-300">
+                      <span className="text-bone-500">To use it: </span>
+                      {b.redemptionInstructions}
+                    </p>
+                  )}
                 </div>
                 <p className="text-caption text-bone-500">
                   {[

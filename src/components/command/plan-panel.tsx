@@ -153,31 +153,33 @@ export function PlanPanel({
                 {open && ["proposed", "approved"].includes(s.state) && sourcingBlock(s) && (
                   <p className="mt-3 text-caption text-status-amber">{sourcingBlock(s)}</p>
                 )}
-                {open && s.category === "aviation" && ["proposed", "declined"].includes(s.state) && (
-                  <ActionForm
-                    action={verifyOperatorAction}
-                    hidden={hidden(s)}
-                    submit="Record verified operator"
-                    variant="quiet"
-                    inline
-                  >
-                    <Input
-                      name="name"
-                      aria-label="Operating carrier"
-                      placeholder="Operating carrier"
-                      defaultValue={s.operator?.name ?? ""}
-                      className="w-48"
-                    />
-                    <Input
-                      name="certificate"
-                      aria-label="Air carrier certificate"
-                      placeholder="Certificate no."
-                      defaultValue={s.operator?.certificate ?? ""}
-                      className="w-36"
-                    />
-                    <Checkbox name="checked" label="Checked against the regulator's record" />
-                  </ActionForm>
-                )}
+                {open &&
+                  s.category === "aviation" &&
+                  ["proposed", "declined"].includes(s.state) && (
+                    <ActionForm
+                      action={verifyOperatorAction}
+                      hidden={hidden(s)}
+                      submit="Record verified operator"
+                      variant="quiet"
+                      inline
+                    >
+                      <Input
+                        name="name"
+                        aria-label="Operating carrier"
+                        placeholder="Operating carrier"
+                        defaultValue={s.operator?.name ?? ""}
+                        className="w-48"
+                      />
+                      <Input
+                        name="certificate"
+                        aria-label="Air carrier certificate"
+                        placeholder="Certificate no."
+                        defaultValue={s.operator?.certificate ?? ""}
+                        className="w-36"
+                      />
+                      <Checkbox name="checked" label="Checked against the regulator's record" />
+                    </ActionForm>
+                  )}
                 {open && s.state !== "cancelled" && (
                   <div className="mt-3 flex flex-wrap items-end gap-2">
                     {s.state === "proposed" && (
@@ -331,7 +333,11 @@ export function PlanPanel({
                 <Field label="Currency" htmlFor="step-currency">
                   <Input id="step-currency" name="currency" defaultValue="USD" maxLength={3} />
                 </Field>
-                <Field label="Quote valid until" htmlFor="step-quote" hint="If the supplier gave one">
+                <Field
+                  label="Quote valid until"
+                  htmlFor="step-quote"
+                  hint="If the supplier gave one"
+                >
                   <Input id="step-quote" name="quoteExpiresAt" type="datetime-local" />
                 </Field>
               </div>

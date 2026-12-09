@@ -190,8 +190,8 @@ export default async function MembershipPage({
               </SectionHeading>
               {paid && (
                 <p className="mb-4 text-body-sm text-bone-300" role="status">
-                  Thank you. The payment shows as paid once the processor confirms it, usually within
-                  a minute.
+                  Thank you. The payment shows as paid once the processor confirms it, usually
+                  within a minute.
                 </p>
               )}
               <ul className="grid gap-3" data-testid="member-invoices">
@@ -202,7 +202,8 @@ export default async function MembershipPage({
                   >
                     <div className="min-w-0">
                       <p className="text-body-sm text-bone-100">
-                        {i.description} · {formatMoney({ amountMinor: i.amountMinor, currency: i.currency })}
+                        {i.description} ·{" "}
+                        {formatMoney({ amountMinor: i.amountMinor, currency: i.currency })}
                       </p>
                       <p className="text-caption text-bone-500">
                         {i.status === "paid" && i.paidAt
@@ -214,7 +215,12 @@ export default async function MembershipPage({
                       </p>
                     </div>
                     {i.status === "open" && i.processor === "stripe" && (
-                      <ActionForm action={payInvoiceAction} hidden={{ invoiceId: i.id }} submit="Pay securely" inline />
+                      <ActionForm
+                        action={payInvoiceAction}
+                        hidden={{ invoiceId: i.id }}
+                        submit="Pay securely"
+                        inline
+                      />
                     )}
                   </li>
                 ))}

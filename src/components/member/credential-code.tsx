@@ -27,7 +27,10 @@ export function CredentialCode({ benefits }: { benefits: { id: string; label: st
   const expired = state.expiresAt ? Date.parse(state.expiresAt) <= now : false;
 
   return (
-    <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" data-testid="credential-code">
+    <div
+      className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+      data-testid="credential-code"
+    >
       <form action={action} className="grid content-start gap-4">
         {benefits.length > 0 && (
           <Field label="For a benefit (optional)" htmlFor="code-benefit">
@@ -51,13 +54,16 @@ export function CredentialCode({ benefits }: { benefits: { id: string; label: st
           </p>
         )}
         <p className="text-caption text-bone-500">
-          A partner sees only that you are a current member, the year you joined, and the benefit
-          if you chose one. Each code works once and lasts ten minutes. This is a membership
+          A partner sees only that you are a current member, the year you joined, and the benefit if
+          you chose one. Each code works once and lasts ten minutes. This is a membership
           credential, not a payment card.
         </p>
       </form>
       {state.code && (
-        <div className="grid justify-items-center gap-3 rounded-lg bg-bone-50 p-5 text-ink-900" aria-live="polite">
+        <div
+          className="grid justify-items-center gap-3 rounded-lg bg-bone-50 p-5 text-ink-900"
+          aria-live="polite"
+        >
           {!expired && state.qrSvg && (
             <div
               className="w-40 [&_svg]:h-auto [&_svg]:w-full"
@@ -69,7 +75,9 @@ export function CredentialCode({ benefits }: { benefits: { id: string; label: st
             {expired ? "Expired" : state.code}
           </p>
           <p className="text-caption text-ink-600">
-            {expired ? "Issue a new code when you need one." : `Valid for ${remaining(state.expiresAt!, now)}`}
+            {expired
+              ? "Issue a new code when you need one."
+              : `Valid for ${remaining(state.expiresAt!, now)}`}
           </p>
         </div>
       )}

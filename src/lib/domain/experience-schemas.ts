@@ -90,7 +90,9 @@ export const operatorSchema = z.object({
     .trim()
     .min(3, "Enter the operator's air carrier certificate number.")
     .max(60),
-  checked: z.literal("on", { error: "Confirm you checked the certificate against the regulator's record." }),
+  checked: z.literal("on", {
+    error: "Confirm you checked the certificate against the regulator's record.",
+  }),
 });
 
 export const stepMoveSchema = z.discriminatedUnion("to", [

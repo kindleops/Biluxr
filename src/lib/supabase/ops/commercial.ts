@@ -136,6 +136,9 @@ const toBenefit = (r: Tables<"member_benefits">): MemberBenefit => ({
   confirmationRequired: r.confirmation_required,
   status: r.status as MemberBenefit["status"],
   createdAt: r.created_at,
+  redemptionInstructions: r.redemption_instructions,
+  evidenceRef: r.evidence_ref,
+  verifiedAt: r.verified_at,
 });
 
 const toSender = (r: Tables<"sender_identities">): SenderIdentity => ({
@@ -656,6 +659,8 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
       valid_until: input.validUntil,
       availability_dependent: input.availabilityDependent,
       confirmation_required: input.confirmationRequired,
+      redemption_instructions: input.redemptionInstructions,
+      evidence_ref: input.evidenceRef,
       created_by: this.viewerId,
     });
     if (error) fail(error);
@@ -726,6 +731,8 @@ export class SupabaseMemberBenefits implements MemberBenefitsRepository {
       validUntil: r.valid_until,
       availabilityDependent: r.availability_dependent,
       confirmationRequired: r.confirmation_required,
+      redemptionInstructions: r.redemption_instructions,
+      verifiedAt: r.verified_at,
     }));
   }
 }

@@ -369,6 +369,24 @@ export function AgreementsPanel({
               <Input id="b-until" name="validUntil" type="date" dense />
             </Field>
           </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field
+              label="How members redeem it"
+              htmlFor="b-redeem"
+              optional
+              hint="Required before it goes live."
+            >
+              <Input id="b-redeem" name="redemptionInstructions" dense />
+            </Field>
+            <Field
+              label="Evidence"
+              htmlFor="b-evidence"
+              optional
+              hint="Agreement clause or written confirmation; required to activate."
+            >
+              <Input id="b-evidence" name="evidenceRef" dense />
+            </Field>
+          </div>
           <div className="flex flex-wrap gap-5 text-body-sm text-bone-300">
             <label className="flex items-center gap-2">
               <input type="checkbox" name="availabilityDependent" defaultChecked /> Subject to
@@ -403,6 +421,10 @@ export function AgreementsPanel({
                       b.confirmationRequired && "confirmed per booking",
                       b.restrictions,
                       b.validUntil && `until ${formatDate(b.validUntil)}`,
+                      b.evidenceRef ? `evidence: ${b.evidenceRef}` : "no evidence recorded",
+                      b.redemptionInstructions
+                        ? `redeem: ${b.redemptionInstructions}`
+                        : "no redemption instructions",
                     ]
                       .filter(Boolean)
                       .join(" · ")}

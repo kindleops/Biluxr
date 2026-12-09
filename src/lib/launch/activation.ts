@@ -60,7 +60,8 @@ export interface ActivationItem {
   nextAction: string;
   link?: { label: string; href: string };
   cost: string;
-  owner: "Founder" | "Founder with counsel" | "Counsel" | "Engineering" | "Founder and a second person";
+  owner:
+    "Founder" | "Founder with counsel" | "Counsel" | "Engineering" | "Founder and a second person";
   dependsOn: string[];
   /** True when the first paying member cannot be accepted until this is done. */
   blocksLaunch: boolean;
@@ -75,7 +76,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "brand-mark",
     group: "founder_decisions",
     title: "Choose the brand mark",
-    required: "Pick one of the three finalists (Opening, Keystone, Implied B) or ask for another round.",
+    required:
+      "Pick one of the three finalists (Opening, Keystone, Implied B) or ask for another round.",
     why: "The card, the site and every proposal carry the mark; printing and outreach wait on it.",
     nextAction: "Review the finalists and the Implied B variations side by side in the studio.",
     link: { label: "Open the studio", href: "/studio" },
@@ -130,7 +132,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "sender-identity",
     group: "founder_decisions",
     title: "Approve the sender identity and mailing address",
-    required: "The name, title and address outreach is sent from; email law requires a postal address in every message.",
+    required:
+      "The name, title and address outreach is sent from; email law requires a postal address in every message.",
     why: "No batch can be authorized without an approved sender.",
     nextAction: "Add the sender in Partnerships → Outreach and approve it as administrator.",
     link: { label: "Outreach", href: "/command/partnerships/outreach" },
@@ -173,7 +176,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     required:
       "Seller of Travel position, aviation disclosure wording, membership agreement, terms, privacy policy, referral compensation.",
     why: "Florida's statute covers travel clubs sold for an advance fee; aviation advertising has its own federal rules.",
-    nextAction: "Send counsel the questions in research/phase4/aviation-model.md and the sales kit's agreement outline.",
+    nextAction:
+      "Send counsel the questions in research/phase4/aviation-model.md and the sales kit's agreement outline.",
     cost: "Florida rates found at $378–$427 an hour; budget the hours",
     owner: "Founder with counsel",
     dependsOn: ["legal-entity"],
@@ -262,9 +266,11 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "aviation-partner",
     group: "supplier_partnerships",
     title: "Aviation referral partner",
-    required: "A disclosed referral arrangement with a charter broker (Linear Air's partner programme is the primary candidate).",
+    required:
+      "A disclosed referral arrangement with a charter broker (Linear Air's partner programme is the primary candidate).",
     why: "Biluxr does not operate aircraft. A broker quotes, contracts and collects; the certificated operator flies.",
-    nextAction: "Apply to the partner programme; no aviation subscription until the trigger in aviation-model.md is met.",
+    nextAction:
+      "Apply to the partner programme; no aviation subscription until the trigger in aviation-model.md is met.",
     cost: "$0 fixed; 5–8% published commission",
     owner: "Founder",
     dependsOn: ["counsel-review"],
@@ -287,9 +293,11 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "first-benefit",
     group: "supplier_partnerships",
     title: "First member benefit with evidence",
-    required: "A benefit under a signed agreement, with the clause or written confirmation and redemption instructions.",
+    required:
+      "A benefit under a signed agreement, with the clause or written confirmation and redemption instructions.",
     why: "Members see benefits only when a partner has agreed to them in writing.",
-    nextAction: "Record it in Partnerships → Benefits with its evidence; the database refuses it otherwise.",
+    nextAction:
+      "Record it in Partnerships → Benefits with its evidence; the database refuses it otherwise.",
     link: { label: "Benefits", href: "/command/partnerships/benefits" },
     cost: "$0",
     owner: "Founder",
@@ -302,9 +310,11 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "production-database",
     group: "technical_integrations",
     title: "Production database",
-    required: "A dedicated Biluxr Supabase project with every migration applied. None exists today.",
+    required:
+      "A dedicated Biluxr Supabase project with every migration applied. None exists today.",
     why: "Real members, payments and partners need the production database with row-level security.",
-    nextAction: "Create the project, apply supabase/migrations in order, and set the keys in hosting.",
+    nextAction:
+      "Create the project, apply supabase/migrations in order, and set the keys in hosting.",
     link: { label: "Supabase", href: "https://supabase.com/dashboard" },
     cost: "$25 a month (Pro) recommended for backups",
     owner: "Engineering",
@@ -331,7 +341,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     title: "Production hosting and domain",
     required: "A hosting project with BILUXR_ENV=production, the domain, and HTTPS.",
     why: "No Biluxr hosting project exists today. Production refuses demo data by design.",
-    nextAction: "Create the project, connect the repository, set the environment, run scripts/preflight.mjs.",
+    nextAction:
+      "Create the project, connect the repository, set the environment, run scripts/preflight.mjs.",
     cost: "About $20 a month per seat",
     owner: "Engineering",
     dependsOn: ["production-database"],
@@ -353,9 +364,11 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "payments-test",
     group: "technical_integrations",
     title: "Payment processor in test mode",
-    required: "A Stripe account with test keys and the webhook secret; one hosted test checkout completed end to end.",
+    required:
+      "A Stripe account with test keys and the webhook secret; one hosted test checkout completed end to end.",
     why: "Proves invoice → hosted checkout → signed webhook → paid, without real money.",
-    nextAction: "Set STRIPE_SECRET_KEY (sk_test_…) and STRIPE_WEBHOOK_SECRET; open a test invoice and pay with a test card.",
+    nextAction:
+      "Set STRIPE_SECRET_KEY (sk_test_…) and STRIPE_WEBHOOK_SECRET; open a test invoice and pay with a test card.",
     link: { label: "Payments", href: "/command/payments" },
     cost: "$0; card fees about 2.9% + $0.30 per payment when live (ACH capped at $5)",
     owner: "Engineering",
@@ -367,12 +380,19 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "payments-live",
     group: "technical_integrations",
     title: "Authorize live payments",
-    required: "The founder sets payments_live_authorized once the entity, bank, agreement, registration and counsel items are done.",
+    required:
+      "The founder sets payments_live_authorized once the entity, bank, agreement, registration and counsel items are done.",
     why: "Live charges stay refused by the database until then.",
     nextAction: "Record the authorization only when every dependency is done.",
     cost: "$0",
     owner: "Founder",
-    dependsOn: ["business-bank", "membership-agreement", "seller-of-travel", "payments-test", "founding-offer"],
+    dependsOn: [
+      "business-bank",
+      "membership-agreement",
+      "seller-of-travel",
+      "payments-test",
+      "founding-offer",
+    ],
     blocksLaunch: true,
     needsAuthorization: "Activates real customer charges.",
   },
@@ -380,7 +400,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "ai-key",
     group: "technical_integrations",
     title: "AI key and monthly cap",
-    required: "ANTHROPIC_API_KEY and an approved monthly cap (ai_monthly_budget_usd; $50 by default).",
+    required:
+      "ANTHROPIC_API_KEY and an approved monthly cap (ai_monthly_budget_usd; $50 by default).",
     why: "The concierge assistant drafts for staff review; without a key it falls back to manual work.",
     nextAction: "Create the key with a spend limit in the provider console and set the cap.",
     cost: "Usage-based; the cap bounds it",
@@ -466,7 +487,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "sales-kit",
     group: "membership_launch",
     title: "Approve the sales kit",
-    required: "Overview, proposal, consultation framework, invitation, agreement and onboarding, with the approved fee filled in.",
+    required:
+      "Overview, proposal, consultation framework, invitation, agreement and onboarding, with the approved fee filled in.",
     why: "Every founding conversation uses the same truthful materials.",
     nextAction: "Review research/phase4/membership-sales-kit.md once the offer is approved.",
     cost: "$0",
@@ -478,7 +500,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "rehearsal",
     group: "membership_launch",
     title: "Founding-member rehearsal reviewed",
-    required: "Read the simulated end-to-end run, including the five complications, and accept or list fixes.",
+    required:
+      "Read the simulated end-to-end run, including the five complications, and accept or list fixes.",
     why: "The first real member should not be the first full test.",
     nextAction: "Read docs/REHEARSAL.md.",
     cost: "$0",
@@ -490,7 +513,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "first-prospects",
     group: "membership_launch",
     title: "First founding prospects",
-    required: "Real people the founder will invite, recorded as applications or invitations — never the demo members.",
+    required:
+      "Real people the founder will invite, recorded as applications or invitations — never the demo members.",
     why: "The first members come from the founder's network and referral partners.",
     nextAction: "Issue invitations from Command → Membership once the sales kit is approved.",
     link: { label: "Membership", href: "/command/membership" },
@@ -503,7 +527,8 @@ export const ACTIVATION_ITEMS: readonly ActivationItem[] = [
     id: "first-payment",
     group: "membership_launch",
     title: "First paying member",
-    required: "A live invoice paid through hosted checkout and confirmed by the processor's webhook.",
+    required:
+      "A live invoice paid through hosted checkout and confirmed by the processor's webhook.",
     why: "The success standard for Phase IV.",
     nextAction: "Issue the invoice from Payments after live payments are authorized.",
     link: { label: "Payments", href: "/command/payments" },
@@ -577,7 +602,9 @@ export function activationSummary(view: readonly ActivationView[]): ActivationSu
  * The founder's sequence: a topological order of the items (dependencies
  * first), launch blockers ahead of the rest at each step. Throws on a cycle.
  */
-export function founderSequence(items: readonly ActivationItem[] = ACTIVATION_ITEMS): ActivationItem[] {
+export function founderSequence(
+  items: readonly ActivationItem[] = ACTIVATION_ITEMS,
+): ActivationItem[] {
   const byId = new Map(items.map((i) => [i.id, i]));
   const out: ActivationItem[] = [];
   const placed = new Set<string>();
@@ -586,7 +613,10 @@ export function founderSequence(items: readonly ActivationItem[] = ACTIVATION_IT
     const ready = remaining
       .filter((i) => i.dependsOn.every((d) => placed.has(d) || !byId.has(d)))
       .sort((a, b) => Number(b.blocksLaunch) - Number(a.blocksLaunch));
-    if (!ready.length) throw new Error(`activation dependencies form a cycle: ${remaining.map((r) => r.id).join(", ")}`);
+    if (!ready.length)
+      throw new Error(
+        `activation dependencies form a cycle: ${remaining.map((r) => r.id).join(", ")}`,
+      );
     const next = ready[0]!;
     out.push(next);
     placed.add(next.id);

@@ -105,7 +105,9 @@ describe("request plans", () => {
     // Biluxr does not fly aircraft: a flight names its operator before a member sees it.
     await rejects(
       as(staff, () =>
-        db.query("update public.request_plan_steps set state = 'awaiting_member' where id = $1", [flight]),
+        db.query("update public.request_plan_steps set state = 'awaiting_member' where id = $1", [
+          flight,
+        ]),
       ),
       /verify the operating carrier/,
     );

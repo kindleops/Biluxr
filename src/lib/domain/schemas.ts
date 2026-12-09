@@ -723,6 +723,8 @@ export const benefitSchema = z.object({
   validUntil: optionalDate,
   availabilityDependent: checkbox,
   confirmationRequired: checkbox,
+  redemptionInstructions: optionalTrimmed(1000),
+  evidenceRef: optionalTrimmed(500),
 });
 export type BenefitInput = z.infer<typeof benefitSchema>;
 

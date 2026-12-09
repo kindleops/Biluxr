@@ -4,18 +4,9 @@
  * the same rules independently); a "check" is something a person confirms.
  */
 
-export const BANNED_WORDS = [
-  "elite",
-  "exclusive",
-  "billionaire",
-  "prestige",
-  "prestigious",
-  "luxury",
-  "luxurious",
-  "revolutionary",
-  "next-generation",
-  "ai-powered",
-] as const;
+import { BANNED_WORDS } from "@/lib/brand/banned-words";
+
+export { BANNED_WORDS };
 
 export const OPT_OUT_PATTERN = /(rather not hear|unsubscribe|opt out|not write again)/i;
 const SENDER_TOKEN = /\{\{\s*sender_(name|title)\s*\}\}/g;
@@ -23,11 +14,23 @@ const ANY_TOKEN = /\{\{[^}]*\}\}/;
 
 /** Claims Biluxr cannot make yet (see research/phase4/FACTS.md). */
 const UNSUPPORTED_CLAIMS: { pattern: RegExp; label: string }[] = [
-  { pattern: /\bour (members|clients) (include|are)\b/i, label: "describes members Biluxr does not have" },
-  { pattern: /\b(hundreds|thousands|dozens) of (members|clients|bookings)\b/i, label: "claims volume" },
+  {
+    pattern: /\bour (members|clients) (include|are)\b/i,
+    label: "describes members Biluxr does not have",
+  },
+  {
+    pattern: /\b(hundreds|thousands|dozens) of (members|clients|bookings)\b/i,
+    label: "claims volume",
+  },
   { pattern: /\bguarantee(d|s)?\b/i, label: "promises a guarantee" },
-  { pattern: /\b(our|existing) partners? (include|such as)\b/i, label: "names partnerships that are not signed" },
-  { pattern: /\bwe operate (aircraft|jets|vessels|yachts)\b/i, label: "implies Biluxr operates aircraft or vessels" },
+  {
+    pattern: /\b(our|existing) partners? (include|such as)\b/i,
+    label: "names partnerships that are not signed",
+  },
+  {
+    pattern: /\bwe operate (aircraft|jets|vessels|yachts)\b/i,
+    label: "implies Biluxr operates aircraft or vessels",
+  },
 ];
 
 export interface ComplianceItem {
@@ -54,7 +57,9 @@ export function wordCount(text: string): number {
 
 export function bannedWordsIn(text: string): string[] {
   const lower = text.toLowerCase();
-  return BANNED_WORDS.filter((w) => new RegExp(`(^|[^a-z])${w.replace("-", "[- ]")}([^a-z]|$)`).test(lower));
+  return BANNED_WORDS.filter((w) =>
+    new RegExp(`(^|[^a-z])${w.replace("-", "[- ]")}([^a-z]|$)`).test(lower),
+  );
 }
 
 export function complianceChecks(m: ComplianceInput): ComplianceItem[] {

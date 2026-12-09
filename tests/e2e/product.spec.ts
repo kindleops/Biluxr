@@ -366,6 +366,8 @@ test.describe("network", () => {
     await expect(page.getByText("Meridian member charter terms")).toBeVisible();
     await page.locator("#b-title").fill("Priority on weekend day charters");
     await page.locator("#b-desc").fill("Members are offered weekend slots before public release.");
+    await page.locator("#b-redeem").fill("Ask your concierge; Meridian confirms the slot.");
+    await page.locator("#b-evidence").fill("Agreement AGR-2026-E2E, clause 2");
     await page.getByRole("button", { name: "Draft benefit" }).click();
     await expect(page.getByText("Priority on weekend day charters")).toBeVisible();
     await page.getByRole("button", { name: "Activate" }).click();

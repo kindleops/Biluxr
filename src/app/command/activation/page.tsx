@@ -9,6 +9,7 @@ import { launchOps } from "@/lib/data";
 import type { StatusTone } from "@/lib/domain/requests";
 import { integrationStatus } from "@/lib/env";
 import { formatDateTime } from "@/lib/format";
+import { formatUsd } from "@/lib/ai/pricing";
 import {
   ACTIVATION_GROUPS,
   ACTIVATION_GROUP_LABEL,
@@ -44,7 +45,9 @@ export default async function ActivationPage({
   const identity = await requireStaff();
   const isFounder = identity.role === "admin";
   const { group } = await searchParams;
-  const view = activationView(await (await launchOps(identity)).activation());
+  const ops = await launchOps(identity);
+  const view = activationView(await ops.activation());
+  const budget = await ops.aiBudget().catch(() => null);
   const summary = activationSummary(view);
   const configured = new Map(integrationStatus().map((c) => [c.key, c.configured]));
   const title = (id: string) => ACTIVATION_ITEMS.find((i) => i.id === id)?.title ?? id;
@@ -52,7 +55,10 @@ export default async function ActivationPage({
 
   return (
     <CommandPage eyebrow="Business" title="Activation">
-      <div className="mb-6 grid gap-3 sm:grid-cols-3" data-testid="activation-summary">
+      <div
+        className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        data-testid="activation-summary"
+      >
         <Panel>
           <p className="text-label text-bone-500">Recorded as done</p>
           <p className="mt-1 font-display text-2xl text-bone-50">
@@ -67,13 +73,29 @@ export default async function ActivationPage({
           <p className="text-label text-bone-500">Can start now</p>
           <p className="mt-1 font-display text-2xl text-bone-50">{summary.actionable.length}</p>
         </Panel>
+        <Panel>
+          <p className="text-label text-bone-500">AI spend this month</p>
+          {budget ? (
+            <p className="mt-1 font-display text-2xl text-bone-50" data-testid="ai-budget">
+              {formatUsd(budget.spentMicros)}{" "}
+              <span className="text-body-sm text-bone-500">
+                of {formatUsd(budget.capMicros)} · {budget.calls} calls
+              </span>
+            </p>
+          ) : (
+            <p className="mt-1 text-body-sm text-bone-500">Not readable; AI calls are refused.</p>
+          )}
+        </Panel>
       </div>
 
       <Panel title="Next actions" className="mb-6">
         <ol className="grid gap-1.5 text-body-sm" data-testid="activation-next">
           {summary.actionable.slice(0, 6).map((i) => (
             <li key={i.id} className="text-bone-200">
-              <a href={`#${i.id}`} className="underline decoration-bone-600 underline-offset-4 hover:text-bone-50">
+              <a
+                href={`#${i.id}`}
+                className="underline decoration-bone-600 underline-offset-4 hover:text-bone-50"
+              >
                 {i.title}
               </a>
               <span className="text-bone-500">
@@ -128,12 +150,16 @@ export default async function ActivationPage({
                         <p className="text-body-sm text-bone-100">
                           {i.title}
                           {i.blocksLaunch && (
-                            <span className="ml-2 text-caption text-status-amber">Blocks launch</span>
+                            <span className="ml-2 text-caption text-status-amber">
+                              Blocks launch
+                            </span>
                           )}
                         </p>
                         <p className="mt-1 text-caption text-bone-400">{i.required}</p>
                       </div>
-                      <StatusPill tone={TONE[i.status]}>{ACTIVATION_STATUS_LABEL[i.status]}</StatusPill>
+                      <StatusPill tone={TONE[i.status]}>
+                        {ACTIVATION_STATUS_LABEL[i.status]}
+                      </StatusPill>
                     </div>
                     <dl className="mt-3 grid gap-1.5 text-caption sm:grid-cols-[8rem_1fr]">
                       <dt className="text-bone-500">Why</dt>
@@ -147,7 +173,9 @@ export default async function ActivationPage({
                             <a
                               href={i.link.href}
                               className="text-bone-100 underline decoration-bone-600 underline-offset-4"
-                              {...(i.link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                              {...(i.link.href.startsWith("http")
+                                ? { target: "_blank", rel: "noreferrer" }
+                                : {})}
                             >
                               {i.link.label}
                             </a>
@@ -164,7 +192,10 @@ export default async function ActivationPage({
                           <dd className="text-bone-300">
                             {i.dependsOn.map(title).join(", ")}
                             {i.waitingOn.length > 0 && (
-                              <span className="text-status-amber"> · waiting on {i.waitingOn.map(title).join(", ")}</span>
+                              <span className="text-status-amber">
+                                {" "}
+                                · waiting on {i.waitingOn.map(title).join(", ")}
+                              </span>
                             )}
                           </dd>
                         </>
@@ -190,9 +221,14 @@ export default async function ActivationPage({
                           <dt className="text-bone-500">Recorded</dt>
                           <dd className="text-bone-300">
                             {i.note}
-                            {i.evidence && <span className="text-bone-400"> · evidence: {i.evidence}</span>}
+                            {i.evidence && (
+                              <span className="text-bone-400"> · evidence: {i.evidence}</span>
+                            )}
                             {i.updatedAt && (
-                              <span className="text-bone-500"> · {formatDateTime(i.updatedAt, "America/New_York")}</span>
+                              <span className="text-bone-500">
+                                {" "}
+                                · {formatDateTime(i.updatedAt, "America/New_York")}
+                              </span>
                             )}
                           </dd>
                         </>
@@ -228,7 +264,11 @@ export default async function ActivationPage({
                             htmlFor={`evidence-${i.id}`}
                             hint="Required for done: a filing number, a signed document's reference, a receipt."
                           >
-                            <Input id={`evidence-${i.id}`} name="evidence" defaultValue={i.evidence ?? ""} />
+                            <Input
+                              id={`evidence-${i.id}`}
+                              name="evidence"
+                              defaultValue={i.evidence ?? ""}
+                            />
                           </Field>
                         </ActionForm>
                       </details>
