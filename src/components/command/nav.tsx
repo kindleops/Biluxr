@@ -48,6 +48,7 @@ export function CommandNav({
         items: [
           { href: "/command/providers", label: "Providers" },
           { href: "/command/partnerships", label: "Partnership Command" },
+          { href: "/command/discovery", label: "Discovery" },
         ],
       },
       {

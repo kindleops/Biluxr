@@ -29,9 +29,12 @@ export default async function MemberLayout({ children }: { children: React.React
       hint: "Write to your concierge",
     },
     { id: "pref", label: "Add a preference", href: "/app/profile#preferences", group: "Actions" },
+    { id: "suggest", label: "Suggestions", href: "/app/profile#suggestions", group: "Actions" },
     ...[
       ["Home", "/app"],
       ["Concierge", "/app/concierge"],
+      ["Discover", "/app/discover"],
+      ["Your year", "/app/value"],
       ["Journeys", "/app/journeys"],
       ["Access", "/app/access"],
       ["Membership", "/app/membership"],

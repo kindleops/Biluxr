@@ -3,12 +3,13 @@ import { ReceivedMoment } from "@/components/member/received";
 import { notFound } from "next/navigation";
 import { CancelRequest } from "@/components/member/cancel-request";
 import { OptionCard } from "@/components/member/option-card";
+import { PlanSection } from "@/components/member/plan-section";
 import { MemberContainer } from "@/components/member/page-header";
 import { MessageThread, ReplyBox } from "@/components/member/thread";
 import { StatusPill } from "@/components/ui/status";
 import { Timeline, type TimelineEntry } from "@/components/ui/timeline";
 import { requireMember } from "@/lib/auth/session";
-import { memberRepository, publicRepository } from "@/lib/data";
+import { experienceMember, memberRepository, publicRepository } from "@/lib/data";
 import { NotFoundError } from "@/lib/data/repository";
 import {
   REQUEST_STATUS_PRESENTATION,
@@ -56,6 +57,7 @@ export default async function RequestPage({
   const pub = await publicRepository();
   const categories = pub ? await pub.listCategories() : [];
   const { request, messages, options, events, assignee } = detail;
+  const plan = await (await experienceMember(identity)).plan(request.id);
   const presentation = REQUEST_STATUS_PRESENTATION[request.status];
   const accepted = options.some((o) => o.status === "accepted");
   const visibleOptions = options.filter((o) => o.status !== "withdrawn" || accepted);
@@ -152,6 +154,8 @@ export default async function RequestPage({
               </div>
             </section>
           )}
+
+          <PlanSection requestId={request.id} steps={plan.steps} timezone={tz} />
 
           <section aria-labelledby="conversation">
             <h2 id="conversation" className="text-label mb-5 text-bone-400">

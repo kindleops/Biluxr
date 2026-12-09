@@ -6,6 +6,7 @@ import type { MembershipOpsRepository } from "./ops/membership";
 import type { NetworkOpsRepository, PartnerRepository } from "./ops/network";
 import type { CommercialOpsRepository, MemberBenefitsRepository } from "./ops/commercial";
 import type { AgentGateway, AgentOpsRepository } from "./ops/agents";
+import type { ExperienceMemberRepository, ExperienceStaffRepository } from "./ops/experience";
 import {
   ForbiddenError,
   type MemberRepository,
@@ -131,4 +132,26 @@ export async function agentGateway(): Promise<AgentGateway | null> {
     return new DemoAgentGateway();
   }
   return null;
+}
+
+/** Request plans, member value, discovery curation: the concierge side. */
+export async function experienceStaff(identity: Identity): Promise<ExperienceStaffRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseExperienceStaff } = await import("@/lib/supabase/ops/experience");
+    return new SupabaseExperienceStaff(await supabaseServer());
+  }
+  const { DemoExperienceStaff } = await import("@/lib/demo/ops/experience");
+  return new DemoExperienceStaff(identity.userId);
+}
+
+/** A member's own plans, value, discovery and proactive preferences. */
+export async function experienceMember(identity: Identity): Promise<ExperienceMemberRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseExperienceMember } = await import("@/lib/supabase/ops/experience");
+    return new SupabaseExperienceMember(await supabaseServer(), identity.userId);
+  }
+  const { DemoExperienceMember } = await import("@/lib/demo/ops/experience");
+  return new DemoExperienceMember(identity.userId);
 }

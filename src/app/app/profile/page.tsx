@@ -6,9 +6,10 @@ import {
   ProfileDetailsForm,
 } from "@/components/member/profile-forms";
 import { MemberContainer, MemberPageHeader, SectionHeading } from "@/components/member/page-header";
+import { ProactiveForm } from "@/components/member/proactive-form";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requireMember } from "@/lib/auth/session";
-import { memberRepository } from "@/lib/data";
+import { experienceMember, memberRepository } from "@/lib/data";
 import { PREFERENCE_DOMAINS } from "@/lib/domain/types";
 import { formatDateLong } from "@/lib/format";
 
@@ -41,6 +42,7 @@ export default async function ProfilePage() {
   const identity = await requireMember();
   const repo = await memberRepository(identity);
   const { profile, preferences, people } = await repo.profile();
+  const proactive = await (await experienceMember(identity)).proactive();
   const grouped = PREFERENCE_DOMAINS.map((d) => ({
     domain: d,
     items: preferences.filter((p) => p.domain === d),
@@ -58,6 +60,22 @@ export default async function ProfilePage() {
           Details
         </h2>
         <ProfileDetailsForm profile={profile} />
+      </section>
+
+      <section
+        id="suggestions"
+        className="mt-14 scroll-mt-24 rounded-card bg-ink-900 p-6 shadow-[inset_0_0_0_1px_var(--line-subtle)] sm:p-8"
+        aria-labelledby="suggestions-heading"
+      >
+        <h2 id="suggestions-heading" className="text-label mb-2 text-bone-400">
+          Suggestions
+        </h2>
+        <p className="mb-6 max-w-2xl text-body-sm text-bone-400">
+          Off unless you turn it on. When it is on, your concierge may bring you a flight, a stay or
+          an evening that fits what you have told us — within the limits you set, and never as
+          advertising.
+        </p>
+        <ProactiveForm prefs={proactive} />
       </section>
 
       <section className="mt-14" aria-labelledby="preferences">

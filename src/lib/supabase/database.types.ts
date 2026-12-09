@@ -740,6 +740,94 @@ export type Database = {
         };
         Relationships: [];
       };
+      discovery_items: {
+        Row: {
+          id: string;
+          title: string;
+          summary: string;
+          division: string;
+          place: string | null;
+          availability_class: string;
+          starts_on: string | null;
+          ends_on: string | null;
+          source_label: string | null;
+          verified_at: string | null;
+          expires_at: string | null;
+          benefit_id: string | null;
+          eligibility: string[];
+          status: string;
+          published_at: string | null;
+          published_by: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          title: string;
+          summary: string;
+          division: string;
+          place?: string | null;
+          availability_class: string;
+          starts_on?: string | null;
+          ends_on?: string | null;
+          source_label?: string | null;
+          verified_at?: string | null;
+          expires_at?: string | null;
+          benefit_id?: string | null;
+          eligibility?: string[];
+          status?: string;
+          published_at?: string | null;
+          published_by?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          title?: string;
+          summary?: string;
+          division?: string;
+          place?: string | null;
+          availability_class?: string;
+          starts_on?: string | null;
+          ends_on?: string | null;
+          source_label?: string | null;
+          verified_at?: string | null;
+          expires_at?: string | null;
+          benefit_id?: string | null;
+          eligibility?: string[];
+          status?: string;
+          published_at?: string | null;
+          published_by?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "discovery_items_benefit_id_fkey";
+            columns: ["benefit_id"];
+            isOneToOne: false;
+            referencedRelation: "member_benefits";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "discovery_items_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "discovery_items_published_by_fkey";
+            columns: ["published_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       fee_rules: {
         Row: {
           id: string;
@@ -1354,6 +1442,120 @@ export type Database = {
             columns: ["member_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      member_proactive_preferences: {
+        Row: {
+          member_id: string;
+          proactive_enabled: boolean;
+          empty_legs_enabled: boolean;
+          divisions: string[];
+          home_airports: string[];
+          max_per_month: number;
+          channel: string;
+          updated_at: string;
+        };
+        Insert: {
+          member_id: string;
+          proactive_enabled?: boolean;
+          empty_legs_enabled?: boolean;
+          divisions?: string[];
+          home_airports?: string[];
+          max_per_month?: number;
+          channel?: string;
+          updated_at?: string;
+        };
+        Update: {
+          member_id?: string;
+          proactive_enabled?: boolean;
+          empty_legs_enabled?: boolean;
+          divisions?: string[];
+          home_airports?: string[];
+          max_per_month?: number;
+          channel?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "member_proactive_preferences_member_id_fkey";
+            columns: ["member_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      member_value_entries: {
+        Row: {
+          id: string;
+          member_id: string;
+          request_id: string | null;
+          occurred_on: string;
+          kind: string;
+          description: string;
+          amount_minor: number;
+          currency: string;
+          basis: string;
+          evidence_ref: string | null;
+          comparison: string | null;
+          availability_dependent: boolean;
+          recorded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          member_id: string;
+          request_id?: string | null;
+          occurred_on: string;
+          kind: string;
+          description: string;
+          amount_minor: number;
+          currency: string;
+          basis: string;
+          evidence_ref?: string | null;
+          comparison?: string | null;
+          availability_dependent?: boolean;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          member_id?: string;
+          request_id?: string | null;
+          occurred_on?: string;
+          kind?: string;
+          description?: string;
+          amount_minor?: number;
+          currency?: string;
+          basis?: string;
+          evidence_ref?: string | null;
+          comparison?: string | null;
+          availability_dependent?: boolean;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "member_value_entries_member_id_fkey";
+            columns: ["member_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "member_value_entries_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "member_value_entries_request_id_fkey";
+            columns: ["request_id"];
+            isOneToOne: false;
+            referencedRelation: "requests";
             referencedColumns: ["id"];
           },
         ];
@@ -3081,6 +3283,161 @@ export type Database = {
           },
         ];
       };
+      request_plan_events: {
+        Row: {
+          id: string;
+          step_id: string;
+          request_id: string;
+          from_state: string | null;
+          to_state: string;
+          actor_id: string | null;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          step_id: string;
+          request_id: string;
+          from_state?: string | null;
+          to_state: string;
+          actor_id?: string | null;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          step_id?: string;
+          request_id?: string;
+          from_state?: string | null;
+          to_state?: string;
+          actor_id?: string | null;
+          note?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "request_plan_events_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "request_plan_events_request_id_fkey";
+            columns: ["request_id"];
+            isOneToOne: false;
+            referencedRelation: "requests";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "request_plan_events_step_id_fkey";
+            columns: ["step_id"];
+            isOneToOne: false;
+            referencedRelation: "request_plan_steps";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      request_plan_steps: {
+        Row: {
+          id: string;
+          request_id: string;
+          category: string;
+          title: string;
+          detail: string | null;
+          starts_at: string | null;
+          ends_at: string | null;
+          depends_on: string[];
+          state: string;
+          availability_class: string;
+          provider_label: string | null;
+          estimate_minor: number | null;
+          currency: string | null;
+          confirmation_number: string | null;
+          member_approved_at: string | null;
+          member_approved_by: string | null;
+          shown_at: string | null;
+          needs_review: boolean;
+          review_reason: string | null;
+          position: number;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          request_id: string;
+          category: string;
+          title: string;
+          detail?: string | null;
+          starts_at?: string | null;
+          ends_at?: string | null;
+          depends_on?: string[];
+          state?: string;
+          availability_class?: string;
+          provider_label?: string | null;
+          estimate_minor?: number | null;
+          currency?: string | null;
+          confirmation_number?: string | null;
+          member_approved_at?: string | null;
+          member_approved_by?: string | null;
+          shown_at?: string | null;
+          needs_review?: boolean;
+          review_reason?: string | null;
+          position?: number;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          request_id?: string;
+          category?: string;
+          title?: string;
+          detail?: string | null;
+          starts_at?: string | null;
+          ends_at?: string | null;
+          depends_on?: string[];
+          state?: string;
+          availability_class?: string;
+          provider_label?: string | null;
+          estimate_minor?: number | null;
+          currency?: string | null;
+          confirmation_number?: string | null;
+          member_approved_at?: string | null;
+          member_approved_by?: string | null;
+          shown_at?: string | null;
+          needs_review?: boolean;
+          review_reason?: string | null;
+          position?: number;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "request_plan_steps_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "request_plan_steps_member_approved_by_fkey";
+            columns: ["member_approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "request_plan_steps_request_id_fkey";
+            columns: ["request_id"];
+            isOneToOne: false;
+            referencedRelation: "requests";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       requests: {
         Row: {
           id: string;
@@ -3361,6 +3718,10 @@ export type Database = {
         Returns: Database["public"]["Enums"]["card_status"];
       };
       member_cancel_request: { Args: { target: string; reason?: string }; Returns: undefined };
+      member_decide_plan_step: {
+        Args: { step: string; decision: string; decision_note?: string };
+        Returns: undefined;
+      };
       member_issue_invitation: {
         Args: { invitee_email: string; invitee_name: string };
         Returns: { invitation_id: string; code: string }[];
@@ -3388,6 +3749,22 @@ export type Database = {
           valid_until: string;
           availability_dependent: boolean;
           confirmation_required: boolean;
+        }[];
+      };
+      my_discovery: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          title: string;
+          summary: string;
+          division: string;
+          place: string;
+          availability_class: string;
+          starts_on: string;
+          ends_on: string;
+          source_label: string;
+          verified_at: string;
+          expires_at: string;
         }[];
       };
       new_invitation_code: { Args: Record<PropertyKey, never>; Returns: string };
@@ -3462,6 +3839,10 @@ export type Database = {
       };
       partnership_has_interaction: {
         Args: { p_prospect: string; p_kinds: string };
+        Returns: boolean;
+      };
+      plan_step_transition_allowed: {
+        Args: { from_state: string; to_state: string };
         Returns: boolean;
       };
       provider_transition_allowed: {

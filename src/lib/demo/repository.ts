@@ -83,6 +83,8 @@ export function demoStore(): DemoStore {
 
 export function resetDemoStore(): void {
   globalStore.__biluxrDemoStore = freshStore();
+  // Plans, value, discovery and preferences live beside the store (ops/experience).
+  (globalThis as { __biluxrDemoExperience?: unknown }).__biluxrDemoExperience = undefined;
 }
 
 function freshStore(): DemoStore {

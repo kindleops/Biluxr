@@ -7,13 +7,16 @@ import { ConciergeAvatar } from "@/components/ui/avatar";
 import { PaletteTrigger } from "@/components/ui/command-palette";
 import { cn } from "@/lib/cn";
 
-type IconName = "home" | "concierge" | "journeys" | "access" | "membership" | "profile";
+type IconName =
+  "home" | "concierge" | "discover" | "journeys" | "access" | "value" | "membership" | "profile";
 
 const ITEMS: { href: string; label: string; icon: IconName; mobile: boolean }[] = [
   { href: "/app", label: "Home", icon: "home", mobile: true },
   { href: "/app/concierge", label: "Concierge", icon: "concierge", mobile: true },
+  { href: "/app/discover", label: "Discover", icon: "discover", mobile: false },
   { href: "/app/journeys", label: "Journeys", icon: "journeys", mobile: true },
   { href: "/app/access", label: "Access", icon: "access", mobile: true },
+  { href: "/app/value", label: "Your year", icon: "value", mobile: false },
   { href: "/app/membership", label: "Membership", icon: "membership", mobile: false },
   { href: "/app/profile", label: "Profile", icon: "profile", mobile: true },
 ];
@@ -41,6 +44,13 @@ export function NavIcon({ name, className }: { name: IconName; className?: strin
           <path d="M8.5 9.5h7M8.5 12.5h4.5" />
         </>
       )}
+      {name === "discover" && (
+        <>
+          <circle cx="12" cy="12" r="8" />
+          <path d="m14.8 9.2-1.9 3.7-3.7 1.9 1.9-3.7z" />
+        </>
+      )}
+      {name === "value" && <path d="M5 19V11M10 19V7M15 19v-5M20 19V5" />}
       {name === "journeys" && (
         <>
           <circle cx="6" cy="18" r="2" />

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { setOptionStatusAction } from "@/app/command/actions";
 import { AiPanel } from "@/components/command/ai-panel";
 import { KeyValue, Panel } from "@/components/command/page";
+import { PlanPanel } from "@/components/command/plan-panel";
 import { OptionBuilder, RequestControls, StaffComposer } from "@/components/command/request-tools";
 import { SlaBadge } from "@/components/command/sla";
 import { StatusPill } from "@/components/ui/status";
@@ -10,7 +11,7 @@ import { Timeline } from "@/components/ui/timeline";
 import { aiAvailable } from "@/lib/ai/service";
 import { cn } from "@/lib/cn";
 import { requireStaff } from "@/lib/auth/session";
-import { publicRepository, staffRepository } from "@/lib/data";
+import { experienceStaff, publicRepository, staffRepository } from "@/lib/data";
 import { NotFoundError } from "@/lib/data/repository";
 import { PRIORITY_LABEL, REQUEST_STATUS_PRESENTATION, isOpen } from "@/lib/domain/requests";
 import { isDemo } from "@/lib/env";
@@ -37,6 +38,7 @@ export default async function StaffRequestPage({ params }: { params: Promise<{ i
   });
   const pub = await publicRepository();
   const categories = pub ? await pub.listCategories() : [];
+  const plan = await (await experienceStaff(identity)).plan(id);
   const {
     request,
     member,
@@ -165,6 +167,16 @@ export default async function StaffRequestPage({ params }: { params: Promise<{ i
                   Confirmed.
                 </p>
               )}
+          </Panel>
+
+          <Panel title="Plan">
+            <PlanPanel
+              requestId={request.id}
+              steps={plan.steps}
+              events={plan.events}
+              timezone={tz}
+              open={isOpen(request.status)}
+            />
           </Panel>
 
           <Panel title="Conversation">

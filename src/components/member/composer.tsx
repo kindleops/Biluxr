@@ -24,14 +24,17 @@ export function CommandComposer({
   journeyId,
   variant = "hero",
   autoFocus = false,
+  initialBrief,
 }: {
   placeholderName?: string | null;
   journeyId?: string;
   variant?: "hero" | "compact";
   autoFocus?: boolean;
+  /** A starting sentence, e.g. from a discovery card; the member edits it before sending. */
+  initialBrief?: string;
 }) {
   const [state, action, pending] = useActionState(createRequestAction, IDLE);
-  const [value, setValue] = useState(state.values?.brief ?? "");
+  const [value, setValue] = useState(state.values?.brief ?? initialBrief ?? "");
   const [urgent, setUrgent] = useState(false);
   const [prompt, setPrompt] = useState(0);
   const [focused, setFocused] = useState(false);

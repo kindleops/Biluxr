@@ -8,7 +8,13 @@ import { isOpen } from "@/lib/domain/requests";
 
 export const metadata = { title: "Concierge" };
 
-export default async function ConciergePage() {
+export default async function ConciergePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ brief?: string }>;
+}) {
+  const { brief } = await searchParams;
+  const initialBrief = typeof brief === "string" ? brief.slice(0, 300) : undefined;
   const identity = await requireMember();
   const repo = await memberRepository(identity);
   const [requests, home, pub] = await Promise.all([
@@ -26,7 +32,13 @@ export default async function ConciergePage() {
   return (
     <MemberContainer>
       <MemberPageHeader eyebrow="Concierge" title="Request anything." />
-      {active && <CommandComposer variant="compact" />}
+      {active && (
+        <CommandComposer
+          variant="compact"
+          initialBrief={initialBrief}
+          autoFocus={Boolean(initialBrief)}
+        />
+      )}
 
       <section className="mt-12" aria-labelledby="open">
         <SectionHeading>

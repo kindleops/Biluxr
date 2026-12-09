@@ -2,14 +2,14 @@
 
 Research snapshot, verified 2026-12-08. Full records, with sources, are in `south-florida-referrals.json`. These are **prospects, not partners**. No one has been contacted.
 
-## Counts by type (97 records)
+## Counts by type (100 records)
 
 | Type | Count | Target |
 |---|---|---|
 | Residential developments | 23 | ~20 |
 | Real estate brokerages/teams | 17 | ~20 |
 | Automotive | 9 | ~10 |
-| Wealth management | 8 | ~8 |
+| Wealth management | 9 | ~8 |
 | Yacht brokers | 8 | ~6 |
 | Family office services | 6 | ~8 |
 | Relocation | 6 | ~5 |
@@ -18,8 +18,10 @@ Research snapshot, verified 2026-12-08. Full records, with sources, are in `sout
 | Aviation | 4 | ~6 |
 | Executive assistant networks | 3 | ~4 |
 | Travel advisors | 2 | ~5 |
+| Concierge medicine | 1 | — |
+| Immigration law | 1 | — |
 
-There are 97 records, not 100. Each record needed an official page that could be retrieved and that supported the claim, and the web-search budget ran out, so the second pass checked official domains directly. The remaining gaps are travel advisors (no new South Florida agency confirmed), family offices and aviation. The second pass added mostly priority 2–3 records, so the top 20 below is unchanged. Large banks (J.P. Morgan, BNY) and Mercedes-Benz are lower priority because they fit the audience less precisely than boutiques.
+Three records were added on 2026-12-09 (Northern Trust's Miami office, a concierge-medicine practice and an immigration law firm serving relocating executives). Paid referrals in healthcare and legal services are restricted, so those two are unpaid introductions unless counsel approves otherwise. The first pass stopped at 97 because each record needed an official page that could be retrieved and that supported the claim, and the web-search budget ran out, so the second pass checked official domains directly. The remaining gaps are travel advisors (no new South Florida agency confirmed), family offices and aviation. The second pass added mostly priority 2–3 records, so the top 20 below is unchanged. Large banks (J.P. Morgan, BNY) and Mercedes-Benz are lower priority because they fit the audience less precisely than boutiques.
 
 ## Top 20 to approach first
 

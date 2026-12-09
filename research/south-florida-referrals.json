@@ -2030,5 +2030,65 @@
     ],
     "verified_on": "2026-12-08",
     "notes": "Long timeline; low near-term priority."
+  },
+  {
+    "id": "northern-trust-miami",
+    "organization": "Northern Trust (Miami office, Brickell)",
+    "website": "https://www.northerntrust.com/united-states/about-us/locations/us/fl/miami-600-brickell-avenue",
+    "type": "wealth_management",
+    "area": "Brickell, Miami (also Key Biscayne and Fort Lauderdale offices per Northern Trust pages)",
+    "audience_alignment": "Wealth management, trust and estate services and family-office services for high-net-worth families, many relocating to South Florida.",
+    "referral_opportunity": "Office-level resource listing: advisors can mention Biluxr to relocating client families as a settling-in resource; Biluxr can point members who ask for private banking to the Miami office.",
+    "enterprise_potential": "Unlikely (client gift policies); possible client-event partnerships.",
+    "contact_channel": "Official Miami office page: 600 Brickell Avenue, Suite 2400, Miami, FL 33131 (contact routes on page).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Northern Trust Miami office page lists 600 Brickell Avenue, Suite 2400, Miami, Florida 33131, with wealth planning, trust and estate services and family offices.",
+        "source_url": "https://www.northerntrust.com/united-states/about-us/locations/us/fl/miami-600-brickell-avenue"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / bank gift policies). Organization-level contact only; never request client data."
+  },
+  {
+    "id": "private-medical-miami",
+    "organization": "Private Medical (Miami)",
+    "website": "https://privatemedical.org/practice-locations/miami-beach-fl/",
+    "type": "concierge_medicine",
+    "area": "Miami Beach, Miami",
+    "audience_alignment": "Concierge primary care and pediatrics with low patient panels (about 100 members per doctor per site), aimed at executives and their families.",
+    "referral_opportunity": "Two-way, uncompensated introductions: the practice can mention Biluxr to new member families settling in Miami; Biluxr can point members who ask for a private physician to the practice's membership advisors.",
+    "enterprise_potential": "Unlikely (healthcare referral rules); possible co-hosted member events only if counsel clears it.",
+    "contact_channel": "Membership inquiry form on the official Miami page; published Miami line 305-703-7633.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official Miami page: concierge medicine in Miami; each doctor cares for around 100 members; pediatric practice; membership inquiry route; phone 305-703-7633.",
+        "source_url": "https://privatemedical.org/practice-locations/miami-beach-fl/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "New type \"concierge_medicine\" added (no existing type fits a medical practice). No paid referrals: Florida patient-brokering and anti-kickback rules apply. Never handle member health data. Search results place the office at 1111 Lincoln Road, Miami Beach — not confirmed on the fetched page."
+  },
+  {
+    "id": "kurzban-kurzban-tetzeli-pratt",
+    "organization": "Kurzban Kurzban Tetzeli & Pratt, P.A.",
+    "website": "https://www.kktplaw.com/",
+    "type": "immigration_law",
+    "area": "Coral Gables (Miami)",
+    "audience_alignment": "Corporate and business immigration for companies, entrepreneurs and investors moving to or working in the U.S. (E-1, H-1B, EB-5 named on site).",
+    "referral_opportunity": "Firm can mention Biluxr to relocating executive and investor clients as a settling-in resource; Biluxr refers members with immigration questions to the firm (Biluxr gives no legal advice).",
+    "enterprise_potential": "Unlikely (law-firm referral rules); possible educational events for relocating families.",
+    "contact_channel": "Official contact page https://www.kktplaw.com/contact/ ; published (786) 788-8557.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official corporate immigration page: business immigration for companies and for professionals, entrepreneurs and investors; E-1, H-1B and EB-5 named; office 131 Madeira Ave, Coral Gables, FL 33134; phone (786) 788-8557.",
+        "source_url": "https://www.kktplaw.com/corporate-immigration/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "New type \"immigration_law\" added (no existing type fits a law firm). Florida Bar rules bar paying lawyers for referrals and limit lawyers paying for them — keep it uncompensated. Site blocks plain HTTP clients; content read via a fetch tool."
   }
 ]

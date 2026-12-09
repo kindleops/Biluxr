@@ -2831,5 +2831,582 @@
     ],
     "verified_on": "2026-12-08",
     "notes": ""
+  },
+  {
+    "id": "villazzo",
+    "organization": "Villazzo",
+    "website": "https://www.villazzo.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Private villa rentals with hotel-style service (butler, concierge)",
+    "why": "Miami Beach villa operator that pairs large private homes with butler and concierge service; fits members who want a house rather than a suite.",
+    "pathway": "direct: villa reservations team — referral/booking terms require direct discussion",
+    "contact_channel": "Published reservations email villas@villazzo.com; toll-free +1 (877) 845-5299 (877-VILLAZZO); contact form on https://www.villazzo.com/",
+    "commercial_infrastructure": "Villa rental desk, butler and concierge services, plus property management, luxury hotel management and Villazzo Realty arms listed on the site.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Vacation Villa Rentals | Top Villa Rental Companies | Villazzo\"; \"Exclusive Villas With Five Star Hotel Service\", Miami Beach, Florida; lists Butler Service, Concierge Services, Property Management and Villazzo Realty; villas@villazzo.com and +1 (877) VILLAZZO published",
+        "source_url": "https://www.villazzo.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "No street address shown on the homepage. Confirm Florida vacation-rental licensing and whether staff are employees or contractors before referring members."
+  },
+  {
+    "id": "luxury-rentals-miami-beach",
+    "organization": "Luxury Rentals Miami Beach",
+    "website": "https://www.luxuryrentalsmiamibeach.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Vacation rentals — private villas and hotel condo residences",
+    "why": "Rents private villas and hotel-condo residences in Miami Beach with 24/7 concierge; useful for longer stays and groups that outgrow a hotel suite.",
+    "pathway": "direct: reservations team — referral/booking terms require direct discussion",
+    "contact_channel": "Published info@lrmb.com; office 301 W 41st St. Suite 502, Miami Beach, FL 33140 (per official site)",
+    "commercial_infrastructure": "Rental inventory across Miami Beach (incl. 2201 Collins Ave, formerly W South Beach), 24/7 concierge, owner property-management program.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Luxury Vacation Rentals Miami | Villas & Hotel Condos\"; private villas and hotel condos across South Beach and Miami Beach with 24/7 concierge; office 301 W 41st St. Suite 502, Miami Beach, FL 33140; info@lrmb.com",
+        "source_url": "https://www.luxuryrentalsmiamibeach.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Confirm which units are condo-hotel inventory with building rules before booking members."
+  },
+  {
+    "id": "marker-estate-management",
+    "organization": "Marker Estate Management",
+    "website": "https://markerestatemanagement.com/",
+    "area": "Fort Lauderdale",
+    "division": "residences",
+    "category": "Private estate / home management (tri-county)",
+    "why": "Estate management for homes across Miami-Dade, Broward and Palm Beach, from weekly inspections to full concierge; a fit for seasonal and absentee members.",
+    "pathway": "referral relationship (both directions) — terms require direct discussion",
+    "contact_channel": "Published info@markerestatemanagement.com; (954) 767-9767; contact form on https://markerestatemanagement.com/",
+    "commercial_infrastructure": "Custom service plans, weekly property inspections, maintenance scheduling and concierge; backed by Marker Construction Group.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"high-touch luxury estate management services in the tri-county areas of South Florida\"; extension of the Marker Construction brand; weekly property inspection and full concierge; Fort Lauderdale, Florida 33301; info@markerestatemanagement.com",
+        "source_url": "https://markerestatemanagement.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Press describes it as a 2022-launched division of Marker Construction Group; launch year not confirmed on the official site."
+  },
+  {
+    "id": "heliflite",
+    "organization": "HeliFlite",
+    "website": "https://www.heliflite.com/",
+    "area": "Miami",
+    "division": "aviation",
+    "category": "Helicopter charter operator (twin-engine Sikorsky S-76)",
+    "why": "On-demand twin-engine helicopter charter in South Florida (Miami Seaplane Base, Opa-locka, FXE, Palm Beach); cuts Miami–Palm Beach transfers to minutes.",
+    "pathway": "direct: charter desk; corporate helicopter programs — commercial terms require direct discussion",
+    "contact_channel": "Published info@heliflite.com; contact form on https://www.heliflite.com/",
+    "commercial_infrastructure": "On-demand charter, corporate helicopter programs; South Florida operations listed at Opa-locka Executive Airport (14201 NW 42nd Ave) and Watson Island Miami Seaplane Base.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site lists South Florida operations (Miami Seaplane Base, Miami Opa Locka Airport, FXE, Palm Beach), dual-piloted twin-engine helicopters incl. Sikorsky S-76, and Opa Locka Executive Airport, 14201 NW 42nd Ave, Opa-locka, FL 33054",
+        "source_url": "https://www.heliflite.com/"
+      },
+      {
+        "claim": "Aviation Week reported HeliFlite service to the Watson Island Seaplane Base in Miami",
+        "source_url": "https://aviationweek.com/business-aviation/aircraft-propulsion/heliflite-now-offers-service-watson-island-seaplane-base"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Headquartered in Kearny, NJ (per site). Aviation Week article seen in search results, not fetched. Confirm the Part 135 certificate holder on FAA records before contracting."
+  },
+  {
+    "id": "hop-a-jet",
+    "organization": "Hop-A-Jet Worldwide Jet Charter",
+    "website": "https://hopajetworldwide.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "Private jet charter operator (Part 135) + aircraft management",
+    "why": "Long-established Fort Lauderdale Executive (FXE) charter operator with its own certificate; direct operator rather than broker.",
+    "pathway": "direct: charter sales desk — referral/commission terms require written agreement",
+    "contact_channel": "Published info@hopajet.com; 5525 NW 15th Ave., Suite 100, Fort Lauderdale Executive Airport, FL 33309",
+    "commercial_infrastructure": "Worldwide charter, aircraft management, empty-leg notification list.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"For more than 4 decades\" of executive jet charter; Fort Lauderdale Executive Airport, Fort Lauderdale, FL 33309; \"All flights operated by Ace Aviation Services Corporation under FAA Part 135 certificate number V6NA918J\"",
+        "source_url": "https://hopajetworldwide.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "hopajet.com redirects to hopajetworldwide.com. Verify certificate status on FAA records before contracting."
+  },
+  {
+    "id": "execuflight",
+    "organization": "Execuflight",
+    "website": "https://www.execuflight.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "Private jet charter operator (Part 135) + aircraft management",
+    "why": "Part 135 operator headquartered at FXE; local operator option for South Florida departures.",
+    "pathway": "direct: charter desk — referral/commission terms require written agreement",
+    "contact_channel": "Published dispatch@execuflight.com; (954) 323-2789",
+    "commercial_infrastructure": "On-demand charter, empty-leg/repositioning flights, aircraft management.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official About page: \"a premier Part 135 jet charter company (EXF391K), is headquartered at Fort Lauderdale Executive Airport (KFXE)\"; charter and aircraft management; dispatch@execuflight.com",
+        "source_url": "https://www.execuflight.com/about"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Certificate designator as published by the operator; verify on FAA records before contracting."
+  },
+  {
+    "id": "jet-access",
+    "organization": "Jet Access",
+    "website": "https://www.flyjetaccess.com/",
+    "area": "Palm Beach",
+    "division": "aviation",
+    "category": "Private jet charter operator + aircraft management (West Palm Beach HQ)",
+    "why": "Charter and management company headquartered in West Palm Beach with a base at the Palm Beach airport (DJT, formerly PBI).",
+    "pathway": "direct: charter sales — referral/commission terms require written agreement",
+    "contact_channel": "Official site contact routes; published West Palm Beach line 561-283-1214",
+    "commercial_infrastructure": "Charter fleet, aircraft management, maintenance (vertically integrated per site).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Jet Access | Expect it all\"; Management & Charter, Charter Fleet, Aircraft Management; Headquarters West Palm Beach, FL 33406",
+        "source_url": "https://www.flyjetaccess.com/"
+      },
+      {
+        "claim": "ch-aviation: Jet Access operates a charter fleet, most aircraft under its own Part 135 certificate",
+        "source_url": "https://www.ch-aviation.com/news/149158-uss-jet-access-adds-cj4-gen2-cj1-and-m2"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "ch-aviation item seen in search results (Dec 2024), not fetched. Some aircraft operate under a sister certificate — confirm the operating carrier per trip."
+  },
+  {
+    "id": "journey-aviation",
+    "organization": "Journey Aviation",
+    "website": "https://journeyflight.com/",
+    "area": "Boca Raton",
+    "division": "aviation",
+    "category": "Private jet charter operator (Part 135) + aircraft management",
+    "why": "Boca Raton Airport (BCT) operator focused on large-cabin, long-range jets — relevant for international member trips.",
+    "pathway": "direct: charter specialists — referral/commission terms require written agreement",
+    "contact_channel": "Official contact page on https://journeyflight.com/ ; published (561) 826-9400",
+    "commercial_infrastructure": "Worldwide charter and aircraft management; fleet includes Gulfstream and Pilatus aircraft per site news.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Boca Raton Airport Authority tenant page: \"Headquartered in Boca Raton, Journey Aviation is a worldwide aircraft management company with a FAA Part 135 Air Carrier Certificate\"; founded 2014; large-cabin, long-range heavy jets",
+        "source_url": "https://bocaairport.com/portfolio-items/journey-aviation/"
+      },
+      {
+        "claim": "Official site: \"Private Jet Charters & Aircraft Management By Journey Aviation\"; Boca Raton, FL 33431; recent fleet additions (Gulfstream G200, GIVSP, Pilatus PC-12 NGX)",
+        "source_url": "https://journeyflight.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Verify certificate number on FAA records before contracting."
+  },
+  {
+    "id": "tlc-jet",
+    "organization": "TLC Jet",
+    "website": "https://tlcjet.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "Private jet charter operator (Part 135) + aircraft management + maintenance",
+    "why": "Operator with its own certificate and a jet center at FXE plus a Miami office; ARGUS/Wyvern-rated per its site.",
+    "pathway": "direct: charter sales — referral/commission terms require written agreement",
+    "contact_channel": "Published fly@tlcjet.com; +1 877-852-5387",
+    "commercial_infrastructure": "Charter, aircraft management, Toledo Jet maintenance at FXE; offices in Fort Lauderdale (FL 33309) and Miami (FL 33155).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: TLC Jet Center at FXE, Fort Lauderdale, FL 33309 and Miami office FL 33155; \"All flights are operated by Sky One Holdings, LLC dba TLC Jet. FAA Air Carrier certificate number 1KSA590N, or by an approved vendor air carrier\"",
+        "source_url": "https://tlcjet.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "privaira.com redirects to tlcjet.com; relationship between the two brands not confirmed. Some flights may be on vendor carriers — confirm operating carrier per trip."
+  },
+  {
+    "id": "the-wellington-agency",
+    "organization": "The Wellington Agency",
+    "website": "https://www.thewellingtonagency.com/",
+    "area": "Palm Beach",
+    "division": "residences",
+    "category": "Household staffing agency (estate managers, chefs, butlers, family-office staff)",
+    "why": "Palm Beach County household staffing agency covering Palm Beach, Wellington and Miami; answers member requests for permanent or seasonal household staff.",
+    "pathway": "referral relationship (placement fees paid by the household) — terms require direct discussion",
+    "contact_channel": "Official contact page https://www.thewellingtonagency.com/contact/ ; published (561) 713-2663",
+    "commercial_infrastructure": "Placement desks for household & estate staff and family-office roles; offices listed for Palm Beach, Wellington, Miami and New York.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Household Staffing Agency | The Wellington Agency\"; estate managers, housekeepers, chefs, butlers; family-office staff; locations Miami, Palm Beach, Wellington",
+        "source_url": "https://www.thewellingtonagency.com/"
+      },
+      {
+        "claim": "Contact page lists Palm Beach, New York, Miami and Wellington (Wellington, FL 33414)",
+        "source_url": "https://www.thewellingtonagency.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Division set to \"residences\" (closest existing value for household services). Florida employment-agency licensing not verified."
+  },
+  {
+    "id": "private-chefs-inc",
+    "organization": "Private Chefs Inc. (PCI)",
+    "website": "https://privatechefsinc.com/",
+    "area": "Palm Beach",
+    "division": "dining",
+    "category": "Private chef placement agency (permanent, seasonal, travel chefs)",
+    "why": "Specialist private-chef staffing firm with a Palm Beach office; covers seasonal and short-term chef placements for members in residence.",
+    "pathway": "referral relationship (placement fees) — terms require direct discussion",
+    "contact_channel": "Official site chef-search form; published Palm Beach line (800) 921-2433",
+    "commercial_infrastructure": "Permanent, seasonal and short-term placements; private travel chefs; offices in Palm Beach, Los Angeles and Dallas.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Since 1995, Private Chefs Inc. (PCI)\"; permanent, seasonal and short-term placements; offices Los Angeles, Dallas and Palm Beach; Palm Beach: (800) 921-2433",
+        "source_url": "https://privatechefsinc.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Palm Beach street address not shown on the fetched page (a directory lists 5001 S Dixie Hwy, West Palm Beach — not confirmed on official site)."
+  },
+  {
+    "id": "aventura-limo",
+    "organization": "Aventura Limo",
+    "website": "https://www.aventuralimo.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Chauffeured transportation (sedans, SUVs, Sprinters, coaches)",
+    "why": "Miami chauffeured service operating since 1992 with a fully owned fleet and 24/7 Miami dispatch; covers Miami-Dade, Broward and Palm Beach.",
+    "pathway": "corporate account / referral relationship",
+    "contact_channel": "Contact page https://www.aventuralimo.com/contact-us ; published (305) 306-5466",
+    "commercial_infrastructure": "Owned fleet from sedans to 61-passenger coaches; airport, corporate and event work; NLA and Florida Limousine Association member (per site).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Miami Luxury Chauffeur Service Since 1992\"; fully owned fleet from sedans and SUVs to Mercedes Sprinters and motor coaches; 24/7 Miami-based dispatch; member of the National Limousine Association & Florida Limousine Association",
+        "source_url": "https://www.aventuralimo.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "A third-party ranking claims operation since 1981; the official site says 1992 — use the official date."
+  },
+  {
+    "id": "ocean-drive-limousines",
+    "organization": "Ocean Drive Limousines & Transportation",
+    "website": "https://oceandrivelimo.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Chauffeured transportation (sedans to motorcoaches)",
+    "why": "Long-running Miami operator with an owned fleet up to motorcoaches — useful for group moves (events, weddings, Art Week).",
+    "pathway": "corporate account / referral relationship",
+    "contact_channel": "Published (305) 374-7182 (per Greater Miami CVB listing); official site https://oceandrivelimo.com/",
+    "commercial_infrastructure": "Sedans, luxury vans, mini-coaches and motorcoaches, owned and operated; office 641 Mokena Drive, Miami Springs, FL 33166.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Greater Miami & Miami Beach CVB listing: South Florida transportation company operating 20+ years; owned fleet of sedans, luxury vans, mini-coaches and motorcoaches; 641 Mokena Drive, Miami Springs, FL 33166; (305) 374-7182",
+        "source_url": "https://www.miamiandbeaches.com/l/transportation/ocean-drive-limousine-and-transportation/2830"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Official website did not respond to automated fetch; verified via the CVB listing only. Confirm directly before relying on it."
+  },
+  {
+    "id": "fyi-yachts",
+    "organization": "FYI Yachts",
+    "website": "https://fyiyachts.com/",
+    "area": "Coconut Grove",
+    "division": "yachts",
+    "category": "Day-charter yacht operator (crewed, 80–105 ft)",
+    "why": "Crewed Biscayne Bay day charters on 80–105 ft Azimuts from Coconut Grove and the Miami River; published rates make quoting simple.",
+    "pathway": "direct: charter desk — referral/commission terms require written agreement",
+    "contact_channel": "Published charters@fyiyachts.com; charter desk +1-305-306-8462",
+    "commercial_infrastructure": "Day charters with published from-rates (e.g., from $7,000 for 4 hours on the 105 ft), also term charters and yacht sales (sales@fyiyachts.com).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official charter page: crewed day charters aboard a 105-foot Azimut out of Bayshore Landing in Coconut Grove and an 80 ft Azimut S8 from the Miami River; up to 13 guests; charters@fyiyachts.com; 2424 Coral Way, Miami, FL 33145",
+        "source_url": "https://fyiyachts.com/charter/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Rates published on site at time of fetch; captain/crew gratuity paid separately per site."
+  },
+  {
+    "id": "white-elephant-palm-beach",
+    "organization": "White Elephant Palm Beach",
+    "website": "https://www.whiteelephantpalmbeach.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel (32 keys) + Lola 41",
+    "why": "Small, highly rated in-town Palm Beach hotel (sister to Nantucket's White Elephant) with a popular restaurant.",
+    "pathway": "direct: property sales/reservations",
+    "contact_channel": "Published Inquiries@WhiteElephantPalmBeach.com; hotel 561-832-7050",
+    "commercial_infrastructure": "13 rooms and 19 suites; Lola 41 restaurant; owned by New England Development.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: White Elephant Palm Beach, 280 Sunset Avenue, Palm Beach, FL 33480; 13 rooms and 19 suites; Lola 41; Inquiries@WhiteElephantPalmBeach.com",
+        "source_url": "https://www.whiteelephantpalmbeach.com/"
+      },
+      {
+        "claim": "Hospitality Net: White Elephant Palm Beach opened November 5, 2020; owner New England Development",
+        "source_url": "https://www.hospitalitynet.org/announcement/41005443/now-open-white-elephant-palm-beach"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Official site blocks plain HTTP clients (Cloudflare); content read via a fetch tool. No dedicated events contact published."
+  },
+  {
+    "id": "vineta-hotel-palm-beach",
+    "organization": "The Vineta Hotel (Oetker Collection), formerly The Chesterfield",
+    "website": "https://www.oetkercollection.com/hotels/vineta-hotel/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel (41 keys)",
+    "why": "Oetker's first U.S. hotel, reopened in Palm Beach after a multi-year renovation; Coco's, Pool House and The Bar on site.",
+    "pathway": "via luxury consortium/preferred-partner programs if Oetker participates (confirm); direct: property sales",
+    "contact_channel": "Official Oetker Collection hotel page (enquiry route); confirm contact details manually",
+    "commercial_infrastructure": "41 rooms; Coco's (Mediterranean), Pool House restaurant, The Bar.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "AFAR: The Vineta Hotel, formerly The Chesterfield, Palm Beach, reopened after renovation; operated by Oetker Hotels (its first U.S. property); 41 rooms; Coco's restaurant",
+        "source_url": "https://www.afar.com/hotels/historic-vineta-hotel-reopens-in-palm-beach-florida"
+      },
+      {
+        "claim": "Bloomberg: Oetker Collection to run the Vineta in the former Chesterfield after its 2022 purchase by Reuben Brothers",
+        "source_url": "https://www.bloomberg.com/news/articles/2022-10-27/vineta-hotel-to-open-in-palm-beach-in-former-chesterfield-hotspot"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Official Oetker page returned a bot checkpoint (HTTP 429); vinetahotel.com did not resolve. Bloomberg item seen in search results, not fetched. AFAR gives a reopening date of March 2, 2026 — re-confirm opening status and contacts on the official site."
+  },
+  {
+    "id": "the-dalmar-fort-lauderdale",
+    "organization": "The Dalmar",
+    "website": "https://www.thedalmar.com/",
+    "area": "Fort Lauderdale",
+    "division": "hospitality",
+    "category": "Upscale lifestyle hotel (downtown, rooftop)",
+    "why": "Downtown Fort Lauderdale option near Las Olas with rooftop, meeting space and beach shuttle; complements the beachfront Ritz-Carlton and Four Seasons already listed.",
+    "pathway": "direct: property sales (Marriott Bonvoy participating hotel)",
+    "contact_channel": "Published sales@thedalmar.com and info@thedalmar.com; (954) 745-1369",
+    "commercial_infrastructure": "Meetings & groups and hotel events pages; Marriott Bonvoy earn/redeem.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"The Dalmar | Official Site\"; downtown Fort Lauderdale near Las Olas; rooftop, saltwater pool, complimentary beach shuttle; meetings & groups; Marriott Bonvoy at The Dalmar; sales@thedalmar.com",
+        "source_url": "https://www.thedalmar.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Upscale rather than top-tier luxury; lower priority. Specific Marriott brand (e.g., Tribute Portfolio) not confirmed on page."
+  },
+  {
+    "id": "ariete",
+    "organization": "Ariete",
+    "website": "https://www.arietecoconutgrove.com/",
+    "area": "Coconut Grove",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (Cuban-American)",
+    "why": "Michelin-starred Coconut Grove restaurant (Chef Michael Beltran); not yet in the dining list.",
+    "pathway": "direct: private events team — referral relationship (no paid placement)",
+    "contact_channel": "Private events request form (Tripleseat) linked from https://www.arietecoconutgrove.com/ ; published (305) 363-7993",
+    "commercial_infrastructure": "SevenRooms reservations; Tripleseat private-event inquiries; part of Ariete Hospitality Group.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Greater Miami CVB 2026 MICHELIN list: Ariete (Coconut Grove) holds one MICHELIN star",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site: Ariete, 3540 Main Hwy, Coconut Grove, FL 33133; reservations via SevenRooms; private events via Tripleseat request form",
+        "source_url": "https://www.arietecoconutgrove.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "At fetch time the official page also carried unrelated online-casino links (possible site compromise or injected spam) and two different info@ emails. Re-check the site and confirm contacts by phone before use. Re-confirm star on guide.michelin.com before member-facing copy."
+  },
+  {
+    "id": "michaels-genuine",
+    "organization": "Michael's Genuine Food & Drink",
+    "website": "https://michaelsgenuine.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Contemporary American — MICHELIN Bib Gourmand (Design District)",
+    "why": "Design District mainstay from the Genuine Hospitality Group; MICHELIN Bib Gourmand and an easy private-dining venue during Art Week.",
+    "pathway": "direct: private dining & events team — referral relationship (no paid placement)",
+    "contact_channel": "Private dining & events selector on https://michaelsgenuine.com/ ; published info@thegenuinehospitalitygroup.com; (305) 676-0894",
+    "commercial_infrastructure": "Private dining & events by location (Design District, Miami Beach).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Greater Miami CVB: Michael's Genuine Food & Drink (Miami Design District) is among Miami's 18 MICHELIN Bib Gourmand restaurants in 2026",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-bib-gourmand-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site: Michael's Genuine Food & Drink, 130 NE 40th St, Miami, FL 33137; private dining & events by location; info@thegenuinehospitalitygroup.com",
+        "source_url": "https://michaelsgenuine.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Bib Gourmand (value distinction), not a star."
+  },
+  {
+    "id": "mandolin-aegean-bistro",
+    "organization": "Mandolin Aegean Bistro",
+    "website": "https://www.mandolinrestaurant.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Greek/Turkish — MICHELIN Bib Gourmand (Design District edge)",
+    "why": "Garden-courtyard Aegean restaurant near the Design District; MICHELIN Bib Gourmand and a frequent member-style request.",
+    "pathway": "direct: events team — referral relationship (no paid placement)",
+    "contact_channel": "Published reservations@mandolinmiami.com; events/contact pages on https://www.mandolinrestaurant.com/ ; reservations via Resy",
+    "commercial_infrastructure": "Resy reservations; events page.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Greater Miami CVB: Mandolin Aegean Bistro is among Miami's 2026 MICHELIN Bib Gourmand restaurants",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-bib-gourmand-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site: 4312 NE 2nd Ave, Miami, FL 33137; \"Awarded Bib Gourmand - Michelin Guide Miami\"; Resy reservations; reservations@mandolinmiami.com",
+        "source_url": "https://www.mandolinrestaurant.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "mandolinmiami.com redirects to mandolinrestaurant.com. Bib Gourmand, not a star."
+  },
+  {
+    "id": "moody-tongue-sushi-west-palm-beach",
+    "organization": "Moody Tongue Sushi (West Palm Beach)",
+    "website": "https://www.moodytongue.com/location/moody-tongue-sushi-west-palm-beach/",
+    "area": "Palm Beach",
+    "division": "dining",
+    "category": "Omakase — MICHELIN Recommended (2026)",
+    "why": "Intimate omakase counter in West Palm Beach recognized in the first statewide MICHELIN Florida guide; adds depth to Palm Beach dining beyond Emelina.",
+    "pathway": "direct: private dining & events — referral relationship (no paid placement)",
+    "contact_channel": "Published contact@moodytongue.com; 561-494-9650; private events via Hilton West Palm Beach sales (pbiwp-salesadm@hilton.com)",
+    "commercial_infrastructure": "Online reservations; private dining & events page; inside Hilton West Palm Beach.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "WPTV: Moody Tongue Sushi (West Palm Beach) among 10 Palm Beach County restaurants honored by MICHELIN in 2026 (Recommended)",
+        "source_url": "https://www.wptv.com/shining-a-light/10-palm-beach-county-restaurants-earn-michelin-honors-as-emelina-makes-history-with-star"
+      },
+      {
+        "claim": "Official page: Moody Tongue Sushi, 600 Okeechobee Blvd, West Palm Beach, FL 33401 (Hilton West Palm Beach); 8- and 13-course omakase; private dining & events; contact@moodytongue.com",
+        "source_url": "https://www.moodytongue.com/location/moody-tongue-sushi-west-palm-beach/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "MICHELIN guide page (guide.michelin.com) did not render for automated fetch. Recommended selection, not a star or Bib."
+  },
+  {
+    "id": "pritikin-longevity-center",
+    "organization": "Pritikin Longevity Center",
+    "website": "https://www.pritikin.com/",
+    "area": "Miami",
+    "division": "wellness",
+    "category": "Physician-led residential health resort (Doral)",
+    "why": "Physician-led residential health program in Miami (Doral); a medical-wellness stay option alongside the executive-physical programs already listed.",
+    "pathway": "direct: program advisors — referral relationship; corporate program terms require direct discussion",
+    "contact_channel": "Published 800-327-4914; \"Speak to a Program Advisor\" route on https://www.pritikin.com/",
+    "commercial_infrastructure": "Residential Pritikin Transformation Program; membership offering; program advisors.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Pritikin Longevity Center: America's #1 Physician Led Health Resort\"; Miami resort, Miami, FL 33178; physician-led residential program; 800-327-4914",
+        "source_url": "https://www.pritikin.com/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Medical claims are the operator's own; Biluxr must not repeat outcome claims in member copy."
+  },
+  {
+    "id": "mdvip-south-florida",
+    "organization": "MDVIP (South Florida affiliated physicians)",
+    "website": "https://www.mdvip.com/",
+    "area": "Miami",
+    "division": "wellness",
+    "category": "Membership-based primary care network (concierge medicine)",
+    "why": "National membership primary-care network with affiliated Miami physicians offering same/next-day visits and 24/7 phone access; a route for members asking for a private doctor.",
+    "pathway": "referral relationship (organization level) — no compensation without healthcare counsel review",
+    "contact_channel": "Official contact page https://www.mdvip.com/contact ; published 866-696-3847; Miami physician directory https://www.mdvip.com/physicians-directory/fl/miami",
+    "commercial_infrastructure": "Physician directory by city; employer program; network of 1,400+ affiliated physicians (per site).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official About page: national leader in membership-based primary care, 1,400+ affiliated physicians; founded 2000; For Employers program",
+        "source_url": "https://www.mdvip.com/about-mdvip"
+      },
+      {
+        "claim": "Official directory lists MDVIP-affiliated private primary care doctors in Miami with same/next-day appointments and 24/7 phone access",
+        "source_url": "https://www.mdvip.com/physicians-directory/fl/miami"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Physicians are independent practices; Biluxr should refer to the network, never to named physicians, and never handle member health data. Paid referrals in healthcare raise anti-kickback/fee-splitting issues — counsel review required."
+  },
+  {
+    "id": "guardian-professional-security",
+    "organization": "Guardian Professional Security",
+    "website": "https://www.guardiansworld.com/",
+    "area": "Fort Lauderdale",
+    "division": "mobility",
+    "category": "Executive protection & security services (Florida Class B agency)",
+    "why": "South Florida-headquartered executive protection firm with a published Florida agency license; covers member travel and event protection.",
+    "pathway": "referral relationship / corporate account — requires counsel review of liability and licensing",
+    "contact_channel": "Contact page https://www.guardiansworld.com/contact-free-quote/ ; published info@guardiansworld.com; 1-844-827-3426",
+    "commercial_infrastructure": "Executive protection, strategy and digital-privacy partnership (360 Privacy); Florida HQ in Plantation plus Dania Beach, Georgia and Illinois offices.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official EP page: \"Guardian Professional Security, headquartered in South Florida, delivers premier Executive Protection services\"; License#: B-1600206",
+        "source_url": "https://www.guardiansworld.com/executive-protection/"
+      },
+      {
+        "claim": "Contact page: Florida Office / HQ Plantation, FL 33324; Dania Beach, FL 33004 office; License#: B-1600206",
+        "source_url": "https://www.guardiansworld.com/contact-free-quote/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Division set to \"mobility\" (closest existing value; no security division exists). Verify the Class B license on the FDACS Division of Licensing lookup before any referral. Area shown as Fort Lauderdale for Broward (HQ in Plantation)."
+  },
+  {
+    "id": "hk-defense-solutions",
+    "organization": "HK Defense Solutions",
+    "website": "https://hkdef.com/",
+    "area": "Palm Beach",
+    "division": "mobility",
+    "category": "Executive protection, estate & family-office security",
+    "why": "West Palm Beach protection firm focused on estate and family-office security, including digital-exposure work; fits Palm Beach members.",
+    "pathway": "referral relationship — requires counsel review of liability and licensing",
+    "contact_channel": "Contact page https://hkdef.com/contact-us/ ; published info@hkdef.com; (561) 510-8221",
+    "commercial_infrastructure": "Threat-mapping assessments (mutual NDA available), executive protection, estate security; HQ 1500 N Florida Mango Rd, West Palm Beach, FL 33409.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Executive Protection & Estate Security in Palm Beach, FL\"; family office security; License - B 3500148",
+        "source_url": "https://hkdef.com/"
+      },
+      {
+        "claim": "Contact page: HQ 1500 N Florida Mango Rd, West Palm Beach, FL 33409; Florida Security Agency License Class B 3500148; Class D and G licensed personnel",
+        "source_url": "https://hkdef.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-09",
+    "notes": "Division set to \"mobility\" (closest existing value; no security division exists). Verify license on FDACS lookup; client claims are self-reported marketing."
   }
 ]

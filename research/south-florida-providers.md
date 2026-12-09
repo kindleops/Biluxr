@@ -4,23 +4,25 @@ Verified 2026-12-08/09 from official websites, operator pages and authoritative 
 
 ## Counts
 
-**125 records**, each with at least one evidence URL that was fetched and checked.
+**150 records**, each with at least one evidence URL. The first 125 were verified on 2026-12-08; 25 more (villa and estate management, helicopter and Part 135 charter, household staffing, private chefs, chauffeurs, day-charter yachts, Palm Beach and Fort Lauderdale hotels, MICHELIN-recognized restaurants, medical wellness and executive protection) were added on 2026-12-09. Records whose evidence rests on a third-party listing, or whose official site was unreachable, say so in `notes` — re-confirm those before any approach.
+
+Area counts below cover the first 125 records.
 
 | Division | Records | | Area | Records |
 |---|---|---|---|---|
-| hospitality | 26 | | Miami (incl. Downtown, Design District, Wynwood, Opa-locka) | 39 |
-| dining | 22 | | Miami Beach | 25 |
-| aviation | 14 | | Fort Lauderdale (incl. FXE, Weston) | 19 |
+| hospitality | 31 | | Miami (incl. Downtown, Design District, Wynwood, Opa-locka) | 39 |
+| dining | 27 | | Miami Beach | 25 |
+| aviation | 20 | | Fort Lauderdale (incl. FXE, Weston) | 19 |
 | culture | 13 | | Palm Beach (incl. West Palm, Manalapan, Singer Island) | 18 |
-| yachts | 12 | | Brickell | 7 |
-| residences | 9 | | Coconut Grove | 5 |
-| wellness | 7 | | Bal Harbour | 4 |
+| yachts | 13 | | Brickell | 7 |
+| residences | 11 | | Coconut Grove | 5 |
+| wellness | 9 | | Bal Harbour | 4 |
 | experiences | 7 | | Boca Raton | 3 |
-| mobility | 6 | | Surfside / Sunny Isles Beach | 2 / 2 |
+| mobility | 10 | | Surfside / Sunny Isles Beach | 2 / 2 |
 | nightlife | 5 | | Key Biscayne | 1 |
 | clubs | 4 | | | |
 
-Priority: 37 are P1, the rest P2 or P3. Dining uses the 2026 MICHELIN Guide Florida (May 2026): L'Atelier de Joël Robuchon has 2 stars, and 13 more restaurants in the list hold 1 star, Green Stars, or both.
+Priority: 39 are P1, the rest P2 or P3. Dining uses the 2026 MICHELIN Guide Florida (May 2026): L'Atelier de Joël Robuchon has 2 stars, and 13 more restaurants in the list hold 1 star, Green Stars, or both.
 
 ## Top 25 to approach first
 

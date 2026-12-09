@@ -4,8 +4,10 @@ import { VIEWPORTS, expectAccessible, expectNoHorizontalOverflow, signInAs } fro
 const MEMBER_PAGES = [
   "/app",
   "/app/concierge",
+  "/app/discover",
   "/app/journeys",
   "/app/access",
+  "/app/value",
   "/app/membership",
   "/app/profile",
 ];
@@ -207,6 +209,7 @@ test.describe("Command", () => {
       "/command/partnerships/coverage",
       "/command/partnerships/intelligence",
       "/command/partnerships/new",
+      "/command/discovery",
       "/command/cohort",
       "/command/analytics",
       "/command/economics",
@@ -443,5 +446,170 @@ test.describe("network", () => {
     await expect(page.getByText(/Based on \d+ facts/).first()).toBeVisible();
     await page.getByRole("button", { name: "Approve as edited" }).first().click();
     await expect(page.getByText("Approved", { exact: true }).first()).toBeVisible();
+  });
+});
+
+test.describe("experience: plans, discovery, value, suggestions", () => {
+  const brief = `Nice next Friday, a driver from the airport, ${Date.now()}`;
+
+  test("a plan is approved step by step and confirmed only with a reference", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "member");
+    await page.getByLabel(/What can we arrange/).fill(brief);
+    await page.getByRole("button", { name: "Send to concierge" }).click();
+    await expect(page).toHaveURL(/\/app\/concierge\/.+\?new=1/);
+    const memberUrl = page.url().split("?")[0]!;
+    await expect(page.getByTestId("member-plan")).toHaveCount(0);
+
+    await signInAs(context, page, "concierge");
+    await page.goto(`/command/requests/${memberUrl.split("/").pop()}`);
+    const panel = page.getByTestId("plan-panel");
+    const steps = panel.getByTestId("plan-step");
+    await panel.getByText("Add a step").click();
+    await panel.getByLabel("Kind").selectOption("aviation");
+    await panel.getByLabel("Title").fill("Flight to Nice");
+    await panel.getByRole("button", { name: "Add as proposal" }).click();
+    await expect(steps).toHaveCount(1);
+    await panel.getByLabel("Kind").selectOption("mobility");
+    await panel.getByLabel("Title").fill("Driver from Nice airport");
+    await panel.getByRole("checkbox", { name: "Flight to Nice" }).check();
+    await panel.getByRole("button", { name: "Add as proposal" }).click();
+    await expect(steps).toHaveCount(2);
+    await expect(steps.getByText("After Flight to Nice")).toBeVisible();
+    for (let i = 0; i < 2; i++) {
+      await panel.getByRole("button", { name: "Send for approval" }).first().click();
+      await expect(steps.getByText("With the member")).toHaveCount(i + 1);
+    }
+    await expect(panel.getByRole("button", { name: "Mark requested" })).toHaveCount(0);
+
+    await signInAs(context, page, "member");
+    await page.goto(memberUrl);
+    const plan = page.getByTestId("member-plan");
+    const memberSteps = plan.getByTestId("member-plan-step");
+    await expect(memberSteps).toHaveCount(2);
+    await expect(memberSteps.getByText("Waiting for your approval")).toHaveCount(2);
+    await plan.getByRole("button", { name: "Approve" }).first().click();
+    await expect(memberSteps.getByText("Approved — being requested")).toBeVisible();
+    await page.reload();
+    await plan.getByRole("button", { name: "Ask for changes" }).click();
+    await plan.getByLabel("What would you like changed?").fill("A larger car, please.");
+    await plan.getByRole("button", { name: "Send to my concierge" }).click();
+    await expect(memberSteps.getByText("Being revised by your concierge")).toBeVisible();
+
+    await signInAs(context, page, "concierge");
+    await page.goto(`/command/requests/${memberUrl.split("/").pop()}`);
+    await expect(steps.getByText("Approved by the member")).toBeVisible();
+    await panel.getByRole("button", { name: "Mark requested" }).click();
+    await expect(steps.getByText("Requested from the provider")).toBeVisible();
+    await panel.getByRole("button", { name: "Confirm" }).click();
+    await expect(panel.getByRole("alert").filter({ hasText: /reference/ })).toBeVisible();
+    await panel.getByLabel("Supplier reference").fill("OP-88412");
+    await panel.getByRole("button", { name: "Confirm" }).click();
+    await expect(steps.getByText(/ref OP-88412/)).toBeVisible();
+    await panel.getByText(/Plan history/).click();
+    await expect(panel.getByText(/A larger car, please/)).toBeVisible();
+
+    // Cancelling the flight flags the driver, which depends on it.
+    await panel.getByRole("button", { name: "Cancel step" }).first().click();
+    await expect(steps.getByText(/Review needed: Flight to Nice was cancelled/)).toBeVisible();
+
+    await signInAs(context, page, "member");
+    await page.goto(memberUrl);
+    await expect(
+      plan.getByTestId("member-plan-step").getByText("Cancelled", { exact: true }),
+    ).toBeVisible();
+  });
+
+  test("discovery says how firm each opportunity is, and nothing is bookable", async ({
+    page,
+    context,
+  }) => {
+    const title = `Private morning at the gallery ${Date.now()}`;
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/discovery");
+    await expect(page.getByLabel("How firm").locator("option[value=bookable]")).toHaveCount(0);
+    await page.getByLabel("Title").fill(title);
+    await page
+      .getByLabel("Summary")
+      .fill("Before opening hours, with the curator. Dates depend on the museum.");
+    await page.getByLabel("How firm").selectOption("verified");
+    await page.getByRole("button", { name: "Save as draft" }).click();
+    await expect(
+      page.getByRole("alert").filter({ hasText: /source, when it was checked/ }),
+    ).toBeVisible();
+    // A refused form starts again; fill it in once more.
+    await page.getByLabel("Title").fill(title);
+    await page
+      .getByLabel("Summary")
+      .fill("Before opening hours, with the curator. Dates depend on the museum.");
+    await page.getByLabel("How firm").selectOption("editorial");
+    await page.getByRole("button", { name: "Save as draft" }).click();
+    await expect(page.getByTestId("curated-list").getByText(title)).toBeVisible();
+
+    await signInAs(context, page, "member");
+    await page.goto("/app/discover");
+    await expect(page.getByText(title)).toHaveCount(0);
+
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/discovery");
+    await page
+      .getByTestId("curated-list")
+      .locator("li", { hasText: title })
+      .getByRole("button", { name: "Publish" })
+      .click();
+    await expect(
+      page.getByTestId("curated-list").locator("li", { hasText: title }).getByText("published"),
+    ).toBeVisible();
+
+    await signInAs(context, page, "member");
+    await page.goto("/app/discover");
+    const card = page.getByTestId("discover-list").locator("li", { hasText: title });
+    await expect(card.getByTestId("availability-class")).toHaveText("Editorial");
+    await card.getByRole("link", { name: "Ask your concierge →" }).click();
+    await expect(page.getByLabel("New request")).toHaveValue(new RegExp(title));
+  });
+
+  test("member value is verified only with a document, and shown separately from estimates", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto(`/command/members`);
+    await page.locator('a[href^="/command/members/"]').first().click();
+    await page.waitForURL(/\/command\/members\/[0-9a-f-]{36}/);
+    const panel = page.getByTestId("value-panel");
+    await panel.getByText("Record value").click();
+    await panel.getByLabel("What the member received").fill("Resort credit, three nights");
+    await panel.getByLabel("Amount").fill("300");
+    await panel.getByLabel("Basis").selectOption("verified");
+    await panel.getByRole("button", { name: "Record" }).click();
+    await expect(panel.getByRole("alert").filter({ hasText: /document behind it/ })).toBeVisible();
+    await panel.getByLabel("What the member received").fill("Resort credit, three nights");
+    await panel.getByLabel("Amount").fill("300");
+    await panel.getByLabel("Basis").selectOption("verified");
+    await panel.getByLabel("Document", { exact: true }).fill("Folio 1182");
+    await panel.getByRole("button", { name: "Record" }).click();
+    await expect(panel.getByText("Recorded as verified value.")).toBeVisible();
+    await expect(panel.getByText(/verified \(Folio 1182\)/)).toBeVisible();
+  });
+
+  test("members control suggestions; they are off until turned on", async ({ page, context }) => {
+    await signInAs(context, page, "member");
+    await page.goto("/app/discover");
+    await expect(page.getByTestId("proactive-status")).toContainText("Suggestions are off");
+    await page.goto("/app/profile#suggestions");
+    const form = page.getByTestId("proactive-form");
+    await expect(form.getByRole("checkbox", { name: /empty-leg/ })).toBeDisabled();
+    await form.getByRole("checkbox", { name: /Bring me opportunities/ }).check();
+    await form.getByRole("checkbox", { name: /empty-leg/ }).check();
+    await form.getByRole("textbox", { name: "My airports" }).fill("mia, opf");
+    await form.getByRole("button", { name: "Save" }).click();
+    await expect(form.getByText(/within these limits/)).toBeVisible();
+    await page.goto("/app/discover");
+    await expect(page.getByTestId("proactive-status")).toContainText("empty-leg flights");
+    await page.goto("/app/value");
+    await expect(page.locator("h1")).toContainText("What Biluxr returned");
   });
 });

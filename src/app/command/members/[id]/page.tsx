@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { assignOwnerAction, summarizeMemberAction } from "@/app/command/actions";
 import { MembershipPanel } from "@/components/command/membership-panel";
+import { ValuePanel } from "@/components/command/value-panel";
 import { AddMemberPreference } from "@/components/command/member-tools";
 import { CommandPage, KeyValue, Panel } from "@/components/command/page";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,8 @@ import { StatusPill } from "@/components/ui/status";
 import { parseSummary } from "@/lib/ai/schemas";
 import { aiAvailable } from "@/lib/ai/service";
 import { requireStaff } from "@/lib/auth/session";
-import { membershipOps, staffRepository } from "@/lib/data";
+import { experienceStaff, membershipOps, staffRepository } from "@/lib/data";
+import { DIVISION_LABEL } from "@/lib/domain/commercial";
 import { NotFoundError } from "@/lib/data/repository";
 import { REQUEST_STATUS_PRESENTATION } from "@/lib/domain/requests";
 import { formatDateLong, formatDateRange, formatRelative } from "@/lib/format";
@@ -28,6 +30,12 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
   const record = m.membership
     ? await (await membershipOps(identity)).membershipRecord(id).catch(() => null)
     : null;
+  const exp = await experienceStaff(identity);
+  const [valueEntries, proactive] = await Promise.all([exp.memberValue(id), exp.proactive(id)]);
+  const feeMinor =
+    record?.membership.annualFee?.amountMinor ?? record?.tier?.annualFee?.amountMinor ?? null;
+  const valueCurrency =
+    record?.membership.annualFee?.currency ?? record?.tier?.annualFee?.currency ?? "USD";
   const latestSummary = m.summaries.find((s) => s.status !== "dismissed" && s.status !== "failed");
   const summary = latestSummary ? parseSummary(latestSummary.output) : null;
 
@@ -162,9 +170,44 @@ export default async function Member360Page({ params }: { params: Promise<{ id: 
               )}
             </Panel>
           </div>
+
+          <Panel title="Value delivered">
+            <ValuePanel
+              memberId={m.profile.id}
+              entries={valueEntries}
+              feeMinor={feeMinor}
+              currency={valueCurrency}
+              today={new Date().toISOString().slice(0, 10)}
+            />
+          </Panel>
         </div>
 
         <aside className="grid content-start gap-6">
+          <Panel title="Suggestions">
+            {proactive.proactiveEnabled ? (
+              <div className="grid gap-1 text-caption text-bone-300" data-testid="member-proactive">
+                <p>
+                  On · up to {proactive.maxPerMonth} a month ·{" "}
+                  {proactive.channel === "email" ? "app and email" : "app only"}
+                </p>
+                <p className="text-bone-500">
+                  {proactive.divisions.length
+                    ? proactive.divisions.map((d) => DIVISION_LABEL[d]).join(", ")
+                    : "Any kind"}
+                </p>
+                <p className="text-bone-500">
+                  Empty legs:{" "}
+                  {proactive.emptyLegsEnabled
+                    ? `yes, from ${proactive.homeAirports.join(", ") || "no airports given"}`
+                    : "no"}
+                </p>
+              </div>
+            ) : (
+              <p className="text-caption text-bone-500" data-testid="member-proactive">
+                Off. Do not bring this member opportunities unless they ask.
+              </p>
+            )}
+          </Panel>
           <Panel title="Contact">
             <KeyValue
               items={[

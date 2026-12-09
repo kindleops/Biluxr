@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   PlanError,
+  STEP_STATES,
+  STEP_TRANSITIONS,
+  affectedBy,
   nextActions,
   orderSteps,
   planState,
@@ -81,5 +85,47 @@ describe("orchestration", () => {
     p = transitionStep(p, "hotel", "declined", { at });
     expect(planState(p)).toBe("needs_attention");
     expect(nextActions(p).some((a) => a.what.startsWith("Find an alternative"))).toBe(true);
+  });
+});
+
+describe("orchestration in the database", () => {
+  it("keeps STEP_TRANSITIONS and plan_step_transition_allowed identical", () => {
+    const sql = readFileSync("supabase/migrations/20261212000100_phase3_experience.sql", "utf8");
+    const body = sql.slice(
+      sql.indexOf("function public.plan_step_transition_allowed"),
+      sql.indexOf("create or replace function public.request_plan_steps_guard"),
+    );
+    for (const from of STEP_STATES) {
+      const match = body.match(new RegExp(`when '${from}' then to_state in \\(([^)]*)\\)`));
+      const dbTargets = match
+        ? [...match[1]!.matchAll(/'([a-z_]+)'/g)].map((m) => m[1]).sort()
+        : [];
+      expect([...STEP_TRANSITIONS[from]].sort(), `transitions from ${from}`).toEqual(dbTargets);
+    }
+  });
+
+  it("finds every step a change affects, transitively", () => {
+    const steps = [
+      step("flight"),
+      step("transfer", { dependsOn: ["flight"] }),
+      step("checkin", { dependsOn: ["transfer"] }),
+      step("dinner", { dependsOn: ["checkin"] }),
+      step("spa"),
+    ];
+    expect(affectedBy(steps, "flight").sort()).toEqual(["checkin", "dinner", "transfer"]);
+    expect(affectedBy(steps, "spa")).toEqual([]);
+  });
+
+  it("a step flagged for review puts the plan in need of attention", () => {
+    const steps = [
+      step("a", {
+        state: "approved",
+        memberApprovedAt: at,
+        needsReview: true,
+        reviewReason: "x was cancelled",
+      }),
+    ];
+    expect(planState(steps)).toBe("needs_attention");
+    expect(nextActions(steps).some((n) => n.what.startsWith("Review a"))).toBe(true);
   });
 });

@@ -32,6 +32,9 @@ export interface PlanStep {
   confirmationNumber: string | null;
   /** Who approved, and when; required before anything is requested. */
   memberApprovedAt: string | null;
+  /** Set when a step this one depends on changed, was cancelled or declined. */
+  needsReview?: boolean;
+  reviewReason?: string | null;
 }
 
 export const STEP_TRANSITIONS: Record<StepState, readonly StepState[]> = {
@@ -146,12 +149,31 @@ export function transitionStep(
   );
 }
 
+/**
+ * Every step affected by a change to `id`: its dependents, and theirs. A new
+ * arrival airport means the transfer, the check-in and that evening's dinner
+ * all need another look.
+ */
+export function affectedBy(steps: PlanStep[], id: string): string[] {
+  const out: string[] = [];
+  const queue = [id];
+  while (queue.length) {
+    const current = queue.shift()!;
+    for (const s of steps)
+      if (s.dependsOn.includes(current) && !out.includes(s.id) && s.id !== id) {
+        out.push(s.id);
+        queue.push(s.id);
+      }
+  }
+  return out;
+}
+
 /** The plan's state, derived from its steps. */
 export function planState(steps: PlanStep[]): PlanState {
   const live = steps.filter((s) => s.state !== "cancelled");
   if (steps.length > 0 && live.length === 0) return "cancelled";
   if (live.length === 0) return "draft";
-  if (live.some((s) => s.state === "declined")) return "needs_attention";
+  if (live.some((s) => s.state === "declined" || s.needsReview)) return "needs_attention";
   if (live.every((s) => s.state === "confirmed")) return "confirmed";
   if (
     live.some((s) => s.state === "requested" || s.state === "approved" || s.state === "confirmed")
@@ -178,6 +200,56 @@ export function nextActions(
     }
     if (s.state === "declined")
       out.push({ stepId: s.id, who: "concierge", what: `Find an alternative to ${s.title}` });
+    if (s.needsReview && s.state !== "cancelled")
+      out.push({
+        stepId: s.id,
+        who: "concierge",
+        what: `Review ${s.title}: ${s.reviewReason ?? "a step it depends on changed"}`,
+      });
   }
   return out;
 }
+
+export const STEP_CATEGORY_LABEL: Record<SupplierCategory, string> = {
+  hotel: "Stay",
+  aviation: "Flight",
+  yacht: "Yacht",
+  residence: "Residence",
+  mobility: "Driver",
+  experience: "Experience",
+  dining: "Dining",
+  wellness: "Wellness",
+};
+
+export const STEP_STATE_STAFF_LABEL: Record<StepState, string> = {
+  proposed: "Proposal",
+  awaiting_member: "With the member",
+  approved: "Approved by the member",
+  requested: "Requested from the provider",
+  confirmed: "Confirmed",
+  declined: "Declined by the provider",
+  cancelled: "Cancelled",
+};
+
+export const STEP_STATE_MEMBER_LABEL: Record<StepState, string> = {
+  proposed: "Being revised by your concierge",
+  awaiting_member: "Waiting for your approval",
+  approved: "Approved — being requested",
+  requested: "Requested from the provider",
+  confirmed: "Confirmed",
+  declined: "Unavailable — your concierge is finding an alternative",
+  cancelled: "Cancelled",
+};
+
+export const STEP_TONE: Record<
+  StepState,
+  "neutral" | "attention" | "active" | "positive" | "muted" | "negative"
+> = {
+  proposed: "neutral",
+  awaiting_member: "attention",
+  approved: "active",
+  requested: "active",
+  confirmed: "positive",
+  declined: "negative",
+  cancelled: "muted",
+};
