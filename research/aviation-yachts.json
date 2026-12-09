@@ -1,0 +1,2968 @@
+[
+  {
+    "id": "avinode-marketplace",
+    "company": "Avinode Group (Avinode Marketplace, Schedaero, Paynode)",
+    "website": "https://avinode.com",
+    "division": "aviation",
+    "category": "B2B charter marketplace (brokers and operators)",
+    "coverage": "Global; marketplace search across 3,400+ aircraft per Avinode pricing page",
+    "tier_fit": "strategic",
+    "program_name": "Avinode broker membership (Starter / Advanced / Ultimate)",
+    "application_url": "https://avinode.com/join/",
+    "contact": "public business channel only",
+    "eligibility": "Brokers/professional buyers must act on behalf of an end client; charter must be a significant, public part of the business; valid business registration; not insolvent; ideally member of an industry body such as ACA or ACANA; must pass Know Your Business (KYB). Operators need a valid AOC / Part 135 certificate. Application takes about 30 days.",
+    "accreditation": "KYB compliance check; industry-body membership (ACA/ACANA) preferred, not stated as mandatory.",
+    "minimum_production": "No volume minimum published; eligibility requires charter to be a significant, public part of the business (a pre-launch Biluxr likely does not meet this yet - inferred).",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Broker tiers (USD, 6- or 12-month prepaid): Starter $740/mo, Advanced $1,058/mo, Ultimate $2,119/mo; additional users $128/mo. Operator membership $318/mo. Pricing may vary by business location.",
+    "commission": "None to Biluxr; Avinode is a subscription marketplace. Broker margin is set by the broker.",
+    "api": "partner_only",
+    "sandbox": "yes",
+    "white_label": "Avinode markets a branded website search tool (aircraft search, empty legs, trip requests) built on its API; web app and customer-facing APIs are extra-cost add-ons.",
+    "branding_restrictions": "End-client apps must not display seller names, tail numbers or identifying images without explicit Avinode approval.",
+    "merchant_of_record": "Broker member contracts with its client; Paynode is offered for broker-operator payments. Biluxr would be merchant/contracting party only if it became a member broker.",
+    "payment_model": "Paynode payments included in all tiers; commercial terms between broker and operator.",
+    "cancellation_responsibility": "Broker member (to its client, under Part 295 refund rules) and operator (to broker) per their contracts - inferred from structure.",
+    "customer_ownership": "Broker member owns client relationship; API client leads go to the company owning the API connection.",
+    "data_ownership": "Search results must not be stored or used to build a database; only data needed for the client's transaction may be retained.",
+    "restrictions": "Membership agreement; production API calls for testing prohibited; sandbox data must not be shared.",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Phase 2 only. Apply once Biluxr operates as a Part 295-compliant broker with demonstrable charter volume, ACA/ACANA membership and E&O insurance. Start at Advanced; move to Ultimate only if a member-facing empty-leg search is justified.",
+    "empty_legs": {
+      "offered": true,
+      "access": "Member-only empty-leg search in all tiers; API empty-leg search for API-connected members (buyer APIs from Ultimate tier).",
+      "update_frequency": "On-demand search; webhooks available for client leads. Refresh cadence of postings not published.",
+      "usage_rights": "End-client display allowed only without operator-identifying data; no storage/database building; legs are not scheduled flights and must be confirmed with operator."
+    },
+    "evidence": [
+      {
+        "claim": "Broker members must act on behalf of an end client, show charter is a significant public part of their business, and pass KYB; application about 30 days.",
+        "source_url": "https://avinode.com/join/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Industry-body membership such as ACA or ACANA is preferred for applicants.",
+        "source_url": "https://avinode.com/join/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Broker tiers Starter $740, Advanced $1,058, Ultimate $2,119 per month on 6- or 12-month prepaid contracts; Ultimate unlocks API access.",
+        "source_url": "https://avinode.com/pricing/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Empty leg search and Paynode are included in all broker tiers.",
+        "source_url": "https://avinode.com/pricing/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Schedaero and Paynode are listed as Avinode Group products/sites.",
+        "source_url": "https://avinode.com/join/",
+        "basis": "stated"
+      },
+      {
+        "claim": "A pre-launch concierge without charter history is unlikely to satisfy the 'significant, public part of the business' criterion.",
+        "source_url": "https://avinode.com/join/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Would Avinode accept a membership concierge acting as bona fide agent of its members?",
+      "Regional pricing for a Florida-based applicant.",
+      "Cost of the customer-facing API subscription and web app add-on."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Broadest single source of supply and empty legs."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Eligibility requires established charter business."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral B2B infrastructure, invisible to members."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global marketplace."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Enables broker margin later."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "4-6 month API projects, high tier needed."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Industry-standard platform with KYB."
+      }
+    }
+  },
+  {
+    "id": "avinode-empty-leg-api",
+    "company": "Avinode Group - Developer API (empty-leg search)",
+    "website": "https://developer.avinodegroup.com",
+    "division": "aviation",
+    "category": "Empty-leg data API (member-only)",
+    "coverage": "Avinode Marketplace empty-leg postings, global",
+    "tier_fit": "strategic",
+    "program_name": "Avinode API / End Client Empty Leg Search",
+    "application_url": "https://developer.avinodegroup.com/docs/sandbox",
+    "contact": "public business channel only",
+    "eligibility": "Current Avinode members in good standing; sandbox access granted when an integration starts, via API application questionnaire sent to the Avinode contact.",
+    "accreditation": "Avinode membership plus go-live checklist approval.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Developer cost (internal or agency) plus planning; Avinode cites 4-6 months of planning, development and testing.",
+    "recurring_costs": "Ongoing monthly API subscription (amount not published) on top of membership.",
+    "commission": "None; data access product.",
+    "api": "partner_only",
+    "sandbox": "yes",
+    "white_label": "Branded client-facing search is the stated use case.",
+    "branding_restrictions": "No seller names, tail numbers or identifying images without explicit Avinode approval.",
+    "merchant_of_record": "Not applicable (data product); bookings flow through the member broker.",
+    "payment_model": "Subscription.",
+    "cancellation_responsibility": "Not applicable to data; booking cancellations sit with broker/operator.",
+    "customer_ownership": "Client leads delivered to the company owning the API connection.",
+    "data_ownership": "Avinode data; must not be stored or used to build a database.",
+    "restrictions": "End clients cannot send RFQs directly to operators; must use client leads. Airport lookups must not be automated for scraping. Sandbox rebuilt weekly; credentials reset.",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Do not pursue before Avinode membership. If Biluxr later shows empty legs, show them as 'subject to operator confirmation' and never as held seats.",
+    "empty_legs": {
+      "offered": true,
+      "access": "POST /emptyleg/search against the Marketplace; price returned only if the leg is priced.",
+      "update_frequency": "On-demand per query; no published refresh cadence for postings.",
+      "usage_rights": "Display permitted with anonymisation; no storage beyond transaction needs; not scheduled flights."
+    },
+    "evidence": [
+      {
+        "claim": "API access is for current Avinode members in good standing and requires a monthly API subscription plus developer cost; 4-6 months typical.",
+        "source_url": "https://avinode.com/api/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Empty-leg search matches start/end airport and time span against Marketplace postings; price shown only if priced.",
+        "source_url": "https://developer.avinodegroup.com/docs/end-client-empty-leg-search",
+        "basis": "stated"
+      },
+      {
+        "claim": "Apps must not display seller names, tail numbers or identifying images without explicit Avinode approval; results must not be stored to build a database.",
+        "source_url": "https://developer.avinodegroup.com/docs/end-client-empty-leg-search",
+        "basis": "stated"
+      },
+      {
+        "claim": "Empty leg postings do not represent scheduled flights and must be confirmed with the operator.",
+        "source_url": "https://developer.avinodegroup.com/docs/end-client-empty-leg-search",
+        "basis": "stated"
+      },
+      {
+        "claim": "Sandbox access is granted when developing an integration; all testing must occur in sandbox; sandbox reset weekly.",
+        "source_url": "https://developer.avinodegroup.com/docs/sandbox",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Monthly API subscription price.",
+      "Whether approval to show operator names is ever granted to concierge brands."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Useful but anonymised and unconfirmed inventory."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Membership prerequisite."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Requires careful truthful presentation."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global postings."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Indirect revenue only."
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "High effort, long timeline."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Legs are not scheduled flights."
+      }
+    }
+  },
+  {
+    "id": "paynode",
+    "company": "Paynode (Avinode Group)",
+    "website": "https://avinode.com/paynode/",
+    "division": "aviation",
+    "category": "Charter payment rail (broker-operator)",
+    "coverage": "Avinode Group members",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Included with Avinode broker and operator memberships.",
+    "accreditation": "Avinode membership/KYB.",
+    "minimum_production": "Not applicable",
+    "setup_costs": "Included in membership per pricing page; transaction fees not published.",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Not applicable",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Not applicable",
+    "branding_restrictions": "Not applicable",
+    "merchant_of_record": "Facilitates payment between broker and operator; consumer-facing merchant of record remains the broker or operator.",
+    "payment_model": "B2B payment facilitation.",
+    "cancellation_responsibility": "Per broker-operator contract.",
+    "customer_ownership": "Not applicable",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires Avinode membership.",
+    "integration_complexity": "low",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Only relevant if Biluxr becomes an Avinode member broker; evaluate fees then.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Paynode payments are included in all Avinode broker tiers and in operator membership.",
+        "source_url": "https://avinode.com/pricing/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Paynode is presented as payments tailored for charter sales for brokers and operators.",
+        "source_url": "https://avinode.com/join/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Transaction fees and funds-holding terms (relevant to Part 295 refund obligations)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Invisible to members."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Membership-gated."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Avinode network only."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Cost item."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Bundled."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established."
+      }
+    }
+  },
+  {
+    "id": "jettly",
+    "company": "Jettly",
+    "website": "https://jettly.com",
+    "division": "aviation",
+    "category": "Online charter broker / marketplace with partner programs",
+    "coverage": "Stated global; not verified",
+    "tier_fit": "distribution",
+    "program_name": "Travel Partner program (also Client Referral, Broker Partner, Strategic Alliance)",
+    "application_url": "https://jettly.com/programs/travel-partner",
+    "contact": null,
+    "eligibility": "Search-index text describes the Travel Partner program as aimed at luxury travel advisors and concierge firms; page itself blocked (Cloudflare) so not confirmed.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Search-index text: 'Flight commission + jet card commission', 60-day cookie; no rates verified. Third-party listings conflict.",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Search-index text mentions 'white-label referrals'; unverified.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Low priority. Re-check pages from a normal browser; confirm Part 295 capacity, operator vetting standard (ARGUS/Wyvern) and commission in writing before any referral.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Jettly API page exists but could not be retrieved.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Travel Partner program page lists flight commission plus jet card commission and a 60-day cookie (from search-index snippet; page returned HTTP 403 to automated retrieval).",
+        "source_url": "https://jettly.com/programs/travel-partner",
+        "basis": "inferred"
+      },
+      {
+        "claim": "Jettly publishes an API integrations page aimed mainly at operators, brokers and FBOs (search-index snippet; page blocked).",
+        "source_url": "https://jettly.com/api-intregrations",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Actual commission rates and payment timing.",
+      "Capacity under Part 295 (agent vs indirect air carrier).",
+      "Whether API offers empty legs with redistribution rights."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Programs appear open-application."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass-market positioning."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unverified."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified rates."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown API terms."
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No vetting evidence retrieved."
+      }
+    }
+  },
+  {
+    "id": "air-charter-service",
+    "company": "Air Charter Service (ACS)",
+    "website": "https://www.aircharterservice.com",
+    "division": "aviation",
+    "category": "Global charter broker",
+    "coverage": "Global; U.S. offices incl. Hollywood FL (Miami number listed)",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public agent/referral program found; travel-companies page offers charter arrangement for travel agents, TMCs and tour operators.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "ACS states it is not an aircraft operator or direct air carrier; contracting capacity per quote not stated publicly.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Approach the South Florida office as a referral/agent counterpart for large-cabin, group and international trips; request written agent terms and Part 295 capacity disclosure.",
+    "empty_legs": {
+      "offered": true,
+      "access": "Contact a charter specialist to register regular routes; ACS notifies when a leg appears.",
+      "update_frequency": "Ad hoc alerts; no feed.",
+      "usage_rights": "No feed or redistribution rights offered."
+    },
+    "evidence": [
+      {
+        "claim": "ACS arranges charters for travel agents, travel management companies and tour operators.",
+        "source_url": "https://aircharterservice.com/specialist-solutions/travel-companies",
+        "basis": "stated"
+      },
+      {
+        "claim": "ACS is not an aircraft operator or a direct air carrier and is not in operational control of aircraft.",
+        "source_url": "https://www.aircharterservice.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "U.S. office address in Hollywood, FL with a Miami phone number.",
+        "source_url": "https://www.aircharterservice.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Empty legs are offered by contacting a specialist with regular routes for notification.",
+        "source_url": "https://www.aircharterservice.com/private-charter/empty-legs",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agent/referral compensation.",
+      "Operator vetting standard and audit providers used.",
+      "Whether ACS contracts as agent or indirect air carrier."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Group, large-cabin and international capability."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Works with travel trade; no published program."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Broad commercial brand."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown terms."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Human workflow."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large established broker."
+      }
+    }
+  },
+  {
+    "id": "vistajet",
+    "company": "VistaJet (Vista Global)",
+    "website": "https://www.vistajet.com",
+    "division": "aviation",
+    "category": "Subscription program operator group (Program membership)",
+    "coverage": "Global; 'Vista Members' fleet of over 270 aircraft' per referral page",
+    "tier_fit": "preferred",
+    "program_name": "Member referral (5% of referred member's funded hours)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Published referral reward is for existing Program members via their sales advisor; no third-party agent program found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Member referral: 5% of referred friend's funded flight hours in first 12 months, credited as hours (not cash). Third-party/agent terms: Requires direct discussion.",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "VistaJet US Inc. is an air charter broker that does not operate aircraft; U.S.-registered aircraft operated by licensed U.S. direct air carriers; VistaJet Limited operates 9H aircraft under Maltese AOC MT-17.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Not a first relationship. For members already on Vista programs, coordinate as their concierge; ask Vista corporate whether an introducer agreement exists for membership concierges.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "No public empty-leg feed found on VistaJet site.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Members referring a friend who signs a Program earn 5% of the friend's flight hours funded in their first 12 months.",
+        "source_url": "https://www.vistajet.com/en/memberships/referral/",
+        "basis": "stated"
+      },
+      {
+        "claim": "VistaJet US Inc. is an air charter broker that does not operate aircraft; VistaJet Limited holds Maltese AOC MT-17.",
+        "source_url": "https://www.vistajet.com/en/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Existence and terms of an introducer agreement for non-member concierges."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Global long-range program."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Only member referral published."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Strong fit with discreet positioning."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global fleet."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Hours credit, not cash."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship-based."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large fleet operator group."
+      }
+    }
+  },
+  {
+    "id": "xo",
+    "company": "XO (Vista Global)",
+    "website": "https://flyxo.com",
+    "division": "aviation",
+    "category": "Charter marketplace / membership (broker)",
+    "coverage": "Global marketplace; U.S. focus",
+    "tier_fit": "distribution",
+    "program_name": "XO Alliance Operator (supply side); XO Brand Partnerships; member referral credit",
+    "application_url": "https://flyxo.com/partnership/",
+    "contact": "public business channel only",
+    "eligibility": "Brand partnership form is for lifestyle brands offering benefits to XO members; operator program requires FAA certificate number. No concierge/agent commission program found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "XO Global LLC, an air charter broker, is not a direct air carrier and does not operate aircraft; Fla. Seller of Travel Ref. No. ST42114.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Subject to XO terms at flyxo.com/legal.",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Watch only. Brand-partnership channel runs the wrong way (Biluxr offering benefits to XO members). Note XO's Florida Seller of Travel registration as a compliance benchmark.",
+    "empty_legs": {
+      "offered": true,
+      "access": "XO Alliance Operators publish empty legs and sell them by the seat inside the XO marketplace; no third-party feed found.",
+      "update_frequency": "unknown",
+      "usage_rights": "No redistribution rights published."
+    },
+    "evidence": [
+      {
+        "claim": "XO Global LLC is an air charter broker, not a direct air carrier, and holds Fla. Seller of Travel Ref. No. ST42114.",
+        "source_url": "https://flyxo.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Operators can sell empty legs by the seat and launch shared flights in the XO Marketplace.",
+        "source_url": "https://flyxo.com/operator-partners/",
+        "basis": "stated"
+      },
+      {
+        "claim": "XO brand partnerships offer XO members benefits from partner brands.",
+        "source_url": "https://flyxo.com/partnership/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Under what DOT authority XO sells per-seat empty legs (Part 295 covers single-entity charter only).",
+      "Whether any agent program exists."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Shared-seat products can suit members."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "No agent program found."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mass-premium marketplace."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large marketplace."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No commission path."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Vista-backed."
+      }
+    }
+  },
+  {
+    "id": "netjets",
+    "company": "NetJets",
+    "website": "https://www.netjets.com",
+    "division": "aviation",
+    "category": "Fractional / jet card operator",
+    "coverage": "U.S. and Europe; FAA list shows NetJets Aviation, Inc. with 754 Part 135 aircraft rows",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public referral, agent or affiliate program found on netjets.com.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "NetJets contracts directly with owners/card holders (inferred; direct-sale model).",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "n/a",
+    "recommended_pathway": "No distribution pathway. Serve members who already own shares by coordinating ground/hotel logistics around their NetJets trips.",
+    "empty_legs": {
+      "offered": false,
+      "access": "No public empty-leg sales found.",
+      "update_frequency": "Not applicable",
+      "usage_rights": "Not applicable"
+    },
+    "evidence": [
+      {
+        "claim": "NetJets Aviation, Inc. appears on the FAA Part 135 operator and aircraft list (designator DXTA).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "No referral/agent program link found on the NetJets U.S. homepage at retrieval.",
+        "source_url": "https://www.netjets.com/en-us/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether NetJets pays introducer fees privately (not public)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Top-tier for members who fly 50+ hours."
+      },
+      "commercial_accessibility": {
+        "value": 0,
+        "basis": "inference",
+        "note": "No program found."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Strong fit."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Large U.S. fleet."
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "None."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Nothing to integrate."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Large certificated operator."
+      }
+    }
+  },
+  {
+    "id": "flexjet",
+    "company": "Flexjet",
+    "website": "https://flexjet.com",
+    "division": "aviation",
+    "category": "Fractional / lease operator (group includes FXAIR, Sentient Jet)",
+    "coverage": "U.S. and Europe; FAA list shows Flexjet, LLC with 339 Part 135 aircraft rows",
+    "tier_fit": "strategic",
+    "program_name": "Flexjet partnerships (owner benefit partners)",
+    "application_url": "https://flexjet.com/en-us/partnerships",
+    "contact": "public business channel only",
+    "eligibility": "Partnerships page covers hotels, wineries, travel solutions, lifestyle, wellness and yachting brands providing benefits to Flexjet Owners; no agent commission program found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Not a first relationship. Possible later as a benefit partner (Biluxr services to Flexjet owners) - that is a marketing deal, not distribution.",
+    "empty_legs": {
+      "offered": false,
+      "access": "No public empty-leg feed found.",
+      "update_frequency": "Not applicable",
+      "usage_rights": "Not applicable"
+    },
+    "evidence": [
+      {
+        "claim": "Flexjet partners with hotels, wineries, travel solutions, lifestyle, wellness and yachting brands to create experiences for Flexjet aircraft Owners.",
+        "source_url": "https://flexjet.com/en-us/partnerships",
+        "basis": "stated"
+      },
+      {
+        "claim": "Flexjet, LLC appears on the FAA Part 135 operator and aircraft list (designator J7SA).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "PrivateFly is described as a sister company to Flexjet.",
+        "source_url": "https://www.privatefly.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Introducer terms for membership concierges, if any."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "High-end fractional."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Only brand-benefit partnerships."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Good fit."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Large fleet."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No commission path."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "None needed."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Large certificated operator."
+      }
+    }
+  },
+  {
+    "id": "fxair-privatefly",
+    "company": "FXAIR (formerly PrivateFly; Flexjet group)",
+    "website": "https://www.fxair.com",
+    "division": "aviation",
+    "category": "On-demand charter provider / broker",
+    "coverage": "Global (UK, Europe, U.S.)",
+    "tier_fit": "preferred",
+    "program_name": "Aviator and Aviator+ memberships (client-facing)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public agent program found on FXAIR site. PrivateFly historically partnered with Virtuoso (third-party coverage, not retrieved).",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Ask FXAIR U.S. whether it accepts referrals from membership concierges and in what Part 295 capacity; secondary to Linear/Wheels Up.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "No empty-leg page found at retrieval.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "PrivateFly is now known as FXAIR to streamline the group's charter offering globally.",
+        "source_url": "https://www.privatefly.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "PrivateFly is a sister company to Flexjet.",
+        "source_url": "https://www.privatefly.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "FXAIR offers tiered Aviator and Aviator+ memberships.",
+        "source_url": "https://www.fxair.com/en-us",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agent/referral terms.",
+      "Contracting capacity in U.S. sales."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Premium on-demand."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No published program."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Premium positioning."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Flexjet-group."
+      }
+    }
+  },
+  {
+    "id": "sentient-jet",
+    "company": "Sentient Jet (Flexjet group)",
+    "website": "https://sentient.com",
+    "division": "aviation",
+    "category": "Jet card program (broker model)",
+    "coverage": "U.S.",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public advisor/agent program found on sentient.com at retrieval; historical consumer referral promotions reported by trade press (not retrieved).",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Optional. Members who prefer a card can be introduced; ask about introducer terms.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not published.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Sentient Jet offers SJ25 and SJ25+ 25-hour jet cards and a limited 10-hour card.",
+        "source_url": "https://sentient.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "No referral/advisor program link found on the homepage at retrieval.",
+        "source_url": "https://sentient.com/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether Sentient pays introducers.",
+      "Operator certification standard ('Sentient Certified') criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Simple card product."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No program found."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "U.S."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "None needed."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Long-standing program."
+      }
+    }
+  },
+  {
+    "id": "magellan-jets",
+    "company": "Magellan Jets",
+    "website": "https://magellanjets.com",
+    "division": "aviation",
+    "category": "Jet card / charter / fractional provider (broker model)",
+    "coverage": "U.S.",
+    "tier_fit": "preferred",
+    "program_name": "Certified Advisor by Magellan Jets (independent broker advisors)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Announced June 2026 as a program for 'elite independent broker advisors'; advisors must complete certification training (per trade press) - official release confirms program name only.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Monitor; request program terms. Fit is uncertain because the program targets independent brokers, not concierge memberships.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "App offers instant booking of available charters; no third-party feed found.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Magellan Jets announced a new program for elite independent broker advisors, Certified Advisor by Magellan Jets, led by Matthew Harris (June 9, 2026).",
+        "source_url": "https://magellanjets.com/news/magellan-jets-accelerates-growth-strategy-appoints-two-industry-veterans-to-lead-next-chapter-of-expansion/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Magellan Jets app offers instant booking of available charters.",
+        "source_url": "https://magellanjets.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Compensation, training cost, and whether a concierge entity can enrol.",
+      "Contracting capacity and who holds client funds."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Cards and charter."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Advisor program exists; terms unknown."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "U.S."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship-based."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown vetting."
+      }
+    }
+  },
+  {
+    "id": "victor",
+    "company": "Victor (Fly Victor)",
+    "website": "https://www.flyvictor.com",
+    "division": "aviation",
+    "category": "On-demand charter booking platform (broker)",
+    "coverage": "Global (London-based)",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Website blocked automated retrieval; no partner program verified.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Do not pursue now. Ownership changed in 2023; current U.S. operations not verified.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not verified.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Aviation Investment Group (Abu Dhabi) acquired all outstanding shares of Fly Victor from founder Clive Jackson, announced November 2023.",
+        "source_url": "https://ainonline.com/aviation-news/business-aviation/2023-11-24/abu-dhabi-investors-acquire-charter-platform-fly-victor",
+        "basis": "stated"
+      },
+      {
+        "claim": "flyvictor.com returned HTTP 403 to automated retrieval on 2026-12-08; current status unverified.",
+        "source_url": "https://ainonline.com/aviation-news/business-aviation/2023-11-24/abu-dhabi-investors-acquire-charter-platform-fly-victor",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Current operating status and U.S. Part 295 capacity.",
+      "Any agent program."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Global claims."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Ownership change; unverified."
+      }
+    }
+  },
+  {
+    "id": "wheels-up",
+    "company": "Wheels Up",
+    "website": "https://wheelsup.com",
+    "division": "aviation",
+    "category": "Membership + charter provider (Part 135 operator and broker; owns Air Partner)",
+    "coverage": "U.S. and international (Air Partner entities for non-U.S. flights)",
+    "tier_fit": "preferred",
+    "program_name": "Wheels Up travel agency program (via Delta Pro agency portal)",
+    "application_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html",
+    "contact": "public business channel only",
+    "eligibility": "Travel management companies and travel agents; quote requests via agency@wheelsup.com or form on Delta Pro page. Whether a membership concierge (non-IATA) qualifies: Requires direct discussion.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "'Incentive programs for agents selling Wheels Up private charters or memberships'; rates not published.",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Flights arranged by Wheels Up Partners LLC, Wheels Up Private Jets LLC or Air Partner LLC as bona fide agent for charterer (foreign flights via Air Partner entities as foreign indirect air carriers); broker disclosed in Trip Quote. When Wheels Up entities operate, they are the direct air carrier.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "First-wave referral relationship. Ask the agency team whether Biluxr can enrol as an agency, what incentive applies, and confirm Wheels Up remains the contracting party with the member.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "No public third-party feed found.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Travel agency benefits include incentive programs for agents selling Wheels Up charters or memberships, and a dedicated sales team for TMCs and agents.",
+        "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Passenger flights are arranged by Wheels Up Partners LLC, Wheels Up Private Jets LLC or Air Partner LLC acting as bona fide agent for charterer; broker disclosed in Trip Quote.",
+        "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Wheels Up Private Jets LLC appears on the FAA Part 135 list (designator CVGA).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "Fraser Yachts lists Wheels Up as a brand partner.",
+        "source_url": "https://www.fraseryachts.com/en/partners/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Incentive amount and payment timing.",
+      "Agency eligibility without IATA/CLIA credentials.",
+      "Diamond Medallion offer conditions for members."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "On-demand plus Delta benefits."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Published agency channel."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mass-premium brand."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "U.S. operator plus Air Partner international."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Rates unknown."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Email/form workflow."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Certificated operator with disclosed structure."
+      }
+    }
+  },
+  {
+    "id": "blade-joby",
+    "company": "Blade (passenger business, now a Joby Aviation subsidiary)",
+    "website": "https://www.blade.com",
+    "division": "aviation",
+    "category": "Helicopter / short-hop passenger service",
+    "coverage": "Joby cites Blade terminals in New York and Southern Europe; South Florida service not verified",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "blade.com blocked automated retrieval; no agent program verified.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Not relevant for Miami launch unless Joby/Blade confirms South Florida service. Monitor Joby's Florida plans.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not verified.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Joby completed its acquisition of Blade Air Mobility's passenger business (announced August 29, 2025); Blade passenger operations continue as a wholly owned Joby subsidiary.",
+        "source_url": "https://www.jobyaviation.com/news/joby-completes-acquisition-of-blades-passenger-business/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Joby cites Blade's terminal network in markets such as New York and Southern Europe.",
+        "source_url": "https://www.jobyaviation.com/news/joby-completes-acquisition-of-blades-passenger-business/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether Blade operates in South Florida in 2026-27.",
+      "Operator model and Part 295 capacity."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Not in founding market."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 1,
+        "basis": "inference",
+        "note": "NY/Europe."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Joby-backed."
+      }
+    }
+  },
+  {
+    "id": "flyexclusive",
+    "company": "flyExclusive (Exclusive Jets, LLC)",
+    "website": "https://flyexclusive.com",
+    "division": "aviation",
+    "category": "Part 135 operator (jet club, fractional, charter)",
+    "coverage": "U.S.; FAA list shows EXCLUSIVE JETS LLC with 74 Part 135 aircraft rows",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Partners page lists brand partners for members; no agent program found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Not a first relationship. Volato's empty-leg platform (Vaunt) sale to flyExclusive was reported pending in 2026 (third-party, not retrieved) - re-check if an empty-leg channel emerges.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not verified.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "EXCLUSIVE JETS LLC appears on the FAA Part 135 list (designator 3EJA).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "flyExclusive offers Jet Club, fractional ownership and seaplane charter.",
+        "source_url": "https://flyexclusive.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "flyExclusive partners page connects members to partner brands.",
+        "source_url": "https://flyexclusive.com/partners/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agent/referral terms.",
+      "Status of Vaunt empty-leg app."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Not Miami-based."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No program."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "U.S. fleet."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Certificated operator."
+      }
+    }
+  },
+  {
+    "id": "linear-air",
+    "company": "Linear Air",
+    "website": "https://www.linearair.com",
+    "division": "aviation",
+    "category": "Charter broker with published travel partner program",
+    "coverage": "U.S.-centric; claims access to 7,000+ aircraft",
+    "tier_fit": "distribution",
+    "program_name": "Travel Partner Program",
+    "application_url": "https://www.linearair.com/travel-partners/",
+    "contact": "public business channel only",
+    "eligibility": "Qualified travel agencies, corporate travel advisors, executive travel planners and luxury travel advisors booking for their own clients; application reviewed and approved; sign Travel Partner Agreement.",
+    "accreditation": "Not stated beyond Linear's review.",
+    "minimum_production": "None stated; tiers by calendar-year volume.",
+    "setup_costs": "None stated.",
+    "recurring_costs": "None stated.",
+    "commission": "5% to 8% of eligible completed charter revenue: 5% on first $24,999; 6% from $25,000; 7% from $75,000; 8% from $150,000 (calendar year; rate carries into next year). Paid by ACH within 30 days after flight completion and client payment clearing.",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "No; Linear sources aircraft and issues the quote.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Linear Air handles payment processing and issues the quote (inferred: Linear is the contracting broker).",
+    "payment_model": "Client pays Linear; commission paid to partner after flight.",
+    "cancellation_responsibility": "Linear (as contracting broker) per its terms - inferred.",
+    "customer_ownership": "Partner remains the client's adviser; Linear handles traveler support.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "First-wave referral relationship: published terms, no fees, Linear does operator due diligence and payment. Verify Linear's Part 295 capacity, audit standard (ARGUS/Wyvern) and insurance before signing.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not published.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Program open to qualified travel agencies, corporate travel advisors, executive travel planners and luxury travel advisors.",
+        "source_url": "https://www.linearair.com/travel-partners/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Partners earn 5%-8% on eligible completed charter revenue by calendar-year tier; paid by ACH within 30 days after flight and cleared payment.",
+        "source_url": "https://www.linearair.com/travel-partners/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Linear handles aircraft availability, pricing, operational coordination, documentation, payment processing and traveler support, and does operator due diligence.",
+        "source_url": "https://www.linearair.com/travel-partners/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Does Linear accept a membership concierge (not a travel agency)?",
+      "Linear's operator vetting standard and audits.",
+      "Treatment of commission if member cancels."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Light-to-mid jets, U.S."
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Published, fee-free program."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral brand, not member-facing."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "U.S."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "5-8% published."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Form/phone workflow."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Vetting standard not verified."
+      }
+    }
+  },
+  {
+    "id": "avi-go-empty-leg-api",
+    "company": "Avi-Go",
+    "website": "https://avi-go.com",
+    "division": "aviation",
+    "category": "Empty-leg data API (commercial)",
+    "coverage": "Global; claims 2,000+ empty legs and routes",
+    "tier_fit": "distribution",
+    "program_name": "Empty Leg API",
+    "application_url": "https://avi-go.com/empty-leg-api",
+    "contact": "public business channel only",
+    "eligibility": "Built primarily for brokers, marketplaces, travel platforms and aviation sales teams; access requested and use case confirmed by Avi-Go.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "One-time setup fee (amount not published).",
+    "recurring_costs": "Monthly subscription tailored to use case (amount not published).",
+    "commission": "Not applicable (data product).",
+    "api": "yes",
+    "sandbox": "yes",
+    "white_label": "Feed can power the buyer's own search UI; requires custom development (no CMS/no-code integration).",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Not applicable; final pricing and availability confirmed by operator before booking.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Developer required; licence terms not published.",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Phase 2 candidate for an internal (staff-only) empty-leg alert tool. Obtain licence terms on redistribution, operator identification and caching before any member-facing display.",
+    "empty_legs": {
+      "offered": true,
+      "access": "REST API with API key; 7-day free sandbox trial, no card.",
+      "update_frequency": "Vendor claims 'real-time live availability updates'; refresh expectations agreed per customer.",
+      "usage_rights": "Not published; prices set by operators and confirmed before booking."
+    },
+    "evidence": [
+      {
+        "claim": "Avi-Go offers a 7-day free sandbox trial of its empty-leg API, built for brokers, marketplaces and travel platforms.",
+        "source_url": "https://avi-go.com/empty-leg-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "API access includes a one-time setup fee and a monthly subscription tailored to the use case.",
+        "source_url": "https://avi-go.com/empty-leg-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "Empty-leg prices are set by operators; final pricing and availability confirmed by the operator before booking.",
+        "source_url": "https://avi-go.com/empty-leg-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "The API requires custom development and cannot be integrated into CMS-template or no-code sites.",
+        "source_url": "https://avi-go.com/empty-leg-api",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Licence terms for member-facing display and caching.",
+      "Source of supply and operator certification checks.",
+      "Actual refresh latency."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Useful alerts if accurate."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Self-serve sandbox."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Global claim."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Indirect."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Developer needed."
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Third-party aggregation; unverified accuracy."
+      }
+    }
+  },
+  {
+    "id": "fl3xx-empty-legs",
+    "company": "FL3XX (operator software) - empty-leg API",
+    "website": "https://developer.fl3xx.com",
+    "division": "aviation",
+    "category": "Operator scheduling software exposing operator-enabled empty legs",
+    "coverage": "Only operators using FL3XX who enable legs",
+    "tier_fit": "distribution",
+    "program_name": "FL3XX API (marketplace read)",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "API Legal includes partner agreement, developer policy, developer terms, NDA and DPA; access path is via the operator and FL3XX.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "high",
+    "pursue_at": "property",
+    "recommended_pathway": "Relevant only inside a direct operator agreement: ask a South Florida operator using FL3XX to expose its empty legs to Biluxr under a written data agreement.",
+    "empty_legs": {
+      "offered": true,
+      "access": "Each positioning/empty leg must be enabled manually by the operator in FL3XX before it is exposed via API.",
+      "update_frequency": "Operator-driven; per enabled leg.",
+      "usage_rights": "Governed by FL3XX partner agreement and developer terms; operator controls exposure."
+    },
+    "evidence": [
+      {
+        "claim": "To retrieve empty-leg data via the API, each positioning/empty leg must be enabled manually in the FL3XX web app.",
+        "source_url": "https://developer.fl3xx.com/guides/guides/empty-legs",
+        "basis": "stated"
+      },
+      {
+        "claim": "FL3XX API legal documents include a partner agreement, developer policy, developer terms, NDA and DPA.",
+        "source_url": "https://developer.fl3xx.com/guides/guides/empty-legs",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Which South Florida operators use FL3XX.",
+      "Partner agreement fees."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Single-operator inventory."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Partner agreement plus operator consent."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Per operator."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Indirect."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "High effort."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Operator-sourced, authoritative."
+      }
+    }
+  },
+  {
+    "id": "presidential-aviation",
+    "company": "Presidential Aviation",
+    "website": "https://www.presidential-aviation.com",
+    "division": "aviation",
+    "category": "South Florida Part 135 operator / aircraft management",
+    "coverage": "Fort Lauderdale base (1725 NW 51st Place, FL 33309); worldwide charter claimed",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public agent program; direct commercial discussion required.",
+    "accreditation": "Self-stated ARGUS Platinum, Wyvern Wingman and IS-BAO Stage 2; verify with ARGUS/Wyvern/IBAC registries.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Operator (direct air carrier) when it contracts directly with the charterer.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "First-wave direct operator relationship for Miami/Fort Lauderdale departures: request AOC copy, D085 aircraft list, insurance certificates, audit reports, and agent/referral terms. Biluxr acts only as introducer until counsel confirms model.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Ask operator directly; possible structured feed if they use scheduling software with export.",
+      "update_frequency": "unknown",
+      "usage_rights": "Would be set by a direct written agreement."
+    },
+    "evidence": [
+      {
+        "claim": "PRESIDENTIAL AVIATION INC appears on the FAA Part 135 list (designator 9PVA, South Florida CHDO SO19, 14 aircraft rows).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "Presidential states it is an ARGUS Platinum rated firm, a Wyvern Wingman company and an IS-BAO Stage 2 registered charter operator.",
+        "source_url": "https://www.presidential-aviation.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Presidential lists a Fort Lauderdale, FL 33309 address.",
+        "source_url": "https://www.presidential-aviation.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agent/referral compensation and contracting form.",
+      "Current audit certificates (independent confirmation).",
+      "Fleet categories on D085 at contract time."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Local departures with audited operator."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Direct discussion needed."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Discreet operator brand."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Single operator fleet."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown terms."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Phone/email workflow."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Certificated plus self-stated audits."
+      }
+    }
+  },
+  {
+    "id": "fly-alliance",
+    "company": "Fly Alliance, Inc.",
+    "website": "https://flyalliance.com",
+    "division": "aviation",
+    "category": "Part 135 operator / jet cards / management",
+    "coverage": "Lists Miami among offices; FAA list shows Fly Alliance, Inc. with 18 aircraft rows (CHDO SO15)",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public agent program found.",
+    "accreditation": "Self-stated ARGUS Platinum, Wyvern Wingman, IS-BAO Registered, FAA Part 135.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Alternate to Presidential Aviation for the direct-operator slot; same diligence pack.",
+    "empty_legs": {
+      "offered": "unknown",
+      "access": "Not published.",
+      "update_frequency": "unknown",
+      "usage_rights": "unknown"
+    },
+    "evidence": [
+      {
+        "claim": "Fly Alliance, Inc. appears on the FAA Part 135 list (designator 3GJA).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx",
+        "basis": "stated"
+      },
+      {
+        "claim": "Site displays ARGUS Platinum, Wyvern Wingman, IS-BAO Registered and FAA Part 135.",
+        "source_url": "https://flyalliance.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Site lists Miami among its locations.",
+        "source_url": "https://flyalliance.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Where aircraft are based (Miami vs elsewhere).",
+      "Referral terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Local option."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Direct discussion."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Small fleet."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Simple."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Certificated plus self-stated audits."
+      }
+    }
+  },
+  {
+    "id": "myba",
+    "company": "MYBA - The Worldwide Yachting Association",
+    "website": "https://www.myba-association.com",
+    "division": "yachts",
+    "category": "Trade association and standard charter agreement publisher",
+    "coverage": "Global (France-based); large professionally crewed yachts",
+    "tier_fit": "strategic",
+    "program_name": "MYBA Corporate / Individual Membership; MYBA Charter Agreement",
+    "application_url": "https://www.myba-association.com/en/become-a-member.cfm",
+    "contact": "public business channel only",
+    "eligibility": "For confirmed, established yacht charter brokers, sales brokers and yacht managers for large professionally crewed yachts; company must hold Corporate Membership before individuals join.",
+    "accreditation": "Membership application; E-Contract and YACHTFOLIO subscription advised before applying.",
+    "minimum_production": "Not stated; 'confirmed, established' brokers only.",
+    "setup_costs": "One-off entry fee EUR 500 (corporate) / EUR 200 (individual).",
+    "recurring_costs": "EUR 300/yr (5 or fewer staff), EUR 500/yr (up to 25), EUR 1,000/yr (26+); individuals EUR 200/yr.",
+    "commission": "Not applicable (association).",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Not applicable; the MYBA Charter Agreement is between owner and charterer via brokers.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Do not apply at launch (not an established charter broker). Use MYBA-member brokers and insist the MYBA Charter Agreement is used for crewed charters.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "MYBA is an association for confirmed, established yacht charter brokers, sales brokers and yacht managers for large professionally crewed yachts.",
+        "source_url": "https://www.myba-association.com/en/become-a-member.cfm",
+        "basis": "stated"
+      },
+      {
+        "claim": "Entry fee EUR 500 corporate / EUR 200 individual; annual fees EUR 300 / 500 / 1,000 by staff size; individuals EUR 200.",
+        "source_url": "https://www.myba-association.com/en/become-a-member.cfm",
+        "basis": "stated"
+      },
+      {
+        "claim": "Members get preferential tariffs on the MYBA Charter Agreement, MoA and YACHTFOLIO.",
+        "source_url": "https://www.myba-association.com/en/become-a-member.cfm",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current MYBA Charter Agreement edition and clause on broker commission (not public)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Standard contract protects members."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Established brokers only."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Professional standard."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "No revenue."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "None."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Industry standard."
+      }
+    }
+  },
+  {
+    "id": "fraser-yachts",
+    "company": "Fraser Yachts",
+    "website": "https://www.fraseryachts.com",
+    "division": "yachts",
+    "category": "Superyacht brokerage (charter retail, sales, management)",
+    "coverage": "Global; 240+ professionals in 21 locations; Fort Lauderdale charter retail team",
+    "tier_fit": "preferred",
+    "program_name": "Fraser brand partners",
+    "application_url": "https://www.fraseryachts.com/en/partners/",
+    "contact": "public business channel only",
+    "eligibility": "Brand partners are selected leaders across luxury travel, private aviation, superyacht services and destinations (e.g., Wheels Up). Referral/introducer terms not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Charter contract between owner and charterer via broker (industry norm; Fraser-specific terms not public) - inferred.",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Alternate first yacht relationship via Fort Lauderdale charter retail team; request introducer agreement and confirm MYBA contract use.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Fraser has 240+ professionals across 21 locations arranging thousands of charters.",
+        "source_url": "https://www.fraseryachts.com/en/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Fraser lists Fort Lauderdale charter retail brokers on its site.",
+        "source_url": "https://www.fraseryachts.com/en/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Fraser partners include luxury travel, private aviation (Wheels Up), superyacht services and destinations.",
+        "source_url": "https://www.fraseryachts.com/en/partners/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Introducer fee or commission share for a referring concierge.",
+      "Minimum charter size handled from Fort Lauderdale."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Global superyacht fleet."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Partner programme exists; terms unknown."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Fits brand."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established."
+      }
+    }
+  },
+  {
+    "id": "burgess",
+    "company": "Burgess",
+    "website": "https://www.burgessyachts.com",
+    "division": "yachts",
+    "category": "Superyacht brokerage (charter, sales, build, management)",
+    "coverage": "Global; offices include Miami and Palm Beach",
+    "tier_fit": "preferred",
+    "program_name": "Burgess strategic partners",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Strategic partnerships with organisations serving the UHNW market aligned with Burgess values; no referral programme published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Second-wave; approach Miami office once member demand for 40m+ charters is proven.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Burgess forms strategic partnerships with organisations serving the UHNW market (e.g., JORO Experiences, APSA, Blue Marine).",
+        "source_url": "https://www.burgessyachts.com/en/about-us/strategic-partners",
+        "basis": "stated"
+      },
+      {
+        "claim": "Burgess lists Miami and Palm Beach among its offices.",
+        "source_url": "https://www.burgessyachts.com/en/charter-a-yacht",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Referral terms.",
+      "Florida/Bahamas charter fleet depth."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Top superyacht fleet."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No published programme."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Fits."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established."
+      }
+    }
+  },
+  {
+    "id": "northrop-johnson",
+    "company": "Northrop & Johnson",
+    "website": "https://www.northropandjohnson.com",
+    "division": "yachts",
+    "category": "Superyacht brokerage (charter, sales, management)",
+    "coverage": "Global; North America offices Fort Lauderdale, Palm Beach, Naples, Newport, Newport Beach, Los Angeles, San Diego",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public referral programme found; focus on vessels over 98 ft (30 m).",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "First-wave yacht relationship: U.S.-focused team with stated knowledge of U.S. regulations and Florida offices; request introducer agreement, MYBA contract use, and Florida/Bahamas fleet list (U.S.-compliant vs foreign-flag).",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "N&J specializes in vessels over 98 ft (30 m) and offers purchase, sale, management, construction and charter.",
+        "source_url": "https://www.northropandjohnson.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "North America offices include Fort Lauderdale, Palm Beach and Naples; teams cite firsthand knowledge of U.S. regulations.",
+        "source_url": "https://www.northropandjohnson.com/brokerage-offices",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Referral fee/commission share.",
+      "Day-charter capability in Miami."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Florida-based superyacht access."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Local offices; terms unknown."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Fits."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Florida plus global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established since 1949."
+      }
+    }
+  },
+  {
+    "id": "camper-nicholsons",
+    "company": "Camper & Nicholsons",
+    "website": "https://camperandnicholsons.com",
+    "division": "yachts",
+    "category": "Superyacht brokerage (charter, sales, management)",
+    "coverage": "Global; offices in Miami (FL 33131), Fort Lauderdale and Palm Beach",
+    "tier_fit": "preferred",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "No public referral programme found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "50% deposit confirms booking; balance and APA due one month before embarkation.",
+    "cancellation_responsibility": "Per charter agreement (not public).",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "First-wave yacht relationship via Miami office; publishes clear APA and payment terms that Biluxr can show members truthfully.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "C&N lists a Miami office (FL 33131) plus Fort Lauderdale and Palm Beach.",
+        "source_url": "https://camperandnicholsons.com/office",
+        "basis": "stated"
+      },
+      {
+        "claim": "Base charter rate includes yacht, crew and toys; fuel, food, docking and extras are covered by APA, typically 30-40% of the charter fee, unused amount returned.",
+        "source_url": "https://camperandnicholsons.com/charter-a-yacht/frequently-asked-questions",
+        "basis": "stated"
+      },
+      {
+        "claim": "A 50% deposit confirms the booking, with the balance and APA due one month before embarkation.",
+        "source_url": "https://camperandnicholsons.com/charter-a-yacht/frequently-asked-questions",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Referral fee/commission share.",
+      "Contract form used (MYBA or own)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Miami presence."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Local office."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Fits."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Florida plus global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Relationship."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established."
+      }
+    }
+  },
+  {
+    "id": "yachtcharterfleet",
+    "company": "YachtCharterFleet",
+    "website": "https://www.yachtcharterfleet.com",
+    "division": "yachts",
+    "category": "Consumer charter directory with broker matching",
+    "coverage": "Global; 3,700+ yachts listed",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Consumer-facing; matches enquirers to brokers; no B2B programme for concierges found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "States broker services cost the client nothing; commissions included in the charter package.",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Research tool only (fleet and destination reference); not a distribution partner.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Lists broker associations (IYBA, CYBA, MYBA, HYBA, AYCA) and notes most require Personal Indemnity Insurance.",
+        "source_url": "https://www.yachtcharterfleet.com/advice/finding-a-yacht-charter-broker",
+        "basis": "stated"
+      },
+      {
+        "claim": "States broker commissions are included in the charter package at no extra cost to the client.",
+        "source_url": "https://www.yachtcharterfleet.com/advice/finding-a-yacht-charter-broker",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether any B2B data licence exists."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Reference."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No B2B channel."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Large directory."
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "None."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Directory data."
+      }
+    }
+  },
+  {
+    "id": "boat-international-boatpro",
+    "company": "Boat International - BOATPro",
+    "website": "https://www.boatinternational.com/boat-pro",
+    "division": "yachts",
+    "category": "B2B superyacht market data subscription",
+    "coverage": "Global superyacht fleet, order book, brokerage data",
+    "tier_fit": "distribution",
+    "program_name": "BOATPro subscription",
+    "application_url": "https://www.boatinternational.com/boat-pro/pricing",
+    "contact": "public business channel only",
+    "eligibility": "Individual and corporate subscriptions.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None stated.",
+    "recurring_costs": "Annual subscription: tiers 'from GBP 1,950', 'from GBP 5,850', 'from GBP 9,750' (plus a free tier).",
+    "commission": "Not applicable",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Not needed at launch; consider only if Biluxr builds yacht sourcing in-house.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "BOATPro is an annual subscription with free and paid tiers from GBP 1,950, 5,850 and 9,750.",
+        "source_url": "https://www.boatinternational.com/boat-pro/pricing",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Charter availability data included?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Internal research."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Published pricing."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Cost."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Web access."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established publisher."
+      }
+    }
+  },
+  {
+    "id": "ankor",
+    "company": "Ankor Software",
+    "website": "https://www.ankor.io",
+    "division": "yachts",
+    "category": "B2B yacht charter platform (central-agent data, website API, contracts, AnkorPay)",
+    "coverage": "8,500+ Ankor and CA-managed yacht records (vendor claim)",
+    "tier_fit": "distribution",
+    "program_name": "Ankor Calendars / Website Integration API",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Search and website integration 'exclusively offered to Retail Agents'; Central Agencies control whether their yachts may be displayed.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Not applicable (software).",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Yacht data can be shown on the retail agent's own website via API.",
+    "branding_restrictions": "Licence covers hosting on own website only; not social media.",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Central Agencies control display permissions; Ankor notifies when access is removed.",
+    "restrictions": "Live availability not pushed via website API (available in Calendars).",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Phase 2 option if Biluxr qualifies as a retail charter agent; until then, rely on brokers.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Ankor search and website integrations are exclusively offered to Retail Agents with central-agent managed data.",
+        "source_url": "https://www.ankor.io/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Website API licence covers hosting on the agent's own website only, not social media; Central Agencies control display permission.",
+        "source_url": "https://ankorsoftware.productfruits.help/en/article/faq-website-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "Live availability is not pushed via the website API integration.",
+        "source_url": "https://ankorsoftware.productfruits.help/en/article/faq-website-api",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Pricing.",
+      "Definition of 'Retail Agent' and vetting.",
+      "Sandbox."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Rich yacht data."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Retail-agent gated."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large superyacht set."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Indirect."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "API with docs; no availability."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "CA-managed data."
+      }
+    }
+  },
+  {
+    "id": "yachtsys",
+    "company": "YachtSys",
+    "website": "https://www.yachtsys.com",
+    "division": "yachts",
+    "category": "B2B booking system for charter fleets and agencies (mainly fleet/bareboat yachts)",
+    "coverage": "5,000 charter yachts from ~350 fleets (vendor claim)",
+    "tier_fit": "distribution",
+    "program_name": "Charter Broker Package",
+    "application_url": "https://www.yachtsys.com/yachting-Charter-Broker-Agency.html",
+    "contact": "public business channel only",
+    "eligibility": "Charter agencies; homepage states agencies get real-time access to thousands of yachts for free.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Package prices listed on vendor site (not retrieved); basic agency access stated as free.",
+    "commission": "Vendor states agents can earn commission of up to 20% as a professional yacht charter broker (fleet-set).",
+    "api": "yes",
+    "sandbox": "unknown",
+    "white_label": "Booking widgets, optional Charter CMS website, Charter Data API.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "medium",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Low fit: inventory skews to fleet and bareboat yachts, mostly outside Florida; bareboat creates U.S. legal complexity. Not recommended.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Charter Broker Package gives agencies online access to 5,000 charter boats; commission of up to 20%.",
+        "source_url": "https://www.yachtsys.com/yachting-Charter-Broker-Agency.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Charter agencies get real-time access to thousands of yachts for free; booking widgets and Data API.",
+        "source_url": "https://www.yachtsys.com/Home.html",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "U.S./Florida inventory share."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Wrong segment."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Open to agencies."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market bareboat."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mostly Europe."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Low ticket."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Widgets/API."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Fleet data."
+      }
+    }
+  },
+  {
+    "id": "island-queen-biscayne-lady",
+    "company": "Island Queen Cruises - Biscayne Lady",
+    "website": "https://islandqueencruises.com",
+    "division": "yachts",
+    "category": "Miami day/event charter operator (USCG-inspected passenger vessel)",
+    "coverage": "Biscayne Bay, Miami",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Private event charters booked by phone/enquiry; no agent programme published.",
+    "accreditation": "BISCAYNE LADY listed in USCG PSIX as Active, Passenger (Inspected), U.S. flag, build year 2002.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "property",
+    "recommended_pathway": "Use only for large group or corporate events (operator states 380-passenger capacity); not a fit for small private member charters.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "USCG PSIX lists BISCAYNE LADY as Active, Passenger (Inspected), United States flag, built 2002 (queried 2026-12-08).",
+        "source_url": "https://cgmix.uscg.mil/PSIX/PSIXSearch.aspx",
+        "basis": "stated"
+      },
+      {
+        "claim": "Operator describes the Biscayne Lady as a 110-foot, 380-passenger Austal-built catamaran event yacht.",
+        "source_url": "https://islandqueencruises.com/private-charters/our-yachts/biscayne-lady/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current COI route and passenger limits (PSIX detail page).",
+      "Agent terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Group events only."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Bookable direct."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass event venue."
+      },
+      "coverage": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Biscayne Bay."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Phone."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "USCG-inspected."
+      }
+    }
+  },
+  {
+    "id": "boatsetter",
+    "company": "Boatsetter",
+    "website": "https://www.boatsetter.com",
+    "division": "yachts",
+    "category": "Peer-to-peer boat rental marketplace with captain network",
+    "coverage": "U.S. incl. Miami, Miami Beach, Fort Lauderdale",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Consumer marketplace; no concierge programme verified.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Do not use for members: peer-to-peer listings vary in structure (bareboat vs captained) and the 6-passenger / inspection rules make each listing a separate compliance question.",
+    "empty_legs": null,
+    "evidence": [
+      {
+        "claim": "Boatsetter connects renters with privately owned boats and a captain network; rentals include insurance and 24-hour on-water support.",
+        "source_url": "https://www.boatsetter.com/how-it-works",
+        "basis": "stated"
+      },
+      {
+        "claim": "Uninspected vessels under 100 GT chartered with crew are limited to 6 passengers; more requires inspection as a small passenger vessel.",
+        "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title46/html/USCODE-2023-title46-subtitleII-partA-chap21-sec2101.htm",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "How Boatsetter structures captained rentals under USCG rules."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Variable quality."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Consumer platform."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Off-brand."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Miami listings."
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Per-listing compliance risk."
+      }
+    }
+  }
+]

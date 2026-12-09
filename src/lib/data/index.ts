@@ -4,6 +4,7 @@ import { dataMode } from "@/lib/env";
 import type { Identity } from "@/lib/auth/session";
 import type { MembershipOpsRepository } from "./ops/membership";
 import type { NetworkOpsRepository, PartnerRepository } from "./ops/network";
+import type { CommercialOpsRepository, MemberBenefitsRepository } from "./ops/commercial";
 import {
   ForbiddenError,
   type MemberRepository,
@@ -81,4 +82,26 @@ export async function partnerRepository(identity: Identity): Promise<PartnerRepo
   }
   const { DemoPartnerRepository } = await import("@/lib/demo/ops/network");
   return new DemoPartnerRepository(identity.userId);
+}
+
+/** Partnership Command. Staff only; the constructors refuse anyone else. */
+export async function commercialOps(identity: Identity): Promise<CommercialOpsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseCommercialOps } = await import("@/lib/supabase/ops/commercial");
+    return new SupabaseCommercialOps(await supabaseServer(), identity.userId);
+  }
+  const { DemoCommercialOps } = await import("@/lib/demo/ops/commercial");
+  return new DemoCommercialOps(identity.userId);
+}
+
+/** A member's own active benefits. */
+export async function memberBenefits(identity: Identity): Promise<MemberBenefitsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseMemberBenefits } = await import("@/lib/supabase/ops/commercial");
+    return new SupabaseMemberBenefits(await supabaseServer());
+  }
+  const { DemoMemberBenefits } = await import("@/lib/demo/ops/commercial");
+  return new DemoMemberBenefits(identity.userId);
 }

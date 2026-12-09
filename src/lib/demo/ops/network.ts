@@ -1,5 +1,8 @@
 import "server-only";
 import {
+  REASON_STAGES,
+  STAGE_LABEL,
+  type StageContext,
   PARTNER_RESPONSES,
   canTransitionEngagement,
   canTransitionPartnership,
@@ -265,7 +268,7 @@ export class DemoNetworkOps implements NetworkOpsRepository {
       id,
       ...input,
       priority: input.priority as 1 | 2 | 3,
-      stage: "identified",
+      stage: "discovered",
       ownerId: this.viewerId,
       providerId: null,
       agreementReference: null,
@@ -273,10 +276,14 @@ export class DemoNetworkOps implements NetworkOpsRepository {
       activatedAt: null,
       declinedReason: null,
       pausedReason: null,
+      scores: {},
+      inactiveReason: null,
+      terminatedReason: null,
+      researchRef: null,
       createdAt: nowIso(),
       updatedAt: nowIso(),
     });
-    this.event(id, null, "identified");
+    this.event(id, null, "discovered");
     return id;
   }
 
@@ -308,27 +315,42 @@ export class DemoNetworkOps implements NetworkOpsRepository {
     });
   }
 
+  /** The facts the lifecycle rules consult, gathered from the store. */
+  stageContext(p: ProspectRow | ReturnType<DemoNetworkOps["prospect"]>): StageContext {
+    const today = nowIso().slice(0, 10);
+    return {
+      kind: p.kind,
+      tier: p.tier,
+      division: p.division,
+      recommendedPathway: p.recommendedPathway,
+      scoreCount: Object.keys(p.scores).length,
+      evidenceCount: this.s.evidence.filter((e) => e.prospectId === p.id).length,
+      interactions: this.s.interactions.filter((i) => i.prospectId === p.id),
+      hasApprovedMessage: this.s.outreach.some(
+        (m) => m.prospectId === p.id && m.status === "approved",
+      ),
+      hasProposedTerms: this.s.terms.some((t) => t.prospectId === p.id && t.status !== "draft"),
+      hasSignedAgreement: this.s.agreements.some(
+        (a) =>
+          a.prospectId === p.id && a.status === "signed" && (!a.expiresOn || a.expiresOn >= today),
+      ),
+      providerId: p.providerId,
+      provider: p.providerId ? (this.s.providers.find((x) => x.id === p.providerId) ?? null) : null,
+    };
+  }
+
   async transitionProspect({ prospectId, to, reason }: StageTransitionInput) {
     const p = this.prospect(prospectId);
     if (!canTransitionPartnership(p.stage, to))
-      throw new DomainError(`partnership cannot move from ${p.stage} to ${to}`);
-    const blocker = stageBlocker(to, {
-      interactions: this.s.interactions.filter((i) => i.prospectId === p.id),
-      agreementReference: p.agreementReference,
-      providerId: p.providerId,
-      provider: p.providerId ? (this.s.providers.find((x) => x.id === p.providerId) ?? null) : null,
-    });
+      throw new DomainError(`relationship cannot move from ${p.stage} to ${to}`);
+    const blocker = stageBlocker(to, this.stageContext(p));
     if (blocker) throw new DomainError(blocker);
-    if (to === "declined") {
-      if (!reason) throw new DomainError("declining needs a reason");
-      p.declinedReason = reason;
+    if (to in REASON_STAGES) {
+      if (!reason) throw new DomainError(`${STAGE_LABEL[to]} needs a reason`);
+      p[REASON_STAGES[to as keyof typeof REASON_STAGES]] = reason;
     }
-    if (to === "paused") {
-      if (!reason) throw new DomainError("pausing needs a reason");
-      p.pausedReason = reason;
-    }
-    if (to === "signed") p.signedAt ??= nowIso();
-    if (to === "activated") p.activatedAt ??= nowIso();
+    if (to === "agreement") p.signedAt ??= nowIso();
+    if (to === "active") p.activatedAt ??= nowIso();
     this.event(p.id, p.stage, to);
     p.stage = to;
     p.updatedAt = nowIso();
@@ -337,8 +359,10 @@ export class DemoNetworkOps implements NetworkOpsRepository {
   async convertProspect(id: UUID) {
     const p = this.prospect(id);
     if (p.providerId) return p.providerId;
-    if (!["signed", "agreement_sent", "negotiating"].includes(p.stage))
-      throw new DomainError("convert a prospect once terms are in negotiation or agreed");
+    if (p.kind !== "supplier")
+      throw new DomainError("only a supplier relationship has a provider record");
+    if (!["negotiation", "vetting", "agreement"].includes(p.stage))
+      throw new DomainError("create the provider record once terms are in negotiation");
     const providerId = newId();
     this.s.providers.push({
       id: providerId,

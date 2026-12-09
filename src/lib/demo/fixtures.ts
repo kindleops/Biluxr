@@ -40,6 +40,17 @@ import type {
   RequestOption,
   ServiceLevelTarget,
   ServiceRequest,
+  MemberBenefit,
+  OpportunityScores,
+  OpportunityWeights,
+  OutreachMessage,
+  OutreachSuppression,
+  PartnerAgreement,
+  PartnerProgram,
+  PartnerTerms,
+  ReferralIntroduction,
+  ResearchEvidence,
+  SenderIdentity,
 } from "@/lib/domain/types";
 
 /**
@@ -95,6 +106,20 @@ export interface DemoStore {
   interactions: PartnershipInteraction[];
   partnershipEvents: PartnershipEvent[];
   drafts: PartnershipDraft[];
+  evidence: ResearchEvidence[];
+  programs: PartnerProgram[];
+  terms: PartnerTerms[];
+  agreements: (PartnerAgreement & { createdBy: string | null })[];
+  benefits: MemberBenefit[];
+  senders: SenderIdentity[];
+  suppressions: OutreachSuppression[];
+  outreach: OutreachMessage[];
+  introductions: ReferralIntroduction[];
+  commercialSettings: {
+    weights: OpportunityWeights;
+    outreachAuthorized: boolean;
+    followUpDays: number;
+  };
   contact: {
     id: string;
     name: string;
@@ -1443,12 +1468,31 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     activatedAt: null,
     declinedReason: null,
     pausedReason: null,
+    kind: "supplier",
+    tier: null,
+    division: null,
+    coverage: null,
+    recommendedPathway: null,
+    pursueAt: null,
+    scores: {},
+    inactiveReason: null,
+    terminatedReason: null,
+    researchRef: null,
     createdAt: at(-24 * 40),
     updatedAt: at(-24 * 3),
     ...extra,
   });
+  const scored = (values: number[], basis: "evidence" | "inference"): OpportunityScores => ({
+    member_value: { value: values[0]!, basis },
+    commercial_accessibility: { value: values[1]!, basis },
+    brand_alignment: { value: values[2]!, basis },
+    coverage: { value: values[3]!, basis: "inference" },
+    revenue_potential: { value: values[4]!, basis: "inference" },
+    integration_feasibility: { value: values[5]!, basis: "inference" },
+    operational_reliability: { value: values[6]!, basis },
+  });
   const prospects: PartnershipProspect[] = [
-    prospect("Meridian Yacht Charters", "access", "miami", "in_conversation", {
+    prospect("Meridian Yacht Charters", "access", "miami", "discussion", {
       priority: 1,
       contactName: "A. Costa",
       contactRole: "Charter director",
@@ -1457,31 +1501,66 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
         "Day and week charters out of Miami Beach Marina; members ask for these weekly in season.",
       nextStep: "Send a proposal outline with the member-rate structure",
       nextStepDue: day(4),
+      tier: "preferred",
+      division: "yachts",
+      coverage: "Miami Beach and the Keys",
+      recommendedPathway: "Direct referral agreement with the charter director.",
+      pursueAt: "direct",
+      scores: scored([4, 4, 3, 2, 3, 2, 4], "evidence"),
     }),
     prospect("Stillwater Spa & Clinic", "wellness", "miami", "contacted", {
       contactName: "Front office",
       valueHypothesis: "Recovery and in-residence treatments for travelling members.",
       nextStep: "Arrange a site visit",
       nextStepDue: day(9),
+      tier: "preferred",
+      division: "wellness",
+      recommendedPathway: "Direct relationship with the clinic director.",
+      pursueAt: "direct",
+      scores: scored([3, 4, 3, 2, 2, 2, 3], "inference"),
     }),
-    prospect("Ridgeline Residences", "residences", "aspen", "identified", {
+    prospect("Ridgeline Residences", "residences", "aspen", "researched", {
       priority: 1,
       source: "Research — Aspen managed homes",
       valueHypothesis: "Managed chalets near the lifts; the Aspen week requests need this.",
+      tier: "preferred",
+      division: "residences",
+      coverage: "Aspen and Snowmass",
     }),
-    prospect("Casa Palmera Villas", "stays", "miami", "onboarding", {
+    prospect("Casa Palmera Villas", "stays", "miami", "integration", {
       providerId: palmera,
       agreementReference: "AGR-2026-011",
       signedAt: at(-24 * 10),
       contactName: "Reservations lead",
-      nextStep: "Collect the signed terms for vetting",
+      nextStep: "Complete the test stay so the relationship can go live",
       nextStepDue: day(2),
+      tier: "preferred",
+      division: "residences",
+      recommendedPathway: "Direct preferred-partner terms with the owner.",
+      pursueAt: "direct",
+      scores: scored([4, 5, 3, 2, 3, 3, 3], "evidence"),
     }),
     prospect("Orchid Table Group", "dining", "miami", "declined", {
       declinedReason: "Not able to hold tables for third parties.",
+      tier: "preferred",
+      division: "dining",
+      recommendedPathway: "Direct relationship with the group's events team.",
+      scores: scored([3, 2, 3, 2, 1, 1, 3], "inference"),
+    }),
+    prospect("Harbourline Realty", "access", "miami", "discussion", {
+      kind: "referral",
+      tier: "preferred",
+      division: "private",
+      contactRole: "Managing broker",
+      source: "Research — Miami Beach brokerages",
+      valueHypothesis: "Relocating buyers often need a single trusted relationship on arrival.",
+      recommendedPathway:
+        "An introduction relationship; compensation only under a signed referral agreement.",
+      pursueAt: "direct",
+      scores: scored([3, 4, 3, 3, 3, 4, 3], "inference"),
     }),
   ];
-  const [meridian, stillwater, , casaProspect, orchid] = prospects;
+  const [meridian, stillwater, ridgeline, casaProspect, orchid, harbourline] = prospects;
   const interaction = (
     prospectId: string,
     kind: PartnershipInteraction["kind"],
@@ -1523,26 +1602,41 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     interaction(casaProspect!.id, "call", "Walked through terms.", 24 * 30),
     interaction(casaProspect!.id, "proposal_shared", "Shared the partnership outline.", 24 * 25),
     interaction(casaProspect!.id, "agreement_shared", "Sent terms for signature.", 24 * 14),
+    interaction(orchid!.id, "email_logged", "Sent: An introduction from Biluxr", 24 * 24),
     interaction(orchid!.id, "call", "Declined politely; policy is no third-party holds.", 24 * 18),
+    interaction(harbourline!.id, "email_logged", "Sent: An introduction from Biluxr", 24 * 12),
+    interaction(
+      harbourline!.id,
+      "meeting",
+      "Coffee with the managing broker; open to introductions.",
+      24 * 5,
+    ),
+  ];
+  const opening: PartnershipProspect["stage"][] = [
+    "discovered",
+    "researched",
+    "qualified",
+    "outreach_prepared",
+    "contacted",
   ];
   const stagePath: Record<string, PartnershipProspect["stage"][]> = {
-    [meridian!.id]: ["identified", "contacted", "in_conversation"],
-    [stillwater!.id]: ["identified", "contacted"],
+    [meridian!.id]: [...opening, "discussion"],
+    [stillwater!.id]: opening,
+    [ridgeline!.id]: ["discovered", "researched"],
     [casaProspect!.id]: [
-      "identified",
-      "contacted",
-      "in_conversation",
-      "proposal",
-      "negotiating",
-      "agreement_sent",
-      "signed",
-      "onboarding",
+      ...opening,
+      "discussion",
+      "negotiation",
+      "vetting",
+      "agreement",
+      "integration",
     ],
-    [orchid!.id]: ["identified", "contacted", "declined"],
+    [orchid!.id]: [...opening, "declined"],
+    [harbourline!.id]: [...opening, "discussion"],
   };
   let eventSeq = 1;
   const partnershipEvents: PartnershipEvent[] = prospects.flatMap((pr) =>
-    (stagePath[pr.id] ?? ["identified"]).map((to, i, arr) => ({
+    (stagePath[pr.id] ?? ["discovered"]).map((to, i, arr) => ({
       id: eventSeq++,
       prospectId: pr.id,
       fromStage: i === 0 ? null : arr[i - 1]!,
@@ -1552,6 +1646,212 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     })),
   );
   const drafts: PartnershipDraft[] = [];
+
+  // Fictional commercial records, consistent with each relationship's stage.
+  const evidence: ResearchEvidence[] = prospects.map((pr) => ({
+    id: id(),
+    prospectId: pr.id,
+    claim: `${pr.organization} works with independent concierge partners (fictional demo record).`,
+    sourceUrl: "https://example.com/demo-research",
+    basis: "stated",
+    retrievedOn: day(-30),
+    createdAt: at(-24 * 38),
+  }));
+  const programs: PartnerProgram[] = [];
+  const senderRhea: SenderIdentity = {
+    id: id(),
+    displayName: "Rhea Linden",
+    title: "Founder",
+    email: "rhea@biluxr.example",
+    status: "approved",
+    approvedAt: at(-24 * 45),
+  };
+  const senders: SenderIdentity[] = [
+    senderRhea,
+    {
+      id: id(),
+      displayName: "Partnerships desk",
+      title: null,
+      email: "partners@biluxr.example",
+      status: "pending",
+      approvedAt: null,
+    },
+  ];
+  const sentIntro = (pr: PartnershipProspect, hoursAgo: number): OutreachMessage => ({
+    id: id(),
+    prospectId: pr.id,
+    draftId: null,
+    purpose: "introduction",
+    senderId: senderRhea.id,
+    recipientEmail: null,
+    recipientChannel: "Published partnerships contact form",
+    subject: "An introduction from Biluxr",
+    body: `A short introduction to ${pr.organization} (fictional demo record).`,
+    status: "sent",
+    approvedBy: DEMO_IDS.concierge,
+    approvedAt: at(-hoursAgo - 24),
+    sentAt: at(-hoursAgo),
+    sentBy: DEMO_IDS.admin,
+    followUpDue: null,
+    cancelledReason: null,
+    createdBy: DEMO_IDS.admin,
+    createdAt: at(-hoursAgo - 48),
+  });
+  const outreach: OutreachMessage[] = [
+    sentIntro(meridian!, 24 * 21),
+    sentIntro(stillwater!, 24 * 6),
+    sentIntro(casaProspect!, 24 * 32),
+    sentIntro(orchid!, 24 * 24),
+    sentIntro(harbourline!, 24 * 12),
+  ];
+  const terms: PartnerTerms[] = [
+    {
+      id: id(),
+      prospectId: casaProspect!.id,
+      version: 1,
+      origin: "biluxr",
+      status: "superseded",
+      commission: "12% of nightly rate",
+      memberBenefits: "Welcome provisioning; early check-in subject to availability",
+      pricing: "Published nightly rates",
+      paymentTerms: "Owner collects; commission invoiced monthly",
+      cancellation: "Owner's published policy",
+      exclusivity: null,
+      marketing: "No use of the owner's name before launch",
+      dataHandling: "Guest name and arrival time only",
+      termLength: "12 months",
+      memberValue: 4,
+      memberValueNote:
+        "Provisioning saves a first-evening errand; early check-in is not guaranteed.",
+      notes: null,
+      decidedAt: null,
+      createdAt: at(-24 * 26),
+    },
+    {
+      id: id(),
+      prospectId: casaProspect!.id,
+      version: 2,
+      origin: "partner",
+      status: "accepted",
+      commission: "10% of nightly rate",
+      memberBenefits: "Welcome provisioning; early check-in subject to availability",
+      pricing: "Published nightly rates",
+      paymentTerms: "Owner collects; commission invoiced monthly",
+      cancellation: "Owner's published policy",
+      exclusivity: null,
+      marketing: "No use of the owner's name before launch",
+      dataHandling: "Guest name and arrival time only",
+      termLength: "12 months",
+      memberValue: 4,
+      memberValueNote: "Benefits unchanged at the lower rate.",
+      notes: "Accepted on the call of the 14th.",
+      decidedAt: at(-24 * 15),
+      createdAt: at(-24 * 20),
+    },
+    {
+      id: id(),
+      prospectId: meridian!.id,
+      version: 1,
+      origin: "biluxr",
+      status: "draft",
+      commission: "Requires direct discussion",
+      memberBenefits: "Complimentary fuel on half-day charters; flexible start time",
+      pricing: "Published charter rates",
+      paymentTerms: null,
+      cancellation: null,
+      exclusivity: null,
+      marketing: null,
+      dataHandling: "Party size and preferences only",
+      termLength: null,
+      memberValue: 3,
+      memberValueNote: "Useful but modest; the start-time flexibility matters more than fuel.",
+      notes: null,
+      decidedAt: null,
+      createdAt: at(-24 * 2),
+    },
+  ];
+  const casaAgreement = {
+    id: id(),
+    prospectId: casaProspect!.id,
+    kind: "preferred_partner" as const,
+    title: "Casa Palmera preferred partner terms",
+    status: "signed" as const,
+    reference: "AGR-2026-011",
+    legalReviewNote: "Fictional demo record: reviewed by counsel.",
+    effectiveOn: day(-10),
+    expiresOn: day(355),
+    signedOn: day(-10),
+    counterpartySignatory: "Owner",
+    authorizedBy: DEMO_IDS.admin,
+    authorizedAt: at(-24 * 10),
+    terminatedReason: null,
+    createdAt: at(-24 * 16),
+    createdBy: DEMO_IDS.admin,
+  };
+  const agreements = [
+    casaAgreement,
+    {
+      id: id(),
+      prospectId: harbourline!.id,
+      kind: "referral" as const,
+      title: "Harbourline introduction terms",
+      status: "draft" as const,
+      reference: null,
+      legalReviewNote: null,
+      effectiveOn: null,
+      expiresOn: null,
+      signedOn: null,
+      counterpartySignatory: null,
+      authorizedBy: null,
+      authorizedAt: null,
+      terminatedReason: null,
+      createdAt: at(-24 * 3),
+      createdBy: DEMO_IDS.admin,
+    },
+  ];
+  const benefits: MemberBenefit[] = [
+    {
+      id: id(),
+      prospectId: casaProspect!.id,
+      agreementId: casaAgreement.id,
+      title: "Welcome provisioning",
+      description: "The kitchen stocked to your preferences before arrival.",
+      eligibility: [],
+      restrictions: "Stays of three nights or more.",
+      validFrom: day(-10),
+      validUntil: day(355),
+      availabilityDependent: false,
+      confirmationRequired: true,
+      status: "active",
+      createdAt: at(-24 * 9),
+    },
+    {
+      id: id(),
+      prospectId: casaProspect!.id,
+      agreementId: casaAgreement.id,
+      title: "Early check-in",
+      description: "From noon, when the villa is ready.",
+      eligibility: [],
+      restrictions: null,
+      validFrom: day(-10),
+      validUntil: day(355),
+      availabilityDependent: true,
+      confirmationRequired: true,
+      status: "active",
+      createdAt: at(-24 * 9),
+    },
+  ];
+  const suppressions: OutreachSuppression[] = [
+    {
+      id: id(),
+      kind: "organization",
+      value: "Orchid Table Group",
+      reason: "do_not_contact",
+      note: "Declined; asked not to be contacted again.",
+      createdAt: at(-24 * 18),
+    },
+  ];
+  const introductions: ReferralIntroduction[] = [];
 
   return {
     markets,
@@ -1577,6 +1877,28 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     invitations,
     invitationCodes,
     founding: { capacity: 25, marketSlug: "miami" },
+    evidence,
+    programs,
+    terms,
+    agreements,
+    benefits,
+    senders,
+    suppressions,
+    outreach,
+    introductions,
+    commercialSettings: {
+      weights: {
+        member_value: 25,
+        commercial_accessibility: 20,
+        brand_alignment: 15,
+        coverage: 15,
+        revenue_potential: 10,
+        integration_feasibility: 10,
+        operational_reliability: 5,
+      },
+      outreachAuthorized: false,
+      followUpDays: 5,
+    },
     providers,
     requests,
     messages,

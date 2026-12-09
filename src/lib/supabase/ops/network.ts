@@ -72,7 +72,7 @@ const toRequirement = (r: Tables<"category_requirements">): CategoryRequirement 
   note: r.note,
 });
 
-const toProspect = (r: Tables<"partnership_prospects">): PartnershipProspect => ({
+export const toProspect = (r: Tables<"partnership_prospects">): PartnershipProspect => ({
   id: r.id,
   organization: r.organization,
   categorySlug: r.category_slug,
@@ -95,6 +95,16 @@ const toProspect = (r: Tables<"partnership_prospects">): PartnershipProspect => 
   activatedAt: r.activated_at,
   declinedReason: r.declined_reason,
   pausedReason: r.paused_reason,
+  kind: r.kind as PartnershipProspect["kind"],
+  tier: r.tier as PartnershipProspect["tier"],
+  division: r.division as PartnershipProspect["division"],
+  coverage: r.coverage,
+  recommendedPathway: r.recommended_pathway,
+  pursueAt: r.pursue_at as PartnershipProspect["pursueAt"],
+  scores: (r.scores ?? {}) as PartnershipProspect["scores"],
+  inactiveReason: r.inactive_reason,
+  terminatedReason: r.terminated_reason,
+  researchRef: r.research_ref,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
@@ -415,6 +425,12 @@ export class SupabaseNetworkOps implements NetworkOpsRepository {
       value_hypothesis: input.valueHypothesis,
       next_step: input.nextStep,
       next_step_due: input.nextStepDue,
+      kind: input.kind,
+      tier: input.tier,
+      division: input.division,
+      coverage: input.coverage,
+      recommended_pathway: input.recommendedPathway,
+      pursue_at: input.pursueAt,
     };
   }
 
@@ -458,6 +474,8 @@ export class SupabaseNetworkOps implements NetworkOpsRepository {
         stage: to,
         ...(to === "declined" ? { declined_reason: reason } : {}),
         ...(to === "paused" ? { paused_reason: reason } : {}),
+        ...(to === "inactive" ? { inactive_reason: reason } : {}),
+        ...(to === "terminated" ? { terminated_reason: reason } : {}),
       })
       .eq("id", prospectId);
     if (error) fail(error);

@@ -7,8 +7,13 @@ export function failure(error: unknown): FormState {
   if (error instanceof DomainError) return { status: "error", message: sentence(error.message) };
   if (error instanceof NotFoundError)
     return { status: "error", message: "That record could not be found." };
-  if (error instanceof ForbiddenError)
-    return { status: "error", message: "Your role does not permit this." };
+  if (error instanceof ForbiddenError) {
+    // A rule's own explanation ("A second person approves outreach.") is
+    // shown; a bare database permission error is not.
+    const m = error.message.trim();
+    const specific = m && m !== "Not permitted" && !/permission denied|row-level security/i.test(m);
+    return { status: "error", message: specific ? sentence(m) : "Your role does not permit this." };
+  }
   console.error(error);
   return { status: "error", message: "Something went wrong. Please try again." };
 }

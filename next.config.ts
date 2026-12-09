@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   typedRoutes: false,
   devIndicators: false,
+  // The research library is read from disk at request time (src/lib/research).
+  outputFileTracingIncludes: { "/**": ["./research/*.json"] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

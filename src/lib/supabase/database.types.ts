@@ -927,6 +927,82 @@ export type Database = {
         };
         Relationships: [];
       };
+      member_benefits: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          agreement_id: string | null;
+          title: string;
+          description: string;
+          eligibility: string[];
+          restrictions: string | null;
+          valid_from: string | null;
+          valid_until: string | null;
+          availability_dependent: boolean;
+          confirmation_required: boolean;
+          status: string;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          agreement_id?: string | null;
+          title: string;
+          description: string;
+          eligibility?: string[];
+          restrictions?: string | null;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          availability_dependent?: boolean;
+          confirmation_required?: boolean;
+          status?: string;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          agreement_id?: string | null;
+          title?: string;
+          description?: string;
+          eligibility?: string[];
+          restrictions?: string | null;
+          valid_from?: string | null;
+          valid_until?: string | null;
+          availability_dependent?: boolean;
+          confirmation_required?: boolean;
+          status?: string;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "member_benefits_agreement_id_fkey";
+            columns: ["agreement_id"];
+            isOneToOne: false;
+            referencedRelation: "partner_agreements";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "member_benefits_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "member_benefits_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       member_cards: {
         Row: {
           id: string;
@@ -1439,6 +1515,232 @@ export type Database = {
         };
         Relationships: [];
       };
+      outreach_messages: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          draft_id: string | null;
+          purpose: string;
+          sender_id: string | null;
+          recipient_email: string | null;
+          recipient_channel: string | null;
+          subject: string;
+          body: string;
+          status: string;
+          approved_by: string | null;
+          approved_at: string | null;
+          sent_at: string | null;
+          sent_by: string | null;
+          follow_up_due: string | null;
+          cancelled_reason: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          draft_id?: string | null;
+          purpose: string;
+          sender_id?: string | null;
+          recipient_email?: string | null;
+          recipient_channel?: string | null;
+          subject: string;
+          body: string;
+          status?: string;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          sent_at?: string | null;
+          sent_by?: string | null;
+          follow_up_due?: string | null;
+          cancelled_reason?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          draft_id?: string | null;
+          purpose?: string;
+          sender_id?: string | null;
+          recipient_email?: string | null;
+          recipient_channel?: string | null;
+          subject?: string;
+          body?: string;
+          status?: string;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          sent_at?: string | null;
+          sent_by?: string | null;
+          follow_up_due?: string | null;
+          cancelled_reason?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "outreach_messages_approved_by_fkey";
+            columns: ["approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_draft_id_fkey";
+            columns: ["draft_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_drafts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_sender_id_fkey";
+            columns: ["sender_id"];
+            isOneToOne: false;
+            referencedRelation: "sender_identities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_sent_by_fkey";
+            columns: ["sent_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      outreach_suppressions: {
+        Row: {
+          id: string;
+          kind: string;
+          value: string;
+          reason: string;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          kind: string;
+          value: string;
+          reason: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          kind?: string;
+          value?: string;
+          reason?: string;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "outreach_suppressions_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partner_agreements: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          kind: string;
+          title: string;
+          status: string;
+          reference: string | null;
+          legal_review_note: string | null;
+          effective_on: string | null;
+          expires_on: string | null;
+          signed_on: string | null;
+          counterparty_signatory: string | null;
+          authorized_by: string | null;
+          authorized_at: string | null;
+          terminated_reason: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          kind: string;
+          title: string;
+          status?: string;
+          reference?: string | null;
+          legal_review_note?: string | null;
+          effective_on?: string | null;
+          expires_on?: string | null;
+          signed_on?: string | null;
+          counterparty_signatory?: string | null;
+          authorized_by?: string | null;
+          authorized_at?: string | null;
+          terminated_reason?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          kind?: string;
+          title?: string;
+          status?: string;
+          reference?: string | null;
+          legal_review_note?: string | null;
+          effective_on?: string | null;
+          expires_on?: string | null;
+          signed_on?: string | null;
+          counterparty_signatory?: string | null;
+          authorized_by?: string | null;
+          authorized_at?: string | null;
+          terminated_reason?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partner_agreements_authorized_by_fkey";
+            columns: ["authorized_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partner_agreements_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partner_agreements_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       partner_applications: {
         Row: {
           id: string;
@@ -1480,6 +1782,192 @@ export type Database = {
           submitted_at?: string;
         };
         Relationships: [];
+      };
+      partner_programs: {
+        Row: {
+          prospect_id: string;
+          program_name: string | null;
+          application_url: string | null;
+          contact_channel: string | null;
+          eligibility: string | null;
+          accreditation: string | null;
+          minimum_production: string | null;
+          setup_costs: string | null;
+          recurring_costs: string | null;
+          commission: string | null;
+          api: string | null;
+          sandbox: string | null;
+          white_label: string | null;
+          branding_restrictions: string | null;
+          merchant_of_record: string | null;
+          payment_model: string | null;
+          cancellation_responsibility: string | null;
+          customer_ownership: string | null;
+          data_ownership: string | null;
+          restrictions: string | null;
+          integration_complexity: string | null;
+          integration_method: string | null;
+          unresolved_questions: string[];
+          verified_on: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          prospect_id: string;
+          program_name?: string | null;
+          application_url?: string | null;
+          contact_channel?: string | null;
+          eligibility?: string | null;
+          accreditation?: string | null;
+          minimum_production?: string | null;
+          setup_costs?: string | null;
+          recurring_costs?: string | null;
+          commission?: string | null;
+          api?: string | null;
+          sandbox?: string | null;
+          white_label?: string | null;
+          branding_restrictions?: string | null;
+          merchant_of_record?: string | null;
+          payment_model?: string | null;
+          cancellation_responsibility?: string | null;
+          customer_ownership?: string | null;
+          data_ownership?: string | null;
+          restrictions?: string | null;
+          integration_complexity?: string | null;
+          integration_method?: string | null;
+          unresolved_questions?: string[];
+          verified_on?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          prospect_id?: string;
+          program_name?: string | null;
+          application_url?: string | null;
+          contact_channel?: string | null;
+          eligibility?: string | null;
+          accreditation?: string | null;
+          minimum_production?: string | null;
+          setup_costs?: string | null;
+          recurring_costs?: string | null;
+          commission?: string | null;
+          api?: string | null;
+          sandbox?: string | null;
+          white_label?: string | null;
+          branding_restrictions?: string | null;
+          merchant_of_record?: string | null;
+          payment_model?: string | null;
+          cancellation_responsibility?: string | null;
+          customer_ownership?: string | null;
+          data_ownership?: string | null;
+          restrictions?: string | null;
+          integration_complexity?: string | null;
+          integration_method?: string | null;
+          unresolved_questions?: string[];
+          verified_on?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partner_programs_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      partner_terms: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          version: number;
+          origin: string;
+          status: string;
+          commission: string | null;
+          member_benefits: string | null;
+          pricing: string | null;
+          payment_terms: string | null;
+          cancellation: string | null;
+          exclusivity: string | null;
+          marketing: string | null;
+          data_handling: string | null;
+          term_length: string | null;
+          member_value: number;
+          member_value_note: string;
+          notes: string | null;
+          decided_at: string | null;
+          decided_by: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          version: number;
+          origin: string;
+          status?: string;
+          commission?: string | null;
+          member_benefits?: string | null;
+          pricing?: string | null;
+          payment_terms?: string | null;
+          cancellation?: string | null;
+          exclusivity?: string | null;
+          marketing?: string | null;
+          data_handling?: string | null;
+          term_length?: string | null;
+          member_value: number;
+          member_value_note: string;
+          notes?: string | null;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          version?: number;
+          origin?: string;
+          status?: string;
+          commission?: string | null;
+          member_benefits?: string | null;
+          pricing?: string | null;
+          payment_terms?: string | null;
+          cancellation?: string | null;
+          exclusivity?: string | null;
+          marketing?: string | null;
+          data_handling?: string | null;
+          term_length?: string | null;
+          member_value?: number;
+          member_value_note?: string;
+          notes?: string | null;
+          decided_at?: string | null;
+          decided_by?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "partner_terms_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partner_terms_decided_by_fkey";
+            columns: ["decided_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "partner_terms_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       partnership_drafts: {
         Row: {
@@ -1549,24 +2037,24 @@ export type Database = {
         Row: {
           id: number;
           prospect_id: string;
-          from_stage: Database["public"]["Enums"]["partnership_stage"] | null;
-          to_stage: Database["public"]["Enums"]["partnership_stage"];
+          from_stage: Database["public"]["Enums"]["relationship_stage"] | null;
+          to_stage: Database["public"]["Enums"]["relationship_stage"];
           actor_id: string | null;
           created_at: string;
         };
         Insert: {
           id?: number;
           prospect_id: string;
-          from_stage?: Database["public"]["Enums"]["partnership_stage"] | null;
-          to_stage: Database["public"]["Enums"]["partnership_stage"];
+          from_stage?: Database["public"]["Enums"]["relationship_stage"] | null;
+          to_stage: Database["public"]["Enums"]["relationship_stage"];
           actor_id?: string | null;
           created_at?: string;
         };
         Update: {
           id?: number;
           prospect_id?: string;
-          from_stage?: Database["public"]["Enums"]["partnership_stage"] | null;
-          to_stage?: Database["public"]["Enums"]["partnership_stage"];
+          from_stage?: Database["public"]["Enums"]["relationship_stage"] | null;
+          to_stage?: Database["public"]["Enums"]["relationship_stage"];
           actor_id?: string | null;
           created_at?: string;
         };
@@ -1638,7 +2126,7 @@ export type Database = {
           organization: string;
           category_slug: string | null;
           market_id: string | null;
-          stage: Database["public"]["Enums"]["partnership_stage"];
+          stage: Database["public"]["Enums"]["relationship_stage"];
           owner_id: string | null;
           priority: number;
           source: string | null;
@@ -1658,13 +2146,23 @@ export type Database = {
           paused_reason: string | null;
           created_at: string;
           updated_at: string;
+          kind: string;
+          tier: string | null;
+          division: string | null;
+          coverage: string | null;
+          recommended_pathway: string | null;
+          pursue_at: string | null;
+          scores: Json;
+          inactive_reason: string | null;
+          terminated_reason: string | null;
+          research_ref: string | null;
         };
         Insert: {
           id?: string;
           organization: string;
           category_slug?: string | null;
           market_id?: string | null;
-          stage?: Database["public"]["Enums"]["partnership_stage"];
+          stage?: Database["public"]["Enums"]["relationship_stage"];
           owner_id?: string | null;
           priority?: number;
           source?: string | null;
@@ -1684,13 +2182,23 @@ export type Database = {
           paused_reason?: string | null;
           created_at?: string;
           updated_at?: string;
+          kind?: string;
+          tier?: string | null;
+          division?: string | null;
+          coverage?: string | null;
+          recommended_pathway?: string | null;
+          pursue_at?: string | null;
+          scores?: Json;
+          inactive_reason?: string | null;
+          terminated_reason?: string | null;
+          research_ref?: string | null;
         };
         Update: {
           id?: string;
           organization?: string;
           category_slug?: string | null;
           market_id?: string | null;
-          stage?: Database["public"]["Enums"]["partnership_stage"];
+          stage?: Database["public"]["Enums"]["relationship_stage"];
           owner_id?: string | null;
           priority?: number;
           source?: string | null;
@@ -1710,6 +2218,16 @@ export type Database = {
           paused_reason?: string | null;
           created_at?: string;
           updated_at?: string;
+          kind?: string;
+          tier?: string | null;
+          division?: string | null;
+          coverage?: string | null;
+          recommended_pathway?: string | null;
+          pursue_at?: string | null;
+          scores?: Json;
+          inactive_reason?: string | null;
+          terminated_reason?: string | null;
+          research_ref?: string | null;
         };
         Relationships: [
           {
@@ -2131,6 +2649,64 @@ export type Database = {
           },
         ];
       };
+      referral_introductions: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          application_id: string | null;
+          note: string | null;
+          status: string;
+          introduced_on: string;
+          compensation_due: boolean;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          application_id?: string | null;
+          note?: string | null;
+          status?: string;
+          introduced_on?: string;
+          compensation_due?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          application_id?: string | null;
+          note?: string | null;
+          status?: string;
+          introduced_on?: string;
+          compensation_due?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "referral_introductions_application_id_fkey";
+            columns: ["application_id"];
+            isOneToOne: false;
+            referencedRelation: "applications";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "referral_introductions_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "referral_introductions_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       request_categories: {
         Row: {
           id: string;
@@ -2431,6 +3007,95 @@ export type Database = {
           },
         ];
       };
+      research_evidence: {
+        Row: {
+          id: string;
+          prospect_id: string;
+          claim: string;
+          source_url: string | null;
+          basis: string;
+          retrieved_on: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          prospect_id: string;
+          claim: string;
+          source_url?: string | null;
+          basis: string;
+          retrieved_on?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          prospect_id?: string;
+          claim?: string;
+          source_url?: string | null;
+          basis?: string;
+          retrieved_on?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "research_evidence_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "research_evidence_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sender_identities: {
+        Row: {
+          id: string;
+          display_name: string;
+          title: string | null;
+          email: string;
+          status: string;
+          approved_by: string | null;
+          approved_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          display_name: string;
+          title?: string | null;
+          email: string;
+          status?: string;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          display_name?: string;
+          title?: string | null;
+          email?: string;
+          status?: string;
+          approved_by?: string | null;
+          approved_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sender_identities_approved_by_fkey";
+            columns: ["approved_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       service_level_targets: {
         Row: {
           priority: Database["public"]["Enums"]["request_priority"];
@@ -2452,6 +3117,7 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      agreement_transition_allowed: { Args: { p_from: string; p_to: string }; Returns: boolean };
       application_transition_allowed: {
         Args: {
           from_status: Database["public"]["Enums"]["application_status"];
@@ -2516,7 +3182,24 @@ export type Database = {
         };
         Returns: boolean;
       };
+      my_benefits: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          partner: string;
+          division: string;
+          title: string;
+          description: string;
+          restrictions: string;
+          valid_until: string;
+          availability_dependent: boolean;
+          confirmation_required: boolean;
+        }[];
+      };
       new_invitation_code: { Args: Record<PropertyKey, never>; Returns: string };
+      opportunity_scores_valid: { Args: { p: Json }; Returns: boolean };
+      outreach_authorized: { Args: Record<PropertyKey, never>; Returns: boolean };
+      outreach_suppressed: { Args: { p_prospect: string; p_email: string }; Returns: string };
       partner_documents: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -2587,13 +3270,6 @@ export type Database = {
         Args: { p_prospect: string; p_kinds: string };
         Returns: boolean;
       };
-      partnership_transition_allowed: {
-        Args: {
-          p_from: Database["public"]["Enums"]["partnership_stage"];
-          p_to: Database["public"]["Enums"]["partnership_stage"];
-        };
-        Returns: boolean;
-      };
       provider_transition_allowed: {
         Args: {
           p_from: Database["public"]["Enums"]["provider_status"];
@@ -2605,6 +3281,14 @@ export type Database = {
       public_founding_programme: {
         Args: Record<PropertyKey, never>;
         Returns: { capacity: number; market_name: string }[];
+      };
+      relationship_has_signed_agreement: { Args: { p_prospect: string }; Returns: boolean };
+      relationship_transition_allowed: {
+        Args: {
+          p_from: Database["public"]["Enums"]["relationship_stage"];
+          p_to: Database["public"]["Enums"]["relationship_stage"];
+        };
+        Returns: boolean;
       };
       request_transition_allowed: {
         Args: {
@@ -2632,6 +3316,10 @@ export type Database = {
           valid_days?: number;
         };
         Returns: { invitation_id: string; code: string }[];
+      };
+      staff_record_opt_out: {
+        Args: { p_prospect: string; p_email: string; p_note: string };
+        Returns: undefined;
       };
       verify_credential: {
         Args: { card_serial: string };
@@ -2706,19 +3394,6 @@ export type Database = {
         | "proposal_shared"
         | "agreement_shared"
         | "site_visit";
-      partnership_stage:
-        | "identified"
-        | "researching"
-        | "contacted"
-        | "in_conversation"
-        | "proposal"
-        | "negotiating"
-        | "agreement_sent"
-        | "signed"
-        | "onboarding"
-        | "activated"
-        | "paused"
-        | "declined";
       preference_domain:
         | "travel"
         | "stays"
@@ -2738,6 +3413,22 @@ export type Database = {
         | "other";
       provider_document_status: "pending" | "verified" | "rejected";
       provider_status: "prospect" | "vetting" | "approved" | "preferred" | "paused" | "removed";
+      relationship_stage:
+        | "discovered"
+        | "researched"
+        | "qualified"
+        | "outreach_prepared"
+        | "contacted"
+        | "discussion"
+        | "negotiation"
+        | "vetting"
+        | "agreement"
+        | "integration"
+        | "active"
+        | "inactive"
+        | "paused"
+        | "declined"
+        | "terminated";
       request_priority: "standard" | "priority" | "urgent";
       request_status:
         | "received"

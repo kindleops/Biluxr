@@ -136,7 +136,11 @@ on conflict (key, channel) do nothing;
 insert into public.app_settings (key, value, description) values
   ('founding_cohort_target', '{"members": 25, "providers": 25}', 'Size of the hand-curated founding cohort.'),
   ('launch_market', '"miami"', 'The market being launched in depth first.'),
-  ('concierge_presence_enabled', 'false', 'When false, the product never claims a concierge is online.')
+  ('concierge_presence_enabled', 'false', 'When false, the product never claims a concierge is online.'),
+  ('opportunity_weights', '{"member_value": 25, "commercial_accessibility": 20, "brand_alignment": 15, "coverage": 15, "revenue_potential": 10, "integration_feasibility": 10, "operational_reliability": 5}',
+    'Weights for ranking partnership opportunities. They sum to 100.'),
+  ('outreach_authorized', 'false', 'Founder authorization for staff to record approved outreach as sent. Biluxr never sends outreach itself.'),
+  ('outreach_follow_up_days', '5', 'Minimum days between a sent message and a follow-up.')
 on conflict (key) do nothing;
 
 -- Vetting rules: what a provider in each category must evidence (verified and

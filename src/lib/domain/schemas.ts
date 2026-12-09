@@ -18,6 +18,19 @@ import {
   REQUEST_PRIORITIES,
   REQUEST_STATUSES,
   VERTICALS,
+  AGREEMENT_KINDS,
+  API_AVAILABILITY,
+  DIVISIONS,
+  INTEGRATION_METHODS,
+  INTRODUCTION_STATUSES,
+  OUTREACH_PURPOSES,
+  PURSUE_AT,
+  RELATIONSHIP_KINDS,
+  RELATIONSHIP_TIERS,
+  SCORE_CRITERIA,
+  SUPPRESSION_REASONS,
+  type CriterionScore,
+  type OpportunityScores,
 } from "./types";
 
 // Human, calm validation copy instead of zod's technical defaults.
@@ -490,6 +503,12 @@ export const prospectSchema = z.object({
   valueHypothesis: optionalTrimmed(2000),
   nextStep: optionalTrimmed(500),
   nextStepDue: optionalDate,
+  kind: z.enum(RELATIONSHIP_KINDS).default("supplier"),
+  tier: optionalEnum(RELATIONSHIP_TIERS),
+  division: optionalEnum(DIVISIONS),
+  coverage: optionalTrimmed(300),
+  recommendedPathway: optionalTrimmed(1000),
+  pursueAt: optionalEnum(PURSUE_AT),
 });
 export type ProspectInput = z.infer<typeof prospectSchema>;
 
@@ -564,4 +583,211 @@ export const portalAccessSchema = z.object({
   providerId: z.uuid(),
   email,
   role: z.enum(["owner", "staff"]).default("staff"),
+});
+
+// --- Phase III: commercial infrastructure ----------------------------------
+
+const optionalUrl = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => (v ? v : null))
+  .pipe(z.url({ message: "Use a full web address, starting https://." }).nullable());
+
+export const evidenceSchema = z
+  .object({
+    prospectId: z.uuid(),
+    claim: trimmed(3, 1000),
+    sourceUrl: optionalUrl,
+    basis: z.enum(["stated", "inferred"]),
+    retrievedOn: optionalDate,
+  })
+  .refine((v) => v.basis === "inferred" || v.sourceUrl, {
+    message: "A stated fact needs its source.",
+    path: ["sourceUrl"],
+  });
+export type EvidenceInput = z.infer<typeof evidenceSchema>;
+
+export const programSchema = z.object({
+  prospectId: z.uuid(),
+  programName: optionalTrimmed(200),
+  applicationUrl: optionalUrl,
+  contactChannel: optionalTrimmed(400),
+  eligibility: optionalTrimmed(2000),
+  accreditation: optionalTrimmed(1000),
+  minimumProduction: optionalTrimmed(1000),
+  setupCosts: optionalTrimmed(1000),
+  recurringCosts: optionalTrimmed(1000),
+  commission: optionalTrimmed(1000),
+  api: optionalEnum(API_AVAILABILITY),
+  sandbox: optionalEnum(["yes", "no", "unknown"] as const),
+  whiteLabel: optionalTrimmed(1000),
+  brandingRestrictions: optionalTrimmed(1000),
+  merchantOfRecord: optionalTrimmed(1000),
+  paymentModel: optionalTrimmed(1000),
+  cancellationResponsibility: optionalTrimmed(1000),
+  customerOwnership: optionalTrimmed(1000),
+  dataOwnership: optionalTrimmed(1000),
+  restrictions: optionalTrimmed(2000),
+  integrationComplexity: optionalEnum(["low", "medium", "high", "unknown"] as const),
+  integrationMethod: optionalEnum(INTEGRATION_METHODS),
+  unresolvedQuestions: z
+    .string()
+    .optional()
+    .transform((v) =>
+      (v ?? "")
+        .split("\n")
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .slice(0, 20)
+        .map((x) => x.slice(0, 300)),
+    ),
+  verifiedOn: optionalDate,
+});
+export type ProgramInput = z.infer<typeof programSchema>;
+
+/** Scores arrive as score_<criterion>, basis_<criterion>, note_<criterion>. */
+export function parseScores(form: Record<string, string>): OpportunityScores {
+  const out: OpportunityScores = {};
+  for (const c of SCORE_CRITERIA) {
+    const raw = form[`score_${c}`];
+    if (raw === undefined || raw === "") continue;
+    const value = Number(raw);
+    if (!Number.isFinite(value) || value < 0 || value > 5) continue;
+    const basis = form[`basis_${c}`] === "evidence" ? "evidence" : "inference";
+    const note = (form[`note_${c}`] ?? "").trim().slice(0, 300);
+    const score: CriterionScore = { value, basis };
+    if (note) score.note = note;
+    out[c] = score;
+  }
+  return out;
+}
+
+export const weightsSchema = z.object(
+  Object.fromEntries(SCORE_CRITERIA.map((c) => [c, z.coerce.number().int().min(0).max(100)])) as {
+    [K in (typeof SCORE_CRITERIA)[number]]: z.ZodCoercedNumber<unknown>;
+  },
+);
+
+export const termsSchema = z.object({
+  prospectId: z.uuid(),
+  origin: z.enum(["biluxr", "partner"]),
+  status: z.enum(["draft", "proposed", "countered"]),
+  commission: optionalTrimmed(500),
+  memberBenefits: optionalTrimmed(2000),
+  pricing: optionalTrimmed(1000),
+  paymentTerms: optionalTrimmed(1000),
+  cancellation: optionalTrimmed(1000),
+  exclusivity: optionalTrimmed(1000),
+  marketing: optionalTrimmed(1000),
+  dataHandling: optionalTrimmed(1000),
+  termLength: optionalTrimmed(300),
+  memberValue: z.coerce.number().int().min(0).max(5),
+  memberValueNote: trimmed(3, 1000),
+  notes: optionalTrimmed(2000),
+});
+export type TermsInput = z.infer<typeof termsSchema>;
+
+export const termsDecisionSchema = z.object({
+  termsId: z.uuid(),
+  decision: z.enum(["proposed", "accepted", "rejected"]),
+});
+
+export const agreementSchema = z.object({
+  prospectId: z.uuid(),
+  kind: z.enum(AGREEMENT_KINDS),
+  title: trimmed(3, 200),
+  effectiveOn: optionalDate,
+  expiresOn: optionalDate,
+});
+export type AgreementInput = z.infer<typeof agreementSchema>;
+
+export const agreementTransitionSchema = z.object({
+  agreementId: z.uuid(),
+  to: z.enum(["draft", "legal_review", "ready_for_signature", "signed", "expired", "terminated"]),
+  reference: optionalTrimmed(200),
+  legalReviewNote: optionalTrimmed(2000),
+  signedOn: optionalDate,
+  counterpartySignatory: optionalTrimmed(200),
+  terminatedReason: optionalTrimmed(500),
+});
+export type AgreementTransitionInput = z.infer<typeof agreementTransitionSchema>;
+
+export const benefitSchema = z.object({
+  prospectId: z.uuid(),
+  title: trimmed(3, 160),
+  description: trimmed(3, 2000),
+  eligibility: csvList(8, 40),
+  restrictions: optionalTrimmed(1000),
+  validFrom: optionalDate,
+  validUntil: optionalDate,
+  availabilityDependent: checkbox,
+  confirmationRequired: checkbox,
+});
+export type BenefitInput = z.infer<typeof benefitSchema>;
+
+export const benefitStatusSchema = z.object({
+  benefitId: z.uuid(),
+  status: z.enum(["draft", "active", "suspended", "expired"]),
+  agreementId: optionalUuid,
+});
+
+export const senderSchema = z.object({
+  displayName: trimmed(2, 120),
+  title: optionalTrimmed(120),
+  email,
+});
+
+export const suppressionSchema = z.object({
+  kind: z.enum(["email", "domain", "organization"]),
+  value: trimmed(2, 200),
+  reason: z.enum(SUPPRESSION_REASONS),
+  note: optionalTrimmed(500),
+});
+export type SuppressionInput = z.infer<typeof suppressionSchema>;
+
+export const outreachSchema = z
+  .object({
+    prospectId: z.uuid(),
+    purpose: z.enum(OUTREACH_PURPOSES),
+    senderId: optionalUuid,
+    recipientEmail: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v) => (v ? v.toLowerCase() : null))
+      .pipe(z.email({ message: "Please enter a valid email address." }).nullable()),
+    recipientChannel: optionalTrimmed(400),
+    subject: trimmed(2, 200),
+    body: trimmed(10, 8000),
+    followUpDue: optionalDate,
+    draftId: optionalUuid,
+  })
+  .refine((v) => v.recipientEmail || v.recipientChannel, {
+    message: "Add a business address or a published contact channel.",
+    path: ["recipientEmail"],
+  });
+export type OutreachInput = z.infer<typeof outreachSchema>;
+
+export const outreachDecisionSchema = z.object({
+  messageId: z.uuid(),
+  decision: z.enum(["approved", "sent", "cancelled"]),
+  reason: optionalTrimmed(500),
+});
+export type OutreachDecisionInput = z.infer<typeof outreachDecisionSchema>;
+
+export const optOutSchema = z.object({
+  prospectId: z.uuid(),
+  email,
+  note: optionalTrimmed(500),
+});
+
+export const introductionSchema = z.object({
+  prospectId: z.uuid(),
+  note: optionalTrimmed(1000),
+  applicationId: optionalUuid,
+});
+export const introductionStatusSchema = z.object({
+  introductionId: z.uuid(),
+  status: z.enum(INTRODUCTION_STATUSES),
 });

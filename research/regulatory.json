@@ -1,0 +1,550 @@
+[
+  {
+    "id": "fl-seller-of-travel",
+    "topic": "Florida Sellers of Travel Act - registration and security",
+    "jurisdiction": "Florida (US state)",
+    "requirement": "Any person or business that offers prearranged travel or tourist-related services for consideration must register annually with FDACS, file a surety bond, list independent agents, display the certificate, and print 'registered with the State of Florida as a Seller of Travel' plus the registration number on every contract, advertisement and travel document. The statutory definition expressly includes 'any business entity offering membership in a travel club or travel services for an advance fee or payment', even if no travel is sold. It excludes third parties that offer travel but 'do not participate in travel fulfillment'.",
+    "applies_when": "Biluxr charges an annual or initiation fee in advance for a membership whose benefits include arranging travel such as lodging, car rental, transfers, air or charter, or it otherwise offers prearranged travel to people in Florida or from a Florida business location.",
+    "likely_applies_initially": "yes",
+    "authority": "Fla. Stat. ss. 559.927 (definitions, incl. (11) seller of travel), 559.928 (registration), 559.929 (security), 559.935 (exemptions); Florida Department of Agriculture and Consumer Services (FDACS)",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/559.927",
+    "intermediary_effect": "Limited. Working through a registered host agency does not obviously cover Biluxr's own advance membership fee: the travel-club clause attaches to whoever sells the membership. Florida's 'independent agent' status ($50/yr filing, no own bond) is available only to someone who solicits for a registered seller under a written contract AND 'does not receive a fee, commission, or other valuable consideration directly from the purchaser' AND cannot issue tickets. Because Biluxr would collect membership and service fees directly from members, it likely cannot rely on independent-agent status alone. The partial exemption in s. 559.935(2) requires at least 3 consecutive years of direct ARC contracting, so a new entity cannot use it.",
+    "remaining_obligations": "Annual registration before offering; bond; registration number on all ads, contracts and travel documents; s. 559.9295 document filings and s. 559.932-compliant contract if any membership benefit is a 'vacation certificate' (undated travel entitlement not paid to the supplier within 10 business days); keep the exemption letter or registration certificate available for the local business tax receipt (s. 559.935(6)); keep a complaint history.",
+    "cost_or_bond": "Registration $300/yr for registrants certifying under s. 559.9285(1)(a) (no terrorist-state sales); bond up to $25,000, or up to $50,000 plus a $100 document fee if vacation certificates are offered (Fla. Stat. 559.928, 559.929; FDACS Sellers of Travel page https://www.fdacs.gov/Business-Services/Sellers-of-Travel). Independent agent filing $50/yr.",
+    "questions_for_counsel": [
+      "Does an annual concierge membership fee that includes travel planning and booking make Biluxr a 'seller of travel' under the travel-club clause of s. 559.927(11), even if every booking is made through a host agency?",
+      "Would any membership benefit such as included nights, credits or a promised number of stays be a 'vacation certificate' under s. 559.927(14), raising the bond to $50,000 and triggering s. 559.932 contract rules?",
+      "Is pre-launch waitlist or founding-member marketing an 'offer for sale' that requires registration (and the registration number in ads) before the first paying member?",
+      "What bond amount will FDACS likely set for a new registrant, and can the bond be waived only after 5 compliant years?",
+      "Can Biluxr's staff or partners qualify as independent agents of Biluxr, or of a host agency, given that Biluxr collects fees directly?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "ca-seller-of-travel",
+    "topic": "California Seller of Travel law",
+    "jurisdiction": "California (US state)",
+    "requirement": "A 'seller of travel' sells, arranges or advertises air or sea transportation, or land/water transportation over $300 per passenger. It must register with the Attorney General at least 10 days before doing business in California and renew each year. A seller 'shall be deemed to do business in this state if [it] solicits prospective purchasers who are located in this state', whatever its location. Consumer disclosures, refund rules and a trust account, bond or exemption also apply. Only sellers with a principal place of business in California must join the Travel Consumer Restitution Fund.",
+    "applies_when": "Biluxr solicits, or arranges air, sea or charter travel for, members located in California.",
+    "likely_applies_initially": "depends",
+    "authority": "Cal. Bus. & Prof. Code ss. 17550-17550.30 (esp. 17550.1, 17550.13-17550.15, 17550.20); California Attorney General Seller of Travel Program",
+    "source_url": "https://oag.ca.gov/travel/statute",
+    "intermediary_effect": "The AG FAQ says agents of a registered seller who meet certain requirements do not need to register, and that trust-account exemptions exist (for example officially appointed ARC agents, sellers in the same ownership for 3 years, and sellers that forward 100% of passenger funds to qualifying entities). A host agency structure may reduce this obligation if Biluxr qualifies as the host's agent, but Biluxr's own membership fee solicitation needs separate analysis.",
+    "remaining_obligations": "If not exempt: register ($100 per location) at least 10 days before soliciting CA residents; show the CST number; give 17550.13 disclosures; follow refund rules; keep a trust account or bond (17550.15/17550.11), or document an exemption.",
+    "cost_or_bond": "$100 filing fee per business location; late fee $5/day up to $500 (Cal. Bus. & Prof. Code 17550.20(a)(1)). Bond equal to trust amount if bond is used instead of a trust account; amount Requires review.",
+    "questions_for_counsel": [
+      "Should Biluxr geo-restrict or delay marketing to California residents until registered or confirmed exempt?",
+      "Does a concierge membership fee count as payment 'for air or sea transportation' when travel is booked separately through a host agency?",
+      "Which trust-account exemption, if any, fits a host-agency model where suppliers are paid directly by card?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "wa-seller-of-travel",
+    "topic": "Washington Sellers of Travel Registration Act",
+    "jurisdiction": "Washington (US state)",
+    "requirement": "Businesses that sell or advertise travel services or travel-related benefits must hold a Washington seller of travel license, issued through DOR's Business Licensing Service. DOL's page includes out-of-state application materials, which suggests out-of-state sellers serving WA residents are covered. Sellers holding retail travel funds more than 5 business days need a trust account, a surety bond scaled to WA gross income ($10,000-$50,000), or membership in an approved professional association with $1,000,000 E&O and $250,000 bond-equivalent protection.",
+    "applies_when": "Biluxr sells or advertises travel services to Washington residents.",
+    "likely_applies_initially": "depends",
+    "authority": "Ch. 19.138 RCW; ch. 308-129 WAC; Washington Department of Licensing (DOL) Sellers of Travel program",
+    "source_url": "https://dol.wa.gov/professional-licenses/sellers-travel/get-your-license-sellers-travel",
+    "intermediary_effect": "A host agency may hold client funds instead of Biluxr. The financial-responsibility trigger (holding funds more than 5 business days) could then be avoided, but the licensing question for advertising travel benefits to WA residents remains.",
+    "remaining_obligations": "License (and renewal) if covered; trust/bond/association proof if holding funds; out-of-state applicants must show home-state registration.",
+    "cost_or_bond": "Original and renewal registration fee $222 per WAC 308-129 (2024 compilation, https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/pdf/WAC%20308%20-129%20%20CHAPTER/WAC%20308%20-129%20%20COMBINEDCHAPTER.pdf), plus BLS fees; bond $10,000-$50,000 by WA gross income (DOL page).",
+    "questions_for_counsel": [
+      "Is a seller with no WA location but WA-resident members required to be licensed before first sale?",
+      "Does Florida registration satisfy the 'home-state registration' requirement for out-of-state applicants?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "hi-travel-agency",
+    "topic": "Hawaii travel agency registration",
+    "jurisdiction": "Hawaii (US state)",
+    "requirement": "Travel agencies must register with DCCA before selling or advertising travel services in Hawaii and keep a client trust account at a Hawaii federally insured institution (HRS 468L-5). DCCA describes a waiver path for agencies that are not physically located in Hawaii, accept only electronic payments and pay providers directly.",
+    "applies_when": "Biluxr sells or advertises travel services to Hawaii residents or in Hawaii.",
+    "likely_applies_initially": "depends",
+    "authority": "HRS Chapter 468L; Hawaii Department of Commerce and Consumer Affairs (DCCA), Professional and Vocational Licensing - Travel Agency Program",
+    "source_url": "https://cca.hawaii.gov/pvl/programs/travel/",
+    "intermediary_effect": "If a host agency takes and remits all consumer payments electronically, Biluxr may fit the out-of-state, electronic-payment trust-account waiver. Registration itself is still a question.",
+    "remaining_obligations": "Registration and biennial renewal if covered; trust account or approved waiver.",
+    "cost_or_bond": "Renewal $138 (active TAR) per DCCA page; initial application fee Requires review.",
+    "questions_for_counsel": [
+      "Is registration needed if Biluxr has no Hawaii presence and only books Hawaii trips for non-Hawaii members?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "ia-travel-agency",
+    "topic": "Iowa travel agency registration",
+    "jurisdiction": "Iowa (US state)",
+    "requirement": "Iowa Code chapter 9D, which once required travel agencies soliciting Iowa residents to register with the Secretary of State and post a bond, was repealed by 2020 Iowa Acts, ch. 1103, ss. 44, 51. The Iowa Code 2026 shows the chapter as repealed.",
+    "applies_when": "No current registration regime found.",
+    "likely_applies_initially": "no",
+    "authority": "Iowa Code ch. 9D (repealed by 2020 Acts ch. 1103)",
+    "source_url": "https://www.legis.iowa.gov/docs/code/9D.pdf",
+    "intermediary_effect": "Not applicable.",
+    "remaining_obligations": "General Iowa consumer-protection law still applies.",
+    "cost_or_bond": "None (repealed).",
+    "questions_for_counsel": [
+      "Confirm that no successor travel-seller regime exists in Iowa."
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "nv-seller-of-travel",
+    "topic": "Nevada seller of travel registration",
+    "jurisdiction": "Nevada (US state)",
+    "requirement": "Nevada's seller-of-travel registration and security provisions (NRS 598.305-598.395) were temporarily repealed in 2009 and permanently repealed by SB 311 (2017), approved and effective May 31, 2017. The current NRS chapter 598 no longer contains those sections. Nevada's deceptive trade practices law still applies.",
+    "applies_when": "No current registration regime found.",
+    "likely_applies_initially": "no",
+    "authority": "Nevada SB 311 (79th Session, 2017), Statutes of Nevada 2017 ch. 249; NRS ch. 598",
+    "source_url": "https://archive.leg.state.nv.us/Session/79th2017/Bills/SB/SB311_EN.pdf",
+    "intermediary_effect": "Not applicable.",
+    "remaining_obligations": "General deceptive trade practices compliance (NRS 598.0903-598.0999).",
+    "cost_or_bond": "None (repealed).",
+    "questions_for_counsel": [
+      "Confirm no other Nevada licensing applies to concierge or travel-club memberships."
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "arc-accreditation",
+    "topic": "ARC accreditation (Airlines Reporting Corporation)",
+    "jurisdiction": "United States (industry accreditation, not law)",
+    "requirement": "ARC accreditation lets an agency issue airline tickets and settle through ARC. It requires a $2,300 application fee (non-refundable, includes a $214 annual fee), a bond, letter of credit or cash deposit of at least $20,000, a qualifier who passes the ARC Specialist exam, and an interview. ARC's Verified Travel Consultant (VTC) option gives an agency ID and listing without ticketing ($195).",
+    "applies_when": "Only if Biluxr wants to issue airline tickets itself. Not required to operate.",
+    "likely_applies_initially": "no",
+    "authority": "Airlines Reporting Corporation (ARC)",
+    "source_url": "https://www2.arccorp.com/products-participation/travel-agencies/become-an-arc-accredited-agent",
+    "intermediary_effect": "A host agency's ARC number covers ticketing, so Biluxr does not need its own. Florida's ARC-based partial exemption needs 3 years of ARC contracting, so it is not available at launch.",
+    "remaining_obligations": "None if using a host. If accredited: ARC reporting, settlement and financial-security duties.",
+    "cost_or_bond": "$2,300 application (incl. $214 annual fee); minimum $20,000 bond/LOC/cash; VTC $195 (ARC page).",
+    "questions_for_counsel": [
+      "Is there any regulatory benefit (e.g., California trust-account exemption for officially appointed ARC agents) that justifies early ARC accreditation?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "iatan-iata",
+    "topic": "IATAN accreditation and ID card (IATA in the US)",
+    "jurisdiction": "United States (industry accreditation, not law)",
+    "requirement": "IATAN gives US agencies an industry-recognized number, supplier recognition and access to IATA/IATAN ID cards for advisors (concessionary supplier offers). Categories include Head Office, Branch and Independent Contractor Business. It confers no legal authority to sell travel.",
+    "applies_when": "Optional, for supplier recognition and commission eligibility.",
+    "likely_applies_initially": "no",
+    "authority": "International Air Transport Association / IATAN",
+    "source_url": "https://www.iata.org/globalassets/iatan/documents/iatan-fee-schedule.pdf",
+    "intermediary_effect": "Host agency's IATAN number usually suffices; individual advisors can obtain ID cards through the host.",
+    "remaining_obligations": "Annual fees and eligibility rules if accredited.",
+    "cost_or_bond": "New Head Office application $280 and annual service fee $120 (from 1 Jan 2026); Independent Contractor Business $110; digital+printed ID card $48 (IATAN fee schedule).",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "clia-membership",
+    "topic": "CLIA travel agency membership",
+    "jurisdiction": "North America (industry association, not law)",
+    "requirement": "CLIA Travel Agency Membership gives a CLIA agency ID number recognized by CLIA cruise lines, an Agent Finder listing, and eligibility for individual advisor memberships.",
+    "applies_when": "Optional, if selling cruises directly.",
+    "likely_applies_initially": "no",
+    "authority": "Cruise Lines International Association (CLIA)",
+    "source_url": "https://cruising.org/travel-agent-center/become-a-member/agency-membership",
+    "intermediary_effect": "Host agency's CLIA number usually covers cruise bookings.",
+    "remaining_obligations": "None if using host.",
+    "cost_or_bond": "Annual dues $429; 2026 membership valid through 31 Dec 2026 (CLIA agency membership page, via search summary - confirm on page).",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "true-code",
+    "topic": "TRUE code (Travel Retailer Universal Enumeration)",
+    "jurisdiction": "United States (industry identifier, not law)",
+    "requirement": "TRUE is an identifier now operated by CCRA. Many suppliers accept it in place of an ARC, IATA or CLIA number for direct commission payments to independent sellers.",
+    "applies_when": "Optional, if Biluxr wants to receive supplier commissions directly rather than via a host.",
+    "likely_applies_initially": "no",
+    "authority": "CCRA Travel Commerce Network",
+    "source_url": "https://ccra.com/true-transition/",
+    "intermediary_effect": "Not needed if a host agency receives and splits commissions.",
+    "remaining_obligations": "Program acceptance criteria if enrolled.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "host-agency",
+    "topic": "Host agency relationship",
+    "jurisdiction": "United States (contractual; overlays state seller-of-travel law)",
+    "requirement": "A host agency lends its supplier accreditations (ARC/IATAN/CLIA), booking tools, E&O cover and commission processing in return for a commission split or fees. No single statute governs host agencies. Legal effect depends on each state's seller-of-travel definitions, for example Florida's 'independent agent' test and California's agent-of-registered-seller provisions.",
+    "applies_when": "Biluxr books travel through a third-party host instead of its own accreditations.",
+    "likely_applies_initially": "yes",
+    "authority": "Fla. Stat. 559.927(5) and 559.928 (independent agents); Cal. Bus. & Prof. Code 17550.20 and AG FAQ; host agreement",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/559.928",
+    "intermediary_effect": "Reduces: accreditation, ticketing, supplier contracting, commission collection, and possibly trust-account and client-fund handling if the host is merchant of record for travel. Does not remove: Biluxr's own seller-of-travel analysis for its advance membership fee, FTC/consumer-protection duties for its own marketing, privacy/PCI for data it handles, sales tax on its own fees, Part 295 duties if Biluxr itself holds out charters, or its contract liability to members.",
+    "remaining_obligations": "Florida registration (likely), clear member terms that say who the seller and merchant of record is for each booking, commission-split disclosure decisions, data-sharing agreement with host, own E&O and cyber insurance, 1099 handling of commission flows.",
+    "cost_or_bond": "Requires review (host fees and splits are contractual and vary).",
+    "questions_for_counsel": [
+      "Who is the 'seller of travel' and merchant of record for each booking under the host agreement, and is that consistent with Biluxr's member terms?",
+      "Does the host's E&O policy cover Biluxr's advisors and concierge (non-travel) services?",
+      "Can the host agreement restrict Biluxr's ability to charge service fees or market under its own brand?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "dot-part-295-air-charter-broker",
+    "topic": "U.S. DOT air charter broker rules (14 CFR Part 295)",
+    "jurisdiction": "United States (federal)",
+    "requirement": "An 'air charter broker' holds out, sells or arranges single-entity charter air transportation as an indirect air carrier or bona fide agent. No DOT registration is required: brokers get exemption authority as long as they comply. All solicitations and ads, including web pages, must 'clearly and conspicuously' state that the firm is an air charter broker, not a direct air carrier in operational control, and that flights are operated by a properly licensed direct carrier (295.23). Before contracting, the broker must disclose the operator's name, the capacity in which it acts, and whether it has liability insurance and its limits. On request it must disclose business relationships with the operator, the total cost and third-party fees (295.24). It may use only carriers with DOT economic and FAA safety authority (295.20), must refund promptly (295.26), and must not misrepresent itself as a carrier (295.50).",
+    "applies_when": "Biluxr quotes, sells, arranges or advertises private jet charters, even as the member's agent.",
+    "likely_applies_initially": "yes",
+    "authority": "14 CFR Part 295; 49 U.S.C. 41712; U.S. Department of Transportation Office of Aviation Consumer Protection; FAA (operator Part 135 authority)",
+    "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-part295.xml",
+    "intermediary_effect": "If Biluxr only refers members to an established broker and does not hold out, sell or arrange, Part 295 duties may sit with that broker. However, Biluxr's own marketing of 'private aviation' could still be 'holding out'. Referral fees may need disclosure as a business relationship.",
+    "remaining_obligations": "Broker statement on every aviation ad and page; operator verification (DOT economic plus FAA Part 135 certificate); written pre-contract disclosures; insurance disclosure; refund process; no 'our fleet' or similar language implying operational control. 14 CFR 399.84 all-in price rule applies to any advertised air price.",
+    "cost_or_bond": "No registration fee (Part 295 grants exemption authority). Insurance cost Requires review.",
+    "questions_for_counsel": [
+      "Does a concierge referral to a broker in exchange for a commission make Biluxr an 'air charter broker' as a bona fide agent of the charterer?",
+      "Which Part 295.24 disclosures should be built into the booking flow, and does Biluxr need its own aviation liability coverage to disclose?",
+      "Do jet-card or membership-hour products fall outside single-entity charter rules?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "dot-airfare-advertising",
+    "topic": "DOT full-fare price advertising (14 CFR 399.84)",
+    "jurisdiction": "United States (federal)",
+    "requirement": "Any ad or solicitation by a carrier, agent or ticket agent that states a price for air transportation, a tour, or a tour component that must be bought with air must state the entire price, including all mandatory taxes and fees.",
+    "applies_when": "Biluxr publishes any price for flights, charters or air-inclusive packages.",
+    "likely_applies_initially": "depends",
+    "authority": "14 CFR 399.84; 49 U.S.C. 41712; U.S. DOT",
+    "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title14-vol4/xml/CFR-2025-title14-vol4-sec399-84.xml",
+    "intermediary_effect": "Applies to Biluxr's own advertising regardless of who fulfils.",
+    "remaining_obligations": "Show all-in prices in any air price claim; avoid price claims in early marketing unless verified.",
+    "cost_or_bond": "Not applicable.",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "yacht-charter-pvsa-uscg",
+    "topic": "Yacht charter: Passenger Vessel Services Act and USCG passenger-for-hire rules",
+    "jurisdiction": "United States (federal); Miami waters",
+    "requirement": "Under the PVSA (46 U.S.C. 55103; 19 CFR 4.80a), a non-coastwise-qualified vessel, such as a foreign-flag yacht, may not carry passengers between U.S. points. CBP has held that a bona fide bareboat charter used only for pleasure is not coastwise trade, but time or voyage charters can expose the owner to per-passenger penalties. The USCG requires vessels carrying passengers for hire to be properly inspected or licensed: uninspected passenger vessels have low passenger limits and need a credentialed master (OUPV/Master). A bareboat charter fails if the charterer is assigned a captain without a real choice. USCG releases cite civil penalties over $60,000 for illegal charters.",
+    "applies_when": "Biluxr arranges, refers or markets yacht charters in Miami or other U.S. waters.",
+    "likely_applies_initially": "yes",
+    "authority": "46 U.S.C. 55103; 19 CFR 4.80a; U.S. Customs and Border Protection (PVSA Informed Compliance Publication, 2019); U.S. Coast Guard (46 CFR; Sector guidance)",
+    "source_url": "https://www.cbp.gov/sites/default/files/assets/documents/2019-Sep/PVSA-ICP.pdf",
+    "intermediary_effect": "Liability rests mainly with owners and operators, but a concierge that 'packages' a bareboat with a captain can help create an illegal charter and reputational risk. Using an established, licensed charter broker or operator reduces exposure.",
+    "remaining_obligations": "Supplier due diligence (flag, USCG Certificate of Inspection or bareboat structure, master credential, insurance); avoid steering a specific captain on bareboat charters; truthful charter marketing; disclose referral compensation.",
+    "cost_or_bond": "Requires review (PVSA penalty is per passenger and inflation-adjusted; 2018 CFR edition listed $762/passenger).",
+    "questions_for_counsel": [
+      "What supplier verification checklist should Biluxr require before referring any yacht charter?",
+      "Does receiving a charter commission create any liability for a non-compliant charter structure?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "ftc-endorsement-guides",
+    "topic": "FTC Act Section 5 and Endorsement Guides (16 CFR Part 255) - referral and supplier compensation disclosure",
+    "jurisdiction": "United States (federal)",
+    "requirement": "Endorsements must reflect honest opinions. Any 'material connection' between endorser and marketer that consumers would not expect, including commissions and affiliate payments, must be disclosed clearly and conspicuously near the endorsement. Advertisers are liable for endorsers' claims and must train and monitor them. The Guides were revised in 2023.",
+    "applies_when": "Biluxr publishes recommendations, rankings or 'curated' lists of suppliers from whom it earns commissions; uses influencers, ambassadors or member referral rewards; or publishes testimonials.",
+    "likely_applies_initially": "yes",
+    "authority": "15 U.S.C. 45; 16 CFR Part 255; Federal Trade Commission",
+    "source_url": "https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking",
+    "intermediary_effect": "None; applies to Biluxr's own marketing.",
+    "remaining_obligations": "Disclose that Biluxr may earn supplier commissions on recommended bookings; label paid partnerships; written policies for ambassadors and referral programs; no undisclosed incentivized reviews.",
+    "cost_or_bond": "Not applicable (FTC civil penalties apply to rule violations).",
+    "questions_for_counsel": [
+      "Where and how should supplier-commission disclosure appear in member terms, booking confirmations and editorial content?",
+      "Do member-referral credits or initiation-fee discounts require disclosure when members promote Biluxr?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "ftc-reviews-rule",
+    "topic": "FTC Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465)",
+    "jurisdiction": "United States (federal)",
+    "requirement": "This trade regulation rule bans fake or false reviews and testimonials, buying reviews, undisclosed insider reviews, company-controlled 'independent' review sites, review suppression, and fake indicators of social-media influence. Source: 89 FR 68077 (Aug. 22, 2024).",
+    "applies_when": "Biluxr displays testimonials, member quotes, ratings or follower counts.",
+    "likely_applies_initially": "yes",
+    "authority": "16 CFR Part 465; Federal Trade Commission",
+    "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-part465.xml",
+    "intermediary_effect": "None.",
+    "remaining_obligations": "Use only genuine, attributable testimonials. Before launch, show no fabricated member quotes, presence or metrics (also consistent with Biluxr's own product-truth rule).",
+    "cost_or_bond": "Not applicable.",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "auto-renewal",
+    "topic": "Automatic renewal of membership contracts",
+    "jurisdiction": "Florida; other states; federal",
+    "requirement": "Florida s. 501.165 applies to consumer service contracts with automatic renewal. Sellers must clearly and conspicuously disclose the renewal term. For terms of 12 months or more, they must send notice 30-60 days before the cancellation deadline, and must allow cancellation by the same means used to accept. Non-compliance voids the renewal provision. Business-capacity buyers are excluded. The FTC's 2024 'click-to-cancel' amendments to the Negative Option Rule were vacated by the Eighth Circuit on 8 July 2025 (Custom Communications v. FTC), but ROSCA and state auto-renewal laws still apply.",
+    "applies_when": "Membership renews automatically.",
+    "likely_applies_initially": "yes",
+    "authority": "Fla. Stat. 501.165; FTC Act / ROSCA (15 U.S.C. 8401 et seq.); other state automatic renewal laws (e.g., Cal. Bus. & Prof. Code 17600 et seq. - not verified in this audit)",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/501.165",
+    "intermediary_effect": "None.",
+    "remaining_obligations": "Renewal disclosure at signup, pre-renewal notice workflow, symmetric cancellation, and consent records.",
+    "cost_or_bond": "Not applicable.",
+    "questions_for_counsel": [
+      "Is a $25k+ annual membership a 'service contract' under s. 501.165, and do the notice windows apply?",
+      "Which other states' auto-renewal laws (e.g., California) apply to out-of-state members, and should Biluxr default to manual renewal?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "can-spam",
+    "topic": "CAN-SPAM Act - commercial email including B2B outreach",
+    "jurisdiction": "United States (federal)",
+    "requirement": "The FTC states CAN-SPAM 'makes no exception for business-to-business email'. Messages need truthful headers, non-deceptive subject lines, identification as an ad, a valid physical postal address and a working opt-out. Opt-outs must be honored within 10 business days, even for members. Senders remain liable for vendors who send on their behalf.",
+    "applies_when": "Biluxr sends commercial email to prospects, partners, enterprise buyers or members.",
+    "likely_applies_initially": "yes",
+    "authority": "15 U.S.C. 7701-7713; 16 CFR Part 316; Federal Trade Commission",
+    "source_url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+    "intermediary_effect": "Using an ESP or agency does not transfer liability.",
+    "remaining_obligations": "Postal address in footer, suppression list, opt-out handling, and vendor oversight.",
+    "cost_or_bond": "Penalties up to $53,088 per violating email (FTC guide).",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "fl-ftsa-telemarketing",
+    "topic": "Florida Telephone Solicitation Act (FTSA) and Florida Telemarketing Act",
+    "jurisdiction": "Florida (US state)",
+    "requirement": "FTSA (s. 501.059) covers sales calls, texts and voicemails to consumers. Automated or recorded unsolicited sales calls need prior express written consent naming the number. Callers must honor the state no-sales-call list and do-not-call requests. Text recipients must reply STOP and allow 15 days before suing. Damages are $500 per violation (up to treble if willful) plus fees. The Florida Telemarketing Act (ss. 501.601-501.626) requires commercial telephone sellers to be licensed unless exempt. Exemptions include isolated transactions, sales completed at a later face-to-face meeting, and solicitations of existing customers under the same business name. There is no travel-specific exemption.",
+    "applies_when": "Biluxr phones or texts consumer prospects in Florida, or uses automated dialing or texting.",
+    "likely_applies_initially": "depends",
+    "authority": "Fla. Stat. 501.059; Fla. Stat. 501.601-501.626 (esp. 501.604 exemptions); FDACS",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/501.059",
+    "intermediary_effect": "Outsourced callers do not remove Biluxr's exposure.",
+    "remaining_obligations": "No cold automated calls or texts; written consent capture; state and national DNC scrubbing; licensing analysis before any outbound phone sales program.",
+    "cost_or_bond": "Requires review (Telemarketing Act license fee and bond not reviewed).",
+    "questions_for_counsel": [
+      "Would a high-touch phone sales process for memberships require a Florida commercial telephone seller license, or does the face-to-face completion exemption apply?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "tcpa",
+    "topic": "Telephone Consumer Protection Act (TCPA)",
+    "jurisdiction": "United States (federal)",
+    "requirement": "Telemarketing calls or texts using an autodialer or artificial or prerecorded voice to wireless numbers need prior express written consent. Telephone solicitations to residential subscribers are limited to 8 a.m.-9 p.m. local time and barred to National Do-Not-Call registrants absent an exemption. Consent can be revoked by any reasonable means, and replies such as 'stop', 'quit', 'end', 'revoke', 'opt out', 'cancel' or 'unsubscribe' to a text are per se revocation.",
+    "applies_when": "Biluxr calls or texts prospects or members for marketing.",
+    "likely_applies_initially": "depends",
+    "authority": "47 U.S.C. 227; 47 CFR 64.1200; Federal Communications Commission",
+    "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol3/xml/CFR-2025-title47-vol3-sec64-1200.xml",
+    "intermediary_effect": "Vendors calling on Biluxr's behalf can create vicarious liability.",
+    "remaining_obligations": "Consent records, internal DNC list, DNC scrubbing, opt-out keywords honored across channels.",
+    "cost_or_bond": "Requires review (statutory damages $500-$1,500 per call under 47 U.S.C. 227(b)(3); not re-verified here).",
+    "questions_for_counsel": [
+      "Are concierge service texts to members (booking updates) informational and outside telemarketing consent rules?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "ccpa-cpra",
+    "topic": "California Consumer Privacy Act as amended by CPRA",
+    "jurisdiction": "California (US state)",
+    "requirement": "Applies to for-profit businesses doing business in California that meet a threshold: annual gross revenue above $26,625,000 (CPI-adjusted from 1 Jan 2025), OR buying, selling or sharing personal information of 100,000+ California consumers or households, OR deriving 50%+ of revenue from selling or sharing personal information. Covered businesses owe notices, access, deletion and correction rights, opt-out of sale or sharing, contracts with service providers, and security.",
+    "applies_when": "Biluxr meets a threshold and serves California residents.",
+    "likely_applies_initially": "no",
+    "authority": "Cal. Civ. Code 1798.100 et seq. (1798.140(d) 'business'); California Privacy Protection Agency",
+    "source_url": "https://www.cppa.ca.gov/regulations/cpi_adjustment.html",
+    "intermediary_effect": "None; Biluxr's own data processing.",
+    "remaining_obligations": "Monitor thresholds. Even when not covered, publish an accurate privacy policy (CalOPPA - not verified here) and avoid 'selling' data to suppliers without consent.",
+    "cost_or_bond": "Not applicable; administrative fines CPI-adjusted (Requires review).",
+    "questions_for_counsel": [
+      "Is passing member preference profiles to suppliers or a host agency a 'sale' or 'sharing' that would count toward thresholds?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "fl-digital-bill-of-rights",
+    "topic": "Florida Digital Bill of Rights",
+    "jurisdiction": "Florida (US state)",
+    "requirement": "The consumer privacy obligations apply only to 'controllers' with more than $1 billion in global gross annual revenue that also (a) earn 50%+ of revenue from online ad sales, (b) operate a smart speaker or voice assistant service, or (c) operate an app store with 250,000+ apps.",
+    "applies_when": "Biluxr meets the $1 billion threshold plus one of the three criteria.",
+    "likely_applies_initially": "no",
+    "authority": "Fla. Stat. 501.701-501.722 (definitions at 501.702(9)); Florida Department of Legal Affairs",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/501.702",
+    "intermediary_effect": "Not applicable.",
+    "remaining_obligations": "None at launch under this Act; see Florida Information Protection Act (fl-fipa).",
+    "cost_or_bond": "Not applicable.",
+    "questions_for_counsel": [
+      "Confirm whether any sensitive-data sale provision in the Act applies regardless of controller thresholds."
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "fl-fipa",
+    "topic": "Florida Information Protection Act (data security and breach notice)",
+    "jurisdiction": "Florida (US state)",
+    "requirement": "Any commercial entity that acquires, maintains, stores or uses personal information must take reasonable measures to protect it and must dispose of records securely. Affected Floridians must be notified of a breach within 30 days. The Department of Legal Affairs must be notified within 30 days if 500+ Floridians are affected, and credit reporting agencies if 1,000+. Third-party agents must notify the covered entity within 10 days. Penalties for notice failures run up to $500,000 per breach.",
+    "applies_when": "Biluxr holds member personal information (names with IDs, passport numbers, financial account data, etc.).",
+    "likely_applies_initially": "yes",
+    "authority": "Fla. Stat. 501.171; Florida Department of Legal Affairs",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/501.171",
+    "intermediary_effect": "Host agency, CRM and processor vendors are 'third-party agents'; Biluxr remains responsible for notices.",
+    "remaining_obligations": "Written security program, vendor contracts with 10-day breach notice, incident response plan, data minimization (e.g., do not store passport scans in general tools).",
+    "cost_or_bond": "Not applicable (penalties up to $500,000 per breach for notice failures).",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "gdpr-uk-gdpr",
+    "topic": "EU GDPR and UK GDPR for EU/UK-based members",
+    "jurisdiction": "European Union; United Kingdom",
+    "requirement": "GDPR applies to a non-EU business processing personal data of people in the EU when it offers goods or services to them or monitors their behaviour (Art. 3(2)). Such a business must appoint an EU representative in writing (Art. 27) unless processing is occasional, low-risk and excludes large-scale special-category data. The UK GDPR has a parallel Art. 3(2) and Art. 27, and the UK data protection fee regime may apply (ICO). Obligations include a lawful basis, transparency, data-subject rights, processor contracts, international transfer mechanisms and breach notification.",
+    "applies_when": "Biluxr markets to or signs members located in the EU or UK, or tracks EU/UK visitors (e.g., analytics or ads).",
+    "likely_applies_initially": "depends",
+    "authority": "Regulation (EU) 2016/679 Arts. 3(2), 27; UK GDPR; EU supervisory authorities; UK Information Commissioner's Office",
+    "source_url": "https://gdpr-info.eu/art-3-gdpr/",
+    "intermediary_effect": "None; may increase obligations (processor and transfer contracts with host and suppliers).",
+    "remaining_obligations": "If targeting EU/UK: EU and UK representatives, GDPR-grade privacy notice, records of processing, transfer safeguards, cookie consent.",
+    "cost_or_bond": "Requires review (representative service and ICO fee not priced here).",
+    "questions_for_counsel": [
+      "Does accepting a handful of EU-resident members without EU marketing trigger Art. 3(2) 'offering' and Art. 27?",
+      "Which transfer mechanism should be used when sharing EU member data with U.S. suppliers and the host agency?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "pci-dss",
+    "topic": "PCI DSS (card data security)",
+    "jurisdiction": "Global (card network contractual standard)",
+    "requirement": "Merchants that accept cards must comply with PCI DSS through their acquirer. Under PCI DSS v4.0.1, e-commerce merchants that fully outsource card capture to a PCI-compliant processor can use the shortest self-assessment (SAQ A). Since the January 2025 revision, iframe-based merchants must confirm their site is protected against script attacks, and all payment-page elements must come directly from the compliant processor. Redirect integrations are not subject to that criterion. ASV scanning duties remain.",
+    "applies_when": "Biluxr accepts card payments for memberships, fees or bookings.",
+    "likely_applies_initially": "yes",
+    "authority": "PCI Security Standards Council; card brands via acquiring bank",
+    "source_url": "https://blog.pcisecuritystandards.org/faq-clarifies-new-saq-a-eligibility-criteria-for-e-commerce-merchants",
+    "intermediary_effect": "A processor-hosted checkout (redirect or hosted fields) greatly reduces scope. Never let concierge staff take card numbers by email, chat or phone into general tools.",
+    "remaining_obligations": "Annual SAQ, processor-hosted payment pages, no storage of card numbers, staff policy for phone payments (use processor virtual terminal or pay-by-link), and quarterly ASV scans if required.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "merchant-of-record-funds",
+    "topic": "Payment handling: merchant of record vs agent, client funds, trust accounts, money transmission",
+    "jurisdiction": "Florida; California; Washington; Hawaii; federal card rules",
+    "requirement": "If Biluxr collects travel funds from members and later pays suppliers, it becomes merchant of record and holds client money. That can trigger state trust-account or bond rules (CA 17550.15; WA if funds are held more than 5 business days; HI 468L-5), increases chargeback exposure, and may raise money-transmitter questions under Florida ch. 560. A 'money transmitter' receives value 'for the purpose of acting as an intermediary to transmit' it and has 'the ability to unilaterally execute or indefinitely prevent a transaction'. If the supplier or host charges the member directly, Biluxr collects only its own fees.",
+    "applies_when": "Biluxr accepts payment for third-party travel or experiences rather than only its own fees.",
+    "likely_applies_initially": "depends",
+    "authority": "Cal. Bus. & Prof. Code 17550.15; RCW 19.138; HRS 468L-5; Fla. Stat. ch. 560 (560.103 definitions); Florida Office of Financial Regulation",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/560.103",
+    "intermediary_effect": "Strong reduction if the host agency or supplier is merchant of record for all third-party bookings and Biluxr invoices only its own membership and service fees.",
+    "remaining_obligations": "Decide the payment architecture before launch. If Biluxr will ever hold client funds: segregated accounts, state trust/bond analysis, money-transmitter analysis, and refund and chargeback policies.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [
+      "Can Biluxr collect consolidated payments (e.g., for a sourced item or event) without triggering Florida money-transmitter licensing, or should the supplier always charge the member directly?",
+      "If Biluxr is merchant of record for experiences, which state trust-account rules apply to non-air items?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "refunds-chargebacks",
+    "topic": "Refunds and chargebacks",
+    "jurisdiction": "United States (federal and state); card network rules",
+    "requirement": "Credit-card holders have billing-error dispute rights under Regulation Z (12 CFR 1026.13). Air charter brokers must refund promptly when transportation cannot be performed: per 14 CFR 374.3 and Reg Z for card purchases, and within 20 days for cash or check (14 CFR 295.26). California sellers of travel have statutory refund duties (17550.14). Card networks impose chargeback rules on the merchant of record.",
+    "applies_when": "Biluxr charges members by card or arranges charters.",
+    "likely_applies_initially": "yes",
+    "authority": "12 CFR 1026.13 (Consumer Financial Protection Bureau); 14 CFR 295.26; Cal. Bus. & Prof. Code 17550.14; card network rules",
+    "source_url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/13/",
+    "intermediary_effect": "If suppliers or the host are merchant of record for bookings, chargebacks on those bookings fall on them. Biluxr keeps chargeback risk on its membership and service fees.",
+    "remaining_obligations": "Written refund and cancellation policy for membership, initiation and service fees, consistent with what the data and contract actually provide; evidence retention for disputes; clear billing descriptor.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [
+      "Can initiation fees be non-refundable, and how should pro-rated refunds of annual fees work under Florida law and card network rules?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "fl-sales-tax",
+    "topic": "Florida sales tax on membership fees, service fees, lodging and admissions",
+    "jurisdiction": "Florida (US state); Miami-Dade local taxes",
+    "requirement": "Chapter 212 taxes tangible personal property and specified services. TAA 14A-010 (2014) found a bundled membership not taxable for sales tax where its components were non-taxable services. The same TAA said the s. 212.02(1) membership-dues rule covers only memberships tied to 'a place of amusement, sport, or recreation' or recreational or fitness facilities. Watch-outs: (1) 'admissions' expressly include 'all dues and fees paid to private clubs and membership clubs providing recreational or physical fitness facilities, including... yachting, boating', taxed at 6% (s. 212.04). (2) Admission tickets resold above cost are taxed on the full resale price (s. 212.04(1)(c)). (3) Transient rental tax at 6% (s. 212.03) is collected by owners or 'persons who collect or receive such rents on behalf of such owner', plus local surtaxes. No TAA on concierge membership fees was located.",
+    "applies_when": "Biluxr sells memberships or services to Florida members; resells tickets; collects lodging rent; or bundles access to recreational or boating facilities.",
+    "likely_applies_initially": "depends",
+    "authority": "Fla. Stat. 212.02(1), 212.03, 212.04; Florida Department of Revenue (TAA 14A-010)",
+    "source_url": "https://floridarevenue.com/TaxLaw/Documents/14A-010.pdf",
+    "intermediary_effect": "If suppliers or the host are merchant of record for lodging and tickets, they collect transient rental and admissions tax. Biluxr's own membership and service fees still need analysis.",
+    "remaining_obligations": "Register with DOR if making any taxable sales; component analysis of membership benefits; separately state fees; consider requesting a Technical Assistance Advisement (s. 213.22).",
+    "cost_or_bond": "State rate 6% on taxable admissions and transient rentals (Fla. Stat. 212.03, 212.04); Miami-Dade discretionary surtax and tourist taxes Requires review.",
+    "questions_for_counsel": [
+      "Is a concierge membership with no facility access a non-taxable service in Florida, and should Biluxr request a TAA before launch?",
+      "If a tier includes access to a yacht, boating club or recreational facility, does the whole fee become a taxable admission unless separately allocated?",
+      "Are Biluxr service fees on lodging bookings part of taxable 'rent' under s. 212.03 if Biluxr collects them?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "irs-1099",
+    "topic": "IRS information reporting for referral and commission payments",
+    "jurisdiction": "United States (federal)",
+    "requirement": "Businesses paying non-employees (e.g., referral partners, ambassadors, independent concierges) for services report on Form 1099-NEC/1099-MISC above a threshold. Secondary sources report that the One Big Beautiful Bill Act (s. 70433) raised the threshold from $600 to $2,000 for payments made after 31 Dec 2025, indexed for inflation from 2027. Card and third-party network payments are reported on Form 1099-K by processors instead.",
+    "applies_when": "Biluxr pays referral fees or commissions to U.S. persons.",
+    "likely_applies_initially": "yes",
+    "authority": "26 U.S.C. 6041, 6041A, 6050W; Internal Revenue Service",
+    "source_url": "https://cpapracticeadvisor.com/2025/07/30/one-big-beautiful-bill-act-changes-1099-thresholds/165863/",
+    "intermediary_effect": "If referral fees are paid by card or through a payment platform, 1099-K reporting may shift to the platform; host agencies may issue 1099s to Biluxr for commission splits.",
+    "remaining_obligations": "Collect W-9 (or W-8 for foreign payees) before paying; track payments; file 1099s; backup withholding where required.",
+    "cost_or_bond": "Not applicable.",
+    "questions_for_counsel": [
+      "Confirm the 2026 threshold against current IRS instructions (primary IRS source not retrieved in this audit).",
+      "Are member referral credits (non-cash) reportable?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "insurance",
+    "topic": "Insurance: travel E&O, general liability, cyber",
+    "jurisdiction": "United States (contractual; some regulatory hooks)",
+    "requirement": "No Florida statute reviewed here mandates E&O for sellers of travel; the bond is the statutory security. Regulatory hooks exist: Washington's professional-association route requires $1,000,000 E&O, and 14 CFR 295.24(a)(6) requires air charter brokers to disclose whether they hold liability insurance covering charterers and its limits. Host agreements, ARC and enterprise clients commonly require E&O, general liability and cyber cover.",
+    "applies_when": "Before taking the first paying member.",
+    "likely_applies_initially": "yes",
+    "authority": "RCW 19.138 / WA DOL; 14 CFR 295.24; contractual requirements",
+    "source_url": "https://dol.wa.gov/professional-licenses/sellers-travel/get-your-license-sellers-travel",
+    "intermediary_effect": "A host's E&O may cover bookings made through it but usually not Biluxr's non-travel concierge services, sourcing, events or data.",
+    "remaining_obligations": "Bind travel/professional E&O (covering concierge, sourcing and events), general liability, cyber/privacy liability, and consider aviation non-owned liability or confirm the operator's coverage.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [
+      "What coverage limits are appropriate for UHNW members and for event and sourcing activities?",
+      "Does Biluxr need non-owned aircraft or watercraft liability given its referral role?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "eu-package-travel-directive",
+    "topic": "EU Package Travel Directive (and UK equivalent)",
+    "jurisdiction": "European Union / EEA; United Kingdom",
+    "requirement": "Directive (EU) 2015/2302 governs packages and linked travel arrangements sold to travellers in the EU. Organisers not established in a Member State that sell or offer packages there, or 'by any means direct such activities' to a Member State, must provide insolvency protection under that state's law (Art. 17(1)). Where the organiser is outside the EEA, an EU-established retailer takes on organiser obligations unless it shows the organiser complies (Art. 20). The Directive was amended by Directive (EU) 2026/1024 of 29 April 2026, with 28 months for transposition. The UK has parallel Package Travel Regulations 2018 (not verified in this audit).",
+    "applies_when": "Biluxr combines two or more travel services (e.g., flight + hotel) for members located in the EU/UK, or targets EU/UK residents.",
+    "likely_applies_initially": "no",
+    "authority": "Directive (EU) 2015/2302 Arts. 17, 20; Directive (EU) 2026/1024; European Commission; national enforcers",
+    "source_url": "https://commission.europa.eu/law/law-topic/consumer-protection-law/travel-and-timeshare-law/package-travel-directive_en",
+    "intermediary_effect": "If an EU-compliant organiser packages the trip and Biluxr only refers or retails, obligations may sit with that organiser.",
+    "remaining_obligations": "Avoid packaging for EU/UK residents until analysed; if needed, insolvency protection, pre-contract information forms and organiser liability.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [
+      "Does arranging flight + hotel for a U.S. member who lives part of the year in the EU count as directing activities to a Member State?"
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "fl-entity-local-licensing",
+    "topic": "Entity formation, local business tax receipt and state registrations",
+    "jurisdiction": "Florida; Miami-Dade County / City of Miami",
+    "requirement": "Biluxr needs a registered legal entity (e.g., Florida LLC or corporation, or a foreign entity registered in Florida) and local business tax receipts where it operates (Fla. Stat. ch. 205). Seller-of-travel applicants must show an FDACS registration or exemption letter before a local business tax receipt is issued (s. 559.935(6)). Florida DOR registration is also needed if any sales are taxable.",
+    "applies_when": "Before operating in Miami.",
+    "likely_applies_initially": "yes",
+    "authority": "Fla. Stat. ch. 605/607 (entities), ch. 205 (local business tax), s. 559.935(6); Florida Division of Corporations; Miami-Dade Tax Collector",
+    "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/559.935",
+    "intermediary_effect": "None.",
+    "remaining_obligations": "Form entity, EIN, registered agent, local business tax receipts (county and city), DOR registration as needed, business bank account separate from any client funds.",
+    "cost_or_bond": "Requires review",
+    "questions_for_counsel": [
+      "Which entity structure (single entity vs. separate travel subsidiary) best ring-fences seller-of-travel and charter-referral liability?"
+    ],
+    "verified_on": "2026-12-08"
+  }
+]

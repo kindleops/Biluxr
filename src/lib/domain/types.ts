@@ -567,19 +567,23 @@ export interface CategoryRequirement {
   note: string | null;
 }
 
+/** The relationship lifecycle (SQL enum `relationship_stage`). */
 export const PARTNERSHIP_STAGES = [
-  "identified",
-  "researching",
+  "discovered",
+  "researched",
+  "qualified",
+  "outreach_prepared",
   "contacted",
-  "in_conversation",
-  "proposal",
-  "negotiating",
-  "agreement_sent",
-  "signed",
-  "onboarding",
-  "activated",
+  "discussion",
+  "negotiation",
+  "vetting",
+  "agreement",
+  "integration",
+  "active",
+  "inactive",
   "paused",
   "declined",
+  "terminated",
 ] as const;
 export type PartnershipStage = (typeof PARTNERSHIP_STAGES)[number];
 
@@ -617,6 +621,16 @@ export interface PartnershipProspect {
   activatedAt: ISODateTime | null;
   declinedReason: string | null;
   pausedReason: string | null;
+  kind: RelationshipKind;
+  tier: RelationshipTier | null;
+  division: Division | null;
+  coverage: string | null;
+  recommendedPathway: string | null;
+  pursueAt: PursueAt | null;
+  scores: OpportunityScores;
+  inactiveReason: string | null;
+  terminatedReason: string | null;
+  researchRef: string | null;
   createdAt: ISODateTime;
   updatedAt: ISODateTime;
 }
@@ -636,6 +650,261 @@ export interface PartnershipEvent {
   fromStage: PartnershipStage | null;
   toStage: PartnershipStage;
   actorId: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export const RELATIONSHIP_KINDS = ["supplier", "distribution", "referral"] as const;
+export type RelationshipKind = (typeof RELATIONSHIP_KINDS)[number];
+export const RELATIONSHIP_TIERS = ["distribution", "preferred", "strategic"] as const;
+export type RelationshipTier = (typeof RELATIONSHIP_TIERS)[number];
+export const DIVISIONS = [
+  "hospitality",
+  "aviation",
+  "residences",
+  "yachts",
+  "mobility",
+  "experiences",
+  "dining",
+  "wellness",
+  "private",
+  "distribution",
+] as const;
+export type Division = (typeof DIVISIONS)[number];
+export const PURSUE_AT = [
+  "corporate",
+  "regional",
+  "property",
+  "advisor_program",
+  "consortium",
+  "direct",
+] as const;
+export type PursueAt = (typeof PURSUE_AT)[number];
+
+export const SCORE_CRITERIA = [
+  "member_value",
+  "commercial_accessibility",
+  "brand_alignment",
+  "coverage",
+  "revenue_potential",
+  "integration_feasibility",
+  "operational_reliability",
+] as const;
+export type ScoreCriterion = (typeof SCORE_CRITERIA)[number];
+export interface CriterionScore {
+  value: number;
+  /** evidence: a cited source supports it. inference: our judgement. */
+  basis: "evidence" | "inference";
+  note?: string;
+}
+export type OpportunityScores = Partial<Record<ScoreCriterion, CriterionScore>>;
+export type OpportunityWeights = Record<ScoreCriterion, number>;
+
+export interface ResearchEvidence {
+  id: UUID;
+  prospectId: UUID;
+  claim: string;
+  sourceUrl: string | null;
+  basis: "stated" | "inferred";
+  retrievedOn: ISODate | null;
+  createdAt: ISODateTime;
+}
+
+export const API_AVAILABILITY = ["yes", "no", "partner_only", "unknown"] as const;
+export const INTEGRATION_METHODS = ["api", "webhook", "feed", "portal", "email", "manual"] as const;
+export type IntegrationMethod = (typeof INTEGRATION_METHODS)[number];
+
+/** Researched programme terms. Null means "requires direct discussion". */
+export interface PartnerProgram {
+  prospectId: UUID;
+  programName: string | null;
+  applicationUrl: string | null;
+  contactChannel: string | null;
+  eligibility: string | null;
+  accreditation: string | null;
+  minimumProduction: string | null;
+  setupCosts: string | null;
+  recurringCosts: string | null;
+  commission: string | null;
+  api: (typeof API_AVAILABILITY)[number] | null;
+  sandbox: "yes" | "no" | "unknown" | null;
+  whiteLabel: string | null;
+  brandingRestrictions: string | null;
+  merchantOfRecord: string | null;
+  paymentModel: string | null;
+  cancellationResponsibility: string | null;
+  customerOwnership: string | null;
+  dataOwnership: string | null;
+  restrictions: string | null;
+  integrationComplexity: "low" | "medium" | "high" | "unknown" | null;
+  integrationMethod: IntegrationMethod | null;
+  unresolvedQuestions: string[];
+  verifiedOn: ISODate | null;
+}
+
+export const TERMS_STATUSES = [
+  "draft",
+  "proposed",
+  "countered",
+  "accepted",
+  "rejected",
+  "superseded",
+] as const;
+export type TermsStatus = (typeof TERMS_STATUSES)[number];
+export interface PartnerTerms {
+  id: UUID;
+  prospectId: UUID;
+  version: number;
+  origin: "biluxr" | "partner";
+  status: TermsStatus;
+  commission: string | null;
+  memberBenefits: string | null;
+  pricing: string | null;
+  paymentTerms: string | null;
+  cancellation: string | null;
+  exclusivity: string | null;
+  marketing: string | null;
+  dataHandling: string | null;
+  termLength: string | null;
+  memberValue: number;
+  memberValueNote: string;
+  notes: string | null;
+  decidedAt: ISODateTime | null;
+  createdAt: ISODateTime;
+}
+
+export const AGREEMENT_KINDS = [
+  "referral",
+  "commission",
+  "preferred_partner",
+  "distribution",
+  "nda",
+  "data_processing",
+  "services",
+] as const;
+export type AgreementKind = (typeof AGREEMENT_KINDS)[number];
+export const AGREEMENT_STATUSES = [
+  "draft",
+  "legal_review",
+  "ready_for_signature",
+  "signed",
+  "expired",
+  "terminated",
+] as const;
+export type AgreementStatus = (typeof AGREEMENT_STATUSES)[number];
+export interface PartnerAgreement {
+  id: UUID;
+  prospectId: UUID;
+  kind: AgreementKind;
+  title: string;
+  status: AgreementStatus;
+  reference: string | null;
+  legalReviewNote: string | null;
+  effectiveOn: ISODate | null;
+  expiresOn: ISODate | null;
+  signedOn: ISODate | null;
+  counterpartySignatory: string | null;
+  authorizedBy: UUID | null;
+  authorizedAt: ISODateTime | null;
+  terminatedReason: string | null;
+  createdAt: ISODateTime;
+}
+
+export const BENEFIT_STATUSES = ["draft", "active", "suspended", "expired"] as const;
+export type BenefitStatus = (typeof BENEFIT_STATUSES)[number];
+export interface MemberBenefit {
+  id: UUID;
+  prospectId: UUID;
+  agreementId: UUID | null;
+  title: string;
+  description: string;
+  eligibility: string[];
+  restrictions: string | null;
+  validFrom: ISODate | null;
+  validUntil: ISODate | null;
+  availabilityDependent: boolean;
+  confirmationRequired: boolean;
+  status: BenefitStatus;
+  createdAt: ISODateTime;
+}
+
+/** What a member sees of a benefit: no commercial detail. */
+export interface MyBenefit {
+  id: UUID;
+  partner: string;
+  division: Division | null;
+  title: string;
+  description: string;
+  restrictions: string | null;
+  validUntil: ISODate | null;
+  availabilityDependent: boolean;
+  confirmationRequired: boolean;
+}
+
+export interface SenderIdentity {
+  id: UUID;
+  displayName: string;
+  title: string | null;
+  email: string;
+  status: "pending" | "approved" | "revoked";
+  approvedAt: ISODateTime | null;
+}
+
+export const SUPPRESSION_REASONS = ["opt_out", "bounced", "do_not_contact", "legal_hold"] as const;
+export type SuppressionReason = (typeof SUPPRESSION_REASONS)[number];
+export interface OutreachSuppression {
+  id: UUID;
+  kind: "email" | "domain" | "organization";
+  value: string;
+  reason: SuppressionReason;
+  note: string | null;
+  createdAt: ISODateTime;
+}
+
+export const OUTREACH_PURPOSES = [
+  "introduction",
+  "follow_up",
+  "proposal",
+  "meeting_request",
+] as const;
+export type OutreachPurpose = (typeof OUTREACH_PURPOSES)[number];
+export type OutreachStatus = "draft" | "approved" | "sent" | "cancelled";
+export interface OutreachMessage {
+  id: UUID;
+  prospectId: UUID;
+  draftId: UUID | null;
+  purpose: OutreachPurpose;
+  senderId: UUID | null;
+  recipientEmail: string | null;
+  recipientChannel: string | null;
+  subject: string;
+  body: string;
+  status: OutreachStatus;
+  approvedBy: UUID | null;
+  approvedAt: ISODateTime | null;
+  sentAt: ISODateTime | null;
+  sentBy: UUID | null;
+  followUpDue: ISODate | null;
+  cancelledReason: string | null;
+  createdBy: UUID | null;
+  createdAt: ISODateTime;
+}
+
+export const INTRODUCTION_STATUSES = [
+  "introduced",
+  "applied",
+  "approved",
+  "member",
+  "declined",
+  "withdrawn",
+] as const;
+export interface ReferralIntroduction {
+  id: UUID;
+  prospectId: UUID;
+  applicationId: UUID | null;
+  note: string | null;
+  status: (typeof INTRODUCTION_STATUSES)[number];
+  introducedOn: ISODate;
+  compensationDue: boolean;
   createdAt: ISODateTime;
 }
 

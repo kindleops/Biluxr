@@ -1,0 +1,2541 @@
+[
+  {
+    "slug": "miami-south-florida",
+    "name": "Miami & South Florida",
+    "country": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "languages": [
+      "English",
+      "Spanish",
+      "Portuguese (visitor market)"
+    ],
+    "timezone": "America/New_York",
+    "demand": "Founding market. GMCVB reports 28.3M visitors in 2025 (20.1M overnight, 8.2M day-trippers) and $32.2B total economic impact. New York City is the largest domestic overnight source market (2.09M); Colombia, Brazil, UK, Canada and Mexico lead international overnight volume. Demand is heavily event-driven in winter and spring (Art Week, boat show, F1).",
+    "affluence": "Henley & Partners World's Wealthiest Cities Report 2025: Miami ranked 32nd with 38,800 millionaires, +94% growth 2014-2024, attributed partly to Florida's low state taxes. West Palm Beach was listed among the fastest-growing hubs (+112%) and Palm Beach / Miami Beach appear on Henley's most-expensive-cities list. No 2026 edition of the city report was found as of 2026-12-08.",
+    "seasons": "Peak: mid-December to April (dry season, holiday and spring-break demand, Art Week in early December). Shoulder: May. Low: June-November (heat and Atlantic hurricane season, June 1-Nov 30). Inference from climate and event calendar; MIA's winter-holiday period (Dec 19-Jan 5) carried ~3.3M passengers per airport reporting.",
+    "events": [
+      {
+        "name": "Art Basel Miami Beach / Miami Art Week",
+        "months": "Late Nov-early Dec",
+        "note": "2026: VIP days Dec 2-3, public Dec 4-6; Miami Art Week Nov 30-Dec 6 (artbasel.com)."
+      },
+      {
+        "name": "Discover Boating Miami International Boat Show",
+        "months": "February",
+        "note": "2026 edition ran Feb 11-15 across Miami Beach and downtown Miami venues (City of Miami Beach)."
+      },
+      {
+        "name": "Formula 1 Miami Grand Prix",
+        "months": "Late April-early May",
+        "note": "2026: May 1-3; 2027: Apr 30-May 2 (formula1.com 2027 calendar)."
+      },
+      {
+        "name": "Fort Lauderdale International Boat Show (FLIBS)",
+        "months": "Late Oct-early Nov",
+        "note": "2026: Oct 28-Nov 1; one of the largest in-water shows, superyacht-heavy."
+      },
+      {
+        "name": "Winter holiday / New Year",
+        "months": "Late Dec-early Jan",
+        "note": "Highest airport throughput period; Jan 6, 2025 was MIA's record day (201,180 travellers)."
+      }
+    ],
+    "airports": [
+      {
+        "code": "MIA",
+        "name": "Miami International",
+        "role": "commercial"
+      },
+      {
+        "code": "FLL",
+        "name": "Fort Lauderdale-Hollywood International",
+        "role": "commercial"
+      },
+      {
+        "code": "PBI",
+        "name": "Palm Beach International",
+        "role": "both"
+      },
+      {
+        "code": "OPF",
+        "name": "Miami-Opa Locka Executive",
+        "role": "business_aviation"
+      },
+      {
+        "code": "TMB",
+        "name": "Miami Executive",
+        "role": "business_aviation"
+      },
+      {
+        "code": "FXE",
+        "name": "Fort Lauderdale Executive",
+        "role": "business_aviation"
+      },
+      {
+        "code": "BCT",
+        "name": "Boca Raton",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Deep: Forbes Travel Guide 2026 awarded Five-Star status to five properties across Miami and Miami Beach. Concentrations in South Beach, Mid-Beach, Brickell, Bal Harbour/Surfside and Palm Beach (qualitative).",
+    "aviation": "MIA handled 55,314,661 passengers in 2025 (30.46M domestic, 24.85M international), 8th busiest US airport and 2nd for international passengers. Miami-Dade operates OPF (24/7, ~8,000 ft runway, CBP on site, FDOT GA Airport of the Year 2023) and TMB; FXE, BCT and PBI add Broward/Palm Beach coverage.",
+    "yachts": "Tier-one yacht market: Miami and Fort Lauderdale host two of the world's major boat shows (MIBS in February, FLIBS Oct/Nov) and a deep broker/charter/refit cluster. Natural gateway to Bahamas and Caribbean winter cruising.",
+    "mobility": "Dense chauffeured-car, black-car and helicopter coverage across Miami-Dade, Broward and Palm Beach (inference). Traffic congestion during Art Week, F1 and boat shows is a known operational constraint (inference).",
+    "acquisition_channels": "Founding-member referrals; private banks and family offices relocating to South Florida; FBO lounges at OPF/PBI (research only); art-world events during Miami Art Week; yacht brokers and marinas; real estate developers of branded residences; relocation advisers for New York/Northeast migrants.",
+    "anchor_targets": [
+      "FBOs at OPF, PBI, FXE (research targets only)",
+      "Forbes Five-Star hotels in Miami/Miami Beach (research targets only)",
+      "Yacht charter brokers active at MIBS/FLIBS (research targets only)",
+      "Chauffeured car and helicopter operators (research targets only)",
+      "Art advisers and gallery VIP programmes (research targets only)"
+    ],
+    "regulatory": "Florida Seller of Travel Act (F.S. Part XI, s.559.926-559.939): annual registration with FDACS, bond, disclosure of registration number in contracts and advertising, independent-agent filings. Federal: US DOT rules for air charter sales (Part 295 brokers / Part 380 public charters) apply when Biluxr arranges aircraft (inference; verify with counsel).",
+    "complexity": "Low-moderate: single jurisdiction, bilingual English/Spanish workforce, hurricane-season contingency planning required.",
+    "readiness": "Home market; must prove the product here before expansion. Ready once Florida SoT registration, provider vetting and member service are operating.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "28.3M visitors in 2025 (GMCVB); strong event calendar."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "38,800 millionaires, +94% 2014-2024 (Henley 2025); rank 32nd, below top-tier cities on absolute count."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Five Forbes Five-Star hotels 2026; deep yacht and aviation supply."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "MIA 55.3M pax 2025; OPF/TMB/FXE/BCT/PBI business aviation."
+      },
+      "yacht": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Hosts MIBS (Feb) and adjacent FLIBS (Oct/Nov)."
+      },
+      "ease_of_entry": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Founding market; team and network are here."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "One jurisdiction and language base; hurricane season adds contingency work."
+      },
+      "regulatory_ease": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Florida SoT registration and bond are straightforward annual filings."
+      },
+      "seasonality_balance": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Strong Dec-Apr peak, soft Jun-Nov."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Miami ranked 32nd with 38,800 millionaires and +94% growth 2014-2024; West Palm Beach +112%.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "GMCVB 2025: 28.3M visitors (20.1M overnight, 8.2M day-trippers); NYC is top domestic overnight market (2,092,000); UK 274,000 overnight visitors.",
+        "source_url": "https://www.miamiandbeaches.com/getmedia/805fedd5-9c21-4f8f-a2b8-4eb64ada992a/Visitor_Industry_Overview-2025.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "MIA 2025 passengers: 55,314,661 total (domestic 30,464,597; international 24,850,064).",
+        "source_url": "https://miami-airport.com/about_us.asp",
+        "basis": "stated"
+      },
+      {
+        "claim": "Art Basel Miami Beach 2026: VIP Dec 2-3, public Dec 4-6.",
+        "source_url": "https://www.artbasel.com/stories/art-basel-2026-essential-guide-information-miami-beach",
+        "basis": "stated"
+      },
+      {
+        "claim": "Miami International Boat Show 2026 ran Feb 11-15.",
+        "source_url": "https://www.miamibeachfl.gov/discover-boating-miami-international-boat-show-sets-sail-for-miami-beach/",
+        "basis": "stated"
+      },
+      {
+        "claim": "2027 Miami GP Apr 30-May 2.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "FLIBS 2026 Oct 28-Nov 1.",
+        "source_url": "https://www.boatinternational.com/boat-presents/fort-lauderdale-international-boat-show-2026-flibs-guide",
+        "basis": "stated"
+      },
+      {
+        "claim": "OPF is a primarily general and business aviation reliever airport in Miami-Dade County.",
+        "source_url": "https://www.faa.gov/opf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Miami-Dade Aviation Department operates OPF and Miami Executive among its general aviation airports.",
+        "source_url": "https://miami-airport.com/general_aviation.asp",
+        "basis": "stated"
+      },
+      {
+        "claim": "Florida Seller of Travel registration with FDACS (s.559.928).",
+        "source_url": "https://www.flsenate.gov/Laws/Statutes/2025/559.928",
+        "basis": "stated"
+      },
+      {
+        "claim": "Forbes Travel Guide 2026 awarded Five-Star status to five Miami/Miami Beach properties.",
+        "source_url": "https://www.timeout.com/miami/news/five-miami-hotels-were-just-awarded-5-stars-from-this-high-profile-travel-guide-021726",
+        "basis": "stated"
+      },
+      {
+        "claim": "Hurricane-season low demand Jun-Nov.",
+        "source_url": "https://www.miamiandbeaches.com/getmedia/805fedd5-9c21-4f8f-a2b8-4eb64ada992a/Visitor_Industry_Overview-2025.pdf",
+        "basis": "inferred"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "new-york",
+    "name": "New York",
+    "country": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "timezone": "America/New_York",
+    "demand": "NYC Tourism + Conventions: ~65M visitors in 2025 (+0.7%), 52.4M domestic, 12.5M international (-3.2%); 2026 forecast 66.3M. NYC is the single largest domestic source of overnight visitors to Miami (2.09M in 2025), making New York-Miami the strongest member corridor identifiable from public data.",
+    "affluence": "Henley 2025: #1 city globally with 384,500 high-net-worth individuals (millionaires), 818 centi-millionaires and 66 billionaires.",
+    "seasons": "Year-round city demand with peaks in Sep-Dec (UNGA, fall social season, holidays) and May-June; summer weekend migration to the Hamptons, Nantucket and Martha's Vineyard (inference). Winter flight of residents to Florida/Caribbean feeds Miami.",
+    "events": [
+      {
+        "name": "New York Fashion Week",
+        "months": "February, September",
+        "note": "Typical timing; inference (not verified for 2027)."
+      },
+      {
+        "name": "Met Gala",
+        "months": "May (first Monday, typically)",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Frieze New York / spring art fairs",
+        "months": "May",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "US Open tennis",
+        "months": "Late Aug-Sep",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "UN General Assembly high-level week",
+        "months": "September",
+        "note": "Typical timing; heavy security and hotel compression; inference."
+      },
+      {
+        "name": "Hamptons summer season",
+        "months": "Memorial Day-Labor Day",
+        "note": "Seasonal pattern; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "JFK",
+        "name": "John F. Kennedy International",
+        "role": "commercial"
+      },
+      {
+        "code": "EWR",
+        "name": "Newark Liberty International",
+        "role": "commercial"
+      },
+      {
+        "code": "LGA",
+        "name": "LaGuardia",
+        "role": "commercial"
+      },
+      {
+        "code": "TEB",
+        "name": "Teterboro",
+        "role": "business_aviation"
+      },
+      {
+        "code": "HPN",
+        "name": "Westchester County",
+        "role": "both"
+      },
+      {
+        "code": "FRG",
+        "name": "Republic (Farmingdale)",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Very deep. Michelin says most of the 16 US Three-Key hotels (2025) are in New York and California; NYC three-key examples include Aman New York, Casa Cipriani, Crosby Street Hotel and The Whitby.",
+    "aviation": "Three major commercial airports. TEB (Port Authority-owned, 12 miles from Manhattan) has no scheduled airline service and is described by the FAA as the busiest GA airport in the NY/NJ metro; FBOs include Atlantic Aviation, Jet Aviation and Signature. Congestion and noise politics are recurring issues.",
+    "yachts": "Secondary: seasonal Hudson/East River charters and Long Island/Newport summer cruising; not a primary superyacht base (inference).",
+    "mobility": "Deepest chauffeured-car market in the US; helicopter shuttles to Hamptons and airports are established (inference).",
+    "acquisition_channels": "Miami members' New York networks (corridor); private banks and wealth managers headquartered in Manhattan; family offices; Hamptons summer events; art and philanthropy circuits; private members' clubs (research only).",
+    "anchor_targets": [
+      "TEB FBOs: Atlantic Aviation, Jet Aviation, Signature (research targets only)",
+      "Michelin Three-Key hotels in NYC (research targets only)",
+      "Hamptons helicopter and seaplane operators (research targets only)",
+      "Restaurant groups with reservation-heavy demand (research targets only)"
+    ],
+    "regulatory": "No New York-specific seller-of-travel registration was identified in this research (verify with counsel). US DOT air charter rules apply. NYC hotel and short-term rental rules (Local Law 18) restrict short-term apartment rentals (inference; verify).",
+    "complexity": "Moderate: high cost of service, traffic, demanding members; same language, currency and time zone as Miami.",
+    "readiness": "High. Strongest corridor from Miami, lowest regulatory friction among top-tier markets, and member demand would arrive from the existing base.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "~65M visitors 2025, 66.3M forecast 2026."
+      },
+      "affluence": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "384,500 millionaires, #1 globally (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Majority of US Michelin Three-Key hotels are in NY/CA."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "JFK/EWR/LGA plus TEB, busiest GA airport in NY/NJ metro."
+      },
+      "yacht": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Seasonal summer cruising only."
+      },
+      "ease_of_entry": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "NYC is Miami's #1 domestic visitor source; same jurisdiction framework."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Same language/time zone; high cost and congestion."
+      },
+      "regulatory_ease": {
+        "value": 4,
+        "basis": "inference",
+        "note": "No state SoT registration identified; verify."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Year-round with summer shift to the Hamptons."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "New York ranked first with 384,500 millionaires, 818 centi-millionaires, 66 billionaires.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "2025 visitation ~65M (+0.7%), domestic 52.4M, international 12.5M (-3.2%).",
+        "source_url": "https://business.nyctourism.com/press-media/press-releases/NYC-Tourism-Annual-Report-March-2026",
+        "basis": "stated"
+      },
+      {
+        "claim": "2026 forecast 66.3M visitors.",
+        "source_url": "https://www.iloveny.com/thebeat/post/new-york-city-tourism-conventions-2025-visitation-surpasses-forecast/",
+        "basis": "stated"
+      },
+      {
+        "claim": "NYC is the top domestic source of overnight visitors to Miami (2,092,000).",
+        "source_url": "https://www.miamiandbeaches.com/getmedia/805fedd5-9c21-4f8f-a2b8-4eb64ada992a/Visitor_Industry_Overview-2025.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "TEB has no scheduled airline service and is the busiest GA airport in the NY/NJ metro.",
+        "source_url": "https://www.faa.gov/airports/environmental/environmental_documents/fonsi-rod-TEB-2026-appendix-b.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "TEB is located in Bergen County, NJ, 12 miles from NYC.",
+        "source_url": "https://aircraftnoise.panynj.gov/teb-airport-noise-office/",
+        "basis": "stated"
+      },
+      {
+        "claim": "US retains 16 Three-Key hotels in 2025, majority in New York and California.",
+        "source_url": "https://guide.michelin.com/us/en/article/travel/all-the-key-hotels-united-states",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "los-angeles",
+    "name": "Los Angeles",
+    "country": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "timezone": "America/Los_Angeles",
+    "demand": "Los Angeles Tourism & Convention Board: 49.5M visitors in 2025 (43.1M domestic, 6.4M international), $42.6B business sales; visitation down ~1% vs 2024. LA 2028 Olympic Games will be a demand spike (inference).",
+    "affluence": "Henley 2025: 5th globally with 220,600 millionaires, 516 centi-millionaires and 45 billionaires.",
+    "seasons": "Year-round mild climate. Awards season (Jan-Mar) and Frieze LA (Feb) concentrate high-net-worth visitors; summer beach season in Malibu (inference).",
+    "events": [
+      {
+        "name": "Frieze Los Angeles",
+        "months": "February",
+        "note": "2027: Feb 25-28 at Santa Monica Airport (preview Feb 25)."
+      },
+      {
+        "name": "Academy Awards",
+        "months": "March",
+        "note": "99th Oscars: Mar 14, 2027 (Academy press)."
+      },
+      {
+        "name": "Awards season (Golden Globes, guild awards)",
+        "months": "January-March",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "LA28 Olympic Games",
+        "months": "July 2028",
+        "note": "Future event; dates not verified in this research."
+      }
+    ],
+    "airports": [
+      {
+        "code": "LAX",
+        "name": "Los Angeles International",
+        "role": "commercial"
+      },
+      {
+        "code": "BUR",
+        "name": "Hollywood Burbank",
+        "role": "both"
+      },
+      {
+        "code": "LGB",
+        "name": "Long Beach",
+        "role": "both"
+      },
+      {
+        "code": "VNY",
+        "name": "Van Nuys",
+        "role": "business_aviation"
+      },
+      {
+        "code": "SMO",
+        "name": "Santa Monica",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Deep: Beverly Hills, West Hollywood, Santa Monica and Malibu clusters; new luxury entrants in 2025-26 include a Regent in Santa Monica (Discover LA). Michelin notes most US Three-Key hotels are in NY and CA.",
+    "aviation": "LAWA describes VNY as one of the world's busiest general aviation airports. SMO's long-term status is politically contested (closure expected after 2028; not verified here).",
+    "yachts": "Secondary: Marina del Rey and Newport Beach day charters; limited superyacht base (inference).",
+    "mobility": "Car-dependent metro; chauffeured coverage is deep but travel times are long (inference).",
+    "acquisition_channels": "Entertainment and talent management firms; private banks in Century City/Beverly Hills; tech founders; art fairs (Frieze LA); Miami members with bicoastal lives.",
+    "anchor_targets": [
+      "VNY FBOs (research targets only)",
+      "Beverly Hills / West Hollywood hotels (research targets only)",
+      "Security and executive-protection drivers (research targets only)"
+    ],
+    "regulatory": "California Seller of Travel law (Bus. & Prof. Code 17550 et seq.): register with the Attorney General at least 10 days before doing business, $100 annual fee per location, registration number in advertising, bond or trust-account requirements, plus Travel Consumer Restitution Corporation participation.",
+    "complexity": "Moderate: 3-hour time difference from Miami, sprawling geography, stricter state consumer rules.",
+    "readiness": "Medium-high once New York is stable; strong wealth base but weaker corridor data from Miami than New York.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "49.5M visitors 2025, slight decline."
+      },
+      "affluence": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "220,600 millionaires (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Deep hotel, car and aviation supply."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "LAX plus VNY, one of the busiest GA airports."
+      },
+      "yacht": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Day-charter market only."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Different time zone, separate network."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Long drive times."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "California SoT registration, bond/trust and TCRC."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mild year-round demand."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Los Angeles 220,600 millionaires, 516 centi-millionaires, 45 billionaires; 5th.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "49.5M visitors in 2025 (43.1M domestic, 6.4M international); $42.6B business sales.",
+        "source_url": "https://www.discoverlosangeles.com/visitors-to-los-angeles-generated-426-billion-in-business-sales-and-supported-more-than-530000-jobs",
+        "basis": "stated"
+      },
+      {
+        "claim": "VNY ranks as one of the world's busiest general aviation airports.",
+        "source_url": "https://lawa.org/groups-and-divisions/asset-management/asset-managements/vny--general-description",
+        "basis": "stated"
+      },
+      {
+        "claim": "Frieze Los Angeles 2027: Feb 25-28.",
+        "source_url": "https://www.santamonica.com/event/frieze-los-angeles-2027/2027-02-25",
+        "basis": "stated"
+      },
+      {
+        "claim": "99th Oscars on March 14, 2027.",
+        "source_url": "https://press.oscars.org/news/academy-and-abc-announce-show-dates-99th-and-100th-oscarsr",
+        "basis": "stated"
+      },
+      {
+        "claim": "California sellers of travel must register with the Attorney General.",
+        "source_url": "https://oag.ca.gov/travel",
+        "basis": "stated"
+      },
+      {
+        "claim": "Registration at least 10 days before doing business; $100 annual fee per location.",
+        "source_url": "https://www.oag.ca.gov/travel/reg-faqs",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "aspen",
+    "name": "Aspen",
+    "country": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "languages": [
+      "English"
+    ],
+    "timezone": "America/Denver",
+    "demand": "Seasonal mountain resort with concentrated high-net-worth winter and summer demand; Aspen Snowmass 2026-27 season runs Nov 26, 2026 to Apr 18, 2027 (Aspen Mountain). No public visitor-volume figure was gathered in this research.",
+    "affluence": "No Henley or Knight Frank resident-millionaire figure was found for Aspen; it is a second-home market whose owners are counted in their primary cities (inference).",
+    "seasons": "Winter: late Nov-mid Apr, peaks at Christmas/New Year and Presidents' Day (inference). Summer: late June-August (Food & Wine Classic, Ideas Festival, Music Festival). Shoulder 'mud seasons' in spring and autumn are quiet.",
+    "events": [
+      {
+        "name": "Ski season (Aspen Snowmass)",
+        "months": "Late Nov-mid Apr",
+        "note": "2026-27: opening Nov 26, 2026; Aspen Mountain closes Apr 18, 2027 (resort announcement)."
+      },
+      {
+        "name": "Christmas and New Year week",
+        "months": "Late Dec-early Jan",
+        "note": "Peak private-aviation and villa demand; inference."
+      },
+      {
+        "name": "X Games Aspen",
+        "months": "January",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Food & Wine Classic in Aspen",
+        "months": "June",
+        "note": "2026 edition ran June 19-21."
+      },
+      {
+        "name": "Aspen Ideas Festival",
+        "months": "Late June",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "ASE",
+        "name": "Aspen/Pitkin County",
+        "role": "both"
+      },
+      {
+        "code": "EGE",
+        "name": "Eagle County Regional",
+        "role": "both"
+      },
+      {
+        "code": "DEN",
+        "name": "Denver International (gateway)",
+        "role": "commercial"
+      }
+    ],
+    "hotels": "Small but very high-end inventory (a handful of top hotels) plus a large private-villa rental market (inference).",
+    "aviation": "ASE is physically constrained: Pitkin County Code bans aircraft with wingspan over 95 ft (excluding e.g. Gulfstream G650, Global 7500), and the airport is closed 23:00-07:00 with curfew enforcement. Weather diversions to EGE/RIL are common in winter (inference).",
+    "yachts": "Not applicable.",
+    "mobility": "Small town; car service and ground transfers from EGE/DEN are the key needs (inference).",
+    "acquisition_channels": "Miami members who winter in Aspen; second-home property managers; ski schools and private-instruction networks; Aspen Institute/Ideas Festival circles; FBO at ASE (research only).",
+    "anchor_targets": [
+      "ASE FBO (research targets only)",
+      "Villa and property management firms (research targets only)",
+      "Private ski instruction and guiding (research targets only)",
+      "Ground transfer operators DEN/EGE-Aspen (research targets only)"
+    ],
+    "regulatory": "No Colorado seller-of-travel registration identified in this research (verify). Local short-term rental licensing in Pitkin County/Aspen (inference).",
+    "complexity": "Moderate: peak-week scarcity, weather, aviation constraints.",
+    "readiness": "High as a seasonal satellite served from Miami/New York rather than a full office; members' winter travel already overlaps.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Concentrated affluent demand in two seasons; no volume data gathered."
+      },
+      "affluence": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Second-home wealth; no resident figure published."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Few top hotels; villa-heavy."
+      },
+      "aviation": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "ASE 95-ft wingspan limit and night closure."
+      },
+      "yacht": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Not relevant."
+      },
+      "ease_of_entry": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US jurisdiction; small, referral-driven community."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Weather and peak-week scarcity."
+      },
+      "regulatory_ease": {
+        "value": 4,
+        "basis": "inference",
+        "note": "No state SoT regime identified."
+      },
+      "seasonality_balance": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Winter season Nov-Apr plus June-Aug summer events."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Pitkin County Code prohibits aircraft with a tip-to-tip wingspan greater than 95 feet.",
+        "source_url": "https://www.aspenairport.com/airport-redevelopment-background/",
+        "basis": "stated"
+      },
+      {
+        "claim": "ASE noise curfew enforced by the County.",
+        "source_url": "https://www.aspenairport.com/about-aspen-airport/noise-and-curfew/",
+        "basis": "stated"
+      },
+      {
+        "claim": "2026-27 season: opening Nov 26, 2026; Aspen Mountain closes Apr 18, 2027.",
+        "source_url": "https://snowbrains.com/aspen-snowmass-announces-winter-2026-27-season-dates-and-pass-discounts/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Food & Wine Classic in Aspen 2026: June 19-21.",
+        "source_url": "https://303magazine.com/2026/03/food-wine-classic-in-aspen-2026-events-chefs-and-grand-tastings-announced/",
+        "basis": "stated"
+      },
+      {
+        "claim": "No Aspen-specific millionaire figure in Henley 2025 press release.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "inferred"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "las-vegas",
+    "name": "Las Vegas",
+    "country": "United States",
+    "region": "North America",
+    "currency": "USD",
+    "languages": [
+      "English",
+      "Spanish"
+    ],
+    "timezone": "America/Los_Angeles",
+    "demand": "LVCVA: 38.5M visitors in 2025, down ~7.5% from 41.7M in 2024; ~6M convention attendees. High-end demand is event-driven (F1, boxing/UFC, residencies, CES).",
+    "affluence": "No resident millionaire figure for Las Vegas was found in the Henley sources reviewed; primarily a visitor market (inference).",
+    "seasons": "Year-round, event-led. Summer heat softens leisure demand; peaks around CES (Jan), F1 (Nov) and New Year's Eve (inference).",
+    "events": [
+      {
+        "name": "CES",
+        "months": "January",
+        "note": "Typical timing; 2027 dates not verified."
+      },
+      {
+        "name": "Formula 1 Las Vegas Grand Prix",
+        "months": "November",
+        "note": "2026: Nov 19-21; 2027: Nov 18-20 (formula1.com); contract through 2027."
+      },
+      {
+        "name": "New Year's Eve",
+        "months": "December",
+        "note": "Peak demand; inference."
+      },
+      {
+        "name": "Major fights / residencies",
+        "months": "Year-round",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "LAS",
+        "name": "Harry Reid International",
+        "role": "both"
+      },
+      {
+        "code": "HSH",
+        "name": "Henderson Executive (FAA: HND)",
+        "role": "business_aviation"
+      },
+      {
+        "code": "VGT",
+        "name": "North Las Vegas",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Very large integrated-resort inventory with multiple top-tier hotel-casinos (inference); high-end relationships typically owned by casino host teams.",
+    "aviation": "Clark County operates LAS plus Henderson Executive (corporate reliever, runways 6,500 ft and 5,000 ft) and North Las Vegas.",
+    "yachts": "Not applicable.",
+    "mobility": "Strong limo and chauffeured supply; compact Strip geography (inference).",
+    "acquisition_channels": "Event packages for existing members (F1, fights); casino-host introductions; convention executives. Weak as a resident-member acquisition market (inference).",
+    "anchor_targets": [
+      "Henderson Executive FBO (research targets only)",
+      "Integrated resorts' VIP services (research targets only)",
+      "Event hospitality providers for F1 (research targets only)"
+    ],
+    "regulatory": "Nevada seller-of-travel registration (NRS 598.305 et seq.): register, post security and pay fees with the Consumer Affairs Division before advertising or doing business; registration number in ads. Current text should be checked.",
+    "complexity": "Low-moderate operationally; commercial challenge is competing with casino comp programmes.",
+    "readiness": "Event-driven service market, not a launch market. Serve trips from US hubs rather than opening locally.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "38.5M visitors 2025 despite -7.5%."
+      },
+      "affluence": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No published resident wealth figure."
+      },
+      "supply_depth": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large resort inventory."
+      },
+      "aviation": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "LAS plus HND/VGT business aviation."
+      },
+      "yacht": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Not relevant."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Casino hosts own high-end relationships."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Compact, English-speaking."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Nevada SoT registration and security."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Event calendar spreads demand."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Las Vegas welcomed 38.5M visitors in 2025.",
+        "source_url": "https://press.lvcva.com/news-releases/las-vegas-welcomes-38.5-million-visitors-in-a-complex-year-marked-by-shifting-travel-dynamics/s/eb1a5d19-71e6-4df5-b0da-c20fc38fa2ac",
+        "basis": "stated"
+      },
+      {
+        "claim": "Las Vegas GP 2027: Nov 18-20.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Las Vegas GP 2026: Nov 19-21.",
+        "source_url": "https://www.casino.org/vitalvegas/las-vegas-grand-prix-2026-dates-named-grand-prix-plaza-opens/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Henderson Executive is a primarily general and corporate aviation airport.",
+        "source_url": "https://www.faa.gov/hnd",
+        "basis": "stated"
+      },
+      {
+        "claim": "Clark County Department of Aviation system includes Henderson Executive and North Las Vegas.",
+        "source_url": "https://www.harryreidairport.com/our-airports",
+        "basis": "stated"
+      },
+      {
+        "claim": "Nevada sellers of travel must register and post security before doing business (NRS 598.365).",
+        "source_url": "https://law.justia.com/codes/nevada/2017/chapter-598/statute-598.365/",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "london",
+    "name": "London",
+    "country": "United Kingdom",
+    "region": "Europe",
+    "currency": "GBP",
+    "languages": [
+      "English"
+    ],
+    "timezone": "Europe/London",
+    "demand": "London received 20.9M inbound visits in 2024 (GLA). VisitBritain's August 2026 forecast is 44.2M UK inbound visits in 2026 spending £33.9B (downgraded from January). UK was Miami's third-largest international overnight source market in 2025 (274,000).",
+    "affluence": "Henley 2025: 6th with 215,700 millionaires, 352 centi-millionaires, 33 billionaires; one of only two top-50 cities with negative decade growth (-12%). Henley's 2025 migration report projected a UK net outflow of 16,500 millionaires in 2025 (largest globally); the 2026 edition no longer publishes inflow/outflow tables.",
+    "seasons": "Year-round business city; 'Summer Season' May-July (Chelsea, Royal Ascot, Wimbledon, Henley); autumn art week (Frieze, October); December festive peak (inference for event months).",
+    "events": [
+      {
+        "name": "Chelsea Flower Show",
+        "months": "May",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Royal Ascot",
+        "months": "June",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Wimbledon",
+        "months": "Late June-July",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "British Grand Prix (Silverstone)",
+        "months": "July",
+        "note": "2027: Jul 2-4 (formula1.com)."
+      },
+      {
+        "name": "Frieze London / Frieze Masters",
+        "months": "October",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "LHR",
+        "name": "Heathrow",
+        "role": "commercial"
+      },
+      {
+        "code": "LGW",
+        "name": "Gatwick",
+        "role": "commercial"
+      },
+      {
+        "code": "LCY",
+        "name": "London City",
+        "role": "both"
+      },
+      {
+        "code": "LTN",
+        "name": "Luton",
+        "role": "both"
+      },
+      {
+        "code": "FAB",
+        "name": "Farnborough (EGLF)",
+        "role": "business_aviation"
+      },
+      {
+        "code": "BQH",
+        "name": "London Biggin Hill (EGKB)",
+        "role": "business_aviation"
+      },
+      {
+        "code": "STN",
+        "name": "Stansted",
+        "role": "both"
+      }
+    ],
+    "hotels": "Among the deepest five-star markets globally (Mayfair, Knightsbridge, Belgravia) (inference).",
+    "aviation": "In 2022 Farnborough held 31% of London-area business aircraft movements, Luton 27%, Biggin Hill 22% (AIN, citing data to 2022; newer data not gathered).",
+    "yachts": "Minimal locally; London is a booking and decision centre for Mediterranean charters (inference).",
+    "mobility": "Deep chauffeured-car market; congestion charge and ULEZ add cost (inference).",
+    "acquisition_channels": "Private banks and wealth managers; Mayfair members' clubs; family offices (some relocating abroad after non-dom changes); Summer Season events; Miami-London corridor travellers.",
+    "anchor_targets": [
+      "Farnborough, Luton and Biggin Hill FBOs (research targets only)",
+      "Mayfair/Knightsbridge hotels (research targets only)",
+      "Summer Season hospitality providers (research targets only)"
+    ],
+    "regulatory": "Package Travel and Linked Travel Arrangements Regulations 2018 (in force 1 July 2018); flight-inclusive packages need ATOL insolvency protection via the CAA. A 2026 amendment reclassifies Type A linked arrangements as packages from 6 April 2027. Requires a UK entity or careful structuring (inference).",
+    "complexity": "Moderate: English-speaking, but separate legal regime, GBP, and 5-hour time difference from Miami.",
+    "readiness": "Best first European base by language and member corridor; regulatory build (PTR/ATOL) must precede launch.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "20.9M inbound London visits 2024; UK 44.2M forecast 2026."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "215,700 millionaires but -12% decade decline and projected outflows."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Deep hotel, car and aviation supply."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Farnborough, Luton, Biggin Hill business aviation hubs."
+      },
+      "yacht": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Booking centre only."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Language eases entry; new entity and licensing needed."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "English, mature supply."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "PTR 2018 + ATOL; 2027 amendments."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Year-round with summer and December peaks."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "London 215,700 millionaires, 352 centi-millionaires, 33 billionaires; -12% over decade.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "UK projected net outflow of 16,500 millionaires in 2025.",
+        "source_url": "https://www.business-standard.com/amp/immigration/9800-millionaires-to-move-to-uae-in-2025-india-to-lose-3500-usa-uk-125062500755_1.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "2026 Henley migration report does not publish new inflow/outflow forecasts.",
+        "source_url": "https://www.henleyglobal.com/publications/henley-private-wealth-migration-report-2026/methodology/millionaire-migration-wealth-mobility-intelligence",
+        "basis": "stated"
+      },
+      {
+        "claim": "20.9 million inbound visits to London in 2024.",
+        "source_url": "https://data.london.gov.uk/download/2j81l/sg4/Tourism-in-London-Recent-Trends.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Farnborough 31%, Luton 27%, Biggin Hill 22% of London-area business movements in 2022.",
+        "source_url": "https://backend.ainonline.com/aviation-news/business-aviation/2023-02-03/london-area-farnborough-airport-soars-new-heights",
+        "basis": "stated"
+      },
+      {
+        "claim": "Package Travel Regulations 2018.",
+        "source_url": "https://www.legislation.gov.uk/uksi/2018/634/body/made",
+        "basis": "stated"
+      },
+      {
+        "claim": "2026 amendments commence 6 April 2027.",
+        "source_url": "https://assets.publishing.service.gov.uk/media/6ae0b2c9779378370fd80a19/guidance-on-the-package-travel-and-linked-travel-arrangements-regulations-2018-amended-2026.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "ATOL meets insolvency-protection obligation for flight packages.",
+        "source_url": "https://www.gov.uk/government/consultations/package-travel-legislation-consultation-on-proposed-amendments/outcome/government-response-to-package-travel-updating-the-framework-2025-consultation",
+        "basis": "stated"
+      },
+      {
+        "claim": "British GP 2027: Jul 2-4.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "paris",
+    "name": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "currency": "EUR",
+    "languages": [
+      "French",
+      "English"
+    ],
+    "timezone": "Europe/Paris",
+    "demand": "Paris je t'aime barometer (Jan 2026): ~37.3M tourists in Greater Paris in 2025. HVS reports a 10-year-high Paris hotel occupancy of 78% in 2025; Americans are the top non-resident hotel clientele by overnights in Île-de-France.",
+    "affluence": "Henley 2025: 7th with 160,100 millionaires.",
+    "seasons": "Year-round; peaks in spring, June and Sep-Oct (fashion weeks, Art Basel Paris); August is quiet for residents; December festive (inference).",
+    "events": [
+      {
+        "name": "Paris Fashion Week (couture/ready-to-wear)",
+        "months": "Jan, Feb-Mar, Jun-Jul, Sep-Oct",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Roland-Garros",
+        "months": "Late May-June",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Art Basel Paris",
+        "months": "October",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Prix de l'Arc de Triomphe",
+        "months": "Early October",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "CDG",
+        "name": "Paris-Charles de Gaulle",
+        "role": "commercial"
+      },
+      {
+        "code": "ORY",
+        "name": "Paris-Orly",
+        "role": "commercial"
+      },
+      {
+        "code": "LBG",
+        "name": "Paris-Le Bourget (LFPB)",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Michelin's France selection includes 22-24 Three-Key hotels (sources differ), with Paris examples such as Ritz Paris, La Réserve Paris and Four Seasons George V.",
+    "aviation": "EBAA 2024: Le Bourget is Europe's #1 business aviation airport, 54,724 movements, 92% business-aviation share (via search extract; direct page returned 403).",
+    "yachts": "Not applicable (Seine charters only).",
+    "mobility": "Deep chauffeured supply; traffic restrictions and low-emission zones (inference).",
+    "acquisition_channels": "Fashion and art weeks; private banks; American and Latin American members traveling from Miami; maison client programmes (research only).",
+    "anchor_targets": [
+      "Le Bourget FBOs (research targets only)",
+      "Paris Three-Key hotels: Ritz Paris, La Réserve, Four Seasons George V (research targets only)",
+      "Fashion-week hospitality and chauffeurs (research targets only)"
+    ],
+    "regulatory": "EU Package Travel Directive (EU) 2015/2302 as transposed in the Code du tourisme. Travel operators must register with Atout France (L.211-18) and justify a financial guarantee and professional liability insurance.",
+    "complexity": "High: French language, EU/French consumer and employment law, entity setup.",
+    "readiness": "Medium. Strong demand from Miami members but higher regulatory and language cost; best after London establishes European operations.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "~37.3M tourists Greater Paris 2025; 78% occupancy."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "160,100 millionaires (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Dense Michelin Key hotel cluster."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "LBG #1 European business aviation airport."
+      },
+      "yacht": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Not relevant."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Language, entity and guarantee requirements."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mature supply; French-language operations."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Atout France registration + financial guarantee + EU PTD."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Event calendar spans the year."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Paris 160,100 millionaires; 7th.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "2025 should reach 37.3M tourists in Greater Paris.",
+        "source_url": "https://cdn.paris.fr/paris/2026/02/02/baromei-tre-paris-je-t-aime-janvier-2026-2csn.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Paris hotel occupancy 10-year high of 78% in 2025.",
+        "source_url": "https://www.hospitalitynet.org/news/4132436/paris-market-pulse-2026-the-olympic-flame-lives-on",
+        "basis": "stated"
+      },
+      {
+        "claim": "Le Bourget 2024: 54,724 movements, 92% business aviation share, 1st European business aviation airport.",
+        "source_url": "https://yearbook.ebaa.org/airport-list",
+        "basis": "stated"
+      },
+      {
+        "claim": "Atout France registration requires financial guarantee and insurance.",
+        "source_url": "https://www.atout-france.fr/fr/print/pdf/node/240",
+        "basis": "stated"
+      },
+      {
+        "claim": "L.211-18 registration with Atout France and the guarantee derive from the package travel directive.",
+        "source_url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE4596.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Michelin Key hotels in Paris.",
+        "source_url": "https://guide.michelin.com/us/en/article/travel/where-to-stay-in-paris-all-the-michelin-key-hotels-in-the-city",
+        "basis": "stated"
+      },
+      {
+        "claim": "EU Package Travel Directive.",
+        "source_url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "monaco",
+    "name": "Monaco & Côte d'Azur",
+    "country": "Monaco",
+    "region": "Europe",
+    "currency": "EUR",
+    "languages": [
+      "French",
+      "English",
+      "Italian"
+    ],
+    "timezone": "Europe/Monaco",
+    "demand": "Monaco 2025 visitor survey: ~6.7M visits and almost €1.4B direct spending. Summer and event peaks (GP, Yacht Show) dominate.",
+    "affluence": "Henley 2025: over 40% of residents are millionaires, the highest ratio of any city; average wealth above USD 20M; Monaco tops the most-expensive and wealth-per-capita lists.",
+    "seasons": "Peak May-September (Cannes, Monaco GP, summer yachting, Yacht Show). Winter quieter (inference beyond events listed).",
+    "events": [
+      {
+        "name": "Monaco Grand Prix",
+        "months": "Late May-early June",
+        "note": "2027: Jun 4-6 (formula1.com), sprint format."
+      },
+      {
+        "name": "Cannes Film Festival",
+        "months": "May",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Monaco Yacht Show",
+        "months": "September",
+        "note": "2026: Sep 23-26, Port Hercule."
+      },
+      {
+        "name": "Summer Riviera season",
+        "months": "June-August",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "NCE",
+        "name": "Nice Côte d'Azur (LFMN)",
+        "role": "both"
+      },
+      {
+        "code": "CEQ",
+        "name": "Cannes-Mandelieu (LFMD)",
+        "role": "business_aviation"
+      },
+      {
+        "code": "MCM",
+        "name": "Monaco Heliport (LNMC)",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Small but very high-end: IMSEE 2025 counts 13 rated hotels, 2,460 rooms, 64.5% occupancy. Additional supply along the Riviera (Cap-Ferrat, Cannes, Saint-Tropez).",
+    "aviation": "EBAA 2024: Nice is the #2 European business aviation airport (38,635 movements); Côte d'Azur airports group reports ~46,000 BA movements across Nice, Cannes and Saint-Tropez. Nice-Monaco helicopter link described by the operator as the world's busiest.",
+    "yachts": "Tier-one: Monaco Yacht Show and summer Mediterranean superyacht hub; berth scarcity during GP (inference).",
+    "mobility": "Helicopter transfers from NCE plus chauffeured cars; extreme congestion during GP (inference).",
+    "acquisition_channels": "Yacht owners and brokers; Monaco-resident family offices; GP hospitality; members already summering on the Riviera.",
+    "anchor_targets": [
+      "NCE FBOs and helicopter operators (research targets only)",
+      "Monte-Carlo hotel groups (research targets only)",
+      "Superyacht charter brokers at Monaco Yacht Show (research targets only)"
+    ],
+    "regulatory": "Monaco is not an EU member; commercial activity requires Monegasque authorization (not verified here). Serving the French Riviera falls under French law (Atout France, EU PTD).",
+    "complexity": "High: dual jurisdiction (Monaco/France), seasonal capacity crunch.",
+    "readiness": "Medium. Strong summer complement to Miami's winter; start as a seasonal partner-led desk from a European base.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "~6.7M visits 2025; event-led."
+      },
+      "affluence": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "40%+ residents are millionaires (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "13 rated hotels / 2,460 rooms; Riviera adds depth."
+      },
+      "aviation": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "NCE #2 European BA airport plus heliport."
+      },
+      "yacht": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Monaco Yacht Show; Med superyacht hub."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Relationship-driven, authorization required."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Peak scarcity; dual jurisdiction."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Monaco authorization plus French rules."
+      },
+      "seasonality_balance": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Summer-heavy."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Over 40% of Monaco residents are millionaires; average wealth exceeds USD 20M.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "2025: ~6.7M visits, almost €1.4B direct spending.",
+        "source_url": "https://www.gouv.mc/en/news/2025-tourism-survey-monaco-records-more-than-6.7-million-visits-generating-almost-1.4-billion-in-direct-spending",
+        "basis": "stated"
+      },
+      {
+        "claim": "13 rated hotels, 2,460 rooms, 64.5% occupancy in 2025.",
+        "source_url": "https://imsee.mc/en/thematiques/economie/tourism",
+        "basis": "stated"
+      },
+      {
+        "claim": "Monaco GP 2027: Jun 4-6.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Monaco Yacht Show 2026 drone restriction window Sep 19-27 (show Sep 23-26).",
+        "source_url": "https://www.monacoyachtshow.com/en/faq",
+        "basis": "stated"
+      },
+      {
+        "claim": "Nice: 2nd European business aviation airport, 38,635 movements (2024).",
+        "source_url": "https://yearbook.ebaa.org/airport-list?ICAO=LFMN",
+        "basis": "stated"
+      },
+      {
+        "claim": "Nice-Monaco helicopter link described as busiest in the world.",
+        "source_url": "https://corporate.nice.aeroport.fr/news-media/newsroom",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "dubai",
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "region": "Middle East",
+    "currency": "AED",
+    "languages": [
+      "Arabic",
+      "English"
+    ],
+    "timezone": "Asia/Dubai",
+    "demand": "DET: record 19.59M international overnight visitors in 2025 (+5%), third consecutive record; December 2025 first month above 2M. DXB: 95.2M passengers in 2025, world's busiest for international traffic (11th year).",
+    "affluence": "Henley 2025: 18th with 81,200 millionaires, 237 centi-millionaires, 20 billionaires; +102% growth 2014-2024. Henley 2025 migration report projected UAE net inflow of 9,800 millionaires in 2025.",
+    "seasons": "Peak October-April (winter), with December the record month; June-September heat is the trough. Ramadan shifts ~11 days earlier each year and changes event and dining patterns (inference).",
+    "events": [
+      {
+        "name": "Dubai winter season",
+        "months": "Oct-Apr",
+        "note": "December 2025 record month (2.04M visitors)."
+      },
+      {
+        "name": "Dubai Shopping Festival",
+        "months": "Dec-Jan",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Abu Dhabi Grand Prix (nearby)",
+        "months": "December",
+        "note": "2027: Dec 10-12 (formula1.com)."
+      },
+      {
+        "name": "Dubai World Cup (Meydan)",
+        "months": "Late Mar-early Apr",
+        "note": "Typical timing; 2027 date not verified."
+      },
+      {
+        "name": "Art Dubai",
+        "months": "Spring",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "DXB",
+        "name": "Dubai International (OMDB)",
+        "role": "both"
+      },
+      {
+        "code": "DWC",
+        "name": "Al Maktoum International / Dubai World Central (OMDW)",
+        "role": "both"
+      }
+    ],
+    "hotels": "DET: 154,264 hotel rooms across 827 establishments at end-2025, 80.7% average occupancy; luxury segment leads new supply (Cavendish Maxwell).",
+    "aviation": "DWC area hosts a purpose-built VIP terminal with FBOs including Falcon Aviation, Jetex and Jet Aviation; DWC second runway due end-2027, full airport operations planned 2032.",
+    "yachts": "Significant marina infrastructure (Dubai Marina, Dubai Harbour) and winter charter season (inference).",
+    "mobility": "Deep chauffeured supply at moderate cost; car-centric city (inference).",
+    "acquisition_channels": "Relocating European/Indian/Russian HNWIs; DIFC wealth managers; family offices; winter-season events; Miami members with Gulf business ties.",
+    "anchor_targets": [
+      "DWC FBOs: Falcon Aviation, Jetex, Jet Aviation, ExecuJet (research targets only)",
+      "Dubai hotel groups (research targets only)",
+      "Yacht charter operators at Dubai Harbour (research targets only)"
+    ],
+    "regulatory": "Tourism businesses need DET licensing on top of a mainland trade licence (Travel Companies Regulation No 6 of 2006); free-zone licences reportedly cannot cover Dubai tourism activities; bank-guarantee requirement status is disputed in 2026 sources. UAE corporate tax applies (inference).",
+    "complexity": "High: licensing, Ramadan calendar, summer trough, cultural norms.",
+    "readiness": "Medium-low for a new entrant; strong winter demand but overlaps Miami's peak rather than complementing it.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "19.59M visitors; DXB 95.2M pax."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "81,200 millionaires, +102% (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "154,264 rooms, luxury-led pipeline."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "DXB plus DWC VIP terminal."
+      },
+      "yacht": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Marina infrastructure; winter season."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Mainland DET licensing; unclear guarantee rules."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Ramadan and summer heat shifts."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Activity-specific tourism licences."
+      },
+      "seasonality_balance": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Winter peak; December record month."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Dubai 81,200 millionaires, 237 centi-millionaires, 20 billionaires; +102%.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "UAE projected net inflow of 9,800 millionaires in 2025.",
+        "source_url": "https://www.business-standard.com/amp/immigration/9800-millionaires-to-move-to-uae-in-2025-india-to-lose-3500-usa-uk-125062500755_1.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "19.59M international visitors in 2025.",
+        "source_url": "https://mediaoffice.ae/en/news/2026/february/09-02/dubais-tourism-industry-achieves-third-successive-record-breaking-year",
+        "basis": "stated"
+      },
+      {
+        "claim": "DXB 95.2M passengers in 2025.",
+        "source_url": "https://www.mediaoffice.ae/en/news/2026/february/11-02/dxb-sets-new-global",
+        "basis": "stated"
+      },
+      {
+        "claim": "154,264 hotel rooms across 827 establishments end-2025.",
+        "source_url": "https://www.thenationalnews.com/business/2026/02/09/dubai-attracted-196-million-tourists-in-2025-with-city-boasting-more-hotel-rooms-than-new-york",
+        "basis": "stated"
+      },
+      {
+        "claim": "Private aviation VIP terminal at Dubai South.",
+        "source_url": "https://www.meed.com/dubai-opens-private-aviation-terminal/",
+        "basis": "stated"
+      },
+      {
+        "claim": "DWC second runway in 2027.",
+        "source_url": "https://gulfbusiness.com/en/2026/aviation/dubais-dwc-airport-to-open-second-runway-in-2027/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Travel Companies Regulation No 6 of 2006.",
+        "source_url": "https://dubaidet.gov.ae/en/legislative-news/travel-companies-regulation-no-6-of-2006",
+        "basis": "stated"
+      },
+      {
+        "claim": "Bank-guarantee status disputed; free zones cannot issue Dubai tourism licence.",
+        "source_url": "https://www.businessdubai.ae/blogs/travel-agency-company-setup-dubai",
+        "basis": "stated"
+      },
+      {
+        "claim": "Abu Dhabi GP 2027: Dec 10-12.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "milan",
+    "name": "Milan",
+    "country": "Italy",
+    "region": "Europe",
+    "currency": "EUR",
+    "languages": [
+      "Italian",
+      "English"
+    ],
+    "timezone": "Europe/Rome",
+    "demand": "Event-driven international demand around fashion and design weeks, plus Lake Como summer and Alpine winter access (inference; no visitor total gathered).",
+    "affluence": "Henley 2025: 11th with 115,000 millionaires. Italy's flat tax for new residents rose from €200,000 to €300,000 a year for those moving from 1 Jan 2026 (Budget Law 2026).",
+    "seasons": "Fashion weeks (Feb, Sep), design week (April), Lake Como May-Sep, Monza GP (Sep), winter ski via Dolomites/St. Moritz (inference for non-dated items).",
+    "events": [
+      {
+        "name": "Milan Fashion Week (women's)",
+        "months": "Feb-Mar, September",
+        "note": "AW27: Feb 23-Mar 1, 2027 (third-party listing); SS27 ran Sep 22-28, 2026."
+      },
+      {
+        "name": "Salone del Mobile / Milan Design Week",
+        "months": "April",
+        "note": "2027: Apr 13-18 at Rho Fiera (salonemilano.it)."
+      },
+      {
+        "name": "Italian Grand Prix (Monza)",
+        "months": "September",
+        "note": "2027: Sep 3-5 (formula1.com)."
+      },
+      {
+        "name": "Lake Como season",
+        "months": "May-September",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "LIN",
+        "name": "Milano Linate (LIML)",
+        "role": "both"
+      },
+      {
+        "code": "MXP",
+        "name": "Milano Malpensa (LIMC)",
+        "role": "both"
+      },
+      {
+        "code": "BGY",
+        "name": "Bergamo Orio al Serio",
+        "role": "commercial"
+      }
+    ],
+    "hotels": "Concentrated top-tier hotels in the Quadrilatero/Brera; Lake Como resorts add summer depth (inference).",
+    "aviation": "SEA Prime (Milano Prime) handled ~35,900-36,900 business aviation movements in 2025 (sources differ) and opened a ~2,000 m² Linate terminal wing in March 2026.",
+    "yachts": "Limited locally; Lake Como boats and Ligurian Riviera (Portofino) within reach (inference).",
+    "mobility": "Good chauffeured coverage; ZTL traffic zones (inference).",
+    "acquisition_channels": "Fashion houses' client networks; relocating flat-tax residents; private banks; design-week hosts.",
+    "anchor_targets": [
+      "SEA Prime / Linate FBO (research targets only)",
+      "Lake Como hotels and boat operators (research targets only)",
+      "Fashion-week hospitality (research targets only)"
+    ],
+    "regulatory": "EU Package Travel Directive transposed in Italy's Codice del Turismo; regional travel-agency authorisation and insolvency guarantee (inference; verify).",
+    "complexity": "High: Italian language and bureaucracy.",
+    "readiness": "Medium-low; best served as event trips from a Paris/London European base before local presence.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Strong event-driven demand."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "115,000 millionaires; flat-tax inflows."
+      },
+      "supply_depth": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Good hotel and lake supply."
+      },
+      "aviation": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Linate Prime ~36k BA movements 2025."
+      },
+      "yacht": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Lake and Riviera access only."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Language and regional rules."
+      },
+      "operational_simplicity": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Bureaucracy."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "inference",
+        "note": "EU PTD plus regional authorisations."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Events in Feb, Apr, Sep; lakes in summer."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Milan 115,000 millionaires; 11th.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "Italy flat tax for new residents raised to €300,000 from 1 Jan 2026.",
+        "source_url": "https://www.bakermckenzie.com/en/insight/publications/alerts/2025/10/italy-increase-to-flat-tax-for-new-residents",
+        "basis": "stated"
+      },
+      {
+        "claim": "SEA Prime expanded Linate terminal (Mar 2026); 2025 BA movements.",
+        "source_url": "https://www.ainonline.com/aviation-news/business-aviation/2026-03-03/sea-prime-unveils-expanded-bizav-terminal-milan",
+        "basis": "stated"
+      },
+      {
+        "claim": "Salone del Mobile 2027: Apr 13-18.",
+        "source_url": "https://www.salonemilano.it/en/exhibitions",
+        "basis": "stated"
+      },
+      {
+        "claim": "Milan Fashion Week AW27 Feb 23-Mar 1, 2027 (third-party).",
+        "source_url": "https://fashionunited.com/events/milan-fashion-week-womens-fw",
+        "basis": "stated"
+      },
+      {
+        "claim": "Italian GP 2027: Sep 3-5.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "EU Package Travel Directive.",
+        "source_url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "ibiza",
+    "name": "Ibiza",
+    "country": "Spain",
+    "region": "Europe",
+    "currency": "EUR",
+    "languages": [
+      "Spanish",
+      "Catalan",
+      "English"
+    ],
+    "timezone": "Europe/Madrid",
+    "demand": "Aena: IBZ handled 9,138,224 passengers in 2025 (+0.7%) and 85,086 flights; August 2025 1.48M passengers. 80% leisure, 7% business (Aena). Demand is extremely concentrated in summer.",
+    "affluence": "Visitor-wealth market; no resident wealth figure applies (inference).",
+    "seasons": "May-October season (opening parties May, peak July-August, closing parties early October); November-April largely closed (inference from Aena monthly profile).",
+    "events": [
+      {
+        "name": "Season openings",
+        "months": "May",
+        "note": "Typical timing; inference."
+      },
+      {
+        "name": "Peak season",
+        "months": "July-August",
+        "note": "Aena: July 2026 1,490,302 passengers."
+      },
+      {
+        "name": "Closing parties",
+        "months": "Late Sep-Oct",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "IBZ",
+        "name": "Ibiza (LEIB)",
+        "role": "both"
+      }
+    ],
+    "hotels": "Growing five-star and villa supply; villa rentals dominate high-end stays (inference).",
+    "aviation": "Single airport with seasonal business aviation peaks; no public GA breakdown found in Aena releases.",
+    "yachts": "Strong summer charter and day-boat market, with Formentera trips (inference).",
+    "mobility": "Chauffeur and transfer capacity is tight in July-August (inference).",
+    "acquisition_channels": "Not an acquisition market; serve existing members' summer trips. Villa agencies and yacht charter brokers are referral sources.",
+    "anchor_targets": [
+      "Villa rental agencies (research targets only)",
+      "Yacht/day-boat charter operators (research targets only)",
+      "IBZ FBO (research targets only)"
+    ],
+    "regulatory": "EU Package Travel Directive (Spanish transposition) and Balearic tourism rules; Spain's traveller-registration obligations for accommodation and car-hire providers (inference; verify).",
+    "complexity": "High in peak: capacity scarcity, short season, local licensing.",
+    "readiness": "Partner-led seasonal service only; no local presence recommended.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "9.14M passengers 2025, summer-concentrated."
+      },
+      "affluence": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Visitor market."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Villa-heavy supply."
+      },
+      "aviation": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Single airport, no GA data."
+      },
+      "yacht": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Active summer charter market."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Local relationships required."
+      },
+      "operational_simplicity": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Peak scarcity."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "inference",
+        "note": "EU PTD plus Balearic rules."
+      },
+      "seasonality_balance": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "May-Oct only."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "IBZ 9,138,224 passengers in 2025, 85,086 flights.",
+        "source_url": "https://www.aena.es/es/prensa/el-aeropuerto-de-ibiza-contabiliza-en-2025-mas-de-9-millones-de-pasajeros.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "IBZ passenger mix: 7% business, 80% leisure (2025).",
+        "source_url": "https://www.aena.es/en/airlines/airports-and-destinations/our-airports/ibiza.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Season concentrated May-October.",
+        "source_url": "https://www.aena.es/es/prensa/el-aeropuerto-de-ibiza-registra-en-agosto-14-millones-de-pasajeros-y-casi---13.000-vuelos.html",
+        "basis": "inferred"
+      },
+      {
+        "claim": "EU Package Travel Directive.",
+        "source_url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "mykonos",
+    "name": "Mykonos",
+    "country": "Greece",
+    "region": "Europe",
+    "currency": "EUR",
+    "languages": [
+      "Greek",
+      "English"
+    ],
+    "timezone": "Europe/Athens",
+    "demand": "Fraport Greece: Mykonos was one of only two network airports to decline in 2025 (-2%, 31,896 fewer passengers) while the 14-airport network grew 3% to 37.1M.",
+    "affluence": "Visitor-wealth market; no resident wealth figure applies (inference).",
+    "seasons": "Late May-September with July-August peak; largely closed November-March (inference).",
+    "events": [
+      {
+        "name": "Peak season",
+        "months": "July-August",
+        "note": "Inference."
+      },
+      {
+        "name": "Season opening",
+        "months": "May",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "JMK",
+        "name": "Mykonos (LGMK)",
+        "role": "both"
+      },
+      {
+        "code": "ATH",
+        "name": "Athens International (gateway)",
+        "role": "commercial"
+      }
+    ],
+    "hotels": "Boutique high-end hotels and villas; limited scale (inference).",
+    "aviation": "Small island airport with seasonal capacity limits (inference); heavy reliance on Athens connections.",
+    "yachts": "Strong Cyclades charter market (inference).",
+    "mobility": "Limited road network; transfers and boats key (inference).",
+    "acquisition_channels": "Not an acquisition market; serve existing members' summer trips.",
+    "anchor_targets": [
+      "Villa managers (research targets only)",
+      "Cyclades yacht charter operators (research targets only)"
+    ],
+    "regulatory": "EU Package Travel Directive (Greek transposition); Greek charter and island-specific rules (inference; verify).",
+    "complexity": "High in peak; short season.",
+    "readiness": "Partner-led seasonal service only.",
+    "scores": {
+      "demand": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "JMK traffic -2% in 2025."
+      },
+      "affluence": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Visitor market."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Boutique, villa-heavy."
+      },
+      "aviation": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Small airport, capacity limits."
+      },
+      "yacht": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Cyclades charter hub."
+      },
+      "ease_of_entry": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Local relationships required."
+      },
+      "operational_simplicity": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Peak scarcity."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "inference",
+        "note": "EU PTD plus Greek rules."
+      },
+      "seasonality_balance": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Summer only."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Mykonos airport passenger traffic declined 2% in 2025; network grew 3% to 37.1M.",
+        "source_url": "https://www.tovima.com/finance/fraport-greece-airports-see-passenger-traffic-top-37-million-in-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "EU Package Travel Directive.",
+        "source_url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "st-barts",
+    "name": "St. Barts",
+    "country": "Saint-Barthélemy (France)",
+    "region": "Caribbean",
+    "currency": "EUR",
+    "languages": [
+      "French",
+      "English"
+    ],
+    "timezone": "America/St_Barthelemy",
+    "demand": "Winter-season island for high-net-worth visitors, peaking at Christmas/New Year and through March regattas (inference; no visitor total gathered).",
+    "affluence": "Small resident population; visitor wealth very high (inference).",
+    "seasons": "Mid-December to April peak; hurricane season June-November; many businesses close Sep-Oct (inference).",
+    "events": [
+      {
+        "name": "Christmas / New Year in Gustavia",
+        "months": "Late Dec-early Jan",
+        "note": "Superyacht peak; inference."
+      },
+      {
+        "name": "St Barths Bucket Regatta",
+        "months": "March",
+        "note": "2027: 17-21 March (official site; some pages say 18-21)."
+      },
+      {
+        "name": "Les Voiles de St. Barth",
+        "months": "April",
+        "note": "Typical timing; inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "SBH",
+        "name": "Gustaf III (TFFJ)",
+        "role": "both"
+      },
+      {
+        "code": "SXM",
+        "name": "Princess Juliana, Sint Maarten (TNCM) (gateway)",
+        "role": "both"
+      }
+    ],
+    "hotels": "Small number of top hotels; villa rentals dominate (inference).",
+    "aviation": "SBH has a ~2,100 ft runway; pilots must be specifically trained and evaluated before landing. Most private jets land at SXM and connect by small aircraft or helicopter (inference).",
+    "yachts": "Tier-one winter superyacht destination (Bucket Regatta, Gustavia New Year).",
+    "mobility": "Small island; car rental and drivers, boat transfers from SXM (inference).",
+    "acquisition_channels": "Miami members' winter itineraries; villa agencies; yacht captains and brokers.",
+    "anchor_targets": [
+      "Villa rental agencies (research targets only)",
+      "SBH/SXM air taxi operators (research targets only)",
+      "Gustavia yacht services (research targets only)"
+    ],
+    "regulatory": "French overseas collectivity; EU overseas country and territory (OCT) since 1 Jan 2012, euro retained. French tourism law applicability and local competences should be verified by counsel.",
+    "complexity": "High logistics (island, aviation constraints, hurricane season) but low volume.",
+    "readiness": "High as a seasonal extension of Miami (nearest high-end island market by time zone and itinerary); partner-led.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Concentrated winter demand."
+      },
+      "affluence": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Small resident base."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Villa-led supply."
+      },
+      "aviation": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Short runway, special pilot training."
+      },
+      "yacht": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Bucket Regatta; Gustavia superyacht hub."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Close to Miami itineraries; French jurisdiction."
+      },
+      "operational_simplicity": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Island logistics."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "French collectivity with OCT status; verify scope."
+      },
+      "seasonality_balance": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Dec-Apr peak."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Pilots must be specifically trained and evaluated before landing at SBH; ~2,100 ft runway.",
+        "source_url": "https://www.ainonline.com/aviation-news/business-aviation/2022-07-12/st-barth-airport-very-small-very-busy",
+        "basis": "stated"
+      },
+      {
+        "claim": "St Barths Bucket 2027: 17-21 March.",
+        "source_url": "https://bucketregatta.com/race/schedule-of-events/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Saint-Barthélemy became an OCT on 1 January 2012.",
+        "source_url": "https://eur-lex.europa.eu/eli/dec/2010/718/oj/eng",
+        "basis": "stated"
+      },
+      {
+        "claim": "Euro retained as currency in Saint-Barthélemy.",
+        "source_url": "https://eur-lex.europa.eu/eli/dec/2011/433/oj/eng",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "singapore",
+    "name": "Singapore",
+    "country": "Singapore",
+    "region": "Asia-Pacific",
+    "currency": "SGD",
+    "languages": [
+      "English",
+      "Mandarin",
+      "Malay",
+      "Tamil"
+    ],
+    "timezone": "Asia/Singapore",
+    "demand": "STB: 16.9M international visitor arrivals in 2025 (+2.3%); record tourism receipts S$23.9B for Jan-Sep 2025; 2026 forecast 17-18M arrivals.",
+    "affluence": "Henley 2025: 4th with 242,400 millionaires. Knight Frank Wealth Report 2026 notes Asia-Pacific holds ~31% of global UHNWIs (via press coverage).",
+    "seasons": "Year-round equatorial climate; F1 in October and year-end holidays are peaks (inference beyond F1).",
+    "events": [
+      {
+        "name": "Singapore Grand Prix",
+        "months": "October",
+        "note": "2027: Oct 8-10 (formula1.com)."
+      },
+      {
+        "name": "Year-end festive season",
+        "months": "December",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "SIN",
+        "name": "Singapore Changi (WSSS)",
+        "role": "both"
+      },
+      {
+        "code": "XSP",
+        "name": "Seletar (WSSL)",
+        "role": "business_aviation"
+      }
+    ],
+    "hotels": "Deep top-tier inventory in Marina Bay and Orchard (inference).",
+    "aviation": "Over 93% of Singapore's ~4,800 private aviation flights in 2023 originated at Seletar, which has a dedicated Business Aviation Centre.",
+    "yachts": "Regional marina base (ONE°15, Sentosa Cove) for Southeast Asian cruising (inference).",
+    "mobility": "Efficient, regulated chauffeured market (inference).",
+    "acquisition_channels": "Family offices (Singapore is a major family-office hub, inference); private banks; F1 hospitality.",
+    "anchor_targets": [
+      "Seletar Business Aviation Centre FBOs (research targets only)",
+      "Marina Bay hotels (research targets only)"
+    ],
+    "regulatory": "Travel Agents Act 1975: local businesses making travel arrangements need an STB Travel Agent Licence (application via TRUST).",
+    "complexity": "Low operationally but 12-13 hours from Miami; weak member corridor.",
+    "readiness": "Low priority for a Miami-founded club; consider after Europe/Middle East.",
+    "scores": {
+      "demand": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "16.9M arrivals 2025."
+      },
+      "affluence": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "242,400 millionaires (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Deep hotel supply."
+      },
+      "aviation": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Changi plus Seletar BA centre."
+      },
+      "yacht": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Regional base."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "English-speaking; far from Miami."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Efficient, compact."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "STB licence required."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Year-round."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Singapore 242,400 millionaires; 4th.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "16.9M international visitor arrivals in 2025.",
+        "source_url": "https://www.ttgasia.com/2026/02/03/visitor-arrivals-to-singapore-increase-as-tourism-receipts-grow/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Record tourism receipts S$23.9B Jan-Sep 2025.",
+        "source_url": "https://www.stb.gov.sg/about-stb/media-publications/media-centre/record-singapore-tourism-receipts-from-january-to-september-2025/",
+        "basis": "stated"
+      },
+      {
+        "claim": "~4,800 private aviation flights in 2023, over 93% from Seletar.",
+        "source_url": "https://ainonline.com/aviation-news/business-aviation/2024-02-15/business-aviation-traffic-rise-southeast-asia",
+        "basis": "stated"
+      },
+      {
+        "claim": "Travel Agent Licence required under Travel Agents Act 1975.",
+        "source_url": "https://www.stb.gov.sg/licensing-support/licenses/travel-agent-licence/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Singapore GP 2027: Oct 8-10.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "Global UHNWI population 713,626 in 2026; Asia-Pacific ~31% share.",
+        "source_url": "https://gulfnews.com/business/markets/world-adds-89-ultra-rich-people-a-day-despite-market-uncertainty-1.500529624",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "tokyo",
+    "name": "Tokyo",
+    "country": "Japan",
+    "region": "Asia-Pacific",
+    "currency": "JPY",
+    "languages": [
+      "Japanese",
+      "English (limited)"
+    ],
+    "timezone": "Asia/Tokyo",
+    "demand": "JNTO: record 42,683,600 international arrivals to Japan in 2025 (+15.8%), first year above 40M; visitor spending ~¥9.5T.",
+    "affluence": "Henley 2025: 3rd with 292,300 millionaires.",
+    "seasons": "Spring (cherry blossom, late Mar-early Apr) and autumn foliage (Nov) peaks; winter ski trips to Niseko/Hakuba; humid summer (inference).",
+    "events": [
+      {
+        "name": "Cherry blossom season",
+        "months": "Late Mar-early Apr",
+        "note": "Inference."
+      },
+      {
+        "name": "Japanese Grand Prix (Suzuka)",
+        "months": "April",
+        "note": "2027: Apr 9-11 (formula1.com)."
+      },
+      {
+        "name": "Autumn foliage",
+        "months": "November",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "HND",
+        "name": "Tokyo Haneda (RJTT)",
+        "role": "both"
+      },
+      {
+        "code": "NRT",
+        "name": "Narita International (RJAA)",
+        "role": "both"
+      }
+    ],
+    "hotels": "Deep top-tier hotel market with continued international brand openings (inference).",
+    "aviation": "Business aviation is possible at HND and NRT but slot and parking constraints are commonly reported (inference; not verified in this research).",
+    "yachts": "Not a priority yacht market.",
+    "mobility": "Excellent rail; chauffeured cars available but costly (inference).",
+    "acquisition_channels": "Weak for a Miami club; serve members' trips (food, culture, ski) via partners.",
+    "anchor_targets": [
+      "Tokyo hotel concierge networks (research targets only)",
+      "Bilingual chauffeur services (research targets only)",
+      "Restaurant reservation intermediaries (research targets only)"
+    ],
+    "regulatory": "Travel Agency Act (Act No. 239 of 1952): travel businesses and travel agent businesses must register with the Commissioner of the Japan Tourism Agency (Class I-III tiers per consultants).",
+    "complexity": "High: language, culture, reservation norms, 14-hour time difference from Miami.",
+    "readiness": "Low for local presence; partner-led trip support only.",
+    "scores": {
+      "demand": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "42.68M arrivals to Japan in 2025."
+      },
+      "affluence": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "292,300 millionaires (Henley 2025)."
+      },
+      "supply_depth": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Deep hotel supply."
+      },
+      "aviation": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Slot constraints commonly reported."
+      },
+      "yacht": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Not relevant."
+      },
+      "ease_of_entry": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Language, culture, distance."
+      },
+      "operational_simplicity": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Reservation norms; time difference."
+      },
+      "regulatory_ease": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Travel Agency Act registration."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Spring, autumn, winter ski."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Tokyo 292,300 millionaires; 3rd.",
+        "source_url": "https://www.henleyglobal.com/newsroom/press-releases/wealthiest-cities-report-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "Japan 2025 arrivals 42,683,600 (preliminary).",
+        "source_url": "https://asset.japan.travel/image/upload/v1769050010/pdf/Number_of_visitor_arrivals_to_Japan_in_December_2025.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Travel Agency Act registration with Commissioner of JTA (Art. 3).",
+        "source_url": "https://www.japaneselawtranslation.go.jp/en/laws/view/4490/en",
+        "basis": "stated"
+      },
+      {
+        "claim": "Japanese GP 2027: Apr 9-11.",
+        "source_url": "https://www.formula1.com/en/racing/2027.html",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "zurich",
+    "name": "Zurich",
+    "country": "Switzerland",
+    "region": "Europe",
+    "currency": "CHF",
+    "languages": [
+      "German",
+      "English"
+    ],
+    "timezone": "Europe/Zurich",
+    "demand": "Zurich Airport set a record 32.6M passengers in 2025 (+4.5%). Gateway to St. Moritz, Davos (WEF) and Art Basel (inference for routing).",
+    "affluence": "Henley 2025: 20th with 77,800 millionaires (Canton of Zurich), per secondary reporting of the Henley table.",
+    "seasons": "Winter ski gateway (Dec-Mar), WEF (Jan), Art Basel (June), summer lakes (inference beyond dated events).",
+    "events": [
+      {
+        "name": "World Economic Forum, Davos",
+        "months": "January",
+        "note": "2027: Jan 18-22 (davos.ch)."
+      },
+      {
+        "name": "Art Basel (Basel)",
+        "months": "June",
+        "note": "2027: Jun 17-20 (Switzerland Tourism listing)."
+      },
+      {
+        "name": "Winter season (St. Moritz, Davos, Klosters)",
+        "months": "Dec-Mar",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "ZRH",
+        "name": "Zurich (LSZH)",
+        "role": "both"
+      },
+      {
+        "code": "BSL",
+        "name": "EuroAirport Basel-Mulhouse-Freiburg (LFSB)",
+        "role": "both"
+      }
+    ],
+    "hotels": "High-end city hotels plus Alpine resorts; moderate city depth (inference).",
+    "aviation": "Zurich Airport began building new business and general aviation infrastructure (Zone West) per its 2025 annual report.",
+    "yachts": "Not applicable.",
+    "mobility": "Strong chauffeured and helicopter options to Alpine resorts (inference).",
+    "acquisition_channels": "Private banks and wealth managers; WEF attendees; Art Basel collectors.",
+    "anchor_targets": [
+      "ZRH FBOs (research targets only)",
+      "Alpine helicopter operators (research targets only)",
+      "St. Moritz / Davos hotels (research targets only)"
+    ],
+    "regulatory": "Switzerland is outside the EU; Swiss federal package travel law applies (inference; verify). Work-permit rules for non-EU staff are restrictive (inference).",
+    "complexity": "Moderate: high costs, German language, non-EU rules.",
+    "readiness": "Medium-low; event-driven access (WEF, Art Basel, ski) served from a European base.",
+    "scores": {
+      "demand": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Event and gateway demand."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "77,800 millionaires (Henley 2025, secondary)."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Moderate city depth."
+      },
+      "aviation": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "ZRH 32.6M pax; BA infrastructure investment."
+      },
+      "yacht": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Not relevant."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Non-EU, high cost."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Efficient infrastructure."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Swiss rules; verify."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "WEF Jan, Art Basel Jun, winter ski."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Zurich (canton) 77,800 millionaires, 20th (secondary reporting of Henley 2025).",
+        "source_url": "https://www.humanresourcesonline.net/ranking-the-world-s-50-wealthiest-cities-in-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "Zurich Airport 32.6M passengers in 2025 (+4.5%).",
+        "source_url": "https://www.internationalairportreview.com/zurich-airport-records-strong-2025-results-as-passenger-numbers-reach-32-6-million/1672479.article",
+        "basis": "stated"
+      },
+      {
+        "claim": "Work began on new business and general aviation infrastructure.",
+        "source_url": "https://report.flughafen-zuerich.ch/2025/ar/en?p=24873",
+        "basis": "stated"
+      },
+      {
+        "claim": "WEF 2027: Jan 18-22.",
+        "source_url": "https://www.davos.ch/en/experience/events/world-economic-forum-annual-meeting-2027",
+        "basis": "stated"
+      },
+      {
+        "claim": "Art Basel 2027: Jun 17-20.",
+        "source_url": "https://www.myswitzerland.com/en-gb/experiences/events/art-basel/",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "slug": "geneva",
+    "name": "Geneva",
+    "country": "Switzerland",
+    "region": "Europe",
+    "currency": "CHF",
+    "languages": [
+      "French",
+      "English"
+    ],
+    "timezone": "Europe/Zurich",
+    "demand": "Diplomatic, private banking and watch-industry demand; gateway to Courchevel, Verbier, Gstaad and Chamonix (inference). Airport passenger totals for 2025 reported ~17.7-17.9M (sources differ; not independently verified).",
+    "affluence": "Henley 2025: 22nd with 70,200 millionaires (Canton of Geneva), per secondary reporting of the Henley table.",
+    "seasons": "Winter ski gateway (Dec-Apr, weekend peaks), Watches & Wonders (April), summer lake season (inference beyond dated events).",
+    "events": [
+      {
+        "name": "Watches and Wonders Geneva",
+        "months": "April",
+        "note": "2027: Apr 5-11 (public days Apr 9-11) per organiser announcement."
+      },
+      {
+        "name": "Alpine ski season via GVA",
+        "months": "Dec-Apr",
+        "note": "Inference."
+      },
+      {
+        "name": "Lake Geneva summer",
+        "months": "June-August",
+        "note": "Inference."
+      }
+    ],
+    "airports": [
+      {
+        "code": "GVA",
+        "name": "Geneva (LSGG)",
+        "role": "both"
+      },
+      {
+        "code": "SIR",
+        "name": "Sion (LSGS)",
+        "role": "both"
+      }
+    ],
+    "hotels": "Lakefront top-tier hotels; moderate depth; Alpine resorts nearby (inference).",
+    "aviation": "EBAA 2024: Geneva is the #3 European business aviation airport (~33,942 movements, ~19% share); Geneva Airport's 2024 report says business aviation was about a quarter of movements.",
+    "yachts": "Lake Geneva only (minor).",
+    "mobility": "Chauffeured transfers and helicopters to Alpine resorts are core (inference).",
+    "acquisition_channels": "Private banks; watch-industry client networks; ski-season residents; international organisations.",
+    "anchor_targets": [
+      "GVA FBOs (research targets only)",
+      "Alpine transfer and helicopter operators (research targets only)",
+      "Lakefront hotels (research targets only)"
+    ],
+    "regulatory": "Switzerland outside the EU; Swiss package travel law (inference; verify). French-side ski resorts fall under French/EU rules.",
+    "complexity": "Moderate: cross-border (Switzerland/France) operations, high costs.",
+    "readiness": "Medium-low; winter ski gateway useful once a European base exists.",
+    "scores": {
+      "demand": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Niche but high-value demand."
+      },
+      "affluence": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "70,200 millionaires (Henley 2025, secondary)."
+      },
+      "supply_depth": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Moderate city depth."
+      },
+      "aviation": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "#3 European BA airport (EBAA 2024)."
+      },
+      "yacht": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Lake only."
+      },
+      "ease_of_entry": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Non-EU, cross-border."
+      },
+      "operational_simplicity": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Efficient infrastructure."
+      },
+      "regulatory_ease": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Swiss rules; verify."
+      },
+      "seasonality_balance": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Winter ski plus April and summer."
+      }
+    },
+    "evidence": [
+      {
+        "claim": "Geneva (canton) 70,200 millionaires, 22nd (secondary reporting of Henley 2025).",
+        "source_url": "https://www.humanresourcesonline.net/ranking-the-world-s-50-wealthiest-cities-in-2025",
+        "basis": "stated"
+      },
+      {
+        "claim": "Geneva 3rd European business aviation airport, ~33,942 movements (2024).",
+        "source_url": "https://yearbook.ebaa.org/airport-list?ICAO=LSGG",
+        "basis": "stated"
+      },
+      {
+        "claim": "Business aviation about a quarter of movements at Geneva (2024).",
+        "source_url": "https://www.gva.ch/content/dam/gva-aem/documents/airport/rapports-anglais/2024_Rapport_Annuel_EN.pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "Watches and Wonders Geneva 2027: Apr 5-11.",
+        "source_url": "https://www.watchesandwonders.com/content/dam/waw/en/media-center/mc-geneva-2027/2026-06-23/pdf/WWG27_Press-Announcement_23.06.26_EN_Final.pdf",
+        "basis": "stated"
+      }
+    ],
+    "verified_on": "2026-12-08"
+  }
+]

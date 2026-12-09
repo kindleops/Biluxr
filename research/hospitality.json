@@ -1,0 +1,3211 @@
+[
+  {
+    "id": "virtuoso",
+    "company": "Virtuoso",
+    "website": "https://www.virtuoso.com",
+    "division": "distribution",
+    "category": "Luxury travel consortium (agency membership network)",
+    "coverage": "Global; US-heavy membership",
+    "tier_fit": "strategic",
+    "program_name": "Virtuoso member agency / affiliate via Virtuoso host agency",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Membership is selective. Trade press reports a member agreement (signed end of 2025) setting an average of US$200,000 in preferred-partner sales per advisor, with compliance due by 31 Dec 2027. A brand-new agency with no production history cannot realistically join directly; the practical route is to affiliate with a Virtuoso-member host agency.",
+    "accreditation": "Requires direct discussion (official join page was not retrievable).",
+    "minimum_production": "US$200,000 average preferred-partner sales per advisor (reported, excludes air); directory lists US$2,000,000 minimum sales requirement for agencies.",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Use of Virtuoso name and marks is governed by the member agreement. Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Member agency owns its clients; when affiliating through a host, ownership depends on host contract.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Invite/selection-based; sales floor applies per advisor; official site blocked automated access.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Access Virtuoso hotel amenities indirectly by affiliating Biluxr advisors with a Virtuoso-member host (e.g., Gifted Travel Network or Departure Lounge); revisit direct membership after 2-3 years of production.",
+    "evidence": [
+      {
+        "claim": "Virtuoso member agreement signed end of 2025 sets a floor of US$200,000 preferred-partner sales per advisor averaged across the agency; agencies have until 31 Dec 2027 to comply.",
+        "source_url": "https://latteluxurynews.com/2026/08/27/revealed-virtuoso-sets-minimum-sales-goal-for-every-advisor/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Host Agency Reviews profile lists a minimum sales requirement of $2,000,000 and 1,043 member agencies.",
+        "source_url": "https://hostagencyreviews.com/consortia/virtuoso",
+        "basis": "stated"
+      },
+      {
+        "claim": "Typical Virtuoso hotel perks: daily breakfast for two, upgrade subject to availability, early check-in/late check-out subject to availability, and one special amenity per stay (often a $100 credit).",
+        "source_url": "https://onemileatatime.com/guides/virtuoso-hotels-travel-agent/",
+        "basis": "stated"
+      },
+      {
+        "claim": "A new agency without production cannot meet direct membership thresholds; host affiliation is the realistic route.",
+        "source_url": "https://latteluxurynews.com/2026/08/27/revealed-virtuoso-sets-minimum-sales-goal-for-every-advisor/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Exact current direct-membership criteria and fees (official join page returned 403).",
+      "Whether a concierge business can be a member agency or must operate under a host."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Broad hotel amenity program across ~1,000+ properties is high member value."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Direct entry infeasible for a pre-launch agency; accessible only via host."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Strong luxury positioning fits Biluxr."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global with strong Miami/Caribbean hotel coverage."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Higher-tier preferred-partner commissions once producing."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "No API; advisor tools only."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Long-established network."
+      }
+    }
+  },
+  {
+    "id": "fora-travel",
+    "company": "Fora Travel, Inc.",
+    "website": "https://www.foratravel.com",
+    "division": "distribution",
+    "category": "Host agency (tech-led, individual advisor model)",
+    "coverage": "USA, Canada, other markets",
+    "tier_fit": "distribution",
+    "program_name": "Fora advisor membership",
+    "application_url": "https://www.foratravel.com/join",
+    "contact": null,
+    "eligibility": "Open to new advisors: complete Essentials course and test, then one commissionable booking reaches Certified tier. No minimum booking requirements or quotas. Advisors with an existing $100k+/yr book can join directly at Pro.",
+    "accreditation": "Advisors book under Fora's credentials (IATA + registrations); personal IATA card unlocked at Pro tier ($100k/yr bookings).",
+    "minimum_production": "None stated (no minimums or quotas).",
+    "setup_costs": "Directory lists $0 start-up fee.",
+    "recurring_costs": "Directory lists annual fee of $299 (official pricing page could not be retrieved; confirm).",
+    "commission": "70/30 split (advisor keeps 70%) by default; 80/20 after $300,000 commissionable travel in a calendar year; 90/10 at $2m. Planning fees: advisor keeps 95% (5% to Stripe).",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion (Fora is an individual-advisor brand; use of a separate agency brand such as Biluxr is unconfirmed).",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Directory states leads belong to agent. Contract terms on client portability: Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Model built around individual advisors booking under Fora credentials; tier status resets annually.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Viable low-cost, no-minimum route for individual Biluxr concierges to gain hotel-program access quickly; confirm whether a branded concierge company can operate on Fora before relying on it.",
+    "evidence": [
+      {
+        "claim": "Starting split 70/30; 80/20 after $300,000 in commissionable travel in a calendar year; no minimum booking requirements or quotas; advisors book using Fora's credentials.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14303041-how-commission-works-at-fora",
+        "basis": "stated"
+      },
+      {
+        "claim": "Tiers: Certified (first booking), Advanced ($40k/yr), Pro ($100k/yr; personal IATA card, leads, fam trips), Fora X ($500k/yr); 90/10 split at $2m; existing $100k+ books can join as Pro.",
+        "source_url": "https://intercom.help/join-us-help-center/en/articles/14301990-advisor-tiers",
+        "basis": "stated"
+      },
+      {
+        "claim": "Directory profile: annual fee $299, start-up fee $0, commission split 70%-90%, consortia Expedia Group and Virtuoso, lead belongs to agent.",
+        "source_url": "https://hostagencyreviews.com/hosts/fora-travel",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current published membership price (pricing page blocked by bot checkpoint).",
+      "Can Biluxr (a company) sell under its own brand with staff as Fora advisors?",
+      "Client and data portability on exit."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Access to Fora's preferred-partner hotel perks via its consortium relationships."
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "No minimums, low fee."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Consumer-facing Fora brand may conflict with Biluxr's own brand."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global supplier base."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "70% split until $300k reduces margin."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Proprietary portal; no member API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Well-funded, but young (founded 2021)."
+      }
+    }
+  },
+  {
+    "id": "travel-leaders-network",
+    "company": "Travel Leaders Network (Internova Travel Group)",
+    "website": "https://travelleadersnetwork.com",
+    "division": "distribution",
+    "category": "Agency consortium/franchise network (Internova)",
+    "coverage": "USA, Canada; Internova global",
+    "tier_fit": "preferred",
+    "program_name": "Travel Leaders Network membership (incl. luxury program and SELECT hotels)",
+    "application_url": "https://travelleadersnetwork.com/luxury-travel-solutions/",
+    "contact": "Sales team via 1-800-330-8515 (published on site)",
+    "eligibility": "For established agencies; directory lists $100,000 minimum sales requirement and 'experienced agents'. New agencies more realistically reach TLN programs via a TLN-member host (e.g., OutsideAgents/Opulence, Avoya).",
+    "accreditation": "Accreditation number required (directory).",
+    "minimum_production": "$100,000 (directory listing).",
+    "setup_costs": "Directory lists $0 start-up fee.",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Directory indicates use of franchise brand may be required in some programs. Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Directory: lead belongs to agent.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Membership for agency entities; luxury events for 'qualified luxury sellers'.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Use indirectly via a TLN-affiliated host agency in year one; consider direct membership once Biluxr has its own accreditation and $100k+ sales.",
+    "evidence": [
+      {
+        "claim": "TLN members access the Distinctive Voyages program, the 1,500+ property SELECT hotels collection, in-country DMC partners, and Internova ILTM delegations.",
+        "source_url": "https://travelleadersnetwork.com/luxury-travel-solutions/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Directory: minimum sales requirement $100,000, accreditation number required, start-up fee $0, 6,800 agencies.",
+        "source_url": "https://hostagencyreviews.com/consortia/travel-leaders-network",
+        "basis": "stated"
+      },
+      {
+        "claim": "Internova SELECT Hotels & Resorts is the flagship 4- and 5-star amenity program; Enhanced Commission offers 15%-25% at participating properties to Travel Leaders Group advisors.",
+        "source_url": "https://travelleadersnetwork.com/exclusive-programs/hotel-programs/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Membership fees and contract term.",
+      "Whether a newly accredited agency with zero sales would be accepted."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "SELECT amenities and enhanced commissions."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "$100k minimum."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Broad mid-to-luxury network, less luxury-pure."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Large US footprint."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "15-25% enhanced commission on participating hotels."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No public API."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Long-established."
+      }
+    }
+  },
+  {
+    "id": "internova-select-hotels",
+    "company": "Internova Travel Group - SELECT Hotels & Resorts",
+    "website": "https://internovatravel.com/hotels/select",
+    "division": "distribution",
+    "category": "Consortium hotel amenity program",
+    "coverage": "Global (1,500+ properties per TLN)",
+    "tier_fit": "preferred",
+    "program_name": "SELECT Hotels & Resorts by Internova",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Available to advisors within Internova networks (Travel Leaders Network, Nexion, Global Travel Collection and affiliated hosts). Not sold to standalone agencies.",
+    "accreditation": "Via Internova member agency/host.",
+    "minimum_production": "Inherited from the member network.",
+    "setup_costs": "None separately; included in network membership.",
+    "recurring_costs": "Included in network membership (Requires direct discussion).",
+    "commission": "Enhanced Commission of 15%-25% on rooms and suites at participating properties (Travel Leaders Group advisors).",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Per host/network contract.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Program access only through Internova network membership.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Obtain through an Internova/TLN-affiliated host; do not pursue separately.",
+    "evidence": [
+      {
+        "claim": "SELECT Hotels & Resorts by Internova is described as a value-added benefit program offering VIP privileges at premium properties.",
+        "source_url": "https://internovatravel.com/hotels/select",
+        "basis": "stated"
+      },
+      {
+        "claim": "Internova SELECT is the flagship program for 4- and 5-star properties; Internova SELECT Villas has 2,000+ villas; WORLDWIDE program offers BAR or better at 47,000 hotels.",
+        "source_url": "https://travelleadersnetwork.com/exclusive-programs/hotel-programs/",
+        "basis": "stated"
+      },
+      {
+        "claim": "SELECT collection is 1,500+ properties.",
+        "source_url": "https://travelleadersnetwork.com/luxury-travel-solutions/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Exact SELECT amenity list per Miami property.",
+      "Whether all Internova hosts receive Enhanced Commission."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Amenities at 4-5 star hotels."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Accessible via low-barrier TLN hosts."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Luxury-oriented collection."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "1,500+ properties."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Enhanced commission 15-25%."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large network."
+      }
+    }
+  },
+  {
+    "id": "global-travel-collection",
+    "company": "Global Travel Collection (Internova Travel Group)",
+    "website": "https://www.globaltravelcollection.com",
+    "division": "distribution",
+    "category": "Luxury agency/advisor community (Internova)",
+    "coverage": "USA and international",
+    "tier_fit": "strategic",
+    "program_name": "GTC advisor/agency affiliation",
+    "application_url": "https://joinus.globaltravelcollection.com/",
+    "contact": null,
+    "eligibility": "Positioned for established, high-performing advisors ('You've already built something remarkable'). Not designed for a pre-launch agency.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Targets advisors with existing books of business.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Not a year-one option; reassess once Biluxr has an established luxury book.",
+    "evidence": [
+      {
+        "claim": "GTC describes itself as the agency for advisors operating at the highest level, powering $2.4 billion in annual sales.",
+        "source_url": "https://joinus.globaltravelcollection.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTC is part of Internova Travel Group's portfolio (linked from Internova brands).",
+        "source_url": "https://internova.com/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Entry criteria, splits and fees."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Luxury relationships."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "For established advisors."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Luxury-pure."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US luxury."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown splits."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large backing."
+      }
+    }
+  },
+  {
+    "id": "nexion-travel-group",
+    "company": "Nexion Travel Group (Internova Travel Group)",
+    "website": "https://nexion.com",
+    "division": "distribution",
+    "category": "Host agency (Internova)",
+    "coverage": "USA and Canada",
+    "tier_fit": "distribution",
+    "program_name": "Nexion host membership",
+    "application_url": "https://nexion.com/",
+    "contact": "(800) 747-6813 (published on site)",
+    "eligibility": "Accepts new and experienced agents, multi-agent agencies and corporate agents.",
+    "accreditation": "Hosted under Nexion credentials (Requires direct discussion).",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Alternative Internova host to compare against OutsideAgents/Opulence for access to SELECT; request contract terms on client ownership.",
+    "evidence": [
+      {
+        "claim": "Nexion is a U.S.-based host travel agency serving agents in the U.S. and Canada, with paths for new agents, experienced agents, multi-agent agencies and corporate agents.",
+        "source_url": "https://nexion.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Nexion advisors likely access Internova SELECT as an Internova brand.",
+        "source_url": "https://travelleadersnetwork.com/exclusive-programs/hotel-programs/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Fees, split, luxury focus, client ownership on exit."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Internova programs."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Accepts new agents."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass-market positioning."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US/Canada."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown split."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Internova-backed."
+      }
+    }
+  },
+  {
+    "id": "ensemble-travel-group",
+    "company": "Ensemble Travel Group",
+    "website": "https://www.ensembletravel.com",
+    "division": "distribution",
+    "category": "Travel consortium for agencies",
+    "coverage": "USA and Canada",
+    "tier_fit": "preferred",
+    "program_name": "Ensemble membership",
+    "application_url": "https://www.ensembletravel.com/join-ensemble",
+    "contact": "Agency enquiry form at ensembletravel.com/join-ensemble",
+    "eligibility": "For 'established travel agencies and advisor businesses' (official join page). A pre-launch agency is unlikely to qualify.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Member agency owns clients (consortium model; Requires direct discussion).",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Members-only ADX booking platform; hotel program covers 3-, 4- and 5-star properties.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Re-evaluate after Biluxr holds its own accreditation and production; not year one.",
+    "evidence": [
+      {
+        "claim": "Join page routes 'established travel agencies and advisor businesses' to a membership form.",
+        "source_url": "https://www.ensembletravel.com/join-ensemble",
+        "basis": "stated"
+      },
+      {
+        "claim": "Benefits include ADX members-only booking tool (commissionable air, hotel, cruise; no GDS), expanded hotel program with amenities at 3-, 4- and 5-star properties.",
+        "source_url": "https://www.ensembletravel.com/why-join-us",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Sales thresholds, fees, hotel-program depth in Miami."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Hotel program less luxury-specific."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Established agencies only."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mixed tiers."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "North America."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "ADX tool could ease booking."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Established."
+      }
+    }
+  },
+  {
+    "id": "signature-travel-network",
+    "company": "Signature Travel Network",
+    "website": "https://www.signaturetravelnetwork.com",
+    "division": "distribution",
+    "category": "Member-owned agency cooperative (consortium)",
+    "coverage": "USA, Canada, international affiliates",
+    "tier_fit": "strategic",
+    "program_name": "Signature membership (incl. Signature Hotels & Resorts benefits)",
+    "application_url": "https://www.joinsignaturetravelnetwork.com/",
+    "contact": null,
+    "eligibility": "US/Canada agencies: $2M in preferred supplier sales ($1M for International Affiliates), ASTA membership, CRM syncing with Signature, attend Signature events, use Signature marketing/technology. Not accessible to a new agency directly; possible via a Signature-member host.",
+    "accreditation": "ASTA membership required; Requires direct discussion on IATA/ARC.",
+    "minimum_production": "$2,000,000 preferred supplier sales (US/Canada).",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Member agency (cooperative owner).",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "High sales floor; mandatory events and tech.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Not year one. A Signature-member host is an alternative to Virtuoso hosts if its hotel amenities prove stronger in Miami.",
+    "evidence": [
+      {
+        "claim": "Requirements to join for US/Canadian agencies: $2M preferred supplier sales ($1M International Affiliates), ASTA membership, CRM syncing to Signature's web service, attend Signature events, use Signature marketing and technology.",
+        "source_url": "https://hostagencyreviews.com/consortia/signature-travel-network",
+        "basis": "stated"
+      },
+      {
+        "claim": "Signature hotel benefits at 1,000+ hotels: complimentary breakfast for two daily, an additional benefit varying by property (e.g., $100 dining/resort credit), and upgrades/early check-in/late check-out when available.",
+        "source_url": "https://www.signaturetravelnetwork.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Which Signature-member hosts accept new luxury agencies and on what terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Amenities at 1,000+ hotels."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "$2M floor."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Luxury positioning."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Cooperative economics."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Founded 1956."
+      }
+    }
+  },
+  {
+    "id": "serandipians-traveller-made",
+    "company": "Traveller Made (Serandipians / Takumians)",
+    "website": "https://www.serandipians.com",
+    "division": "distribution",
+    "category": "Luxury travel designer network (consortium)",
+    "coverage": "Europe, Asia, Americas; strong in boutique luxury hotels",
+    "tier_fit": "strategic",
+    "program_name": "Serandipians or Takumians agency membership",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Capped network (~600 Serandipians agencies) with multi-step vetting of production, client mix and brand fit; Takumians launched as a second on-ramp. Not realistic pre-launch.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion (vetting considers revenue thresholds; figures not published).",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Member agency.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Hard cap on members; limited US seats.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Monitor; approach once Biluxr has a year of luxury production, positioning as an experience-led Miami firm.",
+    "evidence": [
+      {
+        "claim": "Serandipians operates near a ceiling of around 600 agencies; Takumians was unveiled in late 2024 as a second network; vetting evaluates production, client mix and brand positioning; Traveller Made is seeking US agencies to fill limited seats.",
+        "source_url": "https://www.thetraveler.org/traveller-made-courts-u-s-luxury-agencies-as-seats-open/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Network counts 790 member agencies and 1,300 hotel partners; Takumians has 200 member agencies; 60% of properties are 'small and beautiful'.",
+        "source_url": "https://latteluxurynews.com/2026/03/06/takumians-growth-takes-traveller-mades-luxury-network-to-790/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Cost and production threshold.",
+      "Official site could not be retrieved (connection failed)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Boutique hotel benefits."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Capped and vetted."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Strong fit with discreet, design-led luxury."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Europe-weighted."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "14 years operating."
+      }
+    }
+  },
+  {
+    "id": "khm-travel-group",
+    "company": "KHM Travel Group",
+    "website": "https://khmtravel.com",
+    "division": "distribution",
+    "category": "Host agency (individual and agency programs)",
+    "coverage": "USA",
+    "tier_fit": "distribution",
+    "program_name": "Individual Membership / Agency Program",
+    "application_url": "https://khmtravel.com/find-your-membership/",
+    "contact": null,
+    "eligibility": "Individual Membership open to new agents. Agency Program requires Bronze Pinnacle status ($10,000-$24,999 yearly commission) for 2 consecutive years and $15,000 combined traveled commissions in prior year.",
+    "accreditation": "CLIA & IATA booking credentials included in membership.",
+    "minimum_production": "Agency Program: $15,000 commissions prior year; none for individual membership.",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Individual: 80% split, rising to 90% after $5,000 gross commissions in a calendar year.",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Agency Program gated by 2-year production history.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Low-barrier fallback for individual concierges; weaker luxury hotel-program depth than Virtuoso hosts.",
+    "evidence": [
+      {
+        "claim": "Starts at 80% commission split, moving to 90% after $5,000 gross commissions in a calendar year.",
+        "source_url": "https://khmtravel.com/individual-membership/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Agency Program qualifications: Bronze Pinnacle ($10,000-$24,999 yearly commission) for 2 consecutive years and minimum $15,000 combined commissions for traveled sales in the prior year.",
+        "source_url": "https://khmtravel.com/agency-program/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Membership includes CLIA & IATA booking credentials, E&O insurance and 200+ preferred supplier relationships.",
+        "source_url": "https://khmtravel.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Fees; which luxury hotel programs KHM participates in."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Limited luxury hotel programs evidenced."
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Open to new agents."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass-market/cruise focus."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "80-90% split."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "6,000+ advisors."
+      }
+    }
+  },
+  {
+    "id": "gifted-travel-network",
+    "company": "Gifted Travel Network",
+    "website": "https://www.giftedtravelnetwork.com",
+    "division": "distribution",
+    "category": "Luxury host agency (Virtuoso member)",
+    "coverage": "USA",
+    "tier_fit": "preferred",
+    "program_name": "GTN host membership (with Travel Business University)",
+    "application_url": "https://www.giftedtravelnetwork.com/hosting",
+    "contact": null,
+    "eligibility": "Accepts new and experienced luxury advisors (new-advisor path 'Launch Your Travel Business').",
+    "accreditation": "Hosted under GTN credentials (directory: ARC, CLIA, IATA).",
+    "minimum_production": "None listed in directory.",
+    "setup_costs": "Directory: $0-$10,000 start-up fee.",
+    "recurring_costs": "Directory: $0-$2,500 annual fee.",
+    "commission": "Directory: 70%-90% split; commissions paid twice monthly when received.",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Positioned for luxury-focused advisors; 'not every advisor is the right fit'.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Shortlist as the primary host: gives a new agency Virtuoso membership benefits plus brand elite programs (Four Seasons, Rosewood, STARS, Fan Club, PenClub, Hyatt Privé, Hilton for Luxury and others shown on its partner page).",
+    "evidence": [
+      {
+        "claim": "GTN is a member of Virtuoso and holds membership in hotel elite programs; 150+ preferred partners; commissions paid twice monthly at time received.",
+        "source_url": "https://www.giftedtravelnetwork.com/hosting",
+        "basis": "stated"
+      },
+      {
+        "claim": "Directory: start-up fee $0-$10,000, annual fee $0-$2,500, split 70%-90%, consortia Virtuoso, accreditations ARC/CLIA/IATA, 430 contractors.",
+        "source_url": "https://hostagencyreviews.com/hosts/gifted-travel-network",
+        "basis": "stated"
+      },
+      {
+        "claim": "Partner page lists logos including Four Seasons, Rosewood, Marriott Stars, Fan Club Mandarin Oriental, The Peninsula, Hyatt Privé, Hilton For Luxury, Belmond Bellini, Accor Preferred, Auberge and Kerzner.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "stated"
+      },
+      {
+        "claim": "Logo presence implies GTN advisors can book these programs; specific program-access terms are not stated.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Exact fee tier for a new multi-advisor concierge company.",
+      "Client ownership and non-solicit terms on exit.",
+      "Whether Biluxr brand can be used client-facing."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Virtuoso plus brand elite programs."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Accepts new advisors."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Luxury-only host."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US with global suppliers."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "70-90% split with fees."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Founded 2013, 400+ advisors."
+      }
+    }
+  },
+  {
+    "id": "departure-lounge",
+    "company": "Departure Lounge",
+    "website": "https://departurelounge.com",
+    "division": "distribution",
+    "category": "Luxury host agency (Virtuoso member)",
+    "coverage": "USA and many international markets",
+    "tier_fit": "preferred",
+    "program_name": "Departure Lounge independent advisor hosting",
+    "application_url": "https://departurelounge.com/",
+    "contact": null,
+    "eligibility": "Directory: accepts beginner and experienced agents; minimum sales requirement $160,000.",
+    "accreditation": "Hosted under Departure Lounge credentials (directory: IATA).",
+    "minimum_production": "$160,000 (directory).",
+    "setup_costs": "Directory: $500 start-up fee.",
+    "recurring_costs": "Directory: $0 annual fee.",
+    "commission": "Directory: split range 70%-100%.",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Directory: lead belongs to host agency (for host-provided leads).",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Sales minimum may be hard to meet in year one.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Second Virtuoso-host candidate to benchmark against GTN; negotiate the $160k minimum for year one.",
+    "evidence": [
+      {
+        "claim": "Directory: Virtuoso consortium, IATA, minimum sales $160,000, start-up fee $500, annual fee $0, split 70%-100%, 300 contractors, lead belongs to host agency.",
+        "source_url": "https://hostagencyreviews.com/hosts/departure-lounge",
+        "basis": "stated"
+      },
+      {
+        "claim": "Site lists hotel & resort, villa, yacht and family-office travel services.",
+        "source_url": "https://departurelounge.com/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether $160k minimum is waived in year one.",
+      "Hotel elite programs held."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Virtuoso access."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "$160k minimum."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Luxury focus."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "International."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Up to 100% split."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Founded 2013."
+      }
+    }
+  },
+  {
+    "id": "avoya-travel-network",
+    "company": "Avoya Travel",
+    "website": "https://www.avoyanetwork.com",
+    "division": "distribution",
+    "category": "Host agency network (Fort Lauderdale, FL)",
+    "coverage": "USA",
+    "tier_fit": "distribution",
+    "program_name": "Avoya Travel Network affiliation",
+    "application_url": "https://www.avoyanetwork.com/",
+    "contact": "1-800-396-8507 (published on site)",
+    "eligibility": "Accepts new entrepreneurs, experienced planners and agency owners.",
+    "accreditation": "Avoya is IATAN-listed and a Florida Seller of Travel (Reg. No. ST36781); agents operate under the network.",
+    "minimum_production": "None stated.",
+    "setup_costs": "$299 initial affiliation + $79 license fee.",
+    "recurring_costs": "$79/month license fee; $150 annual renewal; $120 per added associate.",
+    "commission": "Not published as a split; Avoya states supplier commission levels are at the highest levels available. Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Directory: lead belongs to host agency (Live Leads program).",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "1-year non-exclusive agreement; cruise/vacation focus.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Local South Florida fallback host via Travel Leaders Network affiliation; weaker fit for ultra-luxury hotel programs.",
+    "evidence": [
+      {
+        "claim": "Initial affiliation $299 plus $79 license fee; monthly license fee $79; commissions paid weekly as received.",
+        "source_url": "https://www.avoyanetwork.com/resources/faqs/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Cost comparison: initial $299 or less, monthly $79, annual renewal $150, add associates $120, initial agreement 1 year, non-exclusive.",
+        "source_url": "https://www.avoyanetwork.com/resources/network-cost-comparison/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Directory: consortium Travel Leaders Network, accreditations CLIA/IATA, 2,200 contractors, lead belongs to host agency.",
+        "source_url": "https://hostagencyreviews.com/hosts/avoya-travel",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commission split; access to luxury brand programs."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Cruise-led."
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Low cost, open."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass-market."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Local presence."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown split."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Founded 1964."
+      }
+    }
+  },
+  {
+    "id": "outsideagents-opulence",
+    "company": "OutsideAgents.com (Opulence luxury division)",
+    "website": "https://outsideagents.com",
+    "division": "distribution",
+    "category": "Host agency with luxury division (Travel Leaders Network member)",
+    "coverage": "USA",
+    "tier_fit": "distribution",
+    "program_name": "Opulence Luxury Travel Advisor Division",
+    "application_url": "https://outsideagents.com/opulence-luxury-travel-advisor-division/",
+    "contact": "support@outsideagents.com / 866-208-5604 (published on site)",
+    "eligibility": "Opulence application asks for annual sales, top suppliers and current host/consortium; base OutsideAgents memberships open to newcomers (valid ID required).",
+    "accreditation": "Hosted; access to TLN luxury hotel programs through OutsideAgents' TLN membership.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "$50 one-time domain mapping for Advanced level.",
+    "recurring_costs": "Base membership $26/month (Advanced) or $46/month (Unlimited); Opulence terms Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Not applicable; advisor tools only (no hotel inventory API offered to members)",
+    "branding_restrictions": "Opulence states agencies can 'maintain your agency brand'.",
+    "merchant_of_record": "Hotel/supplier is merchant of record for standard advisor bookings (guest pays the hotel); host/agency earns commission. Confirm per supplier.",
+    "payment_model": "Commission-based: supplier pays commission to the host's accreditation; host pays the advisor/agency its split.",
+    "cancellation_responsibility": "Supplier cancellation policy applies; advisor/agency handles client servicing; host provides escalation support.",
+    "customer_ownership": "Requires direct discussion (Opulence says owners keep control of their agents' commission structures).",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Opulence intake screens on annual sales.",
+    "integration_complexity": "low",
+    "pursue_at": "consortium",
+    "recommended_pathway": "Best-fit host if Biluxr must keep its own client-facing brand while accessing TLN/SELECT; confirm acceptance with zero production.",
+    "evidence": [
+      {
+        "claim": "Opulence is backed by OutsideAgents (30+ years, $1B+ annual sales); advisors gain TLN luxury hotel programs through OutsideAgents' TLN membership; 'Maintain your agency brand'.",
+        "source_url": "https://outsideagents.com/opulence-luxury-travel-advisor-division/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Membership pricing $26/month and $46/month; one-time $50 domain mapping fee for Advanced.",
+        "source_url": "https://outsideagents.com/membership-options-2-2/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Opulence fees/split and minimum sales.",
+      "Client ownership terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "TLN SELECT access."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Low cost."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Brand-preserving."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "US."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "30+ years."
+      }
+    }
+  },
+  {
+    "id": "expedia-rapid-api",
+    "company": "Expedia Group - Rapid API (Expedia Partner Solutions)",
+    "website": "https://developers.expediagroup.com/rapid",
+    "division": "distribution",
+    "category": "B2B lodging API (bedbank/OTA inventory)",
+    "coverage": "Global lodging; also car, flight, activities APIs",
+    "tier_fit": "distribution",
+    "program_name": "Rapid API partnership",
+    "application_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api",
+    "contact": "Partnership contact form on partner.expediagroup.com",
+    "eligibility": "Must become an Expedia partner and be approved; production access only after site review against launch requirements.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Rates are 'commissionable, competitive'; specific margins Requires direct discussion",
+    "api": "yes",
+    "sandbox": "yes",
+    "white_label": "Rapid is a build-your-own API; Expedia also offers a separate White Label Travel Platform.",
+    "branding_restrictions": "Launch requirements and site review govern UI and disclosures.",
+    "merchant_of_record": "Expedia Collect (Expedia charges traveler) is the default prepaid model; for Property Collect, Rapid is merchant of record only when SCA applies.",
+    "payment_model": "Expedia Collect (pay now) or Property Collect (pay at property; partner handles card data and must be PCI compliant).",
+    "cancellation_responsibility": "Rate-level cancellation policies from Expedia; partner services travelers per agreement (Requires direct discussion).",
+    "customer_ownership": "Partner owns its front-end customer; Expedia/property also receive booking data.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Development key restricted until site review; rate limits; PCI compliance for Property Collect.",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Phase 2 option for non-luxury fill-in inventory once Biluxr has a booking front-end; Rapid inventory does not carry advisor amenities.",
+    "evidence": [
+      {
+        "claim": "You need to become a partner to integrate with Rapid API; launch requirements apply.",
+        "source_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "API key stays in restricted development mode until site review; test endpoint test.ean.com makes no real reservations; production api.ean.com enabled by business development manager.",
+        "source_url": "https://developers.expediagroup.com/rapid/setup",
+        "basis": "stated"
+      },
+      {
+        "claim": "Property Collect requires PCI compliance; Rapid is merchant of record for property collect bookings only when SCA compliance applies.",
+        "source_url": "https://developers.expediagroup.com/rapid/lodging/booking/property-collect",
+        "basis": "stated"
+      },
+      {
+        "claim": "Rapid inventory is OTA/bedbank inventory and does not include brand advisor-program amenities.",
+        "source_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/rapid-api",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Commercial terms and margin; minimum volume; whether luxury chains' rates in Rapid permit resale to a membership audience."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No advisor amenities."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Partner approval required."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "OTA inventory."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Margin unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Good docs and sandbox, but high build effort."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Enterprise-grade API."
+      }
+    }
+  },
+  {
+    "id": "expedia-taap",
+    "company": "Expedia Group - Expedia TAAP (Travel Agent Affiliate Program)",
+    "website": "https://www.expediataap.com",
+    "division": "distribution",
+    "category": "B2B agent booking portal",
+    "coverage": "200+ countries",
+    "tier_fit": "distribution",
+    "program_name": "Expedia TAAP",
+    "application_url": "https://www.expediataap.com/",
+    "contact": "Help Center at expediataap.com/helpcenter",
+    "eligibility": "Travel agencies with qualifying credentials (IATA, ARC, CLIA or TRUE) per third-party summary; Expedia reviews applicants. New agencies are pointed to host agencies until credentialed.",
+    "accreditation": "IATA, ARC, CLIA or TRUE (third-party, unconfirmed by Expedia page).",
+    "minimum_production": "No minimum sales (third-party summary).",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Commission on total booking value including taxes and fees; rates Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No (portal); Rapid/White Label are separate products.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Expedia for prepaid rates (Requires direct discussion).",
+    "payment_model": "Prepaid or flexible payment options per rate.",
+    "cancellation_responsibility": "Flexible cancellation policies per rate; 24/7 Expedia support for agents and travelers.",
+    "customer_ownership": "Agency.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Package rates cannot be sold standalone (Requires direct discussion).",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Useful backstop for non-program hotels once Biluxr (or its host) holds credentials; zero integration effort.",
+    "evidence": [
+      {
+        "claim": "TAAP: earn commission on total booking value including taxes and fees; package rates average 20% off consumer rates at 350,000+ properties.",
+        "source_url": "https://www.expediataap.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Platform 'fully operational in days'; 24/7 support center; flexible cancellation policies and payment options.",
+        "source_url": "https://partner.expediagroup.com/en-us/solutions/build-your-travel-experience/travel-agent-affiliate-program",
+        "basis": "stated"
+      },
+      {
+        "claim": "TAAP only accepts agencies with IATA, ARC, CLIA or True credentials; no minimum sales requirement; new entrants advised to work with a host agency.",
+        "source_url": "https://www.altexsoft.com/blog/expedia-taap-rapid-api-partner-solutions/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current commission tiers.",
+      "Whether host-agency advisors can use their host's TAAP account."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No amenities."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Credential needed, no minimum."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "OTA."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Modest commissions."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "No build."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Expedia scale."
+      }
+    }
+  },
+  {
+    "id": "hbx-group-hotelbeds",
+    "company": "HBX Group (Hotelbeds) - APItude / Booking API",
+    "website": "https://developer.hotelbeds.com",
+    "division": "distribution",
+    "category": "Bedbank B2B API (hotels, activities, transfers)",
+    "coverage": "300,000 hotels worldwide",
+    "tier_fit": "distribution",
+    "program_name": "HBX Group API Suite (Hotel Booking/Content/Cache API)",
+    "application_url": "https://developer.hotelbeds.com/",
+    "contact": "Self-registration on developer portal; sales manager for commercial terms",
+    "eligibility": "Free self-registration gives evaluation key; complete profile, pass certification, then go live. Commercial approval by HBX.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Evaluation key free; commercial setup Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Two pricing models: Net (add own markup unless hotelMandatory=true) or Commissionable (commission included in sellingRate). Rates Requires direct discussion",
+    "api": "yes",
+    "sandbox": "yes",
+    "white_label": "API for building own booking product (B2B or B2C).",
+    "branding_restrictions": "Voucher must show 'Payable through [supplier], acting as agent for the service operating company' with VAT and reference (mandatory).",
+    "merchant_of_record": "HBX/its supplier entity acts as payable party on vouchers for prepaid rates; AT_HOTEL payment types also exist.",
+    "payment_model": "Prepaid net or commissionable rates; some rates paymentType AT_HOTEL.",
+    "cancellation_responsibility": "HBX provides cancellation policies; partner may display/apply them without altering HBX's policies with Hotelbeds; partner bears its own client policy.",
+    "customer_ownership": "Partner owns end customer.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Evaluation quota 50 requests/day; certification checks source-market price use, rate comments and vouchers.",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Phase 2+: only if Biluxr builds in-app booking for non-luxury fill-in; bedbank rates do not carry brand advisor amenities.",
+    "evidence": [
+      {
+        "claim": "Register for free API key for evaluation; then complete profile, get certified and go live.",
+        "source_url": "https://developer.hotelbeds.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Evaluation keys limited to 50 requests/day; test endpoint creates no real reservations.",
+        "source_url": "https://developer.hotelbeds.com/documentation/getting-started/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Pricing models: Net and Commissionable; contact sales manager for model.",
+        "source_url": "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/pricing-models/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Vouchers must state 'Payable through XXX, acting as agent for the service operating company'; cancellation policies provided by HBX.",
+        "source_url": "https://developer.hotelbeds.com/documentation/hotels/knowledge-base/certification-process/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commercial approval criteria for a new US agency; payment/credit terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No amenities."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Self-serve sandbox."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Wholesale."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "300k hotels."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Net markup possible."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Certification heavy."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Large operator."
+      }
+    }
+  },
+  {
+    "id": "webbeds",
+    "company": "WebBeds",
+    "website": "https://www.webbeds.com",
+    "division": "distribution",
+    "category": "B2B travel marketplace / bedbank",
+    "coverage": "190+ destination countries",
+    "tier_fit": "distribution",
+    "program_name": "WebBeds travel buyer account (booking site or API)",
+    "application_url": "https://www.webbeds.com/forms/buyer-join-us/",
+    "contact": "Travel buyer 'Join us' form (published)",
+    "eligibility": "Buyer registration form for leisure/corporate agents, DMCs, wholesalers; asks for registered company number. Approval by WebBeds partnerships team.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Buyer owns end customer.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Not a priority; consider only if a bedbank is needed and HBX terms are unsuitable.",
+    "evidence": [
+      {
+        "claim": "WebBeds is a global B2B marketplace connecting hotels with travel buyers; travel buyers apply via Partnerships team.",
+        "source_url": "https://www.webbeds.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Buyer form offers connectivity type: Booking Website, API or Both; requests registered company number.",
+        "source_url": "https://www.webbeds.com/forms/buyer-join-us/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "All commercial and technical terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Wholesale."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Approval-based."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Wholesale."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "190+ countries."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      }
+    }
+  },
+  {
+    "id": "booking-com-demand-api",
+    "company": "Booking.com - Demand API / Affiliate Partner Programme",
+    "website": "https://developers.booking.com/demand",
+    "division": "distribution",
+    "category": "Affiliate and booking API",
+    "coverage": "Global (28M+ listings per affiliate page)",
+    "tier_fit": "distribution",
+    "program_name": "Managed Affiliate Partner (Demand API) / Affiliate program via CJ",
+    "application_url": "https://www.booking.com/affiliate-program/v2/index.html",
+    "contact": "Affiliate registration via CJ (published)",
+    "eligibility": "Basic affiliate via CJ network is free; Demand API requires Managed Affiliate Partner status and a signed contract (Partner Centre access granted by account manager).",
+    "accreditation": "None stated.",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Affiliate registration free.",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Commission on qualified bookings (rates Requires direct discussion).",
+    "api": "partner_only",
+    "sandbox": "yes",
+    "white_label": "API supports content-only, search-and-redirect, or search-look-book flows.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Depends on model: Booking.com can charge the traveller directly, or the partner collects and pays Booking.com by VCC; pay-at-property also supported.",
+    "payment_model": "Online (Booking.com or partner collects) or pay at property.",
+    "cancellation_responsibility": "Orders API supports cancellation of eligible bookings; supplier policies apply.",
+    "customer_ownership": "Shared; redirect flows hand the customer to Booking.com.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Demand API access requires managed affiliate contract.",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Low priority: consumer-grade inventory and redirect flows dilute Biluxr's concierge positioning.",
+    "evidence": [
+      {
+        "claim": "Prerequisites: registered Booking.com Managed Affiliate Partner; Partner Centre access provided by account manager after signing the agreed contract.",
+        "source_url": "https://developers.booking.com/demand/docs/getting-started/prerequisites",
+        "basis": "stated"
+      },
+      {
+        "claim": "Sandbox lets you test requests without creating real orders, bookings or charges.",
+        "source_url": "https://developers.booking.com/demand/docs/getting-started/try-out-the-api",
+        "basis": "stated"
+      },
+      {
+        "claim": "Integration flows: content only, search-look-redirect, search-look-book, post-booking management, reporting.",
+        "source_url": "https://developers.booking.com/demand/docs/getting-started/overview",
+        "basis": "stated"
+      },
+      {
+        "claim": "Payment responsibility: partner collects and pays Booking.com via VCC, or Booking.com charges traveller directly; pay-at-property supported.",
+        "source_url": "https://developers.booking.com/demand/docs/payments/overview",
+        "basis": "stated"
+      },
+      {
+        "claim": "Affiliate program registration via CJ; commission on qualified bookings.",
+        "source_url": "https://www.booking.com/affiliate-program/v2/index.html",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Managed affiliate approval criteria and commission rates."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "No amenities."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Free affiliate tier."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Affiliate rates."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Sandbox."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Scale."
+      }
+    }
+  },
+  {
+    "id": "tbo-holidays",
+    "company": "TBO Holidays (TBO Tek Limited)",
+    "website": "https://www.tboholidays.com",
+    "division": "distribution",
+    "category": "B2B wholesaler / bedbank (portal and API)",
+    "coverage": "Agencies in 100+ countries (per TBO via third party)",
+    "tier_fit": "distribution",
+    "program_name": "TBO agency account with API access",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Agency registration with company details and trade licence; TBO verifies business (third-party integrator description).",
+    "accreditation": "Trade licence (third-party).",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Net/trade rates with agency markup (third-party). Terms Requires direct discussion",
+    "api": "partner_only",
+    "sandbox": "yes",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Prepaid deposit or credit line agreed with TBO (third-party).",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Agency.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Official site blocked automated access (403).",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Not recommended for a Miami luxury concierge; India-centric wholesale with no amenity programs.",
+    "evidence": [
+      {
+        "claim": "TBO sells to the trade only via B2B portal or API with an approved agency account; TBO checks the business and agrees prepaid deposit or credit line; test credentials before production.",
+        "source_url": "https://phptravels.com/providers/tbo-holidays.md",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "All terms; official site inaccessible."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Wholesale."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Approval."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Low fit."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Listed company."
+      }
+    }
+  },
+  {
+    "id": "ratehawk-etg",
+    "company": "RateHawk (Emerging Travel Group)",
+    "website": "https://www.ratehawk.com",
+    "division": "distribution",
+    "category": "B2B booking platform and hotel API",
+    "coverage": "3.3M+ properties from 330+ suppliers",
+    "tier_fit": "distribution",
+    "program_name": "RateHawk B2B platform / ETG B2B API / Affiliate API",
+    "application_url": "https://www.ratehawk.com/lp/en-us/API",
+    "contact": "Registration on ratehawk.com",
+    "eligibility": "Free registration for travel professionals; API: register, get free API key, complete certification.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "API key free (stated).",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Net or Gross work model selectable; loyalty points program.",
+    "api": "yes",
+    "sandbox": "yes",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Pay by invoice, credit card or credit limit; Pay by Link for clients.",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Agency.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Each API product needs separate certification (14-30 days).",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Low priority backstop; same no-amenity limitation as other bedbanks.",
+    "evidence": [
+      {
+        "claim": "3.3M+ hotels from 330+ suppliers; choose Net or Gross model; pay by invoice, card or credit limit.",
+        "source_url": "https://www.ratehawk.com/lp/en-us/",
+        "basis": "stated"
+      },
+      {
+        "claim": "API steps: register, get free API key, complete certification.",
+        "source_url": "https://www.ratehawk.com/lp/en-us/API",
+        "basis": "stated"
+      },
+      {
+        "claim": "Sandbox: no real bookings or charges; payment scenarios not available in sandbox.",
+        "source_url": "https://docs.emergingtravel.com/docs/fundamentals/sandbox/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Each product requires independent certification; process takes approximately 14-30 days.",
+        "source_url": "https://docs.emergingtravel.com/docs/certification/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commercial terms for US agencies."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Wholesale."
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Free signup."
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Low fit."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "3.3M."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Sandbox, docs."
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      }
+    }
+  },
+  {
+    "id": "amadeus-hotel-content",
+    "company": "Amadeus (Enterprise APIs / GDS hotel content)",
+    "website": "https://amadeus.com",
+    "division": "distribution",
+    "category": "GDS hotel content / enterprise API",
+    "coverage": "Global",
+    "tier_fit": "distribution",
+    "program_name": "Amadeus Enterprise APIs",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Enterprise APIs by commercial contract; the self-service developer portal was decommissioned in 2026 (media reports; Amadeus statement confirms Enterprise portal continues).",
+    "accreditation": "Typically requires agency accreditation for GDS booking (Requires direct discussion).",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Hotel commissions flow via agency credential.",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "No",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (GDS bookings are typically pay-at-hotel).",
+    "payment_model": "Guest pays hotel; commission to IATA number.",
+    "cancellation_responsibility": "Hotel rate rules.",
+    "customer_ownership": "Agency.",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Enterprise contract required.",
+    "integration_complexity": "high",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Do not pursue directly; use the host agency's GDS/booking tools (where brand-program rate codes are loaded).",
+    "evidence": [
+      {
+        "claim": "Amadeus states its Enterprise Portal and Enterprise APIs remain fully available following a February 9, 2026 media article about the Amadeus for Developers portal.",
+        "source_url": "https://amadeus.com/en/industry-messaging/statement-regarding-amadeus-for-developers-portal",
+        "basis": "stated"
+      },
+      {
+        "claim": "Brand program rates are commonly booked via GDS under a participating agency's IATA, so host tools suffice.",
+        "source_url": "https://amadeus.com/en/industry-messaging/statement-regarding-amadeus-for-developers-portal",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Sabre hotel content not separately researched (search budget exhausted)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Access to rate codes."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Enterprise."
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Neutral."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global."
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Indirect."
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Heavy."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Mature."
+      }
+    }
+  },
+  {
+    "id": "aman",
+    "company": "Aman Group",
+    "website": "https://www.aman.com",
+    "division": "hospitality",
+    "category": "Ultra-luxury hotel brand",
+    "coverage": "36 hotels/resorts in 21 countries; Aman Miami Beach opening 2028",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": "https://www.aman.com/trade-professionals/overview",
+    "contact": "Trade portal key contacts (official)",
+    "eligibility": "Aman provides a trade portal with key contacts, factsheets and images for trade professionals. No public advisor amenity program found.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None",
+    "recurring_costs": "None",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "No published advisor-benefit program; relationship-driven.",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Register with the trade portal and build a regional sales relationship ahead of Aman Miami Beach (opening 2028); book via host credentials meanwhile.",
+    "evidence": [
+      {
+        "claim": "Trade portal provides trade professionals with property information including key contacts, images and travel information; 36 hotels in 21 countries.",
+        "source_url": "https://www.aman.com/trade-professionals/overview",
+        "basis": "stated"
+      },
+      {
+        "claim": "Aman Miami Beach listed as opening 2028.",
+        "source_url": "https://www.aman.com/trade-professionals/overview",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether Aman offers any advisor amenity or preferred-agency status; commission levels."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "High aspiration, no confirmed amenities."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Relationship-gated."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Strong fit."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Miami 2028."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Standard booking."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand quality."
+      }
+    }
+  },
+  {
+    "id": "four-seasons-preferred-partner",
+    "company": "Four Seasons Hotels and Resorts",
+    "website": "https://www.fourseasons.com",
+    "division": "hospitality",
+    "category": "Luxury hotel brand advisor program",
+    "coverage": "Global; multiple South Florida properties",
+    "tier_fit": "preferred",
+    "program_name": "Four Seasons Preferred Partner",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Invitation-only program for travel agencies; benefits only when booked through a Preferred Partner advisor. A new agency gains access via a host that is a Preferred Partner.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None (invitation)",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Invitation-only; official advisor pages returned 403.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Book via a host already in Preferred Partner (e.g., GTN lists Four Seasons); build a direct relationship with Four Seasons Surfside/Miami/Fort Lauderdale sales teams.",
+    "evidence": [
+      {
+        "claim": "Preferred Partner is Four Seasons' proprietary program available to invited travel agents; typical perks breakfast for two per bedroom, space-available upgrade, hotel credit (minimum $100).",
+        "source_url": "https://onemileatatime.com/guides/four-seasons-preferred-partner/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Typical benefits: breakfast for two per bedroom, $100 credit for rooms or $200 for suites, one-category upgrade; early check-in/late check-out subject to availability.",
+        "source_url": "https://princeoftravel.com/prince-collection/four-seasons-preferred-partner/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Gifted Travel Network lists Four Seasons among its partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Invitation criteria; official terms (403)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Strong amenities."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Invitation-only."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Miami presence."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Commissionable."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "rosewood-elite",
+    "company": "Rosewood Hotel Group",
+    "website": "https://www.rosewoodhotels.com",
+    "division": "hospitality",
+    "category": "Luxury hotel brand advisor program",
+    "coverage": "Global",
+    "tier_fit": "preferred",
+    "program_name": "Rosewood Elite",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Benefits only via a Rosewood Elite travel advisor; program site requires login. Agency entry criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Benefits on published rates and Elite Exclusive Offers only.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Access through a host holding Rosewood Elite (GTN lists Rosewood).",
+    "evidence": [
+      {
+        "claim": "Rosewood Elite benefits: daily breakfast for up to two per bedroom, upgrade on arrival based on availability, welcome amenity, property-specific amenities (can include $100 credit); only on published rates and Elite Exclusive Offers.",
+        "source_url": "https://onemileatatime.com/guides/rosewood-elite/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Gifted Travel Network lists Rosewood among its partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Agency eligibility; official program page requires login."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Good amenities."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Gated."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Limited South Florida."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Commissionable."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "mandarin-oriental-fan-club",
+    "company": "Mandarin Oriental Hotel Group",
+    "website": "https://www.mandarinoriental.com",
+    "division": "hospitality",
+    "category": "Luxury hotel brand advisor program",
+    "coverage": "Global; Mandarin Oriental Miami reopening 2030",
+    "tier_fit": "preferred",
+    "program_name": "Mandarin Oriental Fan Club",
+    "application_url": "https://www.mandarinoriental.com/en/fan-club",
+    "contact": null,
+    "eligibility": "Official page: 'Access is by invitation'; registration requests via the Fan Club page.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Invitation-only.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Access via a Fan Club host (GTN lists Fan Club); request registration once Biluxr has its own accreditation.",
+    "evidence": [
+      {
+        "claim": "Fan Club program site: 'Access is by invitation'; request registration via Sign Up.",
+        "source_url": "https://www.mandarinoriental.com/en/fan-club",
+        "basis": "stated"
+      },
+      {
+        "claim": "Mandarin Oriental Miami listed as 'Reopening 2030'.",
+        "source_url": "https://www.mandarinoriental.com/en/fan-club",
+        "basis": "stated"
+      },
+      {
+        "claim": "Fan Club perks: minimum $100 F&B or spa credit per stay, daily breakfast for two, welcome amenity, upgrade subject to availability, priority early check-in/late check-out subject to availability.",
+        "source_url": "https://onemileatatime.com/guides/mandarin-oriental-fan-club/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Invitation criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Solid perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Invitation."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Miami closed until 2030."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "marriott-stars-luminous",
+    "company": "Marriott International (STARS & Luminous)",
+    "website": "https://www.marriott.com",
+    "division": "hospitality",
+    "category": "Hotel group advisor program (Ritz-Carlton, St. Regis, BVLGARI, EDITION, Luxury Collection)",
+    "coverage": "Global; extensive Miami/South Florida presence",
+    "tier_fit": "preferred",
+    "program_name": "Marriott STARS (luxury) and Luminous (premium/lifestyle)",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Benefits only when booking an eligible rate through an eligible (participating) travel advisor; agency criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Eligible rates only.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Highest Miami relevance: access via host in STARS (GTN lists Marriott Stars); cultivate Ritz-Carlton South Beach/St. Regis Bal Harbour/EDITION property sales.",
+    "evidence": [
+      {
+        "claim": "STARS valid at BVLGARI, EDITION, Luxury Collection, Ritz-Carlton, Ritz-Carlton Reserve, St. Regis; perks: breakfast for up to two, $100 hotel credit once per stay, upgrade subject to availability, Wi-Fi, in-person welcome.",
+        "source_url": "https://onemileatatime.com/guides/marriott-stars-luminous/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Luminous: breakfast for two, early/late subject to availability, upgrade subject to availability, $100 credit only at select hotels.",
+        "source_url": "https://onemileatatime.com/guides/marriott-stars-luminous/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTN lists Marriott Stars and Ritz Carlton South Beach among partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Agency eligibility and enrolment process."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Consistent perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Gated."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mixed brands."
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Miami density."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Volume."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "GDS."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Scale."
+      }
+    }
+  },
+  {
+    "id": "one-and-only-kerzner",
+    "company": "One&Only Resorts (Kerzner International)",
+    "website": "https://www.oneandonlyresorts.com",
+    "division": "hospitality",
+    "category": "Ultra-luxury resort brand",
+    "coverage": "Global resorts (no Miami property)",
+    "tier_fit": "preferred",
+    "program_name": "Requires direct discussion",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Official site could not be retrieved; no program terms verified.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Use a host that lists Kerzner as a partner (GTN); verify program name and terms directly.",
+    "evidence": [
+      {
+        "claim": "Gifted Travel Network lists Kerzner among its partner logos.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "stated"
+      },
+      {
+        "claim": "Partner logo suggests host-level preferred access; terms unknown.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Advisor program name, benefits, eligibility (official site failed to load)."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unverified."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Caribbean/Mexico resorts."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "six-senses-ihg",
+    "company": "Six Senses (IHG Hotels & Resorts)",
+    "website": "https://www.sixsenses.com",
+    "division": "hospitality",
+    "category": "Luxury wellness resort brand",
+    "coverage": "Global",
+    "tier_fit": "preferred",
+    "program_name": "Requires direct discussion",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Official sites (sixsenses.com, ihg.com) returned 403; no terms verified.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Access via a host with IHG luxury relationships (GTN lists IHG); confirm Six Senses advisor terms directly.",
+    "evidence": [
+      {
+        "claim": "Gifted Travel Network lists IHG among partner logos.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "stated"
+      },
+      {
+        "claim": "IHG partner presence may extend to Six Senses; not confirmed.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Program name, benefits, eligibility."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unverified."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Wellness fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No Florida property known."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "IHG."
+      }
+    }
+  },
+  {
+    "id": "belmond-bellini-club",
+    "company": "Belmond (LVMH)",
+    "website": "https://www.belmond.com",
+    "division": "hospitality",
+    "category": "Luxury hotel, train and river cruise advisor program",
+    "coverage": "Global",
+    "tier_fit": "preferred",
+    "program_name": "Belmond Bellini Club",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Only bookable through an eligible (Bellini Club) travel advisor; agency criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Program page not found on official site at time of research.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host listing Belmond Bellini (GTN).",
+    "evidence": [
+      {
+        "claim": "Bellini Club hotel perks: upgrade at check-in subject to availability, full breakfast for two, $100-220 credit per room per stay, Wi-Fi, $500 voucher on $10,000+ spend; only bookable via eligible advisor.",
+        "source_url": "https://onemileatatime.com/guides/belmond-bellini-club/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTN lists Belmond Bellini among partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Agency criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Good perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Gated."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No Miami property."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "dorchester-diamond-club",
+    "company": "Dorchester Collection",
+    "website": "https://www.dorchestercollection.com",
+    "division": "hospitality",
+    "category": "Luxury hotel advisor program",
+    "coverage": "Europe and US (no Miami hotel)",
+    "tier_fit": "preferred",
+    "program_name": "Dorchester Diamond Club",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Invitation-only program for select travel agencies.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Invitation-only; official site returned 403.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via a Diamond Club host; low Miami priority.",
+    "evidence": [
+      {
+        "claim": "Diamond Club is invitation-only for select agencies; benefits: $100-$200 property credit once per stay, daily breakfast, upgrade subject to availability, early/late subject to availability, welcome amenity.",
+        "source_url": "https://onemileatatime.com/guides/dorchester-diamond-club/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Invitation criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Perks."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Invitation."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No Florida."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "oetker-pearl-partner",
+    "company": "Oetker Collection",
+    "website": "https://www.oetkercollection.com",
+    "division": "hospitality",
+    "category": "Luxury hotel advisor program",
+    "coverage": "Europe, Caribbean, Americas",
+    "tier_fit": "preferred",
+    "program_name": "Oetker Collection Pearl Partner",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Program available to select travel advisors; criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Official site rate-limited (429).",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host; secondary priority.",
+    "evidence": [
+      {
+        "claim": "Pearl Partner is available to select travel advisors; perks: EUR100 credit (EUR200 for 2+ nights), daily breakfast for two per bedroom, one-category upgrade guaranteed at booking based on availability.",
+        "source_url": "https://onemileatatime.com/guides/oetker-collection-pearl-partner/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Select."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Limited US."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "auberge-collection",
+    "company": "Auberge Collection (Auberge Resorts)",
+    "website": "https://auberge.com",
+    "division": "hospitality",
+    "category": "Luxury resort collection - trade resources",
+    "coverage": "39 hotels, resorts, safaris and residences; mostly US/Mexico",
+    "tier_fit": "preferred",
+    "program_name": "Requires direct discussion (no named advisor program found on the official trade page)",
+    "application_url": "https://auberge.com/travel-professionals/",
+    "contact": "au.sales@auberge.com (global sales team, published on trade page)",
+    "eligibility": "Official trade page offers contacts, fact sheets and festive availability tool; no published advisor-program eligibility.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Email the global sales team to ask about preferred-agency status; book via host meanwhile (GTN lists Auberge).",
+    "evidence": [
+      {
+        "claim": "Auberge Collection trade page provides key contacts and resources; 'our global sales team is on hand'; 39 properties and 7 coming soon.",
+        "source_url": "https://auberge.com/travel-professionals/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTN lists Auberge among partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Whether an 'Auberge Advisor' amenity program exists and its terms."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unverified amenities."
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Public sales contact."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "US resorts."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "accor-preferred-raffles",
+    "company": "Accor (Raffles, Fairmont, Sofitel)",
+    "website": "https://group.accor.com",
+    "division": "hospitality",
+    "category": "Hotel group luxury advisor program",
+    "coverage": "Global",
+    "tier_fit": "preferred",
+    "program_name": "Accor Preferred",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Program available to select travel advisors; criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "accorpreferred.com did not load.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host (GTN lists Accor Preferred).",
+    "evidence": [
+      {
+        "claim": "Accor Preferred available to select advisors at Fairmont, Sofitel, Raffles; perks: $100 credit per stay, daily breakfast for two per bedroom, upgrade subject to availability, early/late subject to availability.",
+        "source_url": "https://onemileatatime.com/guides/accor-preferred/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTN lists Accor Preferred among partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Select."
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mixed."
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Some Florida."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Scale."
+      }
+    }
+  },
+  {
+    "id": "peninsula-penclub",
+    "company": "The Peninsula Hotels",
+    "website": "https://www.peninsula.com",
+    "division": "hospitality",
+    "category": "Luxury hotel advisor program",
+    "coverage": "Global (Asia, Europe, US)",
+    "tier_fit": "preferred",
+    "program_name": "Peninsula PenClub",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Program available to select travel advisors; criteria not published.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Official site returned 403.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host (GTN lists The Peninsula).",
+    "evidence": [
+      {
+        "claim": "PenClub perks: guaranteed upgrade at booking (with exclusions), $100 credit per stay, daily breakfast for up to two, Peninsula Time early/late with blackout dates; available to select advisors.",
+        "source_url": "https://onemileatatime.com/guides/peninsula-penclub/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Guaranteed upgrade."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Select."
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Fit."
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No Florida."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Brand."
+      }
+    }
+  },
+  {
+    "id": "hyatt-prive",
+    "company": "Hyatt Hotels Corporation",
+    "website": "https://www.hyatt.com",
+    "division": "hospitality",
+    "category": "Hotel group luxury advisor program",
+    "coverage": "Global; Park Hyatt and others",
+    "tier_fit": "preferred",
+    "program_name": "Hyatt Privé",
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion (official page not retrievable); benefits require booking through a Privé advisor.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "Requires direct discussion",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Official site returned 403.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host (GTN lists Hyatt Privé).",
+    "evidence": [
+      {
+        "claim": "Park Hyatt Privé benefits: $100 credit per room per stay, one-category upgrade confirmed within 24h based on availability, daily breakfast for two, early/late subject to availability.",
+        "source_url": "https://onemileatatime.com/guides/hyatt-prive/",
+        "basis": "stated"
+      },
+      {
+        "claim": "GTN lists Hyatt Privé among partners.",
+        "source_url": "https://www.giftedtravelnetwork.com/our-partners",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Membership criteria."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Perks."
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Gated."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mixed."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Florida presence."
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Unknown."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Standard."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Scale."
+      }
+    }
+  },
+  {
+    "id": "hilton-for-luxury",
+    "company": "Hilton (Waldorf Astoria, Conrad, LXR, NoMad, Signia)",
+    "website": "https://www.hilton.com",
+    "division": "hospitality",
+    "category": "Hotel group luxury advisor program (formerly Impresario)",
+    "coverage": "Global; ~100 luxury hotels",
+    "tier_fit": "preferred",
+    "program_name": "Hilton for Luxury (formerly Hilton Impresario)",
+    "application_url": "https://www.hilton.com/en/portal/travel-agents/hilton-for-luxury/",
+    "contact": "Luxury sales account directors listed on the Hilton for Luxury portal",
+    "eligibility": "Invitation-only, designed for Hilton's top-producing luxury travel advisors.",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion (top producers)",
+    "setup_costs": "None known",
+    "recurring_costs": "None known",
+    "commission": "15% on select rates, junior suites, suites and villas for stays through 31 Jan 2028 (enhanced commission, subject to availability).",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "No. Program rates and amenities are booked through GDS/brand channels under a participating agency's credentials.",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Hotel (guest pays the property at the brand's published rate); agency earns commission.",
+    "payment_model": "Guest pays hotel; commission paid by hotel to the booking agency's IATA/credential.",
+    "cancellation_responsibility": "Hotel's rate rules apply; agency services the client.",
+    "customer_ownership": "Agency/advisor retains the client relationship; guest also becomes a hotel guest record.",
+    "data_ownership": "Hotel holds guest stay data under its own privacy policy; agency holds its CRM data. Requires direct discussion on data-sharing terms.",
+    "restrictions": "Invitation-only.",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Via host (GTN lists Hilton For Luxury); relevant for Waldorf Astoria/Conrad in Miami area.",
+    "evidence": [
+      {
+        "claim": "Guest benefits via Hilton for Luxury advisor: best available rates, VIP status, breakfast for 2, $100 hotel credit per stay, double Honors points; 15% commission on select rates/suites through Jan 31, 2028.",
+        "source_url": "https://www.hilton.com/en/portal/travel-agents/hilton-for-luxury/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Invitation-only program for Hilton's top-producing luxury advisors; upgrades and early/late based on availability.",
+        "source_url": "https://stories.hilton.com/releases/hilton-introduces-enhanced-global-luxury-travel-advisor-program",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Production threshold for invitation."
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Perks."
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Top producers only."
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mixed."
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Florida."
+      },
+      "revenue_potential": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "15% commission."
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "inference",
+        "note": "GDS."
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Scale."
+      }
+    }
+  }
+]

@@ -122,3 +122,8 @@ export function truncate(text: string, max: number): string {
   const lastSpace = cut.lastIndexOf(" ");
   return `${cut.slice(0, lastSpace > max * 0.4 ? lastSpace : cut.length).trimEnd()}…`;
 }
+
+/** The ISO date `days` from now (UTC). Outside components so renders stay pure. */
+export function isoDateFromNow(days: number, now: Date = new Date()): string {
+  return new Date(now.getTime() + days * 86_400_000).toISOString().slice(0, 10);
+}

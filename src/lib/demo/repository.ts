@@ -64,6 +64,7 @@ import {
   type Viewer,
 } from "@/lib/data/repository";
 import { createDemoStore, type DemoStore } from "./fixtures";
+import { hydrateResearch } from "./research";
 import { summarizeAnalytics } from "@/lib/data/analytics";
 
 /**
@@ -76,12 +77,18 @@ import { summarizeAnalytics } from "@/lib/data/analytics";
 const globalStore = globalThis as unknown as { __biluxrDemoStore?: DemoStore };
 
 export function demoStore(): DemoStore {
-  if (!globalStore.__biluxrDemoStore) globalStore.__biluxrDemoStore = createDemoStore();
+  if (!globalStore.__biluxrDemoStore) globalStore.__biluxrDemoStore = freshStore();
   return globalStore.__biluxrDemoStore;
 }
 
 export function resetDemoStore(): void {
-  globalStore.__biluxrDemoStore = createDemoStore();
+  globalStore.__biluxrDemoStore = freshStore();
+}
+
+function freshStore(): DemoStore {
+  const s = createDemoStore();
+  hydrateResearch(s);
+  return s;
 }
 
 const newId = () => crypto.randomUUID();

@@ -111,11 +111,11 @@ describe("provider vetting", () => {
 describe("partnership pipeline", () => {
   let prospect;
 
-  test("a prospect starts at identified and cannot claim contact without a logged interaction", async () => {
+  test("a relationship starts at discovered and cannot skip research", async () => {
     prospect = (
       await as(staff, () =>
         one(
-          "insert into public.partnership_prospects (organization, category_slug) values ('Harbour Yachts', 'access') returning id",
+          "insert into public.partnership_prospects (organization, category_slug) values ('Harbour Yachts', 'access') returning id, stage",
         ),
       )
     ).id;
@@ -125,129 +125,26 @@ describe("partnership pipeline", () => {
           prospect,
         ]),
       ),
-      /logged call, meeting, email or visit/,
+      /cannot move from discovered to contacted/,
+    );
+    await rejects(
+      as(staff, () =>
+        db.query("update public.partnership_prospects set stage = 'researched' where id = $1", [
+          prospect,
+        ]),
+      ),
+      /recorded evidence/,
     );
   });
 
-  test("a note is not evidence of contact; a logged email is", async () => {
-    await as(staff, () =>
-      db.query(
-        "insert into public.partnership_interactions (prospect_id, kind, summary) values ($1, 'note', 'Looks promising')",
-        [prospect],
-      ),
-    );
+  test("a new relationship cannot be inserted further along", async () => {
     await rejects(
       as(staff, () =>
-        db.query("update public.partnership_prospects set stage = 'contacted' where id = $1", [
-          prospect,
-        ]),
+        db.query(
+          "insert into public.partnership_prospects (organization, stage) values ('Skipper', 'active')",
+        ),
       ),
-      /logged call/,
-    );
-    await as(staff, () =>
-      db.query(
-        "insert into public.partnership_interactions (prospect_id, kind, summary) values ($1, 'email_logged', 'Introduction sent by Rhea from her own mailbox')",
-        [prospect],
-      ),
-    );
-    await as(staff, () =>
-      db.query("update public.partnership_prospects set stage = 'contacted' where id = $1", [
-        prospect,
-      ]),
-    );
-  });
-
-  test("stages cannot be skipped", async () => {
-    await rejects(
-      as(staff, () =>
-        db.query("update public.partnership_prospects set stage = 'signed' where id = $1", [
-          prospect,
-        ]),
-      ),
-      /cannot move from contacted to signed/,
-    );
-  });
-
-  test("signed needs an agreement reference; activated needs an approved, tested provider", async () => {
-    for (const [kind, stage] of [
-      ["meeting", "in_conversation"],
-      ["proposal_shared", "proposal"],
-      [null, "negotiating"],
-      ["agreement_shared", "agreement_sent"],
-    ]) {
-      if (kind)
-        await as(staff, () =>
-          db.query(
-            "insert into public.partnership_interactions (prospect_id, kind, summary) values ($1, $2, 'logged')",
-            [prospect, kind],
-          ),
-        );
-      await as(staff, () =>
-        db.query("update public.partnership_prospects set stage = $2 where id = $1", [
-          prospect,
-          stage,
-        ]),
-      );
-    }
-    await rejects(
-      as(staff, () =>
-        db.query("update public.partnership_prospects set stage = 'signed' where id = $1", [
-          prospect,
-        ]),
-      ),
-      /agreement reference/,
-    );
-    await as(staff, () =>
-      db.query(
-        "update public.partnership_prospects set stage = 'signed', agreement_reference = 'AGR-2026-014' where id = $1",
-        [prospect],
-      ),
-    );
-    await rejects(
-      as(staff, () =>
-        db.query("update public.partnership_prospects set stage = 'onboarding' where id = $1", [
-          prospect,
-        ]),
-      ),
-      /provider record/,
-    );
-    const providerId = (
-      await as(staff, () => one("select public.staff_convert_prospect($1) as id", [prospect]))
-    ).id;
-    await as(staff, () =>
-      db.query("update public.partnership_prospects set stage = 'onboarding' where id = $1", [
-        prospect,
-      ]),
-    );
-    await rejects(
-      as(staff, () =>
-        db.query("update public.partnership_prospects set stage = 'activated' where id = $1", [
-          prospect,
-        ]),
-      ),
-      /approved provider with a passed test request/,
-    );
-    const p = await one("select status, agreement_reference from public.providers where id = $1", [
-      providerId,
-    ]);
-    assert.equal(p.status, "vetting");
-    assert.equal(p.agreement_reference, "AGR-2026-014");
-    const events = await all(
-      "select to_stage from public.partnership_events where prospect_id = $1 order by id",
-      [prospect],
-    );
-    assert.deepEqual(
-      events.map((e) => e.to_stage),
-      [
-        "identified",
-        "contacted",
-        "in_conversation",
-        "proposal",
-        "negotiating",
-        "agreement_sent",
-        "signed",
-        "onboarding",
-      ],
+      /starts at discovered/,
     );
   });
 

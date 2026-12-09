@@ -1,0 +1,2034 @@
+[
+  {
+    "id": "one-sothebys-international-realty",
+    "organization": "ONE Sotheby's International Realty",
+    "website": "https://www.onesothebysrealty.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami (Coconut Grove HQ), Aventura, Boca Raton and other South Florida offices",
+    "audience_alignment": "Large luxury brokerage serving buyers of high-end homes and new-development condos across Miami-Dade and Palm Beach counties, including relocating and international buyers.",
+    "referral_opportunity": "Advisors introduce newly closed buyers who need settling-in help (household setup, vendors, reservations); Biluxr refers members who want to buy or sell back to ONE Sotheby's advisors. Start with a relocation or new-development team rather than individual agents.",
+    "enterprise_potential": "Possible: a brokerage closing-gift program (first months of membership for buyers), but only if counsel clears it under real estate compensation rules.",
+    "contact_channel": "Official contact page (https://www.onesothebysrealty.com/contact-us/); published general email info@onesothebysrealty.com; HQ line 786-453-3170.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Headquarters at 3250 Mary Street Suite 520, Miami, FL 33133, with general email info@onesothebysrealty.com and offices including Aventura and Boca Raton.",
+        "source_url": "https://www.onesothebysrealty.com/offices/"
+      },
+      {
+        "claim": "Contact page lists headquarters phone 786-453-3170 and a contact form.",
+        "source_url": "https://www.onesothebysrealty.com/contact"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "douglas-elliman-florida",
+    "organization": "Douglas Elliman Real Estate (Florida)",
+    "website": "https://www.elliman.com/sales/florida",
+    "type": "real_estate_brokerage",
+    "area": "Miami Beach, Palm Beach, Boca Raton, Coral Gables and wider South Florida",
+    "audience_alignment": "Markets top-tier listings (exclusives in the tens of millions) in Miami Beach, Palm Beach and Boca Raton; its development-marketing arm runs sales for new towers such as Five Park.",
+    "referral_opportunity": "Two tracks: (1) resale agents refer buyers after closing; (2) Elliman Development Marketing introduces Biluxr to developer clients for buyer-arrival programs. Biluxr refers members' property needs back.",
+    "enterprise_potential": "Possible via Development Marketing: developers it represents could fund memberships for buyers at closing (reason: Elliman runs exclusive sales for projects like Five Park).",
+    "contact_channel": "Official offices directory (https://www.elliman.com/offices); /contact redirects there.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Florida sales page lists Douglas Elliman exclusives in Boca Raton ($125M), Miami Beach and Palm Beach.",
+        "source_url": "https://www.elliman.com/sales/florida"
+      },
+      {
+        "claim": "Five Park Miami Beach: 'Exclusive Sales by Douglas Elliman Development Marketing'.",
+        "source_url": "https://www.fivepark.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "coldwell-banker-global-luxury-south-florida",
+    "organization": "Coldwell Banker Global Luxury / Coldwell Banker Realty (Miami Beach)",
+    "website": "https://www.coldwellbankerluxury.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami Beach and South Florida",
+    "audience_alignment": "Coldwell Banker's luxury program features high-end listings, including Miami Beach homes; company-owned Coldwell Banker Realty office in Miami Beach.",
+    "referral_opportunity": "Office-level introduction (Miami Beach) for post-closing buyer support; Global Luxury specialists refer new arrivals.",
+    "enterprise_potential": "Unclear; requires direct discussion. Brokerage-funded gifts depend on counsel review.",
+    "contact_channel": "Miami Beach office via official office directory (https://www.coldwellbankerhomes.com/fl/miami-beach/offices/), 1691 Michigan Ave. Ste. 101.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Coldwell Banker Global Luxury site features luxury listings such as 503 E Dilido Dr, Miami Beach ($27.5M).",
+        "source_url": "https://www.coldwellbankerluxury.com/"
+      },
+      {
+        "claim": "Coldwell Banker Realty lists a Miami Beach office at 1691 Michigan Ave. Ste. 101.",
+        "source_url": "https://www.coldwellbankerhomes.com/fl/miami-beach/offices/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "the-jills-zeder-group",
+    "organization": "The Jills Zeder Group (affiliated with Coldwell Banker Realty)",
+    "website": "https://jillszeder.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami Beach and Coral Gables",
+    "audience_alignment": "Luxury team that describes itself as #1 real estate team in Miami and Florida, specializing in the area's highest-priced properties.",
+    "referral_opportunity": "Team-level relationship: concierge onboarding for buyers who close with the team; Biluxr refers members seeking Miami luxury property to the team.",
+    "enterprise_potential": "Possible closing-gift program, subject to counsel review of real estate compensation rules and Coldwell Banker policy.",
+    "contact_channel": "Official 'Contact Us' page on jillszeder.com (Coral Gables and Miami Beach offices listed).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "The Jills Zeder Group is 'affiliated with Coldwell Banker Realty' and specializes in 'the most magnificent properties'; site lists Coral Gables and Miami Beach.",
+        "source_url": "https://jillszeder.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Team, not a brokerage entity; approach the team's business contact, not individual agents' personal lines."
+  },
+  {
+    "id": "compass-florida",
+    "organization": "Compass (Florida region)",
+    "website": "https://www.compass.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami Beach (regional HQ), Coconut Grove, Coral Gables, Fort Lauderdale, Boca Raton, Jupiter",
+    "audience_alignment": "National brokerage with a South Florida regional headquarters on Lincoln Road and offices across the founding market; many luxury teams operate under Compass.",
+    "referral_opportunity": "Regional-level conversation about a vetted concierge resource for buyers' first 90 days; teams refer clients, Biluxr refers members' property needs.",
+    "enterprise_potential": "Requires direct discussion; brokerage-level programs would need counsel and Compass compliance review.",
+    "contact_channel": "Official contact page (https://www.compass.com/contact/); Regional Headquarters office line 305.851.2820 (605 Lincoln Road, Miami Beach).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Compass lists a Regional Headquarters at 605 Lincoln Road, Miami Beach (305.851.2820), plus Coconut Grove, Coral Gables, Fort Lauderdale and Boca Raton offices.",
+        "source_url": "https://www.compass.com/about/offices/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "corcoran-palm-beach-miami-beach",
+    "organization": "The Corcoran Group (Palm Beach and Miami Beach offices)",
+    "website": "https://www.corcoran.com/",
+    "type": "real_estate_brokerage",
+    "area": "Palm Beach (Royal Palm Way) and Miami Beach",
+    "audience_alignment": "Luxury brokerage with an office on Royal Palm Way in Palm Beach, a key seasonal and relocation market for New York buyers.",
+    "referral_opportunity": "Palm Beach office refers seasonal and newly relocated buyers needing household setup and reservations; Biluxr introduces members to the office.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official office directory (https://www.corcoran.com/real-estate-offices/search): Palm Beach office (561) 655-9081; Miami Beach office (305) 395-4982.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Palm Beach office at 400 Royal Palm Way Suite 110, Palm Beach, FL 33480, (561) 655-9081; Miami Beach office at 1688 Meridian Avenue, Suite 400.",
+        "source_url": "https://www.corcoran.com/real-estate-offices/search"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "premier-estate-properties",
+    "organization": "Premier Estate Properties",
+    "website": "https://premierestateproperties.com/",
+    "type": "real_estate_brokerage",
+    "area": "Boca Raton, Fort Lauderdale, Palm Beach (Worth Avenue), Delray Beach",
+    "audience_alignment": "Luxury brokerage focused on Florida luxury homes with offices in Boca Raton, Fort Lauderdale and Palm Beach.",
+    "referral_opportunity": "Office-level introductions in Boca Raton and Palm Beach for buyers relocating from the Northeast; reciprocal referrals of members' property needs.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official offices page (https://premierestateproperties.com/offices/): Boca Raton East (800 East Palmetto Park Road) and Fort Lauderdale (2424 East Las Olas Boulevard).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Offices listed include Boca Raton East (800 East Palmetto Park Road), Fort Lauderdale (2424 East Las Olas Boulevard) and Palm Beach – Worth Avenue.",
+        "source_url": "https://premierestateproperties.com/offices/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "fortune-christies-international-real-estate",
+    "organization": "Fortune Christie's International Real Estate",
+    "website": "https://fir.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami, Fort Lauderdale, Boca Raton",
+    "audience_alignment": "Luxury brokerage serving Miami, Fort Lauderdale and Boca Raton, with heavy new-development sales (e.g., St. Regis Residences Sunny Isles Beach, Faena Residences).",
+    "referral_opportunity": "New-development sales teams refer buyers approaching delivery; Biluxr offers buyer-arrival support that reflects well on the sales team.",
+    "enterprise_potential": "Possible through developer clients it represents (reason: site lists developments it markets); requires direct discussion.",
+    "contact_channel": "Official 'Contact Us' link on fir.com (general email is obfuscated on the page; use the site contact route).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Describes itself as 'a luxury brokerage serving Miami, Fort Lauderdale, Boca Raton'; site lists developments including St. Regis Residences Sunny Isles Beach and Faena Residences Miami.",
+        "source_url": "https://fir.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Formerly Fortune International Realty."
+  },
+  {
+    "id": "cervera-real-estate",
+    "organization": "Cervera Real Estate",
+    "website": "https://cervera.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami, Miami Beach and South Florida",
+    "audience_alignment": "Miami brokerage with new-development, property-management and 'Exclusive Developer Services' businesses; markets branded residences such as Aman Residences Miami Beach and Mandarin Oriental Residences.",
+    "referral_opportunity": "Developer-services and property-management arms are natural channels: building onboarding packages for new owners; reciprocal referrals of members' property needs.",
+    "enterprise_potential": "Possible: Cervera's developer-services clients could include memberships in buyer amenity packages (reason: it offers Exclusive Developer Services); requires direct discussion.",
+    "contact_channel": "Published general email myhome@cervera.com; main line +1 (305) 374-3434; 'Our Offices' page on cervera.com.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Homepage lists phone +1 (305) 374-3434, email myhome@cervera.com, and sections for Exclusive Developer Services and Property Management Services.",
+        "source_url": "https://cervera.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "barnes-miami",
+    "organization": "BARNES Miami",
+    "website": "https://www.barnes-miami.com/en/",
+    "type": "real_estate_brokerage",
+    "area": "Miami Beach, Brickell, Coconut Grove, Fisher Island, Coral Gables",
+    "audience_alignment": "International luxury brokerage (150+ offices worldwide) with a Miami relocation offering; strong fit for European and Latin American newcomers.",
+    "referral_opportunity": "BARNES relocation clients need local setup after purchase or lease; Biluxr refers international members seeking property. Good test of a newcomer-focused referral loop.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.barnes-miami.com/en/contact/).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site navigation lists Miami Beach, Brickell, Coconut Grove, Fisher Island and a 'Relocation' expertise section; cites 150+ offices worldwide.",
+        "source_url": "https://www.barnes-miami.com/en/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "engel-volkers-miami",
+    "organization": "Engel & Völkers Miami",
+    "website": "https://www.evrealestate.com/en/shops/miami",
+    "type": "real_estate_brokerage",
+    "area": "Miami",
+    "audience_alignment": "International brokerage brand with a Miami shop; draws European buyers.",
+    "referral_opportunity": "Shop-level relationship for international buyers' post-closing setup; reciprocal property referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official Miami shop page (https://www.evrealestate.com/en/shops/miami) contact form.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Engel & Völkers Americas publishes a Miami shop page ('Engel & Völkers | Miami').",
+        "source_url": "https://www.evrealestate.com/en/shops/miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Shop page content loads dynamically; address not captured. Independently owned shops: confirm the right Miami shop before outreach."
+  },
+  {
+    "id": "serhant-florida",
+    "organization": "SERHANT. (Miami and Palm Beach)",
+    "website": "https://serhant.com/miami",
+    "type": "real_estate_brokerage",
+    "area": "Palm Beach (Royal Palm Way) and Miami",
+    "audience_alignment": "Luxury brokerage and media company with a Palm Beach office and Miami luxury listings.",
+    "referral_opportunity": "Palm Beach and Miami agents refer buyers after closing; brand-led co-content is not appropriate pre-launch.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://serhant.com/contact-us); Palm Beach office at 324 Royal Palm Way, 226B.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Offices page lists Palm Beach at 324 Royal Palm Way, 226B, Palm Beach, FL 33480.",
+        "source_url": "https://serhant.com/offices"
+      },
+      {
+        "claim": "SERHANT. publishes a Miami luxury homes page.",
+        "source_url": "https://serhant.com/miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "nest-seekers-florida",
+    "organization": "Nest Seekers International (Florida)",
+    "website": "https://www.nestseekers.com/Sales/florida/",
+    "type": "real_estate_brokerage",
+    "area": "Miami and Palm Beach",
+    "audience_alignment": "Brokerage with Miami and Palm Beach sales and rental listings, including Brickell branded residences.",
+    "referral_opportunity": "Rental and sales clients relocating from New York are a newcomer channel; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "General inquiry routes on nestseekers.com (Florida sales pages).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Florida sales page offers Miami and Palm Beach market sections; homepage lists Brickell listings such as Waldorf Astoria Residences Miami.",
+        "source_url": "https://www.nestseekers.com/Sales/florida/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Florida office address not captured; confirm the Florida office contact before outreach."
+  },
+  {
+    "id": "aman-residences-miami-beach",
+    "organization": "Aman Residences Miami Beach",
+    "website": "https://www.aman.com/aman-miami-beach/residences",
+    "type": "residential_development",
+    "area": "Miami Beach (Collins Avenue, Faena District)",
+    "audience_alignment": "Ultra-luxury branded residences (Kengo Kuma-designed building) beside the restored Aman Miami Beach hotel.",
+    "referral_opportunity": "Owner-relations / sales team could introduce Biluxr for services the hotel does not cover; Biluxr does not compete with Aman's own residence services and should position as complementary.",
+    "enterprise_potential": "Unlikely near term: residences are listed as 'Waitlist' (inventory appears committed), and Aman provides its own residence services.",
+    "contact_channel": "Official Aman residences enquiry / waitlist form on aman.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Aman lists 'Aman Residences, Miami Beach, United States (Waitlist)' and describes a new Kengo Kuma residence building on Collins Avenue.",
+        "source_url": "https://www.aman.com/aman-miami-beach/residences"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Status: waitlist. Third-party reports of sell-out were not independently confirmed."
+  },
+  {
+    "id": "rosewood-residences-miami-beach",
+    "organization": "Rosewood Residences Miami Beach",
+    "website": "https://rosewoodhotels.com/en/residences/ownership/miami-beach",
+    "type": "residential_development",
+    "area": "Miami Beach (adjacent to The Raleigh)",
+    "audience_alignment": "Oceanfront branded residences on a three-acre estate in Miami Beach.",
+    "referral_opportunity": "Sales team introduces buyers before delivery; Biluxr covers needs beyond the building (vendors, travel, reservations).",
+    "enterprise_potential": "Possible: developer-funded memberships as a buyer amenity before delivery (reason: project is pre-delivery per third-party listings); requires direct discussion.",
+    "contact_channel": "Official Rosewood 'Make an Enquiry' route on the residences page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Rosewood describes 'a collection of oceanfront residences set within a legendary three-acre estate, moments from the vibrant rhythm of Miami Beach.'",
+        "source_url": "https://rosewoodhotels.com/en/residences/ownership/miami-beach"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Delivery timing not stated on the official page; confirm with sales team."
+  },
+  {
+    "id": "four-seasons-private-residences-coconut-grove",
+    "organization": "Four Seasons Private Residences Coconut Grove (2699 Coconut Grove)",
+    "website": "https://www.2699coconutgrove.com/",
+    "type": "residential_development",
+    "area": "Coconut Grove, Miami",
+    "audience_alignment": "Standalone Four Seasons-branded residential tower on Biscayne Bay with 70 residences.",
+    "referral_opportunity": "Sales gallery introduces Biluxr to buyers as a complementary off-property concierge; buyer-arrival and move-in support.",
+    "enterprise_potential": "Possible: developer purchasing memberships for buyers at closing (reason: residential-only project with a defined buyer cohort of 70 residences).",
+    "contact_channel": "Sales contact: info@2699coconutgrove.com, +1 305-800-2699; contact page https://www.2699coconutgrove.com/contact; sales gallery 3357 Pan American Drive.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site lists 70 residences, sales telephone +1-305-800-2699, sales email info@2699coconutgrove.com and address 3357 Pan American Dr, Miami.",
+        "source_url": "https://www.2699coconutgrove.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Four Seasons is the brand licensor, not the developer; sales are run by the developer's team."
+  },
+  {
+    "id": "bentley-residences-miami",
+    "organization": "Bentley Residences Miami (Dezer Development)",
+    "website": "https://www.bentleyresidencesmiami.com/",
+    "type": "residential_development",
+    "area": "Sunny Isles Beach (Miami-Dade; adjacent to founding market)",
+    "audience_alignment": "Branded ultra-luxury oceanfront tower by Dezer Development; automotive-enthusiast buyer base.",
+    "referral_opportunity": "Sales gallery partnership for buyer-arrival support; cross-introduction with luxury auto dealers is a natural fit.",
+    "enterprise_potential": "Possible: developer-funded memberships for buyers (reason: Dezer runs several branded projects—Bentley Residences, Rosewood Residences Hillsboro Beach).",
+    "contact_channel": "Official 'Contact Us' / inquiry form; sales gallery 18325 Collins Ave; phone 305-BENTLEY.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Sales Gallery at 18325 Collins Ave, Sunny Isles Beach; property at 18401 Collins Ave; phone 305-BENTLEY; developer Dezer Development.",
+        "source_url": "https://www.bentleyresidencesmiami.com/"
+      },
+      {
+        "claim": "Dezer Development lists Bentley Residences and Rosewood Residences Hillsboro Beach as current developments.",
+        "source_url": "https://dezerdevelopment.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Sunny Isles Beach is outside the named founding cities; keep if the market definition allows."
+  },
+  {
+    "id": "cipriani-residences-miami",
+    "organization": "Cipriani Residences Miami",
+    "website": "https://ciprianiresidencesmiami.com/",
+    "type": "residential_development",
+    "area": "Brickell, Miami",
+    "audience_alignment": "85-story, 397-residence branded tower in Brickell nearing completion.",
+    "referral_opportunity": "Move-in window (occupancy Summer 2027) is the moment of highest need; sales/closing team introduces Biluxr for household setup and local onboarding.",
+    "enterprise_potential": "Possible: developer purchasing introductory memberships for closing buyers (reason: large 397-unit cohort closing on a known timeline).",
+    "contact_channel": "Official 'Inquire' route on the site; sales line +1 786-850-1420.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Site states 'Vertical Construction Complete | Occupancy Summer 2027', 85 stories, 397 residences, inquiry line +17868501420.",
+        "source_url": "https://ciprianiresidencesmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "baccarat-residences-brickell",
+    "organization": "Baccarat Residences Brickell (Related Group)",
+    "website": "https://baccaratresidencesmiami.com/",
+    "type": "residential_development",
+    "area": "Brickell, Miami",
+    "audience_alignment": "Branded residences in Brickell developed by Related Group.",
+    "referral_opportunity": "Sales office refers buyers approaching closing; Biluxr provides off-property concierge.",
+    "enterprise_potential": "Possible as part of a Related Group-level program (see Related Group record).",
+    "contact_channel": "Official sales office: 444 Brickell Ave., Suite 800; phone 786-605-9038; site inquiry form.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site structured data lists Baccarat Residences Brickell at 444 Brickell Ave., Suite 800, Miami, phone 786-605-9038.",
+        "source_url": "https://baccaratresidencesmiami.com/"
+      },
+      {
+        "claim": "Related Group lists Baccarat Residences – Miami among projects to buy now.",
+        "source_url": "https://www.relatedgroup.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Approach via Related Group to avoid parallel outreach."
+  },
+  {
+    "id": "related-group",
+    "organization": "Related Group (developer: St. Regis Residences Miami, Baccarat Residences, Casa Bella)",
+    "website": "https://www.relatedgroup.com/",
+    "type": "residential_development",
+    "area": "Miami (Brickell and citywide)",
+    "audience_alignment": "Miami's largest luxury condo developer; currently selling The St. Regis Residences Miami, Casa Bella by B&B Italia and Baccarat Residences.",
+    "referral_opportunity": "Portfolio-level buyer-arrival program across towers; one relationship covers several sales galleries.",
+    "enterprise_potential": "Possible: developer purchasing memberships for buyers across multiple towers (reason: several active luxury projects under one developer).",
+    "contact_channel": "Official 'Contact' page on relatedgroup.com.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Homepage 'Lease or buy now' lists The St. Regis Residences, Miami; Casa Bella by B&B Italia; Baccarat Residences – Miami.",
+        "source_url": "https://www.relatedgroup.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "St. Regis Residences Miami's own sales site blocked automated retrieval; covered here via the developer."
+  },
+  {
+    "id": "edition-residences-miami",
+    "organization": "Edition Residences Miami",
+    "website": "https://www.editionresidencesmiami.com/",
+    "type": "residential_development",
+    "area": "Edgewater, Miami",
+    "audience_alignment": "New 55-story Edition-branded residential tower designed by Arquitectonica.",
+    "referral_opportunity": "Sales team introduces Biluxr to buyers ahead of delivery.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official inquiry form on editionresidencesmiami.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Site description: 'New development opportunity in Edgewater, Miami. Edition is a 55-story tower designed by Arquitectonica.'",
+        "source_url": "https://www.editionresidencesmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Edgewater is adjacent to the founding cities. Delivery date not captured."
+  },
+  {
+    "id": "pier-sixty-six-residences",
+    "organization": "Pier Sixty-Six Residences",
+    "website": "https://piersixtysixresidences.com/",
+    "type": "residential_development",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Luxury waterfront residences at Fort Lauderdale's Pier Sixty-Six marina resort; yacht-owning buyers.",
+    "referral_opportunity": "Sales gallery refers buyers; natural cross-link with Fort Lauderdale yacht brokers.",
+    "enterprise_potential": "Possible: developer-funded memberships as a buyer amenity (reason: resort-style ownership positioning).",
+    "contact_channel": "Sales gallery: 2241 SE 17th St Suite 301, Fort Lauderdale; 754-231-3066; published sales email Residences@PierSixtySix.com.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Sales Gallery at 2241 SE 17th St Suite 301, Fort Lauderdale, FL 33316; 754-231-3066; Residences@PierSixtySix.com; private preview scheduling.",
+        "source_url": "https://piersixtysixresidences.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "rivage-bal-harbour",
+    "organization": "Rivage Bal Harbour",
+    "website": "https://rivagebalharbour.com/",
+    "type": "residential_development",
+    "area": "Bal Harbour",
+    "audience_alignment": "Very limited collection of oceanfront homes on what the developer calls the last beachfront property to be developed in Bal Harbour.",
+    "referral_opportunity": "Small buyer cohort suited to a white-glove arrival program introduced by the sales team.",
+    "enterprise_potential": "Possible: developer purchasing memberships for buyers (reason: small, high-value cohort currently under construction).",
+    "contact_channel": "Official 'Inquire' route; sales line (786) 235-8051.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Site states 'Now Under Construction', phone (786) 235-8051, and 'the last beachfront property to be developed in Bal Harbour'.",
+        "source_url": "https://rivagebalharbour.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "shore-club-resort-residences-auberge",
+    "organization": "The Shore Club Resort and Residences, Auberge Collection",
+    "website": "https://auberge.com/shore-club/",
+    "type": "residential_development",
+    "area": "Miami Beach (Collins Avenue)",
+    "audience_alignment": "Branded residences with an 18-story residential tower at the historic Shore Club, debuting 2028.",
+    "referral_opportunity": "Pre-delivery buyers can be introduced via the residential sales team.",
+    "enterprise_potential": "Possible later (reason: 2028 debut gives time to design a buyer program); requires direct discussion.",
+    "contact_channel": "Official 'Residential Inquiry' route on auberge.com/shore-club/.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Auberge states The Shore Club Resort and Residences will debut in 2028 with an 18-story residential tower on Collins Avenue.",
+        "source_url": "https://auberge.com/shore-club/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "alina-residences-boca-raton",
+    "organization": "ALINA Residences Boca Raton (El-Ad National Properties)",
+    "website": "https://www.alinabocaraton.com/",
+    "type": "residential_development",
+    "area": "Boca Raton (Mizner Boulevard)",
+    "audience_alignment": "Luxury condominium community in downtown Boca Raton.",
+    "referral_opportunity": "Sales team introduces new owners in the final phase; Biluxr supports seasonal arrivals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official site inquiry form (alinabocaraton.com); 200 SE Mizner Blvd.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site lists Alina Residences Boca Raton at 200 SE Mizner Blvd, Boca Raton, FL 33432.",
+        "source_url": "https://www.alinabocaraton.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Phase status (final phase ALINA 220) seen only in third-party/press summaries; confirm with sales."
+  },
+  {
+    "id": "oceana-bal-harbour",
+    "organization": "Oceana Bal Harbour",
+    "website": "https://www.oceanabalharbour.com/",
+    "type": "residential_development",
+    "area": "Bal Harbour",
+    "audience_alignment": "Completed oceanfront condominium on the former Bal Harbour Club site with full-floor residences.",
+    "referral_opportunity": "Building management / resale team as a channel to existing owners; low sales-gallery relevance.",
+    "enterprise_potential": "Unlikely (completed building; no active developer sales program confirmed).",
+    "contact_channel": "Official 'Contact Us' form on oceanabalharbour.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Site: 'What was once the famous Bal Harbour Club has become the spectacular all-new Oceana Bal Harbour'.",
+        "source_url": "https://www.oceanabalharbour.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Completed project; referral relationship would be with management/owners' association, which may restrict vendor promotion."
+  },
+  {
+    "id": "selene-oceanfront-residences",
+    "organization": "Selene Oceanfront Residences",
+    "website": "https://selenefortlauderdale.com/",
+    "type": "residential_development",
+    "area": "Fort Lauderdale beachfront",
+    "audience_alignment": "New luxury condominium on the Fort Lauderdale beachfront.",
+    "referral_opportunity": "Sales team introduces buyers ahead of delivery.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official inquiry form on selenefortlauderdale.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site: 'Selene Fort Lauderdale is a new luxury condominium located on Fort Lauderdale beachfront'.",
+        "source_url": "https://selenefortlauderdale.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Delivery status not captured."
+  },
+  {
+    "id": "five-park-miami-beach",
+    "organization": "Five Park Miami Beach",
+    "website": "https://www.fivepark.com/",
+    "type": "residential_development",
+    "area": "Miami Beach (South of Fifth)",
+    "audience_alignment": "Bay-and-ocean residences tower; sales by Douglas Elliman Development Marketing.",
+    "referral_opportunity": "Introduce via the sales team for buyer-arrival support.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official 'Inquire' / Contact route on fivepark.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Site lists 'Bay and ocean residences' in Miami Beach and 'Exclusive Sales by Douglas Elliman Development Marketing'.",
+        "source_url": "https://www.fivepark.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Delivery status not captured."
+  },
+  {
+    "id": "bessemer-trust-miami-palm-beach",
+    "organization": "Bessemer Trust (Miami and Palm Beach)",
+    "website": "https://www.bessemertrust.com/wealth-management-miami",
+    "type": "family_office_services",
+    "area": "Miami and Palm Beach",
+    "audience_alignment": "Privately owned multi-family office serving families of substantial wealth, with dedicated Miami and Palm Beach pages.",
+    "referral_opportunity": "Client-service teams can list Biluxr as a vetted lifestyle resource for clients relocating to Florida. No sharing of client data; introductions only with client consent.",
+    "enterprise_potential": "Unlikely to buy memberships for clients (gift/compliance policies); value is in the referral relationship.",
+    "contact_channel": "Official Miami / Palm Beach office pages on bessemertrust.com (contact routes on those pages).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Bessemer describes itself as 'a multi family office that has served individuals and families of substantial wealth for 119 years' with a focus on families in Miami.",
+        "source_url": "https://www.bessemertrust.com/wealth-management-miami"
+      },
+      {
+        "claim": "Bessemer publishes a Palm Beach wealth management page.",
+        "source_url": "https://www.bessemertrust.com/wealth-management-palm-beach"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Business-level outreach only; never request or record client information."
+  },
+  {
+    "id": "family-office-exchange-palm-beach-summit",
+    "organization": "Family Office Exchange (FOX) — Private Family Capital Summit, Palm Beach",
+    "website": "https://www.familyoffice.com/",
+    "type": "family_office_services",
+    "area": "Palm Beach (The Breakers)",
+    "audience_alignment": "Membership organization for family offices and wealthy families; holds its Private Family Capital Summit at The Breakers Palm Beach.",
+    "referral_opportunity": "Learn the family-office operator community; explore whether FOX has a vetted-provider or sponsor route. Avoid pay-to-play unless it fits budget.",
+    "enterprise_potential": "Unclear; event sponsorship is marketing, not referral. Requires direct discussion.",
+    "contact_channel": "Official contact on familyoffice.com (event page lists a registration contact).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "FOX describes itself as 'the world's leading membership organization for family offices and wealthy families'.",
+        "source_url": "https://www.familyoffice.com/"
+      },
+      {
+        "claim": "2026 Private Family Capital Summit held at The Breakers Palm Beach, 1 S County Rd.",
+        "source_url": "https://www.familyoffice.com/learning-programs/forums/2026-private-family-capital-summit"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "2026 edition has passed; check 2027 dates."
+  },
+  {
+    "id": "alti-global-miami",
+    "organization": "AlTi Global (Miami office)",
+    "website": "https://www.alti-global.com/",
+    "type": "family_office_services",
+    "area": "Miami",
+    "audience_alignment": "UHNW wealth manager serving family offices; named a Miami office leader in 2026.",
+    "referral_opportunity": "Miami office can list Biluxr among lifestyle resources for relocating client families.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official contact route on alti-global.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "AlTi Global offers services to family offices and UHNW clients.",
+        "source_url": "https://www.alti-global.com/"
+      },
+      {
+        "claim": "Trade press: 'AlTi Global Names Miami Office Leader'.",
+        "source_url": "https://www.familywealthreport.com/article.php/AlTi-Global-Names-Names-Miami-Office-Leader"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Named individual appears in press; contact the firm, not the individual."
+  },
+  {
+    "id": "stonehage-fleming-miami",
+    "organization": "Stonehage Fleming (Miami representative office)",
+    "website": "https://www.stonehagefleming.com/",
+    "type": "family_office_services",
+    "area": "Brickell, Miami",
+    "audience_alignment": "International multi-family office that opened a representative office on Brickell Avenue to serve families moving to the US Southeast.",
+    "referral_opportunity": "International families relocating to Miami need on-the-ground lifestyle support; the office could refer with client consent.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official website contact route (stonehagefleming.com now redirects to Corient).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Stonehage Fleming, the multi-family office, opened a representative office in the Brickell Avenue financial district, Miami.",
+        "source_url": "https://www.familywealthreport.com/article.php/International-Multi_dash_Family-Office-Pushes-Into-Florida"
+      },
+      {
+        "claim": "stonehagefleming.com currently redirects to Corient's site.",
+        "source_url": "https://www.stonehagefleming.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Ownership/branding appears to have changed (redirect to Corient); confirm the Miami office still operates before outreach."
+  },
+  {
+    "id": "glenmede-palm-beach",
+    "organization": "Glenmede (Palm Beach office)",
+    "website": "https://www.glenmede.com/",
+    "type": "wealth_management",
+    "area": "West Palm Beach / Palm Beach",
+    "audience_alignment": "Independent boutique wealth manager with a Palm Beach office.",
+    "referral_opportunity": "Relationship managers suggest Biluxr to clients relocating to Palm Beach; Biluxr refers members asking for advisors (no compensation).",
+    "enterprise_potential": "Unlikely (gift policies).",
+    "contact_channel": "Official contact page (https://www.glenmede.com/contact-us/); Palm Beach office 561-571-4900.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Palm Beach, FL office: 222 Lakeview Avenue, Suite 1160, West Palm Beach; 561-571-4900.",
+        "source_url": "https://www.glenmede.com/locations/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Reciprocal referrals to advisors raise SEC Marketing Rule questions if anything of value changes hands; keep uncompensated."
+  },
+  {
+    "id": "evercore-wealth-management-palm-beach",
+    "organization": "Evercore Wealth Management (Palm Beach office)",
+    "website": "https://www.evercorewealthandtrust.com/",
+    "type": "wealth_management",
+    "area": "West Palm Beach",
+    "audience_alignment": "Boutique wealth and trust firm with a Palm Beach office on North Flagler Drive.",
+    "referral_opportunity": "Client-service referral for clients establishing Florida residency.",
+    "enterprise_potential": "Unlikely (gift policies).",
+    "contact_channel": "Official site contact route; Palm Beach office +1-561-812-1010.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Evercore Wealth Management – Palm Beach: 515 North Flagler Drive, Suite 1701, West Palm Beach, FL 33401; +1-561-812-1010.",
+        "source_url": "https://www.evercorewealthandtrust.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "rockefeller-capital-management-florida",
+    "organization": "Rockefeller Capital Management / Rockefeller Global Family Office (Boca Raton, Palm Beach Gardens)",
+    "website": "https://www.rockco.com/",
+    "type": "wealth_management",
+    "area": "Boca Raton and Palm Beach Gardens",
+    "audience_alignment": "Global family office and wealth management firm with South Florida offices.",
+    "referral_opportunity": "Advisor teams can list Biluxr as a lifestyle resource for client families moving to South Florida.",
+    "enterprise_potential": "Unlikely (gift policies).",
+    "contact_channel": "Official 'Request an Introduction' route on rockco.com; office directory at https://www.rockco.com/about-rcm/locations/.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Offices at 5355 Town Center Rd, Floor 6, Boca Raton, FL 33486 and 3835 PGA Boulevard, Suite 401, Palm Beach Gardens, FL 33410.",
+        "source_url": "https://www.rockco.com/locations/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "chief-of-staff-network",
+    "organization": "Chief of Staff Network",
+    "website": "https://chiefofstaff.network/",
+    "type": "executive_assistants",
+    "area": "National, with Miami events",
+    "audience_alignment": "Community for chiefs of staff, who often coordinate executives' personal logistics alongside EAs.",
+    "referral_opportunity": "Present Biluxr as a dependable resource the EA/CoS can hand requests to; offer an educational session rather than a pitch.",
+    "enterprise_potential": "Possible: companies buying memberships for executives on the CoS's recommendation (reason: CoS often controls executive-support budgets).",
+    "contact_channel": "Official website contact route on chiefofstaff.network.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "'Chief of Staff Network: The Community for Chiefs of Staff'.",
+        "source_url": "https://chiefofstaff.network/"
+      },
+      {
+        "claim": "Chief of Staff Network has an organizer page on Refresh Miami (Miami events calendar); no upcoming events listed at retrieval.",
+        "source_url": "https://refreshmiami.com/organizer/chief-of-staff-network/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "No upcoming Miami event listed as of 2026-12-08."
+  },
+  {
+    "id": "american-society-of-administrative-professionals",
+    "organization": "American Society of Administrative Professionals (ASAP)",
+    "website": "https://www.asaporg.com/",
+    "type": "executive_assistants",
+    "area": "National (no South Florida chapter found)",
+    "audience_alignment": "Training events and a free online community for admins and executive assistants.",
+    "referral_opportunity": "Educational content for EAs; ASAP's sponsorship routes are paid marketing, not referral.",
+    "enterprise_potential": "Unlikely directly.",
+    "contact_channel": "Official events / sponsorship pages on asaporg.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "ASAP runs training events for executive assistants and a free 'Circle' community for admins and EAs; offers sponsorship opportunities.",
+        "source_url": "https://www.asaporg.com/events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "National reach; low local precision."
+  },
+  {
+    "id": "association-of-legal-administrators",
+    "organization": "Association of Legal Administrators (ALA)",
+    "website": "https://www.alanet.org/",
+    "type": "executive_assistants",
+    "area": "National; South Florida chapter reported",
+    "audience_alignment": "Legal administrators at law firms that serve wealthy clients and executives.",
+    "referral_opportunity": "Firm administrators can recommend Biluxr for partner and client hospitality needs.",
+    "enterprise_potential": "Possible: law firms buying memberships for partners (reason: firms already buy hospitality services); requires direct discussion.",
+    "contact_channel": "Official contact route on alanet.org; chapter contacts via ALA.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "ALA provides education, resources and networking for legal administrators.",
+        "source_url": "https://www.alanet.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "South Florida chapter appeared in search but its site returned 404 when retrieved; verify before outreach. No dedicated South Florida EA association was verified."
+  },
+  {
+    "id": "jet-linx-boca-raton-miami",
+    "organization": "Jet Linx (Boca Raton and Miami bases)",
+    "website": "https://jetlinx.com/",
+    "type": "aviation_broker",
+    "area": "Boca Raton (BCT) and Miami (Opa-locka)",
+    "audience_alignment": "Private jet card and aircraft management company with local bases serving frequent private flyers.",
+    "referral_opportunity": "Base teams refer clients needing ground-side arrangements; Biluxr refers members asking about private flight.",
+    "enterprise_potential": "Possible co-branded client benefit (reason: membership businesses with overlapping clients); requires direct discussion.",
+    "contact_channel": "Published base emails: bocaraton@jetlinx.com (561-710-5387) and miami@jetlinx.com (305-204-9526).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Boca Raton base: 3700 Airport Rd, Boca Raton, bocaraton@jetlinx.com, 561-710-5387; Miami base: 4200 NW 145th St, Opa-locka, miami@jetlinx.com, 305-204-9526.",
+        "source_url": "https://jetlinx.com/our-locations/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "signature-aviation-pbi-mia",
+    "organization": "Signature Aviation (Signature PBI and Signature MIA)",
+    "website": "https://www.signatureaviation.com/",
+    "type": "aviation_broker",
+    "area": "Palm Beach International and Miami International airports",
+    "audience_alignment": "Private aviation terminals (FBOs) used by private flyers arriving in Palm Beach and Miami.",
+    "referral_opportunity": "FBO customer-service desks can mention Biluxr for arrivals needing ground arrangements; Biluxr directs members to Signature terminals.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official location pages: https://www.signatureaviation.com/locations/DJT-S (PBI) and https://www.signatureaviation.com/locations/MIA.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Signature PBI is a fixed base operator at Palm Beach International Airport.",
+        "source_url": "https://www.signatureaviation.com/locations/DJT-S"
+      },
+      {
+        "claim": "Signature MIA is a fixed base operator at Miami International Airport.",
+        "source_url": "https://www.signatureaviation.com/locations/MIA"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "FBO, not a broker; included because it touches private arrivals."
+  },
+  {
+    "id": "jet-aviation-palm-beach",
+    "organization": "Jet Aviation Palm Beach",
+    "website": "https://www.jetaviation.com/location/palm-beach/",
+    "type": "aviation_broker",
+    "area": "West Palm Beach (PBI)",
+    "audience_alignment": "Private jet charter and FBO services at Palm Beach International.",
+    "referral_opportunity": "Charter desk and FBO can refer arriving clients; reciprocal referrals for charter requests.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official Palm Beach location page (contact details on page).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Jet Aviation Palm Beach — private jet charter and FBO services at 1515 Perimeter Road, West Palm Beach, FL 33406.",
+        "source_url": "https://www.jetaviation.com/location/palm-beach/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "fontainebleau-aviation",
+    "organization": "Fontainebleau Aviation",
+    "website": "https://www.fontainebleauaviation.com/",
+    "type": "aviation_broker",
+    "area": "Fort Lauderdale-Hollywood (FLL) and Miami-Opa Locka Executive (OPF)",
+    "audience_alignment": "Private jet centers in South Florida operated by Skyservice in partnership with Fontainebleau Development.",
+    "referral_opportunity": "Jet-center guest services can refer arriving private flyers; ties to Fontainebleau hospitality.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official website (fontainebleauaviation.com) contact route.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Fontainebleau Aviation opened its second South Florida private jet center at FLL (announced Dec 18, 2024) and also operates at Miami-Opa Locka Executive Airport.",
+        "source_url": "https://prnewswire.com/news-releases/fontainebleau-aviation-debuts-new-fort-lauderdale-fbo-302335095.html"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Official site blocked automated retrieval; evidence from the company's press release."
+  },
+  {
+    "id": "northrop-and-johnson",
+    "organization": "Northrop & Johnson",
+    "website": "https://www.northropandjohnson.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale and Palm Beach",
+    "audience_alignment": "Global yacht brokerage with Fort Lauderdale and Palm Beach offices.",
+    "referral_opportunity": "Brokers refer yacht buyers and charter clients needing shore-side arrangements; Biluxr refers members' yacht inquiries.",
+    "enterprise_potential": "Possible client-appreciation program (reason: yacht closings are high-value transactions); requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.northropandjohnson.com/contact); Fort Lauderdale office +1 954 522 3344; Palm Beach +1 561 421 3654.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Brokerage offices include Fort Lauderdale (+1 954 522 3344) and Palm Beach (+1 561 421 3654).",
+        "source_url": "https://www.northropandjohnson.com/offices"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "fraser-yachts",
+    "organization": "Fraser",
+    "website": "https://www.fraseryachts.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Superyacht sales, charter and management firm with multiple Fort Lauderdale-based brokers.",
+    "referral_opportunity": "Charter and sales brokers refer clients arriving by yacht; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official enquiry routes on fraseryachts.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Homepage team section lists several sales and charter brokers based in Fort Lauderdale.",
+        "source_url": "https://www.fraseryachts.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Fort Lauderdale office address not captured."
+  },
+  {
+    "id": "denison-yachting",
+    "organization": "Denison Yachting",
+    "website": "https://www.denisonyachtsales.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale (headquarters)",
+    "audience_alignment": "Yacht sales and charter brokerage headquartered in Fort Lauderdale.",
+    "referral_opportunity": "Brokers refer new yacht owners relocating or wintering in South Florida.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.denisonyachtsales.com/contact); HQ 1550 SE 17th Street, Fort Lauderdale.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Fort Lauderdale headquarters office at 1550 SE 17th Street, Fort Lauderdale, FL 33316.",
+        "source_url": "https://www.denisonyachtsales.com/contact"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "moran-yacht-and-ship",
+    "organization": "Moran Yacht & Ship",
+    "website": "https://www.moranyachts.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Superyacht brokerage (buy, sell, charter) with a Fort Lauderdale office.",
+    "referral_opportunity": "Superyacht clients and crews need shore-side concierge; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.moranyachts.com/contact/); Fort Lauderdale office +1 954 768 0707.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Fort Lauderdale office: 1300 SE 17th Street, Ste. 204, Fort Lauderdale, FL 33316; +1 954 768 0707.",
+        "source_url": "https://www.moranyachts.com/contact"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "burgess-yachts",
+    "organization": "Burgess",
+    "website": "https://www.burgessyachts.com/en",
+    "type": "yacht_broker",
+    "area": "Miami and Palm Beach",
+    "audience_alignment": "Superyacht sales, charter and management with Miami and Palm Beach offices.",
+    "referral_opportunity": "Charter clients visiting Miami/Palm Beach need on-shore services; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official enquiry page (https://www.burgessyachts.com/en/contact-us).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Burgess lists offices including Miami and Palm Beach.",
+        "source_url": "https://www.burgessyachts.com/en/contact-us"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "edmiston",
+    "organization": "Edmiston",
+    "website": "https://www.edmiston.com/",
+    "type": "yacht_broker",
+    "area": "Miami",
+    "audience_alignment": "Superyacht brokerage with a Miami location.",
+    "referral_opportunity": "Miami brokers refer charter and purchase clients; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact / enquiry page (https://www.edmiston.com/contact/).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Edmiston's locations include Miami.",
+        "source_url": "https://www.edmiston.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "iyc",
+    "organization": "IYC",
+    "website": "https://iyc.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Luxury yacht brokerage and charter firm with a Fort Lauderdale office.",
+    "referral_opportunity": "Brokers refer charter guests and owners; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official offices page (https://iyc.com/contact/); Fort Lauderdale office page.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Fort Lauderdale office at 110 East Broward Boulevard, Suite 1650, Fort Lauderdale, FL 33301.",
+        "source_url": "https://iyc.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ocean-independence",
+    "organization": "Ocean Independence",
+    "website": "https://www.oceanindependence.com/",
+    "type": "yacht_broker",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Yacht sales, charter and management firm with a Fort Lauderdale office.",
+    "referral_opportunity": "Brokers refer clients during the Fort Lauderdale boat-show season; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official 'Contact Us' / enquiry route on oceanindependence.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Ocean Independence lists Fort Lauderdale among its offices.",
+        "source_url": "https://www.oceanindependence.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Contact page blocked automated retrieval."
+  },
+  {
+    "id": "the-collection-coral-gables",
+    "organization": "The Collection",
+    "website": "https://www.thecollection.com/",
+    "type": "automotive",
+    "area": "Coral Gables and Miami (adjacent to founding market)",
+    "audience_alignment": "Multi-brand luxury dealer group (Audi, Porsche, Ferrari, Maserati, McLaren, Aston Martin and more), including Ferrari of Miami.",
+    "referral_opportunity": "Client-relations team refers new car buyers who are recent arrivals; Biluxr refers members' vehicle requests. Group-level relationship covers several showrooms.",
+    "enterprise_potential": "Possible: dealer-funded membership trial as a delivery gift (reason: dealers already run owner-appreciation programs); requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.thecollection.com/contact-us/).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Luxury dealership for Audi, Porsche, Ferrari, Maserati, McLaren, Aston Martin and other brands.",
+        "source_url": "https://www.thecollection.com/"
+      },
+      {
+        "claim": "Contact page lists Ferrari of Miami at 1550 Biscayne Blvd, Miami (305-476-2006) among group stores.",
+        "source_url": "https://www.thecollection.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ferrari-of-miami",
+    "organization": "Ferrari of Miami",
+    "website": "https://ferrariofmiami.com/",
+    "type": "automotive",
+    "area": "Miami (Biscayne Blvd)",
+    "audience_alignment": "Official Ferrari showroom in Miami; part of The Collection group.",
+    "referral_opportunity": "Owner events and deliveries; coordinate through The Collection group to avoid duplicate outreach.",
+    "enterprise_potential": "See The Collection record.",
+    "contact_channel": "Official 'Contact us' on ferrariofmiami.com; showroom (305) 476-2006.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Ferrari of Miami, 1550 Biscayne Blvd, Miami 33132; (305) 476-2006.",
+        "source_url": "https://ferrariofmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Same group as The Collection."
+  },
+  {
+    "id": "prestige-imports-lamborghini-miami",
+    "organization": "Prestige Imports / Lamborghini Miami",
+    "website": "https://www.prestigeimports.com/",
+    "type": "automotive",
+    "area": "North Miami Beach (adjacent to founding market)",
+    "audience_alignment": "Exotic dealer since 1977 (Lamborghini, Pagani, Lotus, Karma and pre-owned Bentley, Ferrari, McLaren) operating Lamborghini Miami.",
+    "referral_opportunity": "Client-care team refers buyers; Biluxr refers members' exotic-car requests.",
+    "enterprise_potential": "Possible owner-appreciation membership trial; requires direct discussion.",
+    "contact_channel": "Official contact route on prestigeimports.com; 833-290-6287.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Prestige Imports at 14780 Biscayne Blvd, North Miami Beach, 'South Florida, since 1977'; brands include Lamborghini, Pagani, Lotus, Karma.",
+        "source_url": "https://www.prestigeimports.com/"
+      },
+      {
+        "claim": "Authorized Lamborghini dealer Lamborghini Miami at the same address, 14780 Biscayne Blvd.",
+        "source_url": "https://www.lamborghinimiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "lamborghini-palm-beach",
+    "organization": "Lamborghini Palm Beach",
+    "website": "https://www.lamborghinipalmbeach.com/",
+    "type": "automotive",
+    "area": "West Palm Beach",
+    "audience_alignment": "Authorized Lamborghini dealer serving Palm Beach clients.",
+    "referral_opportunity": "Owner events and deliveries; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page on lamborghinipalmbeach.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Contact page for Lamborghini Palm Beach in West Palm Beach, Florida.",
+        "source_url": "https://www.lamborghinipalmbeach.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Ownership group not confirmed on retrieved page."
+  },
+  {
+    "id": "champion-porsche",
+    "organization": "Champion Porsche",
+    "website": "https://www.champion-porsche.com/",
+    "type": "automotive",
+    "area": "Pompano Beach (between Fort Lauderdale and Boca Raton)",
+    "audience_alignment": "High-volume Porsche dealer serving Broward and Palm Beach buyers.",
+    "referral_opportunity": "Client-care team refers new buyers who are recent arrivals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.champion-porsche.com/contact-champion-porsche).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Champion Porsche at 500 West Copans Road, Pompano Beach, FL 33064; describes itself as South Florida's largest volume Porsche center.",
+        "source_url": "https://www.champion-porsche.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ferrari-of-fort-lauderdale",
+    "organization": "Ferrari of Fort Lauderdale",
+    "website": "https://www.ferrarifl.com/",
+    "type": "automotive",
+    "area": "Fort Lauderdale",
+    "audience_alignment": "Official Ferrari dealer in Fort Lauderdale.",
+    "referral_opportunity": "Owner events and deliveries; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact page (https://www.ferrarifl.com/contact-us/); main line (954) 715-7500.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Ferrari of Fort Lauderdale, 5750 N Federal Hwy, Fort Lauderdale, FL 33308; main (954) 715-7500; contact page listed.",
+        "source_url": "https://www.ferrarifl.com/about-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Retrieved via fetch tool; direct scripted access was blocked."
+  },
+  {
+    "id": "the-bath-club-miami-beach",
+    "organization": "The Bath Club",
+    "website": "https://www.thebathclub.com/",
+    "type": "private_club",
+    "area": "Miami Beach (Collins Avenue)",
+    "audience_alignment": "Private membership club and event venue in Miami Beach.",
+    "referral_opportunity": "Membership office refers new members who need concierge support; Biluxr refers members interested in joining (no fee).",
+    "enterprise_potential": "Unlikely; clubs typically do not buy outside memberships.",
+    "contact_channel": "Published membership email Membership@thebathclub.com; 305.857.5938; contact page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "The Bath Club, 5937 Collins Ave, Miami Beach, FL 33140; Membership@thebathclub.com; 305.857.5938.",
+        "source_url": "https://www.thebathclub.com/contact"
+      },
+      {
+        "claim": "Site title: 'Private Club & Event Venue Miami Beach'.",
+        "source_url": "https://www.thebathclub.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "soho-beach-house",
+    "organization": "Soho Beach House",
+    "website": "https://www.sohohouse.com/houses/soho-beach-house",
+    "type": "private_club",
+    "area": "Miami Beach (4385 Collins Ave)",
+    "audience_alignment": "Private members' club and hotel in Miami Beach for creative and business members.",
+    "referral_opportunity": "Limited: Soho House runs its own member services. Explore member-benefit or event partnership via corporate partnerships rather than local staff.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official Soho House site (membership and partnership routes).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "'Private Members' Club and Hotel in Miami Beach | Soho Beach House'; page references 4385 Collins.",
+        "source_url": "https://www.sohohouse.com/houses/soho-beach-house"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "zzs-club-miami",
+    "organization": "ZZ's Club Miami (Major Food Group)",
+    "website": "https://zzsclub.com/",
+    "type": "private_club",
+    "area": "Miami",
+    "audience_alignment": "High-fee private members' club with chapters in Miami and New York.",
+    "referral_opportunity": "Reciprocal introductions between member services; Biluxr can route members' dining requests; no compensation.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official contact page (https://zzsclub.com/contact/) and Miami application page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "ZZ's Club has 'acclaimed chapters in Miami and New York City' with a separate Miami application.",
+        "source_url": "https://zzsclub.com/zzs-club-memberships/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "'Carbone Privato' is inside ZZ's Club New York; no Miami Carbone Privato was found."
+  },
+  {
+    "id": "fisher-island-club",
+    "organization": "Fisher Island Club",
+    "website": "https://fisherislandclub.com/",
+    "type": "private_club",
+    "area": "Fisher Island (Miami Beach)",
+    "audience_alignment": "Private island club community with golf, racquet, beach club, marina and spa.",
+    "referral_opportunity": "Member services may accept vetted outside resources for off-island needs; approach with discretion.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official membership inquiry page (https://fisherislandclub.com/membership-inquiry/).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Fisher Island membership inquiry page lists club amenities: golf, racquet club, dining, beach club, spa, marina.",
+        "source_url": "https://fisherislandclub.com/membership/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-boca-raton-club",
+    "organization": "The Boca Raton Club",
+    "website": "https://www.thebocaratonclub.com/",
+    "type": "private_club",
+    "area": "Boca Raton",
+    "audience_alignment": "Private membership club at The Boca Raton resort (golf, racquet, beach, wellness).",
+    "referral_opportunity": "Membership office refers new members relocating to Boca Raton; reciprocal introductions.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official 'Inquire' route on thebocaratonclub.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "The Boca Raton Club offers exclusive membership with golf & racquet clubs, beach & swim, wellness and an 'Inquire' route.",
+        "source_url": "https://www.thebocaratonclub.com/"
+      },
+      {
+        "claim": "The Boca Raton resort lists club membership.",
+        "source_url": "https://www.thebocaraton.com/the-boca-raton-club/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "miami-dade-beacon-council",
+    "organization": "Miami-Dade Beacon Council",
+    "website": "https://www.beaconcouncil.com/",
+    "type": "relocation",
+    "area": "Miami-Dade County",
+    "audience_alignment": "Economic development agency assisting companies relocating to Miami; their executives are newcomers.",
+    "referral_opportunity": "Be listed as a resource for relocating executives' personal settling-in; join as an investor/member only if budget allows.",
+    "enterprise_potential": "Possible: relocating companies buying memberships for relocating executives (reason: Beacon Council's clients are companies moving to Miami).",
+    "contact_channel": "Official contact form (https://www.beaconcouncil.com/contact/) with 'Business Relocation to Miami' option.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Contact form offers assistance categories including 'Business Relocation to Miami' and 'Business Contacts & Referrals'.",
+        "source_url": "https://www.beaconcouncil.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Public-private agency; may not endorse vendors. Position as a resource."
+  },
+  {
+    "id": "greater-fort-lauderdale-alliance",
+    "organization": "Greater Fort Lauderdale Alliance",
+    "website": "https://www.gflalliance.org/",
+    "type": "relocation",
+    "area": "Broward County / Fort Lauderdale",
+    "audience_alignment": "Economic development partnership promoting corporate relocation to Greater Fort Lauderdale.",
+    "referral_opportunity": "Resource listing for relocating executives; event participation.",
+    "enterprise_potential": "Possible via relocating companies (same reasoning as Beacon Council).",
+    "contact_channel": "Official contact page (https://www.gflalliance.org/contact).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site sections include 'Reasons to Relocate' and 'Companies Who Call Greater Fort Lauderdale Home'.",
+        "source_url": "https://www.gflalliance.org/contact"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "business-development-board-palm-beach-county",
+    "organization": "Business Development Board of Palm Beach County (BDB)",
+    "website": "https://www.bdb.org/",
+    "type": "relocation",
+    "area": "Palm Beach County",
+    "audience_alignment": "Economic development organization helping companies relocate and expand in Palm Beach County.",
+    "referral_opportunity": "Resource for executives of relocating firms (many from New York financial services).",
+    "enterprise_potential": "Possible via relocating companies.",
+    "contact_channel": "Official contact page (https://bdb.org/contact-us/).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "'Contact Us — Relocate & Expand in Palm Beach County | BDB'.",
+        "source_url": "https://bdb.org/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "suddath-miami",
+    "organization": "Suddath (Miami)",
+    "website": "https://suddath.com/miami/relocation-services",
+    "type": "relocation",
+    "area": "Miami",
+    "audience_alignment": "Moving and employee relocation company with Miami relocation specialists.",
+    "referral_opportunity": "Relocation coordinators refer transferees needing settling-in help; Biluxr refers members moving households.",
+    "enterprise_potential": "Possible: corporate relocation packages that include a concierge membership (reason: employer-paid relocation programs).",
+    "contact_channel": "Official Miami relocation services page contact form.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Suddath offers employee relocation in Miami with 'relocation specialists to get your employees to their destination quickly and settled'.",
+        "source_url": "https://suddath.com/miami/relocation-services"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "arc-relocation",
+    "organization": "ARC Relocation",
+    "website": "https://arcrelocation.com/",
+    "type": "relocation",
+    "area": "Miami (corporate relocation services)",
+    "audience_alignment": "Corporate and executive relocation management (destination services, temporary housing, settling-in).",
+    "referral_opportunity": "Add Biluxr as a settling-in resource for executive transferees to Miami.",
+    "enterprise_potential": "Possible: employer-paid relocation packages (reason: corporate relocation management firm).",
+    "contact_channel": "Official contact route on arcrelocation.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "ARC lists Executive Relocation Services, Destination Services and Settling In Services; page on relocation services in Miami.",
+        "source_url": "https://arcrelocation.com/companies-moving-to-miami/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Not confirmed to be South Florida-based."
+  },
+  {
+    "id": "happy-miami-expats",
+    "organization": "HappyMiamiExpats",
+    "website": "https://www.happymiamiexpats.com/",
+    "type": "relocation",
+    "area": "Miami",
+    "audience_alignment": "Boutique relocation service for expatriate families moving to Miami.",
+    "referral_opportunity": "Hand-off after home-finding and school search: Biluxr handles ongoing lifestyle needs; reciprocal referrals for incoming expat members.",
+    "enterprise_potential": "Unlikely directly.",
+    "contact_channel": "Published business email info@happymiamiexpats.com; contact page (https://happymiamiexpats.com/contact/).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "'Relocation Service in Miami - HappyMiamiExpats'.",
+        "source_url": "https://www.happymiamiexpats.com/"
+      },
+      {
+        "claim": "Contact page lists info@happymiamiexpats.com.",
+        "source_url": "https://happymiamiexpats.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "forest-travel",
+    "organization": "Forest Travel (incl. Luxury Cruise Connections)",
+    "website": "https://foresttravel.com/",
+    "type": "travel_advisor",
+    "area": "Aventura / North Miami Beach",
+    "audience_alignment": "Luxury travel agency founded in 1986, Virtuoso member since 2004, serving high-net-worth travelers.",
+    "referral_opportunity": "Two-way: Biluxr refers members' complex trips to Forest; Forest refers clients needing at-home lifestyle support.",
+    "enterprise_potential": "Unlikely; referral relationship.",
+    "contact_channel": "Official consultation form (https://foresttravel.com/inquire/); Luxury Cruise Connections contact page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Forest Travel is 'a luxury travel agency in Aventura, Miami, founded in 1986 … Virtuoso member since 2004'.",
+        "source_url": "https://foresttravel.com/luxury-travel-agency-miami/"
+      },
+      {
+        "claim": "Luxury Cruise Connections is 'a brand of Forest Travel Agency … a Virtuoso Travel Agency based in Miami'.",
+        "source_url": "https://luxurycruiseconnections.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Travel referral commissions: check Florida Seller of Travel rules with counsel if any fee is involved."
+  },
+  {
+    "id": "protravel-international-miami",
+    "organization": "Protravel International (Miami office)",
+    "website": "https://www.protravelinc.com/",
+    "type": "travel_advisor",
+    "area": "Aventura",
+    "audience_alignment": "Full-service luxury travel agency with a Miami-area office at Turnberry Plaza.",
+    "referral_opportunity": "Reciprocal referrals between travel advisors and Biluxr's member services.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official locations page; Protravel Miami office 305.891.5888.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Protravel Miami: Turnberry Plaza, 2875 NE 191 Street Suite 202, Aventura, FL 33180; 305.891.5888.",
+        "source_url": "https://www.protravelinc.com/locations/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "A Boca Raton Protravel listing appeared in search but was not on the retrieved locations page."
+  },
+  {
+    "id": "eo-south-florida",
+    "organization": "Entrepreneurs' Organization (EO) South Florida",
+    "website": "https://member.eonetwork.org/southflorida/about-our-chapter",
+    "type": "executive_network",
+    "area": "Miami to Palm Beach",
+    "audience_alignment": "Chapter of business owners spanning Miami-Dade to Palm Beach with regular Miami events.",
+    "referral_opportunity": "Speak or host a small member session on time-saving; partner/vendor programs if offered. Business info only.",
+    "enterprise_potential": "Possible: member companies buying memberships for executives (reason: owner-operators control budgets).",
+    "contact_channel": "Official chapter site contact route.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Chapter represents 'every industry that shapes our local economy from Miami to Palm Beach'; lists events such as 'Creating Connections Social - Miami'.",
+        "source_url": "https://member.eonetwork.org/southflorida/about-our-chapter"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ypo-southeast-us-caribbean",
+    "organization": "YPO Southeast U.S. & Caribbean region",
+    "website": "https://www.ypo.org/southeast-u-s-caribbean/",
+    "type": "executive_network",
+    "area": "Region including Florida chapters",
+    "audience_alignment": "More than 2,200 chief executives across more than 20 chapters.",
+    "referral_opportunity": "Strategic-relationship or chapter-event route; YPO restricts solicitation of members—go through official channels only.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official YPO regional page (strategic relationships / contact).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "'We are YPO Southeast U.S. & Caribbean — more than 2,200 chief executives across more than 20 chapters.'",
+        "source_url": "https://www.ypo.org/southeast-u-s-caribbean/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Specific South Florida chapter site not verified."
+  },
+  {
+    "id": "tiger-21-miami-palm-beach",
+    "organization": "TIGER 21 (Miami and Palm Beach groups)",
+    "website": "https://tiger21.com/",
+    "type": "executive_network",
+    "area": "Miami and Palm Beach",
+    "audience_alignment": "Peer network for ultra-high-net-worth investors with groups in Miami and Palm Beach.",
+    "referral_opportunity": "Organization-level partner or speaker conversation only; never approach or profile members.",
+    "enterprise_potential": "Unlikely.",
+    "contact_channel": "Official TIGER 21 contact routes (location pages).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "TIGER 21 publishes a Miami peer-network location page.",
+        "source_url": "https://tiger21.com/locations/miami/"
+      },
+      {
+        "claim": "TIGER 21 publishes a Palm Beach peer-network location page.",
+        "source_url": "https://tiger21.com/locations/palm-beach/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "High sensitivity: do not collect or infer any member information."
+  },
+  {
+    "id": "acg-south-florida",
+    "organization": "ACG South Florida (Association for Corporate Growth)",
+    "website": "https://www.acg.org/southflorida",
+    "type": "executive_network",
+    "area": "Fort Lauderdale and Palm Beach",
+    "audience_alignment": "Dealmakers, private equity and corporate executives in Broward and Palm Beach.",
+    "referral_opportunity": "Event attendance and sponsorship-light presence to meet relocating executives.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official chapter site contact route.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "ACG South Florida lists ACG Ft. Lauderdale and ACG Palm Beach boards of directors.",
+        "source_url": "https://www.acg.org/southflorida"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "acg-miami",
+    "organization": "ACG Miami (Association for Corporate Growth)",
+    "website": "https://www.acg.org/miami",
+    "type": "executive_network",
+    "area": "Miami",
+    "audience_alignment": "Miami chapter for dealmakers and executives; runs a Miami Network program.",
+    "referral_opportunity": "Event presence to meet executives new to Miami.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official chapter 'Contact Us' page.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "ACG Miami site lists ACG Miami Network, Board and Contact Us.",
+        "source_url": "https://www.acg.org/miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "vistage-florida",
+    "organization": "Vistage Florida",
+    "website": "https://vistage.com/",
+    "type": "executive_network",
+    "area": "Florida (regional office in Jacksonville)",
+    "audience_alignment": "CEO peer advisory groups across Florida.",
+    "referral_opportunity": "Speaker slot for local groups on executive time management; vendor routes if offered.",
+    "enterprise_potential": "Possible: member companies buying memberships for leaders (reason: CEO-led firms).",
+    "contact_channel": "Vistage Florida regional office via vistageflorida.com / 904.636.0770 (listed on Vistage locations page).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Vistage Florida, 8286 Bayberry Road, Jacksonville, FL 32256; 904.636.0770; vistageflorida.com.",
+        "source_url": "https://vistage.com/locations/florida/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Regional office is outside South Florida; confirm local group chairs via the regional office."
+  },
+  {
+    "id": "bny-wealth-miami",
+    "organization": "BNY Wealth (Miami office)",
+    "website": "https://www.bny.com/wealth/global/en/about-us/locations/miami.html",
+    "type": "wealth_management",
+    "area": "Brickell, Miami",
+    "audience_alignment": "Private wealth, estate planning and private banking office in Brickell; BNY describes it as the headquarters location for its Miami wealth business.",
+    "referral_opportunity": "Client advisors can list Biluxr as a vetted lifestyle resource for client families relocating to Miami; Biluxr refers members' advisor requests without compensation.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official Miami office page; office line (305) 810 2900; 1450 Brickell Avenue Suite 2700.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "BNY Wealth Miami office at 1450 Brickell Avenue Suite 2700, Miami, FL 33131; (305) 810 2900; offers estate planning and private banking services.",
+        "source_url": "https://www.bny.com/wealth/global/en/about-us/locations/miami.html"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data. Large firm rather than a boutique."
+  },
+  {
+    "id": "city-national-bank-of-florida-private",
+    "organization": "City National Bank of Florida — Private Banking & Wealth",
+    "website": "https://www.citynational.com/",
+    "type": "wealth_management",
+    "area": "Miami and statewide Florida",
+    "audience_alignment": "Florida bank with a private banking, wealth management and trust arm ('City National Bank Private') and a 'Move To Florida' resource for newcomers.",
+    "referral_opportunity": "The newcomer program ('Move To Florida') is a natural hand-off: private bankers introduce relocating clients to Biluxr for settling-in needs; reciprocal referrals of members needing Florida banking.",
+    "enterprise_potential": "Possible: bank-funded client welcome benefit for relocating private clients (reason: it already runs a move-to-Florida program); requires direct discussion and bank compliance review.",
+    "contact_channel": "Official 'Contact a Specialist' route on citynational.com; specialist line 1-833-448-6500.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site navigation lists 'Private Banking & Wealth', 'Wealth Management & Trust', 'City National Bank Private' and a 'Move To Florida' resource; specialist phone 1-833-448-6500.",
+        "source_url": "https://www.citynational.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data."
+  },
+  {
+    "id": "jp-morgan-private-bank-south-florida",
+    "organization": "J.P. Morgan Private Bank (Miami, Palm Beach, Fort Lauderdale)",
+    "website": "https://privatebank.jpmorgan.com/nam/en/locations",
+    "type": "wealth_management",
+    "area": "Miami, Palm Beach, Fort Lauderdale",
+    "audience_alignment": "Private banking and wealth management offices in all three South Florida hubs.",
+    "referral_opportunity": "Office-level resource listing for client families relocating to South Florida.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official office-locations page (contact routes per office).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "J.P. Morgan Private Bank office locations in Florida include Fort Lauderdale, Miami and Palm Beach.",
+        "source_url": "https://privatebank.jpmorgan.com/nam/en/locations/miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data. Large institution, not a boutique; lower priority."
+  },
+  {
+    "id": "amerant-bank-private-client",
+    "organization": "Amerant Bank — Private Client, Wealth Management and Trust",
+    "website": "https://www.amerantbank.com/",
+    "type": "wealth_management",
+    "area": "Miami-Dade (Coral Gables community presence)",
+    "audience_alignment": "South Florida bank with a Private Client offering, wealth management, trust services and a program for international investors (strong fit for Latin American newcomers).",
+    "referral_opportunity": "Private bankers serving international investors introduce clients who are settling in Miami; reciprocal referrals.",
+    "enterprise_potential": "Possible client-welcome program for international private clients; requires direct discussion and compliance review.",
+    "contact_channel": "Official contact routes on amerantbank.com (Private Client section).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Site lists Private Client Experience, Wealth Management, Trust Services and an 'International Investors' / 'Investing in the U.S.' offering; references community events in Coral Gables and Miami.",
+        "source_url": "https://www.amerantbank.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data. Headquarters address not captured on the retrieved page."
+  },
+  {
+    "id": "sanctuary-wealth",
+    "organization": "Sanctuary Wealth",
+    "website": "https://www.sanctuarywealth.com/",
+    "type": "wealth_management",
+    "area": "Brickell, Miami",
+    "audience_alignment": "Wealth management platform for independent advisors and partner firms, with a Brickell address.",
+    "referral_opportunity": "Platform-level introduction to partner advisory firms that may want a lifestyle resource for clients; indirect channel.",
+    "enterprise_potential": "Unlikely directly.",
+    "contact_channel": "Official 'Contact' route on sanctuarywealth.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Sanctuary Wealth lists 1450 Brickell Avenue, Suite 2610, Miami, FL 33131 and serves breakaway and independent advisors and partner firms.",
+        "source_url": "https://www.sanctuarywealth.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data. B2B platform; referral value depends on partner firms in South Florida."
+  },
+  {
+    "id": "cresset-south-florida",
+    "organization": "Cresset (West Palm Beach and Boca Raton offices)",
+    "website": "https://cressetcapital.com/",
+    "type": "family_office_services",
+    "area": "West Palm Beach and Boca Raton",
+    "audience_alignment": "Private wealth management and family office services firm with West Palm Beach and Boca Raton offices.",
+    "referral_opportunity": "Family-office services teams can list Biluxr as a lifestyle resource for client families relocating to Palm Beach County.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official office-locations page (https://cressetcapital.com/locations/) with West Palm Beach and Boca Raton office pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Cresset's family office locations include Boca Raton and West Palm Beach.",
+        "source_url": "https://cressetcapital.com/locations/"
+      },
+      {
+        "claim": "Site title: 'Cresset Private Wealth Management & Family Office Services'.",
+        "source_url": "https://cressetcapital.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data."
+  },
+  {
+    "id": "pitcairn-palm-beach",
+    "organization": "Pitcairn (Palm Beach office)",
+    "website": "https://www.pitcairn.com/",
+    "type": "family_office_services",
+    "area": "Palm Beach",
+    "audience_alignment": "Multi-family office ('The Shared Single-Family Office') serving multigenerational families, with a Palm Beach office.",
+    "referral_opportunity": "Family-office advisors can recommend Biluxr for household and lifestyle logistics for families wintering or relocating to Palm Beach.",
+    "enterprise_potential": "Unlikely (client gift policies).",
+    "contact_channel": "Official contact route on pitcairn.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Pitcairn describes itself as 'The Shared Single-Family Office' and lists offices in Philadelphia, New York, Baltimore, Palm Beach and Washington, DC.",
+        "source_url": "https://www.pitcairn.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Keep referrals uncompensated unless counsel approves (SEC Marketing Rule / FINRA gift limits). Organization-level contact only; never request client data."
+  },
+  {
+    "id": "bentley-aston-martin-fort-lauderdale",
+    "organization": "Bentley Fort Lauderdale / Aston Martin Fort Lauderdale",
+    "website": "https://bentleyfortlauderdale.com/",
+    "type": "automotive",
+    "area": "Fort Lauderdale (E Sunrise Blvd)",
+    "audience_alignment": "Bentley and Aston Martin showrooms at the same Fort Lauderdale address.",
+    "referral_opportunity": "Client-care team refers new owners who are recent arrivals; owner events; reciprocal referrals of members' vehicle requests.",
+    "enterprise_potential": "Possible owner-appreciation membership trial at delivery; requires direct discussion.",
+    "contact_channel": "Official dealer contact forms; Bentley Fort Lauderdale line (954) 779-2009.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Bentley Fort Lauderdale at 900 E Sunrise Blvd, Fort Lauderdale, FL 33304; phone 9547792009.",
+        "source_url": "https://www.bentleyfortlauderdale.com/"
+      },
+      {
+        "claim": "Aston Martin Fort Lauderdale lists 900 E Sunrise Blvd, Fort Lauderdale, FL 33304.",
+        "source_url": "https://www.astonmartinfortlauderdale.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Same address suggests a single dealer group; ownership not confirmed. Treat as one relationship."
+  },
+  {
+    "id": "mercedes-benz-of-miami",
+    "organization": "Mercedes-Benz of Miami",
+    "website": "https://www.mercedesbenzofmiami.com/",
+    "type": "automotive",
+    "area": "Miami (NW 167th Street, north Miami-Dade)",
+    "audience_alignment": "High-volume Mercedes-Benz dealer (including top-tier Maybach/AMG buyers) serving Miami-Dade.",
+    "referral_opportunity": "Client-relations team refers new buyers relocating to Miami; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official dealer contact route; main line (305) 707-0147.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Mercedes-Benz of Miami at 1200 N.W. 167th Street; telephone +1 305-707-0147.",
+        "source_url": "https://www.mercedesbenzofmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Broader-market luxury brand; lower audience precision than exotic dealers."
+  },
+  {
+    "id": "lotus-palm-beach",
+    "organization": "Lotus Palm Beach",
+    "website": "https://www.lotuspalmbeach.com/",
+    "type": "automotive",
+    "area": "West Palm Beach",
+    "audience_alignment": "Lotus dealer that also sells pre-owned exotics, serving Palm Beach clients.",
+    "referral_opportunity": "Owner events and deliveries; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official 'Inquire' form; showroom 561-370-7953.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Lotus Palm Beach, 2345 Okeechobee Blvd, West Palm Beach, FL 33409; 561-370-7953.",
+        "source_url": "https://www.lotusofpalmbeach.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Ownership group not confirmed."
+  },
+  {
+    "id": "blackbook-properties",
+    "organization": "Blackbook Properties (Condo Black Book)",
+    "website": "https://www.condoblackbook.com/",
+    "type": "real_estate_brokerage",
+    "area": "Edgewater, Brickell, South Beach, Sunny Isles Beach",
+    "audience_alignment": "Boutique luxury brokerage specializing in South Florida condos and pre-construction branded residences.",
+    "referral_opportunity": "Pre-construction buyers approaching delivery are an ideal hand-off; reciprocal referrals of members' condo needs.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Published general email contact@CondoBlackBook.com; main line (305) 697-7667; office 1900 N Bayshore Dr #1A, Miami.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "'Blackbook Properties is a boutique luxury real estate brokerage specializing in South Florida'; 1900 N Bayshore Dr #1A, Miami, FL 33132; contact (305) 697-7667; contact@CondoBlackBook.com.",
+        "source_url": "https://www.blackbookproperties.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Page also lists individual agent emails; deliberately not recorded."
+  },
+  {
+    "id": "isg-world",
+    "organization": "ISG World",
+    "website": "https://isgworld.com/",
+    "type": "real_estate_brokerage",
+    "area": "South Florida",
+    "audience_alignment": "Luxury real estate firm providing sales and marketing services to developers and financial institutions; works on new branded towers.",
+    "referral_opportunity": "Developer-sales channel: introduce buyer-arrival support across the projects ISG markets.",
+    "enterprise_potential": "Possible through developer clients (reason: ISG provides developer sales and marketing services); requires direct discussion.",
+    "contact_channel": "Official contact route on isgworld.com; main line +1 305-931-6511.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "ISG World describes itself as 'South Florida's Premiere Luxury Real Estate Firm' representing developers and financial institutions with tailor-made sales and marketing services; telephone +13059316511.",
+        "source_url": "https://www.isgworld.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "optimar-international-realty",
+    "organization": "Optimar International Realty",
+    "website": "https://www.optimar.com/",
+    "type": "real_estate_brokerage",
+    "area": "Sunny Isles Beach (adjacent to founding market) and South Florida",
+    "audience_alignment": "Luxury brokerage serving Miami and South Florida, with an international buyer base.",
+    "referral_opportunity": "International buyers need settling-in support after closing; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Published general email info@optimar.com; +1 305-947-0477.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Optimar International Realty, 'Luxury Real Estate Miami & South Florida', 18246 Collins Ave, Sunny Isles Beach; +13059470477; info@optimar.com.",
+        "source_url": "https://www.optimar.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement."
+  },
+  {
+    "id": "avanti-way",
+    "organization": "Avanti Way",
+    "website": "https://avantiway.com/",
+    "type": "real_estate_brokerage",
+    "area": "Miami / Coral Gables",
+    "audience_alignment": "Miami brokerage recognized by local real estate bodies; also runs a family-office investment track.",
+    "referral_opportunity": "Brokerage-level referral of relocating and international buyers; reciprocal referrals.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official contact route on avantiway.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Avanti Way won Best Residential Broker (R.E.A.L Awards, Miami Chamber of Commerce) and Broker of the Year from the Miami Association of Realtors; site has a 'For Family Offices' section.",
+        "source_url": "https://www.avantiway.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Real estate licensee: any compensation tied to referrals must be reviewed by counsel (RESPA Section 8; Chapter 475, Florida Statutes) before any agreement. Not exclusively luxury; lower priority."
+  },
+  {
+    "id": "casa-bella-residences",
+    "organization": "Casa Bella Residences by B&B Italia (Related Group)",
+    "website": "https://www.casabellaresidences.com/",
+    "type": "residential_development",
+    "area": "Downtown Miami (Biscayne Boulevard)",
+    "audience_alignment": "Design-led branded tower in Downtown Miami developed by Related Group.",
+    "referral_opportunity": "Sales gallery introduces buyers ahead of delivery; coordinate with the Related Group relationship.",
+    "enterprise_potential": "Possible as part of a Related Group-level buyer program.",
+    "contact_channel": "Official sales gallery: 1400 Biscayne Blvd., PH 5303; 305 290 1008; published sales email Info@CasaBellaResidences.com.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Casa Bella Residences at 1444 Biscayne Boulevard; Official Sales Gallery 1400 Biscayne Blvd., PH 5303; 305 290 1008; Info@CasaBellaResidences.com.",
+        "source_url": "https://www.casabellaresidences.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Approach via Related Group to avoid parallel outreach."
+  },
+  {
+    "id": "the-perigon-miami-beach",
+    "organization": "The Perigon Miami Beach",
+    "website": "https://theperigonmiamibeach.com/",
+    "type": "residential_development",
+    "area": "Miami Beach (Collins Avenue)",
+    "audience_alignment": "Beachfront residential tower with a residents-only oceanfront restaurant and speakeasy.",
+    "referral_opportunity": "Sales team introduces buyers; Biluxr covers needs beyond the building.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official 'Inquire' / contact page (https://theperigonmiamibeach.com/contact).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "The Perigon: 'A residential masterpiece on the shores of Miami Beach' with an oceanfront restaurant and speakeasy exclusive to residents.",
+        "source_url": "https://www.theperigonmiamibeach.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Delivery status not captured."
+  },
+  {
+    "id": "faena-residences-miami",
+    "organization": "Faena Residences (Miami Beach and Miami River)",
+    "website": "https://www.faena.com/residences",
+    "type": "residential_development",
+    "area": "Miami Beach (Faena District) and Miami River",
+    "audience_alignment": "Branded residences by Faena in Miami Beach and a Miami River project.",
+    "referral_opportunity": "Residential sales team introduces buyers; complementary to Faena's hotel services.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official residences enquiry routes on faena.com.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Faena lists residences in Miami Beach and Miami River.",
+        "source_url": "https://www.faena.com/residences"
+      },
+      {
+        "claim": "Faena Miami Beach residences page describes Faena Hotel Miami Beach's Penthouse Residences.",
+        "source_url": "https://www.faena.com/residences/miami-beach"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Status of each project not captured; confirm with sales."
+  },
+  {
+    "id": "vita-at-grove-isle",
+    "organization": "Vita at Grove Isle",
+    "website": "https://www.vitagroveisle.com/",
+    "type": "residential_development",
+    "area": "Coconut Grove (Grove Isle)",
+    "audience_alignment": "Luxury condos on a 20-acre private island in Biscayne Bay off Coconut Grove.",
+    "referral_opportunity": "Sales team introduces buyers; small island community suits a white-glove arrival program.",
+    "enterprise_potential": "Possible: developer-funded buyer memberships (reason: small, defined buyer group); requires direct discussion.",
+    "contact_channel": "Published sales email info@vitagroveisle.com; +1 (305) 400-7400.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Vita: luxury Coconut Grove condos on 'a 20-acre private island in Biscayne Bay'; inquiries info@vitagroveisle.com, +1 (305) 400-7400.",
+        "source_url": "https://www.vitagroveisle.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Delivery status not captured."
+  },
+  {
+    "id": "alba-palm-beach",
+    "organization": "ALBA Palm Beach",
+    "website": "https://www.albapalmbeach.com/",
+    "type": "residential_development",
+    "area": "West Palm Beach (North Flagler Drive)",
+    "audience_alignment": "New waterfront luxury condominium in West Palm Beach.",
+    "referral_opportunity": "Sales team introduces buyers relocating to Palm Beach County.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official inquiry form; sales line 561.933.5393.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "ALBA Palm Beach, waterfront luxury condos, 4714 N. Flagler Drive, West Palm Beach, FL 33407; 561.933.5393.",
+        "source_url": "https://www.albapalmbeach.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "West Palm Beach is adjacent to the Palm Beach founding market."
+  },
+  {
+    "id": "mandarin-oriental-residences-boca-raton",
+    "organization": "Mandarin Oriental Residences, Boca Raton",
+    "website": "https://www.mandarinoriental.com/en/residences/upcoming/boca-raton",
+    "type": "residential_development",
+    "area": "Boca Raton",
+    "audience_alignment": "Upcoming Mandarin Oriental-branded residences with hotel service in Boca Raton.",
+    "referral_opportunity": "Owner relations / sales team introduces Biluxr for needs beyond hotel services.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official Mandarin Oriental residences page (enquiry route).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Mandarin Oriental lists 'upcoming luxury serviced apartments in Boca Raton featuring legendary hotel service'.",
+        "source_url": "https://www.mandarinoriental.com/en/residences/upcoming/boca-raton"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Brand page; the developer's sales gallery details were not retrieved."
+  },
+  {
+    "id": "mandarin-oriental-residences-west-palm-beach",
+    "organization": "Mandarin Oriental Residences, West Palm Beach",
+    "website": "https://www.mandarinoriental.com/en/residences/upcoming/west-palm-beach",
+    "type": "residential_development",
+    "area": "West Palm Beach",
+    "audience_alignment": "Upcoming Mandarin Oriental-branded residences in West Palm Beach.",
+    "referral_opportunity": "Sales team introduces buyers ahead of delivery.",
+    "enterprise_potential": "Requires direct discussion.",
+    "contact_channel": "Official Mandarin Oriental residences page (enquiry route).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Mandarin Oriental lists 'upcoming luxury serviced apartments in West Palm Beach featuring legendary hotel service'.",
+        "source_url": "https://www.mandarinoriental.com/en/residences/upcoming/west-palm-beach"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Brand page; developer sales details not retrieved."
+  },
+  {
+    "id": "mandarin-oriental-residences-miami",
+    "organization": "Mandarin Oriental Residences, Miami (Brickell Key)",
+    "website": "https://www.mandarinoriental.com/en/residences/upcoming/miami",
+    "type": "residential_development",
+    "area": "Brickell Key, Miami",
+    "audience_alignment": "Upcoming Mandarin Oriental residences in Miami; the brand lists Miami as 'Reopening 2030'.",
+    "referral_opportunity": "Long-horizon relationship; register interest with the sales team.",
+    "enterprise_potential": "Possible later (long lead time to design a buyer program).",
+    "contact_channel": "Official Mandarin Oriental residences page (enquiry route).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Mandarin Oriental publishes an upcoming residences page for Miami.",
+        "source_url": "https://www.mandarinoriental.com/en/residences/upcoming/miami"
+      },
+      {
+        "claim": "Mandarin Oriental's destination list shows 'Miami (Reopening 2030)'.",
+        "source_url": "https://www.mandarinoriental.com/en/residences"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Long timeline; low near-term priority."
+  }
+]

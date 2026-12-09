@@ -193,6 +193,18 @@ test.describe("Command", () => {
       "/command/membership",
       "/command/providers",
       "/command/partnerships",
+      "/command/partnerships/opportunities",
+      "/command/partnerships/pipeline",
+      "/command/partnerships/distribution",
+      "/command/partnerships/direct",
+      "/command/partnerships/strategic",
+      "/command/partnerships/referrals",
+      "/command/partnerships/outreach",
+      "/command/partnerships/negotiations",
+      "/command/partnerships/agreements",
+      "/command/partnerships/benefits",
+      "/command/partnerships/coverage",
+      "/command/partnerships/intelligence",
       "/command/partnerships/new",
       "/command/cohort",
       "/command/analytics",
@@ -279,23 +291,99 @@ test.describe("network", () => {
 
   test("a stage needs its evidence; logging it unlocks the move", async ({ page, context }) => {
     await signInAs(context, page, "admin");
-    await page.goto("/command/partnerships");
+    await page.goto("/command/partnerships/opportunities?q=Stillwater");
     await page.getByRole("link", { name: "Stillwater Spa & Clinic" }).click();
-    await page.waitForURL(/\/command\/partnerships\/.+/);
+    await page.waitForURL(/\/command\/partnerships\/[0-9a-f-]{36}/);
     await expect(page.getByText(/Log call, or meeting, or site visit first/)).toBeVisible();
-    await page.getByRole("button", { name: "In conversation" }).click();
+    await page.getByRole("button", { name: "Discussion" }).click();
     await expect(page.getByRole("alert").filter({ hasText: /Log call/ })).toBeVisible();
     await page.getByLabel("What happened").selectOption("site_visit");
     await page.getByLabel("Summary").fill("Toured the clinic with the medical director.");
     await page.getByRole("button", { name: "Log", exact: true }).click();
     await expect(page.getByText("Toured the clinic with the medical director.")).toBeVisible();
-    await page.getByRole("button", { name: "In conversation" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("In conversation");
+    await page.getByRole("button", { name: "Discussion" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Discussion");
+  });
+
+  test("research relationships carry their sources and stop at researched", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/partnerships/opportunities?kind=referral");
+    await expect(page.getByText(/\d+ relationships?/).first()).toBeVisible();
+    await page.goto("/command/partnerships/intelligence");
+    await expect(page.getByText("From the research library")).toBeVisible();
+    await expect(page.getByText(/Questions for counsel \(\d+\)/)).toBeVisible();
+    await page.goto("/command/partnerships/coverage");
+    await expect(page.getByText("Coverage by market and division")).toBeVisible();
+  });
+
+  test("outreach needs a second approver and founder authorization", async ({ page, context }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/partnerships/opportunities?q=Ridgeline");
+    await page.getByRole("link", { name: "Ridgeline Residences" }).click();
+    await page.waitForURL(/\/command\/partnerships\/[0-9a-f-]{36}/);
+    const record = page.url().split("?")[0]!;
+    await page.goto(`${record}?tab=outreach`);
+    await page.getByLabel("Business email").fill("partnerships@ridgeline.example");
+    await page.getByLabel("Subject").fill("An introduction from Biluxr");
+    await page.getByRole("button", { name: "Draft for approval" }).click();
+    await expect(page.getByText("To partnerships@ridgeline.example")).toBeVisible();
+    // The author cannot approve their own message.
+    await expect(page.getByText("Waiting for a second person to approve.")).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Approve/ })).toHaveCount(0);
+
+    await signInAs(context, page, "admin");
+    await page.goto(`${record}?tab=outreach`);
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Mark as sent" })).toBeVisible();
+    await page.getByRole("button", { name: "Mark as sent" }).click();
+    await expect(
+      page.getByRole("alert").filter({ hasText: /not been authorized by the founder/ }),
+    ).toBeVisible();
+    await expect(page.getByText("Approved, not sent", { exact: true })).toBeVisible();
+  });
+
+  test("a benefit goes live only under a signed agreement, signed by an administrator", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "concierge");
+    await page.goto("/command/partnerships/opportunities?q=Meridian");
+    await page.getByRole("link", { name: "Meridian Yacht Charters" }).click();
+    await page.waitForURL(/\/command\/partnerships\/[0-9a-f-]{36}/);
+    const record = page.url().split("?")[0]!;
+    await page.goto(`${record}?tab=agreements`);
+    await page.getByLabel("Title", { exact: true }).first().fill("Meridian member charter terms");
+    await page.getByRole("button", { name: "Draft agreement" }).click();
+    await expect(page.getByText("Meridian member charter terms")).toBeVisible();
+    await page.locator("#b-title").fill("Priority on weekend day charters");
+    await page.locator("#b-desc").fill("Members are offered weekend slots before public release.");
+    await page.getByRole("button", { name: "Draft benefit" }).click();
+    await expect(page.getByText("Priority on weekend day charters")).toBeVisible();
+    await page.getByRole("button", { name: "Activate" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /signed/i })).toBeVisible();
+
+    await page.getByRole("button", { name: "Legal review" }).click();
+    await page.getByLabel("Legal review note").fill("Counsel reviewed the referral clause.");
+    await page.getByRole("button", { name: "Ready for signature" }).click();
+    await expect(page.getByText("An administrator records the signature.")).toBeVisible();
+
+    await signInAs(context, page, "admin");
+    await page.goto(`${record}?tab=agreements`);
+    await page.getByLabel("Agreement reference").fill("AGR-2026-E2E");
+    await page.getByLabel("Signed on").fill("2026-12-01");
+    await page.getByLabel("Counterparty signatory").fill("A. Costa");
+    await page.getByRole("button", { name: "Record signature" }).click();
+    await expect(page.getByText(/AGR-2026-E2E/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Activate" }).click();
+    await expect(page.getByRole("button", { name: "Suspend" })).toBeVisible();
   });
 
   test("drafts list their sources and send nothing", async ({ page, context }) => {
     await signInAs(context, page, "concierge");
-    await page.goto("/command/partnerships");
+    await page.goto("/command/partnerships/opportunities?q=Meridian");
     await page.getByRole("link", { name: "Meridian Yacht Charters" }).click();
     await page.getByRole("button", { name: "Draft follow-up" }).click();
     await expect(page.getByText(/Draft ready for review. Nothing has been sent./)).toBeVisible();

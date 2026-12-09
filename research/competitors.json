@@ -1,0 +1,167 @@
+[
+  {
+    "id": "ten-technologies",
+    "company": "Ten Technologies Group Plc (formerly Ten Lifestyle Group Plc; AIM: TENG)",
+    "website": "https://www.tengroup.com",
+    "model": "B2B2C. Ten runs concierge and loyalty programmes for banks and premium brands under multi-year contracts and earns platform-as-a-service and technology fees from corporate clients, plus supplier revenue. End members are eligible through a bank card or account; they do not pay Ten directly.",
+    "published_pricing": [],
+    "service_model": "Lifestyle Managers in more than 20 global offices, backed by a proprietary digital platform and AI tools (Talia member assistant, TenMAID, Ten Copilot, Ten Guardian). Covers lifestyle, travel, dining and entertainment. Requests fulfilled digitally grew 23% in FY2026.",
+    "segments": "Wealthy and mass-affluent customers of financial institutions (e.g., HSBC UK Premier, NatWest), HNW/UHNW programmes in AMEA and Japan, and digital-first programmes in the Americas (incl. Lola, part of Booking Holdings).",
+    "partners": "More than fifty corporate clients; named in FY2026 results: HSBC UK, NatWest, Lola (Booking Holdings). Thousands of supplier relationships.",
+    "technology": "Proprietary Ten Digital Platform; AI tools Talia, TenMAID, Ten Copilot, Ten Guardian; Ten PX and Ten VoC. £12.3m invested in platforms and technology in FY2026 (18% of Net Revenue), of which £7.1m capitalised.",
+    "public_financials": "FY ended 31 Aug 2026 (preliminary results, 11 Nov 2026): Net Revenue £69.7m (FY2025 £65.7m); Corporate revenue £60.7m; Supplier revenue £9.0m; Adjusted EBITDA £16.1m (23.1% margin); profit before tax £3.4m; net cash £11.1m; Active Members 461k (FY2025 375k), rising to 545k two months after year end. Source: https://tenlifestylegroup.com/wp-content/uploads/2026/11/TENG_Prelim-RNS-2026.pdf. Annual Report 2026 dated 2 Dec 2026: https://tenlifestylegroup.com/wp-content/uploads/2026/12/Ten-Technologies-Annual-Report-26-Web-1_compressed.pdf (not reviewed).",
+    "basis": "stated",
+    "evidence": [
+      {"claim": "Renamed from Ten Lifestyle Group Plc to Ten Technologies Group Plc with effect from 1 September 2026.", "source_url": "https://tenlifestylegroup.com/wp-content/uploads/2026/11/TENG_Prelim-RNS-2026.pdf", "basis": "stated"},
+      {"claim": "Net Revenue £69.7m and Adjusted EBITDA £16.1m for FY ended 31 Aug 2026.", "source_url": "https://tenlifestylegroup.com/wp-content/uploads/2026/11/TENG_Prelim-RNS-2026.pdf", "basis": "stated"},
+      {"claim": "Active Members 461k at FY2026 year end; 545k two months later.", "source_url": "https://tenlifestylegroup.com/wp-content/uploads/2026/11/TENG_Prelim-RNS-2026.pdf", "basis": "stated"},
+      {"claim": "Revenue model: multi-year contracts generating platform-as-a-service and technology fees from over fifty corporate clients.", "source_url": "https://www.tenlifestylegroup.com/investors/", "basis": "stated"},
+      {"claim": "Implied Net Revenue per Active Member of roughly £150 (£69.7m / 461k). This is a calculation, not a company-reported figure.", "source_url": "https://tenlifestylegroup.com/wp-content/uploads/2026/11/TENG_Prelim-RNS-2026.pdf", "basis": "inferred"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "quintessentially",
+    "company": "Quintessentially (Quintessentially Group / Quintessentially UK Ltd)",
+    "website": "https://www.quintessentially.com",
+    "model": "Members-only lifestyle management and concierge with private and corporate memberships, plus group businesses (as described in secondary sources).",
+    "published_pricing": [],
+    "service_model": "Lifestyle managers handling travel, dining, events and access requests (secondary sources). Current official description not accessible.",
+    "segments": "Private HNW individuals and corporate clients (secondary sources).",
+    "partners": "Not verified.",
+    "technology": "Not verified.",
+    "public_financials": "Not verified from primary filings. Secondary: Wikipedia cites the FT (2022) reporting 2019 accounts showing revenue of £50 million and losses of £4.4 million (https://en.wikipedia.org/wiki/Quintessentially_Group, citing https://www.ft.com/content/670af5d1-9b7b-4ce4-a6c1-704dd9423af7, paywalled). UK Companies House filings would be the primary source and were not reviewed.",
+    "basis": "estimated",
+    "evidence": [
+      {"claim": "Founded in 2000 in London by Aaron Simpson, Paul Drummond and Ben Elliot; privately held.", "source_url": "https://en.wikipedia.org/wiki/Quintessentially_Group", "basis": "inferred"},
+      {"claim": "Official website returned HTTP 403 to automated access on 2026-12-08; no membership prices could be verified.", "source_url": "https://www.quintessentially.com/membership", "basis": "stated"},
+      {"claim": "FT-reported 2019 revenue £50m and loss £4.4m (secondary citation; not independently verified).", "source_url": "https://www.ft.com/content/670af5d1-9b7b-4ce4-a6c1-704dd9423af7", "basis": "inferred"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "knightsbridge-circle",
+    "company": "Knightsbridge Circle",
+    "website": "https://knightsbridgecircle.com",
+    "model": "Private invitation-oriented luxury concierge club (general reputation; not verified this session).",
+    "published_pricing": [],
+    "service_model": "Not verified.",
+    "segments": "Not verified.",
+    "partners": "Not verified.",
+    "technology": "Not verified.",
+    "public_financials": null,
+    "basis": "estimated",
+    "evidence": [
+      {"claim": "Website served only a bot-verification page to automated access on 2026-12-08; no fee, member cap or service details could be verified. Press-reported fee figures were not used because no primary source was reachable.", "source_url": "https://knightsbridgecircle.com", "basis": "stated"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "velocity-black",
+    "company": "Velocity Black",
+    "website": "https://www.velocity.black",
+    "model": "App-led luxury concierge membership. Its acquisition by Capital One (widely reported in 2023) could NOT be verified against a primary source in this audit.",
+    "published_pricing": [],
+    "service_model": "Not verified this session.",
+    "segments": "Not verified this session.",
+    "partners": "Capital One (reported acquirer; unverified).",
+    "technology": "Not verified this session.",
+    "public_financials": null,
+    "basis": "estimated",
+    "evidence": [
+      {"claim": "velocity.black returned HTTP 403 to automated access on 2026-12-08.", "source_url": "https://www.velocity.black", "basis": "stated"},
+      {"claim": "Capital One's Form 10-K filings for FY2023 and FY2025 contain no mention of 'Velocity' (checked by text search). The acquisition was likely immaterial to Capital One's filings, so this neither confirms nor refutes it.", "source_url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000024/cof-20251231.htm", "basis": "stated"},
+      {"claim": "Capital One has a strategic partnership with Inspirato to offer luxury travel within Capital One's booking portal, which suggests Capital One is building premium travel and concierge benefits for cardholders.", "source_url": "https://www.sec.gov/Archives/edgar/data/1820566/000182056625000031/ispo-20241231.htm", "basis": "inferred"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "john-paul",
+    "company": "John Paul (Groupe John Paul, an Accor subsidiary)",
+    "website": "https://johnpaul.com",
+    "model": "Primarily B2B concierge, experiences/events and relationship marketing for financial services, luxury and automotive brands. Also sells a direct 'Elite' annual subscription to private individuals.",
+    "published_pricing": [
+      {"tier": "Elite (individuals, annual subscription)", "price": "Not published (pricing on request via contact form)", "source_url": "https://johnpaul.com/fr/expertises/solution-elite-pour-les-particuliers"}
+    ],
+    "service_model": "Daytime or 24/7 concierge; ticketing division (since 2015) for sold-out events; private jets and VIP access on request. The site cites '+280 concierges d'elite' and 'pres de 300 concierges d'entreprise'. Corporate concierge offering in North America.",
+    "segments": "Large financial-market players, luxury houses, automotive and services companies; private individuals via Elite.",
+    "partners": "Accor (parent, per site header 'Groupe John Paul, filiale Accor').",
+    "technology": "Site lists 'IA & Innovations digitales' as an expertise; specifics not verified.",
+    "public_financials": null,
+    "basis": "stated",
+    "evidence": [
+      {"claim": "Site header identifies 'Groupe John Paul, filiale Accor', so it remains an Accor subsidiary per its own site as of 2026-12-08.", "source_url": "https://johnpaul.com/fr", "basis": "stated"},
+      {"claim": "Offices in Paris, Lisbon, Miami, Toronto and Doha. Miami presence makes it a direct local competitor for Biluxr.", "source_url": "https://johnpaul.com/fr/expertises/service-de-conciergerie-premium", "basis": "stated"},
+      {"claim": "Elite individual subscription includes a dedicated concierge team, 24/7 access and a negotiated-benefits programme; price not published.", "source_url": "https://johnpaul.com/fr/expertises/solution-elite-pour-les-particuliers", "basis": "stated"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "inspirato",
+    "company": "Inspirato (Inspirato Incorporated; private since Feb 2026, acquired by Exclusive Investments, LLC)",
+    "website": "https://www.inspirato.com",
+    "model": "Luxury travel subscription. A one-time initiation fee and annual dues give access to a curated portfolio of leased or managed vacation homes and partner hotels, booked at seasonal member nightly rates. Also an invitation tier priced per year. Revenue mix FY2024: travel $165.8m, subscription $101.2m, rewards and other $12.9m.",
+    "published_pricing": [
+      {"tier": "Club - initiation + first-year dues", "price": "$15,000", "source_url": "https://www.inspirato.com/club/overview/"},
+      {"tier": "Club - annual dues from second year", "price": "$5,500 per year", "source_url": "https://www.inspirato.com/club/overview/"},
+      {"tier": "Invitation tier ('travel as often as you wish')", "price": "From $50,000 per year", "source_url": "https://www.inspirato.com/club/overview/"}
+    ],
+    "service_model": "Pre-trip planning, dedicated care team, on-site service and housekeeping; members-only travel desk; 'Inspirato Bespoke' plans flights, villas, safaris and restaurant access.",
+    "segments": "Affluent and HNW leisure travellers and families.",
+    "partners": "Capital One (strategic partnership for reservations in Capital One's booking portal, per FY2024 10-K); luxury hotel and resort partners; homeowners.",
+    "technology": "Proprietary booking platform; integration with Capital One portal (FY2024 10-K).",
+    "public_financials": "FY2024 (10-K filed 26 Mar 2025): total revenue $279.9m (FY2023 $329.1m); net loss $8.8m; Active Subscriptions 12,200 at 31 Dec 2024 (13,800 at end-2023). Source: https://www.sec.gov/Archives/edgar/data/1820566/000182056625000031/ispo-20241231.htm. Merger with Exclusive Investments, LLC (an affiliate of Exclusive Resorts) at $4.35/share closed 3 Feb 2026; Nasdaq delisted; Form 15 filed 13 Feb 2026 (https://www.sec.gov/Archives/edgar/data/1820566/000182056626000018/ispo-20260203.htm).",
+    "basis": "stated",
+    "evidence": [
+      {"claim": "Club pricing: $15,000 initiation including first-year dues; $5,500 annual dues from second-year renewal; invitation tier from $50,000/year.", "source_url": "https://www.inspirato.com/club/overview/", "basis": "stated"},
+      {"claim": "Subscription revenue comprises initiation fees and recurring dues; billed upfront, non-refundable, typically auto-renewing; generally cancellable on 30 days' notice.", "source_url": "https://www.sec.gov/Archives/edgar/data/1820566/000182056625000031/ispo-20241231.htm", "basis": "stated"},
+      {"claim": "Acquired by Exclusive Investments, LLC; closing 3 Feb 2026. Proxy identifies Exclusive Resorts as an affiliate of Exclusive Investments; price $4.35 per share.", "source_url": "https://www.sec.gov/Archives/edgar/data/1820566/000182056626000005/ispo-20260112.htm", "basis": "stated"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "exclusive-resorts",
+    "company": "Exclusive Resorts",
+    "website": "https://exclusiveresorts.com",
+    "model": "Members-only destination club. A one-time initiation fee for a 10-year plan plus annual dues charged per 'Plan Day' (travel day) give access to a private portfolio of residences. Membership is inheritable and can be placed in a trust; by invitation, with priority for member referrals. Affiliate Exclusive Investments acquired Inspirato in 2026.",
+    "published_pricing": [
+      {"tier": "Standard Membership (10-Year Plan, 15-30 travel days/yr)", "price": "From $195,000 (initiation, upon application approval)", "source_url": "https://exclusiveresorts.com/membership/"},
+      {"tier": "Plus Membership (10-Year Plan, 15-30 travel days/yr)", "price": "From $235,000", "source_url": "https://exclusiveresorts.com/membership/"},
+      {"tier": "Annual Dues (2026)", "price": "$1,835 per Plan Day; site says most families choose 25 Plan Days", "source_url": "https://exclusiveresorts.com/membership/"}
+    ],
+    "service_model": "Personal Ambassador, concierge, and 'The Travel Desk' (unlimited access); member community and events.",
+    "segments": "UHNW and HNW families; multigenerational travel.",
+    "partners": "Resort partners referenced on site (e.g., Rosewood Mayakoba residences); affiliate of Exclusive Investments, LLC.",
+    "technology": "Not verified.",
+    "public_financials": null,
+    "basis": "stated",
+    "evidence": [
+      {"claim": "Standard from $195,000 and Plus from $235,000 for 10-Year Plans; 2026 dues $1,835 per Plan Day.", "source_url": "https://exclusiveresorts.com/membership/", "basis": "stated"},
+      {"claim": "At 25 Plan Days, 2026 annual dues would be about $45,875. This is a calculation from published figures, not a quoted price.", "source_url": "https://exclusiveresorts.com/membership/", "basis": "inferred"},
+      {"claim": "Exclusive Resorts is an affiliate of Exclusive Investments, LLC, acquirer of Inspirato.", "source_url": "https://www.sec.gov/Archives/edgar/data/1820566/000182056626000005/ispo-20260112.htm", "basis": "stated"}
+    ],
+    "verified_on": "2026-12-08"
+  },
+  {
+    "id": "soho-house",
+    "company": "Soho House & Co Inc. (SHCO; taken private January 2026) - membership-economics reference",
+    "website": "https://www.sohohouse.com",
+    "model": "Physical membership clubs (Houses) plus hotels, restaurants, Soho Works and retail. Revenue from annual membership fees, in-House spending and other.",
+    "published_pricing": [
+      {"tier": "Every House (US) annual membership", "price": "Approximately $5,200 per year, excluding local sales taxes (as stated in FY2024 10-K)", "source_url": "https://www.sec.gov/Archives/edgar/data/1846510/000095017025047906/shco-20241229.htm"},
+      {"tier": "Soho Friends annual membership", "price": "Approximately $130 per year (FY2024 10-K)", "source_url": "https://www.sec.gov/Archives/edgar/data/1846510/000095017025047906/shco-20241229.htm"}
+    ],
+    "service_model": "Owned, leased and managed Houses; members-only spaces; no paid marketing for Soho House membership; waitlist-driven.",
+    "segments": "Creative-industry professionals; fastest-growing cohorts Gen Z and Millennials (10-K).",
+    "partners": "Not applicable for this reference.",
+    "technology": "Member app (218,132 active app users at FY2024 end).",
+    "public_financials": "FY2024 (10-K filed 31 Mar 2025): total revenues $1,204m, of which Membership revenues $418m (35%); net loss attributable to SHCO $163.0m; Adjusted EBITDA $131.9m; ~271,500 total members incl. ~212,400 Soho House members; waitlist over 112,000. Source: https://www.sec.gov/Archives/edgar/data/1846510/000095017025047906/shco-20241229.htm. Merger with EH Parent LLC at $9.00/share closed 29 Jan 2026; NYSE delisted (https://www.sec.gov/Archives/edgar/data/1846510/000114036126002807/ef20064097_8k.htm).",
+    "basis": "stated",
+    "evidence": [
+      {"claim": "Membership revenues $418m of $1,204m total revenues in FY2024.", "source_url": "https://www.sec.gov/Archives/edgar/data/1846510/000095017025047906/shco-20241229.htm", "basis": "stated"},
+      {"claim": "Every House annual fee approximately $5,200 excluding local sales taxes.", "source_url": "https://www.sec.gov/Archives/edgar/data/1846510/000095017025047906/shco-20241229.htm", "basis": "stated"},
+      {"claim": "Taken private: merger completed 29 Jan 2026 at $9.00 per share in cash.", "source_url": "https://www.sec.gov/Archives/edgar/data/1846510/000114036126002807/ef20064097_8k.htm", "basis": "stated"}
+    ],
+    "verified_on": "2026-12-08"
+  }
+]

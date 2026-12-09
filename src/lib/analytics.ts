@@ -28,7 +28,10 @@ export type AnalyticsEvent =
   | "engagement.created"
   | "engagement.responded"
   | "partnership.prospect_created"
-  | "partnership.stage_changed";
+  | "partnership.stage_changed"
+  | "outreach.drafted"
+  | "outreach.decided"
+  | "agreement.status_changed";
 
 const SAFE_VALUE = /^[a-z0-9_.:-]{1,64}$/i;
 

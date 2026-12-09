@@ -47,7 +47,7 @@ export function CommandNav({
         label: "Network",
         items: [
           { href: "/command/providers", label: "Providers" },
-          { href: "/command/partnerships", label: "Partnerships" },
+          { href: "/command/partnerships", label: "Partnership Command" },
         ],
       },
       {

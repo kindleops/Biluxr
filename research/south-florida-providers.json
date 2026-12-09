@@ -1,0 +1,2835 @@
+[
+  {
+    "id": "four-seasons-surf-club",
+    "organization": "Four Seasons Hotel at The Surf Club",
+    "website": "https://www.fourseasons.com/surfside/",
+    "area": "Surfside",
+    "division": "hospitality",
+    "category": "Luxury hotel (oceanfront, historic club)",
+    "why": "Iconic Surfside oceanfront address with Michelin-starred The Surf Club Restaurant on property.",
+    "pathway": "via Four Seasons Preferred Partner program (requires host agency/consortium affiliation); direct: property sales for events",
+    "contact_channel": "Meetings & events request-for-proposal page: https://www.fourseasons.com/surfside/meetings-and-events/request-proposal/",
+    "commercial_infrastructure": "Dedicated meetings/events and weddings sales pages; brand preferred-partner program for travel advisors.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official Four Seasons press site lists Four Seasons Hotel at The Surf Club, Surfside, Florida",
+        "source_url": "https://press.fourseasons.com/surfside/"
+      },
+      {
+        "claim": "The Surf Club Restaurant (Surfside) holds one MICHELIN star in the 2026 Florida guide",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "fourseasons.com blocks automated requests (HTTP 403); existence verified via the official Four Seasons press site. Confirm contact page manually."
+  },
+  {
+    "id": "four-seasons-miami",
+    "organization": "Four Seasons Hotel Miami",
+    "website": "https://www.fourseasons.com/miami/",
+    "area": "Brickell",
+    "division": "hospitality",
+    "category": "Luxury hotel (urban)",
+    "why": "Brickell business-district anchor; reliable base for executive members and city stays.",
+    "pathway": "via Four Seasons Preferred Partner program (requires host agency/consortium affiliation); direct: property sales",
+    "contact_channel": "Property meetings & events pages on fourseasons.com/miami/ (manual check required)",
+    "commercial_infrastructure": "Brand preferred-partner program; property sales and events team.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official Four Seasons press site lists Four Seasons Hotel Miami",
+        "source_url": "https://press.fourseasons.com/miami/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "fourseasons.com blocks automated requests (HTTP 403); existence verified via the official Four Seasons press site. Confirm contact page manually."
+  },
+  {
+    "id": "four-seasons-palm-beach",
+    "organization": "Four Seasons Resort Palm Beach",
+    "website": "https://www.fourseasons.com/palmbeach/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury beach resort",
+    "why": "Oceanfront Palm Beach resort favoured for family and seasonal stays.",
+    "pathway": "via Four Seasons Preferred Partner program (requires host agency/consortium affiliation); direct: property sales",
+    "contact_channel": "Weddings/events contact page on fourseasons.com/palmbeach/ (manual check required)",
+    "commercial_infrastructure": "Brand preferred-partner program; resort sales and events team.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official Four Seasons press site lists Four Seasons Resort Palm Beach",
+        "source_url": "https://press.fourseasons.com/palmbeach/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "fourseasons.com blocks automated requests (HTTP 403); existence verified via the official Four Seasons press site. Confirm contact page manually."
+  },
+  {
+    "id": "four-seasons-fort-lauderdale",
+    "organization": "Four Seasons Hotel and Residences Fort Lauderdale",
+    "website": "https://www.fourseasons.com/fortlauderdale/",
+    "area": "Fort Lauderdale",
+    "division": "hospitality",
+    "category": "Luxury beach hotel + residences",
+    "why": "Fort Lauderdale beachfront with MAASS, the city's first Michelin-starred restaurant, on site.",
+    "pathway": "via Four Seasons Preferred Partner program (requires host agency/consortium affiliation); direct: property sales",
+    "contact_channel": "Property meetings & events pages on fourseasons.com/fortlauderdale/ (manual check required)",
+    "commercial_infrastructure": "Brand preferred-partner program; hotel sales team; on-site Michelin-recognised dining.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official press release: MAASS (one star, retained) and Evelyn's (Recommended) earned Michelin honours for a second consecutive year in 2026",
+        "source_url": "https://press.fourseasons.com/fortlauderdale/hotel-news/2026/michelin-honours-for-evelyns-and-maass/"
+      },
+      {
+        "claim": "Official Four Seasons press site lists Four Seasons Fort Lauderdale",
+        "source_url": "https://press.fourseasons.com/fortlauderdale/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "fourseasons.com blocks automated requests (HTTP 403); existence verified via the official Four Seasons press site. Confirm contact page manually."
+  },
+  {
+    "id": "faena-hotel-miami-beach",
+    "organization": "Faena Hotel Miami Beach",
+    "website": "https://www.faena.com/miami-beach",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury hotel + cultural district",
+    "why": "Culture-led Mid-Beach flagship (hotel, Faena Theater, Faena Forum) — strong fit for experiential members.",
+    "pathway": "direct: property sales/leisure sales — preferred partner amenities; events team for buyouts",
+    "contact_channel": "Corporate events page https://www.faena.com/miami-beach/gather/corporate-events and contact page https://www.faena.com/contact-us",
+    "commercial_infrastructure": "Corporate events, weddings and Faena Forum venue sales; in-house event calendar.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"5-Star Luxury Hotel in Miami Beach - Faena Hotel Miami Beach\"; links to corporate events, weddings and Faena Forum venue",
+        "source_url": "https://www.faena.com/miami-beach"
+      },
+      {
+        "claim": "Corporate events page is live",
+        "source_url": "https://www.faena.com/miami-beach/gather/corporate-events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-setai-miami-beach",
+    "organization": "The Setai, Miami Beach",
+    "website": "https://www.thesetaihotel.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury hotel",
+    "why": "Discreet South Beach icon with residence-style suites and spa — classic UHNW preference.",
+    "pathway": "direct: property sales/leisure sales — preferred partner amenities",
+    "contact_channel": "Contact page https://www.thesetaihotel.com/contact ; published general email info@thesetaihotel.com",
+    "commercial_infrastructure": "Property contact/sales channel; press & awards programme; spa.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site title: \"The Setai Miami Beach | Official Site\"; contact page and info@ address published",
+        "source_url": "https://www.thesetaihotel.com/"
+      },
+      {
+        "claim": "Spa page live",
+        "source_url": "https://www.thesetaihotel.com/spa-miami-beach"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Site intermittently sits behind a bot challenge; second fetch succeeded."
+  },
+  {
+    "id": "acqualina-resort",
+    "organization": "Acqualina Resort & Residences",
+    "website": "https://www.acqualinaresort.com/",
+    "area": "Sunny Isles Beach",
+    "division": "hospitality",
+    "category": "Luxury beach resort + residences",
+    "why": "Sunny Isles family/residence-style resort, just north of Bal Harbour; strong spa and kids' programming.",
+    "pathway": "direct: property sales/leisure sales — preferred partner amenities; meetings & events team",
+    "contact_channel": "Meetings & events https://www.acqualinaresort.com/meetings-events/ ; contact https://www.acqualinaresort.com/contact-us/",
+    "commercial_infrastructure": "Meetings/events, weddings, catering and venue pages; press room.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"Miami Beach Luxury Resort and Spa | Acqualina\"; links to meetings & events, weddings, venues",
+        "source_url": "https://www.acqualinaresort.com/"
+      },
+      {
+        "claim": "Meetings & events page live",
+        "source_url": "https://www.acqualinaresort.com/meetings-events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Located in Sunny Isles Beach (adjacent to Bal Harbour), outside the strict coverage list."
+  },
+  {
+    "id": "st-regis-bal-harbour",
+    "organization": "The St. Regis Bal Harbour Resort",
+    "website": "https://www.marriott.com/en-us/hotels/miaxr-the-st-regis-bal-harbour-resort/overview/",
+    "area": "Bal Harbour",
+    "division": "hospitality",
+    "category": "Luxury beach resort",
+    "why": "Bal Harbour flagship next to Bal Harbour Shops; butler service suits high-touch members.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Property sales via marriott.com hotel page (blocked to automated checks); Bal Harbour Village listing https://www.balharbourflorida.com/",
+    "commercial_infrastructure": "Marriott luxury-brand advisor program; property events and sales teams.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Bal Harbour Village official site lists a current event, \"A Greek Christmas at The St. Regis Bal Harbour Resort\", and the resort in its hotel directory",
+        "source_url": "https://www.balharbourflorida.com/events/a-greek-christmas-at-the-st-regis-bal-harbour-resort/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "marriott.com hotel pages block automated requests (HTTP 403); verify property sales contact manually."
+  },
+  {
+    "id": "ritz-carlton-bal-harbour",
+    "organization": "The Ritz-Carlton Bal Harbour, Miami",
+    "website": "https://www.visitbalharbour.com/miami-hotels/ritz-carlton-bal-harbour",
+    "area": "Bal Harbour",
+    "division": "hospitality",
+    "category": "Luxury beach hotel",
+    "why": "Smaller-scale Bal Harbour oceanfront option steps from the Shops.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Property page on ritzcarlton.com (exact URL not machine-verified); Bal Harbour Village hotel listing",
+    "commercial_infrastructure": "Marriott luxury-brand advisor program; property events team.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Bal Harbour Village official site hotel directory lists \"The Ritz-Carlton Bal Harbour, Miami\"",
+        "source_url": "https://www.balharbourflorida.com/"
+      },
+      {
+        "claim": "Visit Bal Harbour hotel listing page resolves",
+        "source_url": "https://www.visitbalharbour.com/miami-hotels/ritz-carlton-bal-harbour"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Could not resolve the ritzcarlton.com property URL automatically; marriott.com hotel pages block automated requests (HTTP 403); verify property sales contact manually."
+  },
+  {
+    "id": "ritz-carlton-key-biscayne",
+    "organization": "The Ritz-Carlton Key Biscayne, Miami",
+    "website": "https://www.ritzcarlton.com/en/hotels/miakb-the-ritz-carlton-key-biscayne-miami/overview/",
+    "area": "Key Biscayne",
+    "division": "hospitality",
+    "category": "Luxury island resort",
+    "why": "The main luxury resort on Key Biscayne — island calm 20 minutes from Brickell.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Events page https://www.ritzcarlton.com/en/hotels/miakb-the-ritz-carlton-key-biscayne-miami/events/",
+    "commercial_infrastructure": "Events, weddings and Marriott group-booking links on property page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official property page: \"The Ritz-Carlton Key Biscayne, Miami | Luxury Key Biscayne Hotel\"",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miakb-the-ritz-carlton-key-biscayne-miami/overview/"
+      },
+      {
+        "claim": "Property events page live",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miakb-the-ritz-carlton-key-biscayne-miami/events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ritz-carlton-south-beach",
+    "organization": "The Ritz-Carlton, South Beach",
+    "website": "https://www.ritzcarlton.com/en/hotels/miasb-the-ritz-carlton-south-beach/overview/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury beach hotel",
+    "why": "Oceanfront South Beach base on Lincoln Road side.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Events page https://www.ritzcarlton.com/en/hotels/miasb-the-ritz-carlton-south-beach/events/",
+    "commercial_infrastructure": "Events and weddings sales pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official property page: \"The Ritz-Carlton, South Beach | Luxury Oceanfront Miami Hotel\"",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miasb-the-ritz-carlton-south-beach/overview/"
+      },
+      {
+        "claim": "Property events page live",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miasb-the-ritz-carlton-south-beach/events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ritz-carlton-fort-lauderdale",
+    "organization": "The Ritz-Carlton, Fort Lauderdale",
+    "website": "https://www.ritzcarlton.com/en/hotels/fllrz-the-ritz-carlton-fort-lauderdale/overview/",
+    "area": "Fort Lauderdale",
+    "division": "hospitality",
+    "category": "Luxury beach hotel",
+    "why": "Beachfront Fort Lauderdale option close to FLL/FXE private aviation.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Events page https://www.ritzcarlton.com/en/hotels/fllrz-the-ritz-carlton-fort-lauderdale/events/",
+    "commercial_infrastructure": "Events and weddings sales pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official property page: \"The Ritz-Carlton, Fort Lauderdale | Luxury Beachfront Hotel\"",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/fllrz-the-ritz-carlton-fort-lauderdale/overview/"
+      },
+      {
+        "claim": "Property events page live",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/fllrz-the-ritz-carlton-fort-lauderdale/events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "ritz-carlton-coconut-grove",
+    "organization": "The Ritz-Carlton Coconut Grove, Miami",
+    "website": "https://www.ritzcarlton.com/en/hotels/miarz-the-ritz-carlton-coconut-grove-miami/overview/",
+    "area": "Coconut Grove",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel",
+    "why": "Quiet Coconut Grove boutique stay near Vizcaya and the bayfront.",
+    "pathway": "via Marriott luxury travel-advisor program (STARS & Luminous — confirm eligibility); direct: property sales",
+    "contact_channel": "Events & weddings page https://www.ritzcarlton.com/en/hotels/miarz-the-ritz-carlton-coconut-grove-miami/events/",
+    "commercial_infrastructure": "Events and weddings sales pages.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official property page: \"The Ritz-Carlton Coconut Grove, Miami | Luxury Boutique Hotel\"",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miarz-the-ritz-carlton-coconut-grove-miami/overview/"
+      },
+      {
+        "claim": "\"Events & Weddings | The Ritz-Carlton Coconut Grove, Miami\" page live",
+        "source_url": "https://www.ritzcarlton.com/en/hotels/miarz-the-ritz-carlton-coconut-grove-miami/events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-breakers-palm-beach",
+    "organization": "The Breakers Palm Beach",
+    "website": "https://www.thebreakers.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury oceanfront resort (independent)",
+    "why": "Palm Beach's landmark independent resort; deep events/production capability for member gatherings.",
+    "pathway": "direct: leisure sales/travel-advisor relations — preferred partner amenities; events & event production team",
+    "contact_channel": "Events hub https://www.thebreakers.com/events (meetings, weddings, event production); contact https://www.thebreakers.com/contact",
+    "commercial_infrastructure": "In-house meetings, weddings and event-production departments.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"The Breakers Palm Beach | Luxury Oceanfront Resort\"; links to /events/meetings, /events/weddings-celebrations, /events/event-production",
+        "source_url": "https://www.thebreakers.com/"
+      },
+      {
+        "claim": "Events hub live",
+        "source_url": "https://www.thebreakers.com/events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-boca-raton",
+    "organization": "The Boca Raton",
+    "website": "https://www.thebocaraton.com/",
+    "area": "Boca Raton",
+    "division": "hospitality",
+    "category": "Luxury resort (multi-property)",
+    "why": "Boca's flagship resort with a dedicated travel-advisor program — the clearest trade entry point in Boca.",
+    "pathway": "direct: travel-advisor program page (\"Trusted Travel Advisors\") — preferred amenities",
+    "contact_channel": "Travel advisors page https://www.thebocaraton.com/travel-advisors/ ; meetings https://www.thebocaraton.com/meetings/",
+    "commercial_infrastructure": "Dedicated travel-advisor page; meetings, weddings and celebrations sales.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official \"The Boca Raton - Travel Advisors\" page addressed to trusted travel advisors booking clients",
+        "source_url": "https://www.thebocaraton.com/travel-advisors/"
+      },
+      {
+        "claim": "Official site links to meetings, weddings and celebrations pages",
+        "source_url": "https://www.thebocaraton.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "eau-palm-beach",
+    "organization": "Eau Resort & Spa (formerly Eau Palm Beach)",
+    "website": "https://www.eauresortandspa.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury beach resort + spa",
+    "why": "Manalapan oceanfront resort with large indoor spa; quieter Palm Beach alternative.",
+    "pathway": "direct: property sales/leisure sales — preferred partner amenities",
+    "contact_channel": "Meetings & events https://www.eauresortandspa.com/meetings-events/ ; contact https://www.eauresortandspa.com/contact/",
+    "commercial_infrastructure": "Meetings/events, weddings, private daybeds and spa sales.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "eaupalmbeach.com redirects to official \"Eau Resort & Spa | Luxury Palm Beach Resort\"",
+        "source_url": "https://www.eauresortandspa.com/"
+      },
+      {
+        "claim": "Meetings & events page live",
+        "source_url": "https://www.eauresortandspa.com/meetings-events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Branding is now \"Eau Resort & Spa\"; domain changed from eaupalmbeach.com."
+  },
+  {
+    "id": "1-hotel-south-beach",
+    "organization": "1 Hotel South Beach",
+    "website": "https://www.1hotels.com/south-beach",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury lifestyle beach hotel",
+    "why": "Large-scale sustainable luxury hotel with strong events and dining calendar.",
+    "pathway": "direct: property sales — corporate events / leisure sales",
+    "contact_channel": "Corporate events https://www.1hotels.com/south-beach/corporate-events ; contact https://www.1hotels.com/south-beach/contact-us",
+    "commercial_infrastructure": "Corporate events team and public events calendar.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"1 Hotel South Beach: Sustainable Luxury Beachfront Hotel\"",
+        "source_url": "https://www.1hotels.com/south-beach"
+      },
+      {
+        "claim": "Corporate events page live",
+        "source_url": "https://www.1hotels.com/south-beach/corporate-events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-betsy-south-beach",
+    "organization": "The Betsy Hotel",
+    "website": "https://www.thebetsyhotel.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel",
+    "why": "Arts-led boutique on Ocean Drive; site states MICHELIN Key award — good for culture-minded members.",
+    "pathway": "direct: property sales — group dining, meetings & venues",
+    "contact_channel": "Meetings & events https://www.thebetsyhotel.com/gather/meetings-events ; contact https://www.thebetsyhotel.com/contact",
+    "commercial_infrastructure": "Meetings/events, venues, weddings and group dining pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site title: \"The Betsy Hotel | MICHELIN Key Award Winner — South Beach Luxury Boutique Hotel\"",
+        "source_url": "https://www.thebetsyhotel.com/"
+      },
+      {
+        "claim": "Meetings & events page live",
+        "source_url": "https://www.thebetsyhotel.com/gather/meetings-events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "MICHELIN Key claim is the hotel's own; not independently checked on guide.michelin.com."
+  },
+  {
+    "id": "the-colony-palm-beach",
+    "organization": "The Colony Palm Beach",
+    "website": "https://thecolonypalmbeach.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel",
+    "why": "Social Palm Beach boutique a block from Worth Avenue; publishes an \"In-Residence Partners\" program.",
+    "pathway": "direct: property events team; potential in-residence partner pathway",
+    "contact_channel": "Plan an event https://thecolonypalmbeach.com/plan-an-event/ ; contact https://thecolonypalmbeach.com/contact-us/",
+    "commercial_infrastructure": "Events page, in-residence partners page, press page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Luxury Beach Hotels Palm Beach, FL | The Colony Palm Beach\"; links to plan-an-event and in-residence-partners pages",
+        "source_url": "https://thecolonypalmbeach.com/"
+      },
+      {
+        "claim": "Events page live",
+        "source_url": "https://thecolonypalmbeach.com/plan-an-event/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-brazilian-court",
+    "organization": "The Brazilian Court Hotel",
+    "website": "https://www.thebraziliancourt.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel",
+    "why": "Intimate Palm Beach hotel housing Café Boulud.",
+    "pathway": "direct: property sales — events, meetings, weddings",
+    "contact_channel": "Events https://www.thebraziliancourt.com/events ; contact https://www.thebraziliancourt.com/contact-location",
+    "commercial_infrastructure": "Events, meetings and weddings sales pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"The Brazilian Court Hotel | A Luxury Palm Beach Hotel\"",
+        "source_url": "https://www.thebraziliancourt.com/"
+      },
+      {
+        "claim": "Events page live",
+        "source_url": "https://www.thebraziliancourt.com/events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "pier-sixty-six",
+    "organization": "Pier Sixty-Six Hotel & Marina",
+    "website": "https://piersixtysix.com/",
+    "area": "Fort Lauderdale",
+    "division": "hospitality",
+    "category": "Luxury resort + superyacht marina",
+    "why": "Resort plus superyacht marina — natural bridge between hospitality and yachting members.",
+    "pathway": "direct: property sales — dedicated meetings and weddings sites",
+    "contact_channel": "Meetings site https://www.piersixtysixmeetings.com/ ; general email info@piersixtysixresort.com",
+    "commercial_infrastructure": "Separate meetings and weddings sales sites; marina operations.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"Pier Sixty-Six | Near Fort Lauderdale Beach\"; links to meetings and weddings sites and publishes info@ email",
+        "source_url": "https://piersixtysix.com/"
+      },
+      {
+        "claim": "Meetings sales site live",
+        "source_url": "https://www.piersixtysixmeetings.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "mr-c-coconut-grove",
+    "organization": "Mr. C Miami – Coconut Grove",
+    "website": "https://www.mrchotels.com/hotels/coconut-grove",
+    "area": "Coconut Grove",
+    "division": "hospitality",
+    "category": "Luxury boutique hotel",
+    "why": "Cipriani-family boutique in Coconut Grove; Italian hospitality with bay views.",
+    "pathway": "direct: property events team",
+    "contact_channel": "Events https://www.mrchotels.com/hotels/coconut-grove/events ; contact https://www.mrchotels.com/hotels/coconut-grove/contact",
+    "commercial_infrastructure": "Events and contact pages.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Mr. C Miami Coconut Grove | Boutique Hotel\"",
+        "source_url": "https://www.mrchotels.com/hotels/coconut-grove"
+      },
+      {
+        "claim": "Events page live",
+        "source_url": "https://www.mrchotels.com/hotels/coconut-grove/events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "esme-miami-beach",
+    "organization": "Esmé Miami Beach",
+    "website": "https://www.esmehotel.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Boutique hotel",
+    "why": "Characterful Española Way boutique; good for younger members and private events.",
+    "pathway": "direct: property sales (published sales email)",
+    "contact_channel": "Published business email sales@esmehotel.com ; private events https://www.esmehotel.com/events/private-events",
+    "commercial_infrastructure": "Sales email and private-events page.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Luxury Boutique Hotel Close to South Beach | Esme Miami Beach\"; publishes sales@ and info@ addresses",
+        "source_url": "https://www.esmehotel.com/"
+      },
+      {
+        "claim": "Private events page live",
+        "source_url": "https://www.esmehotel.com/events/private-events"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-goodtime-hotel",
+    "organization": "The Goodtime Hotel",
+    "website": "https://www.thegoodtimehotel.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Lifestyle hotel",
+    "why": "High-energy South Beach lifestyle hotel with pool club scene.",
+    "pathway": "direct: property sales — meetings & events",
+    "contact_channel": "Meetings & events https://www.thegoodtimehotel.com/meetings-events/ ; contact https://www.thegoodtimehotel.com/contact/",
+    "commercial_infrastructure": "Meetings/events page and events calendar.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"South Beach Miami Hotel | The Goodtime Hotel\"",
+        "source_url": "https://www.thegoodtimehotel.com/"
+      },
+      {
+        "claim": "Meetings & events page live",
+        "source_url": "https://www.thegoodtimehotel.com/meetings-events/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-shelborne-by-proper",
+    "organization": "The Shelborne By Proper",
+    "website": "https://shelborne.com/",
+    "area": "Miami Beach",
+    "division": "hospitality",
+    "category": "Luxury beach hotel",
+    "why": "Proper-managed South Beach beachfront with its own membership programme.",
+    "pathway": "direct: property sales; possible membership-program reciprocity discussion",
+    "contact_channel": "Event spaces https://shelborne.com/event-spaces/ ; membership https://shelborne.com/membership/",
+    "commercial_infrastructure": "Event spaces, weddings and hotel membership programme.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Beachfront Hotel South Beach Miami | The Shelborne By Proper\"",
+        "source_url": "https://shelborne.com/"
+      },
+      {
+        "claim": "\"Miami Beach Hotel Membership | The Shelborne By Proper\" page live",
+        "source_url": "https://shelborne.com/membership/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-ben-west-palm",
+    "organization": "The Ben, Autograph Collection",
+    "website": "https://www.thebenwestpalm.com/",
+    "area": "Palm Beach",
+    "division": "hospitality",
+    "category": "Luxury waterfront hotel (West Palm Beach)",
+    "why": "Waterfront West Palm option close to Kravis Center and Norton Museum.",
+    "pathway": "direct: property sales",
+    "contact_channel": "Official website contact/sales pages (https://www.thebenwestpalm.com/)",
+    "commercial_infrastructure": "Hotel sales team (Marriott Autograph Collection).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"A New Energy - Luxury West Palm Beach Hotel | The Ben\"",
+        "source_url": "https://www.thebenwestpalm.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Autograph Collection brand attribution not verified on-page; site content is script-rendered."
+  },
+  {
+    "id": "signature-opf",
+    "organization": "Signature Aviation — Opa-Locka (OPF)",
+    "website": "https://www.signatureaviation.com/locations/opf",
+    "area": "Miami",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Miami's main private-jet gateway; on-site customs, concierge and limousine coordination.",
+    "pathway": "corporate account / FBO customer relations; referral relationship for arrivals coordination",
+    "contact_channel": "FBO location page with \"Email the FBO\" form: https://www.signatureaviation.com/locations/opf",
+    "commercial_infrastructure": "Concierge, hotel booking, limousine service, on-site customs listed among FBO services; airport partnerships page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Signature Opa-Locka at Miami-Opa Locka Executive Airport, 15001 NW 42nd Ave; 24/7; concierge, customs & immigration on site",
+        "source_url": "https://www.signatureaviation.com/locations/opf"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "signature-mia",
+    "organization": "Signature Aviation — Miami International (MIA)",
+    "website": "https://www.signatureaviation.com/locations/mia",
+    "area": "Miami",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Private terminal at MIA for members connecting to commercial long-haul.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "FBO location page https://www.signatureaviation.com/locations/mia ; support https://www.signatureaviation.com/support/contact-us",
+    "commercial_infrastructure": "National FBO network with location contact forms and airport partnerships.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Signature Aviation MIA location page resolves (page content script-rendered)",
+        "source_url": "https://www.signatureaviation.com/locations/mia"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Page body is script-rendered; only the location route was confirmed."
+  },
+  {
+    "id": "signature-fll",
+    "organization": "Signature Aviation — Fort Lauderdale (FLL)",
+    "website": "https://www.signatureaviation.com/locations/fll",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Private terminal at FLL, close to Fort Lauderdale yacht berths.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "FBO location page https://www.signatureaviation.com/locations/fll",
+    "commercial_infrastructure": "National FBO network with location contact forms.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Signature Aviation FLL location page resolves (page content script-rendered)",
+        "source_url": "https://www.signatureaviation.com/locations/fll"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Page body is script-rendered; only the location route was confirmed."
+  },
+  {
+    "id": "signature-djt",
+    "organization": "Signature Aviation — West Palm Beach (DJT, formerly PBI)",
+    "website": "https://www.signatureaviation.com/locations/DJT-S",
+    "area": "Palm Beach",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Primary private-aviation gateway for Palm Beach season.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "FBO location page https://www.signatureaviation.com/locations/DJT-S",
+    "commercial_infrastructure": "National FBO network; location contact forms.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official page title: \"Signature PBI | Fixed Base Operator (FBO) at Palm Beach Int'l Airport\" (location code now DJT)",
+        "source_url": "https://www.signatureaviation.com/locations/DJT-S"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "FBO sites now use the code DJT (\"President Donald J. Trump International Airport\" per Atlantic Aviation); confirm naming before using in member copy."
+  },
+  {
+    "id": "atlantic-aviation-fxe",
+    "organization": "Atlantic Aviation — Fort Lauderdale Executive (FXE)",
+    "website": "https://www.atlanticaviation.com/locations/fxe",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Busy executive airport serving Fort Lauderdale and Boca corridors.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "Location contact form https://www.atlanticaviation.com/contact-us/?location=FXE",
+    "commercial_infrastructure": "FBO network with trip-planning and location contact tools.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Atlantic Aviation - Fort Lauderdale, Florida (FXE)\"",
+        "source_url": "https://www.atlanticaviation.com/locations/fxe"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "atlantic-aviation-bct",
+    "organization": "Atlantic Aviation — Boca Raton (BCT)",
+    "website": "https://www.atlanticaviation.com/locations/bct",
+    "area": "Boca Raton",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Boca Raton Airport FBO — closest jet access for Boca members.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "Location contact form https://www.atlanticaviation.com/contact-us/?location=BCT",
+    "commercial_infrastructure": "FBO network trip-planning and contact tools.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Atlantic Aviation BCT location page resolves with BCT contact link",
+        "source_url": "https://www.atlanticaviation.com/locations/bct"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "atlantic-aviation-djt",
+    "organization": "Atlantic Aviation — West Palm Beach (DJT, formerly PBI)",
+    "website": "https://www.atlanticaviation.com/locations/djt/",
+    "area": "Palm Beach",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Second major FBO at the Palm Beach airport; useful during peak-season ramp congestion.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "Location contact https://www.atlanticaviation.com/contact-us/?location=DJT",
+    "commercial_infrastructure": "FBO with trip pricing tool, advisories and 24-hour operations.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: Atlantic Aviation West Palm Beach, FL (DJT) at President Donald J. Trump International Airport, 3800 Southern Blvd; 24-hour operations; holiday ramp-compression advisory for Dec 24, 2026–Jan 3, 2027",
+        "source_url": "https://www.atlanticaviation.com/locations/djt/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Presidential TFRs are flagged as ongoing — relevant to member trip planning."
+  },
+  {
+    "id": "sheltair-fll",
+    "organization": "Sheltair Aviation — Fort Lauderdale (FLL)",
+    "website": "https://www.sheltairaviation.com/locations/fll/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "FBO",
+    "why": "Florida-based FBO group with FLL terminal and FXE hangar facilities.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "Published general FBO email info-fll@sheltairaviation.com ; contact https://www.sheltairaviation.com/contact/",
+    "commercial_infrastructure": "FBO and hangar leasing; location-level contact.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Sheltair FLL - FBO & Hangar Services in Fort Lauderdale Airport\"; publishes info-fll@ address",
+        "source_url": "https://www.sheltairaviation.com/locations/fll/"
+      },
+      {
+        "claim": "Sheltair FXE page: hangars & office leasing at Fort Lauderdale Executive",
+        "source_url": "https://www.sheltairaviation.com/locations/fxe/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Page also lists individual staff emails — deliberately not collected."
+  },
+  {
+    "id": "banyan-air-service",
+    "organization": "Banyan Air Service",
+    "website": "https://www.banyanair.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "FBO + aircraft sales/maintenance",
+    "why": "Independent FXE FBO with aircraft sales and maintenance — one-stop aviation partner.",
+    "pathway": "corporate account / FBO customer relations; referral relationship for aircraft sales",
+    "contact_channel": "FBO customer support contact https://www.banyanair.com/contact-fbo-customer-support/",
+    "commercial_infrastructure": "FBO, aircraft sales/brokerage, corporate aircraft service program, events calendar.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: Banyan Air Service is located at Ft. Lauderdale Executive Airport (FXE), midway between Miami and Palm Beach",
+        "source_url": "https://www.banyanair.com/fbo-customer-support/"
+      },
+      {
+        "claim": "FBO customer support contact page live",
+        "source_url": "https://www.banyanair.com/contact-fbo-customer-support/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Homepage returned a Cloudflare 520 error on one check; subpages loaded."
+  },
+  {
+    "id": "jet-aviation-palm-beach",
+    "organization": "Jet Aviation — West Palm Beach FBO",
+    "website": "https://www.jetaviation.com/location/palm-beach/",
+    "area": "Palm Beach",
+    "division": "aviation",
+    "category": "FBO + charter/management",
+    "why": "Global operator's Palm Beach FBO, also offering charter and aircraft management.",
+    "pathway": "corporate account / FBO customer relations",
+    "contact_channel": "Published FBO email djtfbo@jetaviation.com ; FBO page https://www.jetaviation.com/location/palm-beach/",
+    "commercial_infrastructure": "FBO, charter, aircraft sales and management services.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: Jet Aviation Palm Beach FBO, 1515 Perimeter Road, West Palm Beach; 24 hours; FBO contact email djtfbo@jetaviation.com",
+        "source_url": "https://www.jetaviation.com/location/palm-beach/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "A named FBO contact appears on the page — not collected."
+  },
+  {
+    "id": "jet-linx-boca-raton",
+    "organization": "Jet Linx — Boca Raton base",
+    "website": "https://jetlinx.com/locations/",
+    "area": "Boca Raton",
+    "division": "aviation",
+    "category": "Private jet operator (jet card / management)",
+    "why": "Local-base private jet company in Boca; jet card suits members flying regularly.",
+    "pathway": "referral relationship / corporate account with local base",
+    "contact_channel": "Published base email bocaraton@jetlinx.com (3700 Airport Rd, Boca Raton)",
+    "commercial_infrastructure": "Local base teams, jet card program, Base Partner Program.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official locations page lists BOCA RATON base at 3700 Airport Rd, Boca Raton, FL with bocaraton@jetlinx.com",
+        "source_url": "https://jetlinx.com/locations/"
+      },
+      {
+        "claim": "Base Partner Program page describes local-ownership base model",
+        "source_url": "https://jetlinx.com/base-partner-program/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Verify Part 135 certificate details on FAA records before contracting."
+  },
+  {
+    "id": "jet-linx-miami",
+    "organization": "Jet Linx — Miami base (Opa-locka)",
+    "website": "https://jetlinx.com/locations/",
+    "area": "Miami",
+    "division": "aviation",
+    "category": "Private jet operator (jet card / management)",
+    "why": "Miami base at Opa-locka for members on the Miami side.",
+    "pathway": "referral relationship / corporate account with local base",
+    "contact_channel": "Published base email miami@jetlinx.com (4200 NW 145th St, Opa-locka)",
+    "commercial_infrastructure": "Local base team, jet card program.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official locations page lists MIAMI base at 4200 NW 145th St, Opa-locka, FL with miami@jetlinx.com",
+        "source_url": "https://jetlinx.com/locations/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Verify Part 135 certificate details on FAA records before contracting."
+  },
+  {
+    "id": "monarch-air-group",
+    "organization": "Monarch Air Group",
+    "website": "https://monarchairgroup.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "Charter broker",
+    "why": "Fort Lauderdale-based charter broker; useful for ad-hoc and Caribbean routes.",
+    "pathway": "referral relationship (broker) — confirm commission terms in writing",
+    "contact_channel": "Contact page https://monarchairgroup.com/contact-us/",
+    "commercial_infrastructure": "Charter, cargo and aircraft-management sales desk.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official contact page: office at 610 SW 34th St, Fort Lauderdale; states Monarch Air Group LLC is not an aircraft operator and acts as a charter broker (DOT 14 CFR part 295)",
+        "source_url": "https://monarchairgroup.com/contact-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Broker, not operator — operational control sits with third-party Part 135 carriers."
+  },
+  {
+    "id": "tropic-ocean-airways",
+    "organization": "Tropic Ocean Airways",
+    "website": "https://flytropic.com/",
+    "area": "Fort Lauderdale",
+    "division": "aviation",
+    "category": "Seaplane operator (scheduled + private charter)",
+    "why": "Seaplane charters from Fort Lauderdale/Miami to the Bahamas and Keys, incl. plane-to-boat — distinctive member experience.",
+    "pathway": "direct: private charter desk; partner program (resort partners listed)",
+    "contact_channel": "Contact https://flytropic.com/contact/ ; published reservations@flytropic.com",
+    "commercial_infrastructure": "Private charter, Miami seaplane day trips, plane-to-boat, named resort partners (e.g., Baker's Bay, Little Palm Island).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"Private Charter & Scheduled Flights | Tropic Ocean Airways\"; services include private charters, Miami seaplane day trips, plane-to-boat; new Fort Lauderdale–Key West flights",
+        "source_url": "https://flytropic.com/contact/"
+      },
+      {
+        "claim": "Partners page lists resort partners",
+        "source_url": "https://flytropic.com/partners/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Confirm operator certificate on FAA records before contracting."
+  },
+  {
+    "id": "fraser-yachts",
+    "organization": "Fraser Yachts",
+    "website": "https://www.fraseryachts.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Superyacht charter & sales broker",
+    "why": "Global superyacht broker with a large Fort Lauderdale charter team.",
+    "pathway": "referral relationship / charter broker partnership (commission-share to be agreed)",
+    "contact_channel": "Charter broker contact page https://www.fraseryachts.com/en/contact-a-charter-broker/",
+    "commercial_infrastructure": "Charter, sales, management and crew divisions; partners page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official \"Contact a yacht charter broker\" page lists multiple charter brokers based in Fort Lauderdale",
+        "source_url": "https://www.fraseryachts.com/en/contact-a-charter-broker/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Individual broker names appear on the page — not collected."
+  },
+  {
+    "id": "burgess-yachts",
+    "organization": "Burgess",
+    "website": "https://www.burgessyachts.com/en",
+    "area": "Miami",
+    "division": "yachts",
+    "category": "Superyacht charter & sales broker",
+    "why": "Top-tier superyacht house with Miami and Palm Beach offices and a corporate charter offer.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Contact page https://www.burgessyachts.com/en/contact-us ; corporate charter https://www.burgessyachts.com/en/charter-a-yacht/corporate-yacht-charter",
+    "commercial_infrastructure": "Charter, sales, management; strategic partners program; corporate charter desk.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official contact page lists offices including Miami and Palm Beach",
+        "source_url": "https://www.burgessyachts.com/en/contact-us"
+      },
+      {
+        "claim": "Corporate yacht charter page live",
+        "source_url": "https://www.burgessyachts.com/en/charter-a-yacht/corporate-yacht-charter"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "northrop-and-johnson",
+    "organization": "Northrop & Johnson",
+    "website": "https://www.northropandjohnson.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Superyacht charter & sales broker",
+    "why": "Long-established broker with Fort Lauderdale and Palm Beach offices and a charter fleet listing.",
+    "pathway": "referral relationship / charter broker partnership; strategic partners program",
+    "contact_channel": "Contact page https://www.northropandjohnson.com/contact",
+    "commercial_infrastructure": "Charter and sales teams; strategic partners page; events program.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official offices page lists North America offices in Fort Lauderdale, Palm Beach and Naples, Florida",
+        "source_url": "https://www.northropandjohnson.com/brokerage-offices"
+      },
+      {
+        "claim": "Homepage links to charter fleet, strategic partners and events",
+        "source_url": "https://www.northropandjohnson.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "denison-yachting",
+    "organization": "Denison Yachting",
+    "website": "https://www.denisonyachtsales.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Yacht sales & superyacht charter",
+    "why": "Fort Lauderdale-headquartered brokerage with a charter desk.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Published charter email charter@denisonyachting.com ; contact https://www.denisonyachtsales.com/contact-us",
+    "commercial_infrastructure": "Charter desk and large sales brokerage.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official contact page: headquarters 1550 SE 17th Street, Fort Lauderdale; charter email charter@denisonyachting.com",
+        "source_url": "https://www.denisonyachtsales.com/contact-us"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "iyc",
+    "organization": "IYC",
+    "website": "https://iyc.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Superyacht charter, sales & management",
+    "why": "Major superyacht firm with a downtown Fort Lauderdale office and online charter reservations.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Contact https://iyc.com/contact-us/ ; offices https://iyc.com/contact/",
+    "commercial_infrastructure": "Charter, sales, charter management; events presence at boat shows.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official offices page lists Fort Lauderdale office at 110 East Broward Boulevard, Suite 1650",
+        "source_url": "https://iyc.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "worth-avenue-yachts",
+    "organization": "Worth Avenue Yachts",
+    "website": "https://www.worthavenueyachts.com/",
+    "area": "Palm Beach",
+    "division": "yachts",
+    "category": "Yacht sales & charter broker",
+    "why": "Palm Beach-rooted broker with Fort Lauderdale presence and corporate charter.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "About/contact https://www.worthavenueyachts.com/about-us/",
+    "commercial_infrastructure": "Charter and sales teams; corporate yacht charter; boat-show presence.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official about page lists office locations including Palm Beach and Fort Lauderdale and a corporate yacht charter offer",
+        "source_url": "https://www.worthavenueyachts.com/about-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "edmiston",
+    "organization": "Edmiston",
+    "website": "https://www.edmiston.com/",
+    "area": "Miami",
+    "division": "yachts",
+    "category": "Superyacht charter & sales broker",
+    "why": "Global superyacht broker with a Miami office.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Enquiry form https://www.edmiston.com/contact/",
+    "commercial_infrastructure": "Charter, sales and charter-management teams.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official contact page lists \"Miami\" among locations with enquiry form",
+        "source_url": "https://www.edmiston.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "camper-and-nicholsons",
+    "organization": "Camper & Nicholsons",
+    "website": "https://camperandnicholsons.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Superyacht charter, sales & management",
+    "why": "Heritage superyacht house with Fort Lauderdale and Miami offices.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Contact form https://camperandnicholsons.com/contact (choose \"Charter a Yacht\"); charter team https://camperandnicholsons.com/charter-a-yacht/charter-team",
+    "commercial_infrastructure": "Charter team, sales team, new-build and management.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official office directory lists Fort Lauderdale (1700 SW 17th Street) and Miami (777 Brickell Avenue) offices",
+        "source_url": "https://camperandnicholsons.com/office"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "moran-yacht-ship",
+    "organization": "Moran Yacht & Ship",
+    "website": "https://www.moranyachts.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Superyacht charter, sales & construction",
+    "why": "Fort Lauderdale-based superyacht specialist with a charter broker team.",
+    "pathway": "referral relationship / charter broker partnership",
+    "contact_channel": "Charter broker contact https://www.moranyachts.com/luxury-yacht-charter/contact-a-yacht-charter-broker/",
+    "commercial_infrastructure": "Charter, sales and new construction teams.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official contact page: Fort Lauderdale office at 1300 SE 17th Street, Ste. 204",
+        "source_url": "https://www.moranyachts.com/contact/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "allied-marine",
+    "organization": "Allied Marine",
+    "website": "https://alliedmarine.com/",
+    "area": "Fort Lauderdale",
+    "division": "yachts",
+    "category": "Yacht sales, charter & service (Ferretti Group dealer)",
+    "why": "Fort Lauderdale yacht dealer/broker with charter and service yard.",
+    "pathway": "referral relationship / charter partnership",
+    "contact_channel": "Contact via https://alliedmarine.com/ (Contact Us)",
+    "commercial_infrastructure": "Charter search and charter management, sales, service yard, boat-show events.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site lists Fort Lauderdale location, charter search and charter management, and yachts for sale located in Fort Lauderdale and Miami",
+        "source_url": "https://alliedmarine.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "yacht-haven-grande-miami",
+    "organization": "Yacht Haven Grande Miami at Island Gardens (IGY Marinas)",
+    "website": "https://www.igymarinas.com/marinas/yacht-haven-grande-miami-island-gardens-marina/",
+    "area": "Miami",
+    "division": "yachts",
+    "category": "Superyacht marina (Watson Island)",
+    "why": "Superyacht berths on Watson Island between Downtown and Miami Beach; restaurants on site.",
+    "pathway": "direct: marina sales/concierge — referral relationship for berthing and events",
+    "contact_channel": "Marina contact https://www.igymarinas.com/marinas/yacht-haven-grande-miami-island-gardens-marina/contact/",
+    "commercial_infrastructure": "Marina events page; IGY strategic partners program.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official IGY page: \"Yacht Haven Grande Miami at Island Gardens - IGY Marinas\"",
+        "source_url": "https://www.igymarinas.com/marinas/yacht-haven-grande-miami-island-gardens-marina/"
+      },
+      {
+        "claim": "Island Gardens site links to the IGY marina and describes the mega-yacht marina on Biscayne Bay",
+        "source_url": "https://islandgardens.com/the-deck"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "miami-beach-marina",
+    "organization": "Miami Beach Marina (Suntex Marinas)",
+    "website": "https://miamibeachmarina.com/",
+    "area": "Miami Beach",
+    "division": "yachts",
+    "category": "Full-service marina",
+    "why": "South Beach marina — departure point for day charters.",
+    "pathway": "direct: marina office — referral relationship",
+    "contact_channel": "Official website contact (https://miamibeachmarina.com/)",
+    "commercial_infrastructure": "Full-service marina operations.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Miami Beach Marina, Full Service Marina, Florida | Suntex Marinas\"",
+        "source_url": "https://miamibeachmarina.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "carey-international",
+    "organization": "Carey International",
+    "website": "https://www.carey.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Chauffeured transportation (global network)",
+    "why": "Global chauffeur standard with Miami service and a formal travel-partner commission program.",
+    "pathway": "via Carey travel partner program (commission; IATA/ARC/TRUE/CLIA IDs recognised, otherwise partner inquiry form)",
+    "contact_channel": "Travel partners page https://www.carey.com/business/travel-partners/",
+    "commercial_infrastructure": "Travel-partner program, account managers, CareyConnect/API booking.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official travel partners page: commission on bookings, no minimum volume; partner inquiry form; Miami listed among served cities",
+        "source_url": "https://www.carey.com/business/travel-partners/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "blacklane",
+    "organization": "Blacklane",
+    "website": "https://www.blacklane.com/en/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Chauffeur service (global network)",
+    "why": "App-based premium chauffeur incl. Miami–West Palm Beach transfers.",
+    "pathway": "via Blacklane travel-agency program / corporate account",
+    "contact_channel": "Travel agencies page https://www.blacklane.com/en/travel-agencies/",
+    "commercial_infrastructure": "Travel-agency and corporate account solutions; strategic partnerships.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Professional Car Service between Miami and West Palm Beach\"",
+        "source_url": "https://www.blacklane.com/en/city-to-city/miami-palm-beach/"
+      },
+      {
+        "claim": "Official page: \"Global Chauffeur Solutions for Travel Agencies\"",
+        "source_url": "https://www.blacklane.com/en/travel-agencies/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "empire-cls",
+    "organization": "EmpireCLS",
+    "website": "https://www.empirecls.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Chauffeured transportation (global network)",
+    "why": "Corporate-grade chauffeur network listing Miami service.",
+    "pathway": "corporate account / partner program",
+    "contact_channel": "Partners https://www.empirecls.com/partners/ ; contact https://www.empirecls.com/contact/",
+    "commercial_infrastructure": "Business car service, meetings & groups, partners page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site lists Miami, FL among served cities and describes a 1,000-city network",
+        "source_url": "https://www.empirecls.com/"
+      },
+      {
+        "claim": "Partners page live",
+        "source_url": "https://www.empirecls.com/partners/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "prestige-luxury-rentals",
+    "organization": "Prestige Luxury Rentals",
+    "website": "https://prestigeluxuryrentals.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Exotic car rental + chauffeur",
+    "why": "Miami exotic/luxury fleet (Rolls-Royce, Lamborghini, etc.) with chauffeur and yacht add-ons.",
+    "pathway": "referral relationship / corporate account",
+    "contact_channel": "Contact via https://prestigeluxuryrentals.com/about-us/ (Contact Us)",
+    "commercial_infrastructure": "Rental, chauffeur and yacht rental services; multi-city footprint including Boca Raton.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Exotic & Luxury Car Rental Miami | Prestige Luxury Rentals\"; services menu includes Chauffeur and Miami Yacht Rentals",
+        "source_url": "https://prestigeluxuryrentals.com/about-us/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "mph-club",
+    "organization": "mph club",
+    "website": "https://mphclub.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Exotic car rental",
+    "why": "Exotic fleet with hotel/airport delivery (incl. Opa-locka Executive) across South Florida.",
+    "pathway": "referral relationship / affiliate program; corporate events",
+    "contact_channel": "Official website contact page (https://mphclub.com/)",
+    "commercial_infrastructure": "Affiliate program, memberships, corporate events, delivery service.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: operating across Miami (HQ Miami Gardens), Fort Lauderdale, West Palm Beach, Boca Raton; delivery, chauffeur, affiliate program and memberships listed",
+        "source_url": "https://mphclub.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Site blocks some automated clients."
+  },
+  {
+    "id": "imagine-lifestyles",
+    "organization": "Imagine Lifestyles",
+    "website": "https://imaginelifestyles.com/",
+    "area": "Miami",
+    "division": "mobility",
+    "category": "Exotic car rental + concierge",
+    "why": "Exotic cars, chauffeurs and aircraft charter under one booking desk.",
+    "pathway": "referral relationship / corporate account",
+    "contact_channel": "Contact https://imaginelifestyles.com/contact/ ; reservations email published on site",
+    "commercial_infrastructure": "Concierge services, chauffeurs, aircraft charter, monthly rentals.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official concierge page lists Miami exotic car rentals, chauffeurs and concierge services",
+        "source_url": "https://imaginelifestyles.com/concierge-services/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Partly a concierge itself — possible competitor as well as supplier."
+  },
+  {
+    "id": "latelier-joel-robuchon-miami",
+    "organization": "L'Atelier de Joël Robuchon Miami",
+    "website": "https://latelier-miami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 2 MICHELIN stars",
+    "why": "Florida's only two-star restaurant (2026) — headline dining for members.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Group dining https://latelier-miami.com/group-dining/ ; published events@thebastioncollection.com",
+    "commercial_infrastructure": "Group dining page and Bastion Collection events team.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Holds two MICHELIN stars (2026), Miami Design District",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with group-dining page and events email",
+        "source_url": "https://latelier-miami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "le-jardinier-miami",
+    "organization": "Le Jardinier Miami",
+    "website": "https://www.lejardinier-miami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Vegetable-forward one-star in the Design District, sister to L'Atelier.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private events https://www.lejardinier-miami.com/private-events",
+    "commercial_infrastructure": "Private events page; Bastion Collection group.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026)",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with private events page",
+        "source_url": "https://www.lejardinier-miami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "cote-miami",
+    "organization": "COTE Miami",
+    "website": "https://www.cotekoreansteakhouse.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Korean steakhouse one-star in the Design District; strong private dining.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Published events email event@cotemiami.com ; events https://www.cotekoreansteakhouse.com/events",
+    "commercial_infrastructure": "Events team per location (Gracious Hospitality group).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026)",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site lists event@cotemiami.com for Cote Miami events",
+        "source_url": "https://www.cotekoreansteakhouse.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "boia-de",
+    "organization": "Boia De",
+    "website": "https://www.boiaderestaurant.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Beloved neighborhood Italian one-star — hard table.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private events https://www.boiaderestaurant.com/private-events/",
+    "commercial_infrastructure": "Private events page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026), Buena Vista",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with private events page",
+        "source_url": "https://www.boiaderestaurant.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "elcielo-miami",
+    "organization": "Elcielo Miami",
+    "website": "https://elcielo.com.co/miami/",
+    "area": "Brickell",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Colombian tasting menu on the Miami River in Brickell.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Official website reservations/contact (https://elcielo.com.co/miami/)",
+    "commercial_infrastructure": "Restaurant group with multiple locations.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026), Brickell",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official page title: \"Elcielo Miami - Michelin Star Restaurant\"",
+        "source_url": "https://elcielo.com.co/miami/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "hiden",
+    "organization": "Hiden",
+    "website": "https://hidenmiami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (omakase)",
+    "why": "Hidden-door Wynwood omakase — memorable, small-format.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Contact https://hidenmiami.com/contact/",
+    "commercial_infrastructure": "Contact page; small-capacity buyouts likely.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026), Wynwood",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site \"HIDEN - Japanese Fine dining experience\", Wynwood",
+        "source_url": "https://hidenmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "los-felix",
+    "organization": "Los Félix",
+    "website": "https://www.losfelixmiami.com/",
+    "area": "Coconut Grove",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star + Green Star",
+    "why": "Coconut Grove Meso-American one-star with Green Star.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private events https://www.losfelixmiami.com/private-events",
+    "commercial_infrastructure": "Large parties and private events pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star and a Green Star (2026), Coconut Grove",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with large parties and private events pages",
+        "source_url": "https://www.losfelixmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "mutra",
+    "organization": "Mutra",
+    "website": "https://mutramiami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (kosher)",
+    "why": "New 2026 star; first kosher restaurant to earn a MICHELIN star — key for kosher-observant members.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private events https://mutramiami.com/pages/private-events",
+    "commercial_infrastructure": "Private events and contact pages.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "New one MICHELIN star in 2026, North Miami",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with private events page",
+        "source_url": "https://mutramiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "ogawa",
+    "organization": "Ogawa",
+    "website": "https://ogawamiami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (omakase)",
+    "why": "Kyoto-style omakase with private Japanese garden in Little River.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Published general email info@ogawamiami.com",
+    "commercial_infrastructure": "Small-format venue; general email published.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026), Little River",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site: Little River Japanese experience with private garden; info@ email published",
+        "source_url": "https://ogawamiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "shingo",
+    "organization": "SHINGO",
+    "website": "https://www.shingomiami.com/",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (omakase)",
+    "why": "14-seat omakase in Coral Gables, starred 2024–2026.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Reservations via official website (https://www.shingomiami.com/)",
+    "commercial_infrastructure": "14-seat venue; reservations system.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"SHINGO 2026 | 2025 | 2024 One MICHELIN Star\", 14-seat omakase in Coral Gables",
+        "source_url": "https://www.shingomiami.com/"
+      },
+      {
+        "claim": "Listed as one-star in 2026",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Located in Coral Gables (Miami-Dade), adjacent to Coconut Grove."
+  },
+  {
+    "id": "stubborn-seed",
+    "organization": "Stubborn Seed",
+    "website": "https://www.stubbornseed.com/",
+    "area": "Miami Beach",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star + Green Star",
+    "why": "South of Fifth one-star with Green Star.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Official website (bot-protected) — private events via site",
+    "commercial_infrastructure": "Restaurant group events team (via official site).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star and a Green Star (2026), Miami Beach (South of Fifth)",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Official site blocks automated access (Cloudflare); verified via Greater Miami CVB 2026 Michelin list. Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "the-surf-club-restaurant",
+    "organization": "The Surf Club Restaurant (Thomas Keller)",
+    "website": "https://www.thesurfclubrestaurant.com/",
+    "area": "Surfside",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Thomas Keller's one-star inside Four Seasons at The Surf Club.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Via Four Seasons Surf Club property dining/events or official website",
+    "commercial_infrastructure": "Hotel-operated dining with property events team.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Holds one MICHELIN star (2026), Surfside",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Restaurant website returned HTTP 503 during checks. Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "maass",
+    "organization": "MAASS",
+    "website": "https://www.fourseasons.com/fortlauderdale/dining/restaurants/maass",
+    "area": "Fort Lauderdale",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star",
+    "why": "Fort Lauderdale's first Michelin-starred restaurant, at Four Seasons Fort Lauderdale.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Via Four Seasons Fort Lauderdale dining/events",
+    "commercial_infrastructure": "Hotel-operated with property events team.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official Four Seasons press release (2026): MAASS star retained for second consecutive year",
+        "source_url": "https://press.fourseasons.com/fortlauderdale/hotel-news/2026/michelin-honours-for-evelyns-and-maass/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "fourseasons.com blocks automated requests (HTTP 403); existence verified via the official Four Seasons press site. Confirm contact page manually."
+  },
+  {
+    "id": "emelina",
+    "organization": "Emelina",
+    "website": "https://www.exploretock.com/emelina-west-palm-beach",
+    "area": "Palm Beach",
+    "division": "dining",
+    "category": "Fine dining — 1 MICHELIN star (Cuban tasting menu)",
+    "why": "New 2026 star in West Palm Beach — Palm Beach County's only starred restaurant.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Reservations via Tock (no standalone website found)",
+    "commercial_infrastructure": "Small tasting-menu venue; reservations via Tock.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Emelina (West Palm Beach) listed with one MICHELIN star, new in 2026",
+        "source_url": "https://blog.resy.com/2026/05/michelin-miami/"
+      },
+      {
+        "claim": "Time Out: Emelina in West Palm Beach holds one star in the 2026 guide",
+        "source_url": "https://www.timeout.com/miami/news/these-miami-restaurants-were-just-added-to-the-michelin-guide-052926"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "No official website located; restaurant domain guess failed. Tock URL taken from secondary sources, not fetched. Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "krus-kitchen",
+    "organization": "Krüs Kitchen",
+    "website": "https://www.kruskitchen.com/",
+    "area": "Coconut Grove",
+    "division": "dining",
+    "category": "Fine dining — MICHELIN Green Star",
+    "why": "Coconut Grove seasonal kitchen with Green Star and wine shop.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private events via official website (Private Events / Large Parties pages)",
+    "commercial_infrastructure": "Private events, large parties and wine shop.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Listed as a MICHELIN Green Star (2026), Coconut Grove",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      },
+      {
+        "claim": "Official site with Private Events and Large Parties pages",
+        "source_url": "https://www.kruskitchen.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Michelin status per Greater Miami CVB 2026 list (guide published May 2026); guide.michelin.com did not render for automated fetch — re-confirm on the official guide before citing a star in member-facing copy."
+  },
+  {
+    "id": "carbone-miami",
+    "organization": "Carbone Miami (Major Food Group)",
+    "website": "https://carbonemiami.com/",
+    "area": "Miami Beach",
+    "division": "dining",
+    "category": "Fine dining — Italian-American",
+    "why": "The hardest table in South Beach; MFG also runs ZZ's Club and other Miami venues.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Major Food Group private events https://www.majorfood.com/private-events ; published events@majorfood.com",
+    "commercial_infrastructure": "Group-wide private events team and catering.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official Carbone Miami site; reservations email published",
+        "source_url": "https://carbonemiami.com/"
+      },
+      {
+        "claim": "Major Food Group site publishes events@majorfood.com and a private events page",
+        "source_url": "https://www.majorfood.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "zuma-miami",
+    "organization": "Zuma Miami",
+    "website": "https://www.zumarestaurant.com/en/miami",
+    "area": "Miami",
+    "division": "dining",
+    "category": "Contemporary Japanese (izakaya)",
+    "why": "Downtown riverfront izakaya; reliable private dining for groups.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private dining https://www.zumarestaurant.com/en/miami/private-dining",
+    "commercial_infrastructure": "Private dining team (Azumi group).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official page: \"Japanese restaurant in downtown Miami | Zuma\"; private dining page linked",
+        "source_url": "https://www.zumarestaurant.com/en/miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "joes-stone-crab",
+    "organization": "Joe's Stone Crab",
+    "website": "https://www.joesstonecrab.com/",
+    "area": "Miami Beach",
+    "division": "dining",
+    "category": "Iconic seafood (since 1913)",
+    "why": "Miami Beach institution; stone-crab season pull for visiting members.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private dining https://www.joesstonecrab.com/private-dining/",
+    "commercial_infrastructure": "Private dining page.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Joe's Stone Crab | Seafood Restaurant in Miami Beach, FL\"; private dining page",
+        "source_url": "https://www.joesstonecrab.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "papi-steak",
+    "organization": "Papi Steak",
+    "website": "https://papisteak.com/",
+    "area": "Miami Beach",
+    "division": "dining",
+    "category": "Steakhouse (Groot Hospitality)",
+    "why": "High-energy South of Fifth steakhouse popular for celebrations.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Published general email info@papisteak.com ; Groot private events https://groothospitality.com/private-events/",
+    "commercial_infrastructure": "Groot Hospitality private events team.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: Miami Beach location at 736 1st Street; info@papisteak.com",
+        "source_url": "https://papisteak.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "cafe-boulud-palm-beach",
+    "organization": "Café Boulud Palm Beach",
+    "website": "https://www.cafeboulud.com/palmbeach/",
+    "area": "Palm Beach",
+    "division": "dining",
+    "category": "Fine dining — French (Daniel Boulud)",
+    "why": "Palm Beach society dining room inside The Brazilian Court.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Private dining https://www.cafeboulud.com/palmbeach/private-dining/ ; published inquiry email CBPBINQUIRY@danielboulud.com",
+    "commercial_infrastructure": "Private dining team (Dinex group).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: \"Café Boulud | One of Palm Beach's Most Coveted Dining Destinations\"; private dining page and inquiry email",
+        "source_url": "https://www.cafeboulud.com/palmbeach/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "buccan-palm-beach",
+    "organization": "Buccan",
+    "website": "https://www.buccanpalmbeach.com/",
+    "area": "Palm Beach",
+    "division": "dining",
+    "category": "Contemporary American",
+    "why": "Palm Beach island favourite (Ember Group).",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Published general email info@buccanpalmbeach.com",
+    "commercial_infrastructure": "General email; restaurant group.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Buccan, Palm Beach\"; info@ email published",
+        "source_url": "https://www.buccanpalmbeach.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "gekko-miami",
+    "organization": "Gekkō",
+    "website": "https://gekko.com/",
+    "area": "Brickell",
+    "division": "dining",
+    "category": "Japanese steakhouse + lounge (Groot Hospitality)",
+    "why": "Brickell steakhouse-lounge by David Grutman and Bad Bunny.",
+    "pathway": "direct: private events/group dining team — referral relationship (no paid placement)",
+    "contact_channel": "Groot private events https://groothospitality.com/private-events/",
+    "commercial_infrastructure": "Groot Hospitality private events team.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Gekko Japanese Steakhouse in Brickell, Miami\"",
+        "source_url": "https://gekko.com/"
+      },
+      {
+        "claim": "Groot Hospitality lists Gekko and Gekko Lounge among its Miami venues",
+        "source_url": "https://groothospitality.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "liv-miami",
+    "organization": "LIV (Fontainebleau Miami Beach)",
+    "website": "https://www.livnightclub.com/",
+    "area": "Miami Beach",
+    "division": "nightlife",
+    "category": "Nightclub",
+    "why": "Miami's best-known nightclub; table access is a frequent member ask.",
+    "pathway": "direct: VIP/table team; Groot Hospitality private events",
+    "contact_channel": "Groot Hospitality private events https://groothospitality.com/private-events/ ; info@groothq.com",
+    "commercial_infrastructure": "Group-level private events and VIP booking (SevenRooms).",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Groot Hospitality lists LIV Miami (Fontainebleau Miami Beach) among its venues with booking links",
+        "source_url": "https://groothospitality.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "livnightclub.com and fontainebleau.com block automated access; verified via operator site."
+  },
+  {
+    "id": "e11even-miami",
+    "organization": "E11EVEN Miami",
+    "website": "https://www.11miami.com/",
+    "area": "Miami",
+    "division": "nightlife",
+    "category": "24/7 nightclub",
+    "why": "Downtown 24/7 club with a dense headline calendar.",
+    "pathway": "direct: VIP/private events team; partners program",
+    "contact_channel": "Private events https://www.11miami.com/private-events ; partners https://www.11miami.com/e11even-partners",
+    "commercial_infrastructure": "Private events, partners/operating partners page, events calendar.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"E11EVEN Miami Nightclub\" with dated events through Jan 2027",
+        "source_url": "https://www.11miami.com/"
+      },
+      {
+        "claim": "\"11USA GROUP | Partners & Operating Partners\" page",
+        "source_url": "https://www.11miami.com/e11even-partners"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "club-space",
+    "organization": "Club Space",
+    "website": "https://www.clubspace.com/",
+    "area": "Miami",
+    "division": "nightlife",
+    "category": "Electronic music club",
+    "why": "Downtown terrace club for electronic-music members.",
+    "pathway": "direct: partnerships desk",
+    "contact_channel": "Published partnerships@clubspace.com",
+    "commercial_infrastructure": "Dedicated partnerships email.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Club Space | Electronic Music Marathons in Downtown Miami\"; partnerships@clubspace.com published",
+        "source_url": "https://www.clubspace.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "komodo-miami",
+    "organization": "Komodo Miami",
+    "website": "https://komodomiami.com/",
+    "area": "Brickell",
+    "division": "nightlife",
+    "category": "Restaurant-lounge (Groot Hospitality)",
+    "why": "Brickell multi-level restaurant-lounge; dinner-into-night format.",
+    "pathway": "direct: Groot Hospitality private events",
+    "contact_channel": "Groot private events https://groothospitality.com/private-events/",
+    "commercial_infrastructure": "Groot Hospitality private events team.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Komodo Miami Restaurant - Komodo Miami\"",
+        "source_url": "https://komodomiami.com/"
+      },
+      {
+        "claim": "Groot Hospitality lists Komodo Miami (Brickell flagship)",
+        "source_url": "https://groothospitality.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "joia-beach",
+    "organization": "Joia Beach Miami",
+    "website": "https://joiabeachmiami.com/",
+    "area": "Miami",
+    "division": "nightlife",
+    "category": "Beach club / restaurant (Watson Island)",
+    "why": "Watson Island beach club reachable by yacht (private tender service).",
+    "pathway": "direct: groups & events team",
+    "contact_channel": "Groups & Events section on https://joiabeachmiami.com/",
+    "commercial_infrastructure": "Groups & events, NYE programming, yacht tender service.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Joia Beach Miami – Waterfront Dining, Drinks & Private Events\"; private tender service for yacht arrivals",
+        "source_url": "https://joiabeachmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "soho-beach-house",
+    "organization": "Soho Beach House Miami",
+    "website": "https://www.sohohouse.com/en-us/houses/soho-beach-house",
+    "area": "Miami Beach",
+    "division": "clubs",
+    "category": "Private members' club + hotel",
+    "why": "Members' club with bookable bedrooms and event spaces; event-space hire open to non-members via sales.",
+    "pathway": "direct: event spaces sales; partnerships (brand partners program)",
+    "contact_channel": "Event spaces https://www.sohohouse.com/en-us/houses/soho-beach-house/event-spaces ; published membership@sohohouse.com",
+    "commercial_infrastructure": "Event spaces sales, partners page, membership team.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Private Members' Club and Hotel in Miami Beach | Soho Beach House\"; links to event spaces and partners",
+        "source_url": "https://www.sohohouse.com/en-us/houses/soho-beach-house"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Commercial relationship likely limited to event hire; membership is individual."
+  },
+  {
+    "id": "zzs-club-miami",
+    "organization": "ZZ's Club Miami (Major Food Group)",
+    "website": "https://zzsclub.com/",
+    "area": "Miami",
+    "division": "clubs",
+    "category": "Private members' club",
+    "why": "Major Food Group's Design District members' club.",
+    "pathway": "direct: club contact / MFG events team",
+    "contact_channel": "Contact https://zzsclub.com/contact/ ; memberships https://zzsclub.com/zzs-club-memberships/",
+    "commercial_infrastructure": "Membership office; MFG group events.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site \"ZZ's Club\" with memberships and contact pages",
+        "source_url": "https://zzsclub.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Membership is individual; explore guest-access or event arrangements only."
+  },
+  {
+    "id": "the-bath-club",
+    "organization": "The Bath Club",
+    "website": "https://www.thebathclub.com/",
+    "area": "Miami Beach",
+    "division": "clubs",
+    "category": "Private club + event venue",
+    "why": "Historic Miami Beach club marketed as an event venue.",
+    "pathway": "direct: events team",
+    "contact_channel": "Events https://www.thebathclub.com/events ; contact https://www.thebathclub.com/contact",
+    "commercial_infrastructure": "Events and contact pages.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Private Club & Event Venue Miami Beach | The Bath Club\"",
+        "source_url": "https://www.thebathclub.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "fisher-island-club",
+    "organization": "Fisher Island Club",
+    "website": "https://fisherislandclub.com/",
+    "area": "Miami Beach",
+    "division": "clubs",
+    "category": "Private island club",
+    "why": "Ultra-private island community/club; access is by member or guest sponsorship.",
+    "pathway": "relationship-led only — membership office",
+    "contact_channel": "Contact https://fisherislandclub.com/contact-us-page/",
+    "commercial_infrastructure": "Membership office; club amenities.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site \"Fisher Island\" with membership and contact pages",
+        "source_url": "https://fisherislandclub.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Commercial pathway uncertain; treat as long-term relationship target."
+  },
+  {
+    "id": "carillon-miami-wellness-resort",
+    "organization": "Carillon Miami Wellness Resort",
+    "website": "https://www.carillonhotel.com/en/",
+    "area": "Miami Beach",
+    "division": "wellness",
+    "category": "Wellness resort + spa",
+    "why": "Purpose-built wellness resort on Millionaire's Row; day-guest and residential wellness programs.",
+    "pathway": "direct: property sales/wellness — preferred partner amenities",
+    "contact_channel": "Events https://www.carillonhotel.com/en/events/ ; wellness https://www.carillonhotel.com/en/wellness/",
+    "commercial_infrastructure": "Wellness programming, group experiences, events.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official page: \"Innovative Wellness & Spa | Carillon Miami Wellness Resort\"",
+        "source_url": "https://www.carillonhotel.com/en/wellness/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Tambourine Room (formerly Michelin-starred) no longer appears on Carillon's dining page."
+  },
+  {
+    "id": "amrit-ocean-resort",
+    "organization": "Amrit Ocean Resort",
+    "website": "https://www.amritocean.com/",
+    "area": "Palm Beach",
+    "division": "wellness",
+    "category": "Wellness resort",
+    "why": "Wellness resort on Singer Island (Palm Beach County) with membership program.",
+    "pathway": "direct: property sales — corporate events; membership program",
+    "contact_channel": "Corporate events https://www.amritocean.com/gather/corporate-events/ ; contact https://www.amritocean.com/contact-us/",
+    "commercial_infrastructure": "Corporate events, weddings, venues, wellness membership.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Luxury Wellness at Amrit Wellness Resort & Spa\"",
+        "source_url": "https://www.amritocean.com/"
+      },
+      {
+        "claim": "\"Wellness Center Membership | Amrit Ocean Resort\" page",
+        "source_url": "https://www.amritocean.com/membership/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Singer Island / Riviera Beach — Palm Beach County, not the town of Palm Beach."
+  },
+  {
+    "id": "cleveland-clinic-florida-executive-health",
+    "organization": "Cleveland Clinic Florida — Executive Health",
+    "website": "https://my.clevelandclinic.org/services/executive-health-exams",
+    "area": "Fort Lauderdale",
+    "division": "wellness",
+    "category": "Medical-wellness (executive physicals)",
+    "why": "Executive health exams at Cleveland Clinic's Weston campus — credible medical partner.",
+    "pathway": "corporate account (executive health corporate program); referral relationship",
+    "contact_channel": "Corporate program https://my.clevelandclinic.org/departments/executive-health/corporate ; Florida executive health line published on page",
+    "commercial_infrastructure": "Corporate executive health program; GPS concierge team in Weston.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official page lists Executive Health by location including Florida, and a Weston, Florida GPS team",
+        "source_url": "https://my.clevelandclinic.org/services/executive-health-exams"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Weston, Broward County. Medical referrals only — no health data handled by Biluxr."
+  },
+  {
+    "id": "baptist-health-executive-health",
+    "organization": "Baptist Health South Florida — Executive Health",
+    "website": "https://baptisthealth.net/services/executive-health",
+    "area": "Miami",
+    "division": "wellness",
+    "category": "Medical-wellness (executive physicals)",
+    "why": "Leading South Florida health system's executive health program.",
+    "pathway": "corporate account / referral relationship",
+    "contact_channel": "Published program email ExecHealth@baptisthealth.net",
+    "commercial_infrastructure": "Executive health program with dedicated email.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Executive Health | Baptist Health South Florida\"; ExecHealth@ email published",
+        "source_url": "https://baptisthealth.net/services/executive-health"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "faena-wellness-tierra-santa",
+    "organization": "Faena Miami Beach — Spa (Tierra Santa)",
+    "website": "https://www.faena.com/miami-beach/wellness",
+    "area": "Miami Beach",
+    "division": "wellness",
+    "category": "Hotel spa",
+    "why": "Signature Faena spa for day-wellness bookings.",
+    "pathway": "direct: hotel spa/property sales",
+    "contact_channel": "Spa page https://www.faena.com/miami-beach/wellness",
+    "commercial_infrastructure": "Hotel spa booking.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official page: \"One of the Best Spas in Miami - Faena Hotel Miami Beach\"",
+        "source_url": "https://www.faena.com/miami-beach/wellness"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Spa brand name \"Tierra Santa\" not confirmed on fetched text; same owner as faena-hotel-miami-beach."
+  },
+  {
+    "id": "acqualina-spa",
+    "organization": "Acqualina Spa",
+    "website": "https://www.acqualinaresort.com/acqualina-spa/",
+    "area": "Sunny Isles Beach",
+    "division": "wellness",
+    "category": "Resort spa",
+    "why": "Large resort spa for day-wellness and pre-event treatments.",
+    "pathway": "direct: resort spa/property sales",
+    "contact_channel": "Spa page https://www.acqualinaresort.com/acqualina-spa/",
+    "commercial_infrastructure": "Resort spa booking.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official page: \"Luxury Spa in Miami Beach | Acqualina Spa Retreat\"",
+        "source_url": "https://www.acqualinaresort.com/acqualina-spa/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Same owner as acqualina-resort."
+  },
+  {
+    "id": "eau-spa",
+    "organization": "Eau Spa",
+    "website": "https://www.eauresortandspa.com/spa-salon/",
+    "area": "Palm Beach",
+    "division": "wellness",
+    "category": "Resort spa",
+    "why": "Destination indoor spa at Eau Resort.",
+    "pathway": "direct: resort spa/property sales",
+    "contact_channel": "Spa page https://www.eauresortandspa.com/spa-salon/",
+    "commercial_infrastructure": "Resort spa booking.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official page: \"Eau Spa | Indoor Spa Retreat In Palm Beach, Florida\"",
+        "source_url": "https://www.eauresortandspa.com/spa-salon/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Same owner as eau-palm-beach."
+  },
+  {
+    "id": "faena-residences-miami-beach",
+    "organization": "Faena Residences (Miami Beach)",
+    "website": "https://www.faena.com/residences",
+    "area": "Miami Beach",
+    "division": "residences",
+    "category": "Branded residences",
+    "why": "Faena District residences with hotel services — buyers overlap with Biluxr's target member.",
+    "pathway": "direct: residential sales / resident services — preferred lifestyle partner",
+    "contact_channel": "Contact https://www.faena.com/contact-us",
+    "commercial_infrastructure": "Residential sales, hotel-backed services.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official page: \"Faena Residences – Ultra-Luxury Homes\"; lists Miami Beach and Miami River residences",
+        "source_url": "https://www.faena.com/residences"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "aston-martin-residences",
+    "organization": "Aston Martin Residences",
+    "website": "https://www.astonmartinresidences.com/",
+    "area": "Miami",
+    "division": "residences",
+    "category": "Branded residences (Downtown waterfront)",
+    "why": "Downtown waterfront tower; owners are prime concierge prospects.",
+    "pathway": "direct: developer sales / building management — resident amenity partner",
+    "contact_channel": "Published sales email miamisales@astonmartinresidences.com",
+    "commercial_infrastructure": "Sales office; \"Sky Amenities\" program.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: 300 Biscayne Boulevard Way; sales email miamisales@ and \"Schedule a Meeting\" option",
+        "source_url": "https://www.astonmartinresidences.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Occupancy status not stated on the fetched page."
+  },
+  {
+    "id": "una-residences",
+    "organization": "Una Residences",
+    "website": "https://www.unaresidencesmiami.com/",
+    "area": "Brickell",
+    "division": "residences",
+    "category": "Luxury condominium (completed)",
+    "why": "Completed Brickell bayfront tower (immediate occupancy) with Grand Bay Club access in Key Biscayne.",
+    "pathway": "direct: developer sales / building management — resident amenity partner",
+    "contact_channel": "Published info@unaresidences.com ; sales line on official site",
+    "commercial_infrastructure": "Developer sales (OKO Group, CAIN; marketed by Fortune International), building direct line.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Only five homes remain… Immediate Occupancy\"; developers OKO Group and CAIN; info@unaresidences.com",
+        "source_url": "https://www.unaresidencesmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "cipriani-residences-miami",
+    "organization": "Cipriani Residences Miami",
+    "website": "https://ciprianiresidencesmiami.com/",
+    "area": "Brickell",
+    "division": "residences",
+    "category": "Branded residences (pre-occupancy)",
+    "why": "Cipriani-serviced Brickell tower; resident services launching 2027.",
+    "pathway": "direct: developer sales / future resident services — pre-arrival partner",
+    "contact_channel": "Published info@ciprianiresidencesmiami.com ; contact https://ciprianiresidencesmiami.com/contact",
+    "commercial_infrastructure": "Sales gallery by appointment; Fortune Development Sales.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Vertical Construction Complete | Occupancy Summer 2027\"; sales by Fortune Development Sales",
+        "source_url": "https://ciprianiresidencesmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Not yet occupied — long-lead target."
+  },
+  {
+    "id": "baccarat-residences-brickell",
+    "organization": "Baccarat Residences Brickell",
+    "website": "https://baccaratresidencesmiami.com/",
+    "area": "Brickell",
+    "division": "residences",
+    "category": "Branded residences (under construction)",
+    "why": "Related Group branded tower at the river mouth.",
+    "pathway": "direct: developer sales (Related Group) — future resident services",
+    "contact_channel": "Inquiry form on official site; Related Group contact https://relatedgroup.com/contact-us/",
+    "commercial_infrastructure": "Developer sales executives.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official developer site (444 Brickell One, LLC; Related Group / Baccarat license) with sales inquiry form",
+        "source_url": "https://baccaratresidencesmiami.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Not yet delivered."
+  },
+  {
+    "id": "rivage-bal-harbour",
+    "organization": "Rivage Bal Harbour",
+    "website": "https://rivagebalharbour.com/",
+    "area": "Bal Harbour",
+    "division": "residences",
+    "category": "Luxury condominium (under construction)",
+    "why": "Last beachfront development site in Bal Harbour (Related Group / Two Roads).",
+    "pathway": "direct: developer sales — future resident services",
+    "contact_channel": "Inquiry via official site (phone and LiveChat published)",
+    "commercial_infrastructure": "Developer sales team.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official developer website: \"Now Under Construction\"; developers Related Group and Two Roads Development",
+        "source_url": "https://rivagebalharbour.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Under construction."
+  },
+  {
+    "id": "oceana-bal-harbour",
+    "organization": "Oceana Bal Harbour",
+    "website": "https://www.oceanabalharbour.com/",
+    "area": "Bal Harbour",
+    "division": "residences",
+    "category": "Luxury condominium (completed)",
+    "why": "Occupied Bal Harbour oceanfront building with 24-hour concierge.",
+    "pathway": "direct: building management / concierge desk — resident amenity partner",
+    "contact_channel": "Contact https://www.oceanabalharbour.com/contact-us",
+    "commercial_infrastructure": "24-hour concierge, poolside restaurant, spa.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site describes 24-hour concierge, poolside restaurant and spa",
+        "source_url": "https://www.oceanabalharbour.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "related-group",
+    "organization": "Related Group",
+    "website": "https://relatedgroup.com/",
+    "area": "Miami",
+    "division": "residences",
+    "category": "Developer (multiple branded residences)",
+    "why": "Miami's largest luxury condo developer (St. Regis Residences Miami, Baccarat, Rivage) — one relationship, many buildings.",
+    "pathway": "corporate partnership — resident lifestyle partner across portfolio",
+    "contact_channel": "Contact https://relatedgroup.com/contact-us/",
+    "commercial_infrastructure": "Developer sales and marketing across multiple projects.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site lists The St. Regis Residences Miami, Baccarat Residences and other current projects",
+        "source_url": "https://relatedgroup.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "oko-group",
+    "organization": "OKO Group",
+    "website": "https://www.okogroup.com/",
+    "area": "Miami",
+    "division": "residences",
+    "category": "Developer",
+    "why": "Miami-headquartered developer of Una Residences and Aman/Janu-branded projects.",
+    "pathway": "corporate partnership — resident lifestyle partner",
+    "contact_channel": "Miami office contact on official site (95 NW 29th Street)",
+    "commercial_infrastructure": "Developer and hospitality affiliate (Aman Group).",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: international developer headquartered in Miami; Miami office 95 NW 29th Street",
+        "source_url": "https://www.okogroup.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "pamm",
+    "organization": "Pérez Art Museum Miami (PAMM)",
+    "website": "https://www.pamm.org/en/",
+    "area": "Miami",
+    "division": "culture",
+    "category": "Art museum",
+    "why": "Miami's flagship modern art museum on Biscayne Bay; Art Week anchor.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Official website (bot-protected) — corporate/patron and rentals pages via site",
+    "commercial_infrastructure": "Learning programs, Caribbean Cultural Institute; patron/rental pages not visible in fetched content.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site \"Pérez Art Museum Miami • PAMM\" — museum of international 20th/21st-century art",
+        "source_url": "https://www.pamm.org/en/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Site serves a bot challenge to some clients; homepage content verified via a successful fetch. Rental and patron pages not confirmed."
+  },
+  {
+    "id": "ica-miami",
+    "organization": "Institute of Contemporary Art, Miami (ICA Miami)",
+    "website": "https://icamiami.org/",
+    "area": "Miami",
+    "division": "culture",
+    "category": "Art museum",
+    "why": "Free-admission Design District museum with event rentals.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Event rentals https://icamiami.org/event-rentals/",
+    "commercial_infrastructure": "Event rentals page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site with event rentals page",
+        "source_url": "https://icamiami.org/"
+      },
+      {
+        "claim": "Event rentals page live",
+        "source_url": "https://icamiami.org/event-rentals/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "the-bass",
+    "organization": "The Bass Museum of Art",
+    "website": "https://thebass.org/",
+    "area": "Miami Beach",
+    "division": "culture",
+    "category": "Art museum",
+    "why": "Miami Beach contemporary museum with event space and corporate giving.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Event space https://thebass.org/event-space/ ; corporate giving https://thebass.org/corporate-giving/",
+    "commercial_infrastructure": "Event space packages, corporate giving, membership.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site links event space, corporate giving and membership pages",
+        "source_url": "https://thebass.org/"
+      },
+      {
+        "claim": "Event space page live",
+        "source_url": "https://thebass.org/event-space/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "rubell-museum",
+    "organization": "Rubell Museum Miami",
+    "website": "https://www.rubellmuseum.org/",
+    "area": "Miami",
+    "division": "culture",
+    "category": "Private contemporary art collection",
+    "why": "Major private collection in Allapattah; private events and member events.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Plan an event https://www.rubellmuseum.org/miami/plan-an-event-miami",
+    "commercial_infrastructure": "Event planning page, membership and member events.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site with Miami section, plan-an-event and membership links",
+        "source_url": "https://www.rubellmuseum.org/"
+      },
+      {
+        "claim": "Plan an Event Miami page live",
+        "source_url": "https://www.rubellmuseum.org/miami/plan-an-event-miami"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "norton-museum",
+    "organization": "Norton Museum of Art",
+    "website": "https://www.norton.org/",
+    "area": "Palm Beach",
+    "division": "culture",
+    "category": "Art museum (West Palm Beach)",
+    "why": "Palm Beach County's leading art museum; patron circles suit seasonal members.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Official website (rentals/membership pages)",
+    "commercial_infrastructure": "Membership and rentals (not confirmed in automated fetch).",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"Home | Norton Museum of Art\"",
+        "source_url": "https://www.norton.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Detail pages blocked to automated fetch; confirm rental/patron pages manually."
+  },
+  {
+    "id": "kravis-center",
+    "organization": "Kravis Center for the Performing Arts",
+    "website": "https://www.kravis.org/",
+    "area": "Palm Beach",
+    "division": "culture",
+    "category": "Performing arts center (West Palm Beach)",
+    "why": "Palm Beach's main performing arts venue with corporate partner program.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Corporate partners https://www.kravis.org/corporate-partners/ ; rentals https://www.kravis.org/rentals/cohen-pavilion-rentals/",
+    "commercial_infrastructure": "Corporate Partners program, theater and Cohen Pavilion rentals, catering partner, memberships.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site lists theater/Cohen Pavilion rentals, Corporate Partners program and memberships",
+        "source_url": "https://www.kravis.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "arsht-center",
+    "organization": "Adrienne Arsht Center for the Performing Arts",
+    "website": "https://www.arshtcenter.org/",
+    "area": "Miami",
+    "division": "culture",
+    "category": "Performing arts center",
+    "why": "Miami's main performing-arts campus; corporate circle and gala events.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Facility rentals https://www.arshtcenter.org/about-us/facility-rentals/ ; Chairman's Corporate Circle https://www.arshtcenter.org/support/chairmans-corporate-circle/",
+    "commercial_infrastructure": "Facility rentals, corporate circle, memberships, group tickets.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site \"Home Page | The Arsht\" links facility rentals, Chairman's Corporate Circle, memberships",
+        "source_url": "https://www.arshtcenter.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "vizcaya",
+    "organization": "Vizcaya Museum and Gardens",
+    "website": "https://vizcaya.org/",
+    "area": "Coconut Grove",
+    "division": "culture",
+    "category": "Historic estate museum",
+    "why": "Bayfront Gilded Age estate — exceptional private-event setting.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Corporate & executive events https://vizcaya.org/corporate-executive-events/ ; corporate partner program https://vizcaya.org/corporate-partner-program/",
+    "commercial_infrastructure": "Weddings/private events, corporate events, James Deering Society, corporate partner program.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: 3251 South Miami Ave; links corporate & executive events, corporate partner program, James Deering Society",
+        "source_url": "https://vizcaya.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Site serves a bot challenge to some clients; content verified via a successful fetch of the official homepage."
+  },
+  {
+    "id": "new-world-symphony",
+    "organization": "New World Symphony",
+    "website": "https://www.nws.edu/",
+    "area": "Miami Beach",
+    "division": "culture",
+    "category": "Orchestra / concert venue",
+    "why": "Frank Gehry-designed New World Center; rentable and VIP memberships.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Rent New World Center via https://www.nws.edu/",
+    "commercial_infrastructure": "Venue rental, VIP memberships, group tickets.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site navigation: Rent New World Center, VIP Memberships, Group Tickets",
+        "source_url": "https://www.nws.edu/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "frost-science",
+    "organization": "Phillip and Patricia Frost Museum of Science",
+    "website": "https://www.frostscience.org/",
+    "area": "Miami",
+    "division": "culture",
+    "category": "Science museum",
+    "why": "Downtown science museum; family-member experiences and event rentals.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Meetings & event rentals https://www.frostscience.org/meetings-and-event-rentals/",
+    "commercial_infrastructure": "Event rentals, premier corporate partners, group experiences.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site links meetings & event rentals, premier corporate partners, group experiences",
+        "source_url": "https://www.frostscience.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "nsu-art-museum",
+    "organization": "NSU Art Museum Fort Lauderdale",
+    "website": "https://nsuartmuseum.org/",
+    "area": "Fort Lauderdale",
+    "division": "culture",
+    "category": "Art museum",
+    "why": "Fort Lauderdale's main art museum with venue rental.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Venue https://nsuartmuseum.org/events/venue/ ; corporate sponsorships https://nsuartmuseum.org/corporate-sponsorships/",
+    "commercial_infrastructure": "Venue rental and corporate sponsorships.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site links venue rental and corporate sponsorships",
+        "source_url": "https://nsuartmuseum.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "society-of-the-four-arts",
+    "organization": "The Society of the Four Arts",
+    "website": "https://fourarts.org/",
+    "area": "Palm Beach",
+    "division": "culture",
+    "category": "Cultural institution (gardens, lectures, concerts)",
+    "why": "Palm Beach island cultural hub — lectures and concerts central to the season.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Contact https://fourarts.org/contact/",
+    "commercial_infrastructure": "Programs/events calendar; contact page.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site: \"The Society of the Four Arts\" with programs & events and contact pages",
+        "source_url": "https://fourarts.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "wolfsonian-fiu",
+    "organization": "The Wolfsonian–FIU",
+    "website": "https://wolfsonian.org/",
+    "area": "Miami Beach",
+    "division": "culture",
+    "category": "Design museum",
+    "why": "Art Deco/design museum on Washington Ave; rentals and corporate ally program.",
+    "pathway": "direct: corporate membership / patron program and venue rentals — no ticket resale",
+    "contact_channel": "Rentals https://wolfsonian.org/visit/rentals/index.html ; published info@thewolf.fiu.edu",
+    "commercial_infrastructure": "Venue rentals, corporate ally program, member events.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site links rentals and \"become a corporate ally\"; info@ email published",
+        "source_url": "https://wolfsonian.org/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "f1-miami-grand-prix",
+    "organization": "Formula 1 Hard Rock Miami Grand Prix",
+    "website": "https://f1miamigp.com/",
+    "area": "Miami",
+    "division": "experiences",
+    "category": "Major event — premium hospitality",
+    "why": "Marquee spring event; premium hospitality packages are a top member request.",
+    "pathway": "direct: hospitality sales / official hospitality partners",
+    "contact_channel": "Published guestexperience@f1miamigp.com and info@f1miamigp.com",
+    "commercial_infrastructure": "Premium hospitality program (e.g., Hard Rock Beach Club), partners page.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site: F1 Hard Rock Miami Grand Prix; press release on expanded premium hospitality at Hard Rock Beach Club",
+        "source_url": "https://f1miamigp.com/news/press-release/hard-rock-beach-club-expands-premium-hospitality-formula-1-hard-rock-miami-grand-prix/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "hard-rock-stadium",
+    "organization": "Hard Rock Stadium",
+    "website": "https://www.hardrockstadium.com/",
+    "area": "Miami",
+    "division": "experiences",
+    "category": "Stadium — premium seating & private events",
+    "why": "Home of F1 Miami, Dolphins and major concerts; host-your-event sales.",
+    "pathway": "direct: premium/private event sales",
+    "contact_channel": "Host your event https://www.hardrockstadium.com/host-your-event/",
+    "commercial_infrastructure": "Private event sales; premium seating.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official \"Host Your Event - Hard Rock Stadium\" page",
+        "source_url": "https://www.hardrockstadium.com/host-your-event/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "Miami Gardens."
+  },
+  {
+    "id": "kaseya-center",
+    "organization": "Kaseya Center",
+    "website": "https://www.kaseyacenter.com/",
+    "area": "Miami",
+    "division": "experiences",
+    "category": "Arena — premium seating",
+    "why": "Downtown arena (Miami HEAT, concerts).",
+    "pathway": "direct: premium seating / group sales",
+    "contact_channel": "Contact https://www.kaseyacenter.com/connect/contact-us",
+    "commercial_infrastructure": "Events calendar, group offers, contact.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official site: \"Kaseya Center\" with Miami HEAT and concert events calendar",
+        "source_url": "https://www.kaseyacenter.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "art-basel-miami-beach",
+    "organization": "Art Basel Miami Beach",
+    "website": "https://www.artbasel.com/miami-beach",
+    "area": "Miami Beach",
+    "division": "experiences",
+    "category": "Art fair — VIP/patron programs",
+    "why": "December's defining event; VIP access is a core member ask.",
+    "pathway": "via Art Basel patrons/partners programs (relationship-led)",
+    "contact_channel": "Partners https://www.artbasel.com/about/partners ; patrons https://www.artbasel.com/about/patrons",
+    "commercial_infrastructure": "Global Patrons Council, partners program, press office.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official \"Art Basel Miami Beach\" page",
+        "source_url": "https://www.artbasel.com/miami-beach"
+      },
+      {
+        "claim": "\"Global Patrons Council | Art Basel\" page",
+        "source_url": "https://www.artbasel.com/about/patrons"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": "VIP card allocation is invitation-based; do not promise access."
+  },
+  {
+    "id": "colin-cowie-lifestyle",
+    "organization": "Colin Cowie Lifestyle",
+    "website": "https://www.colincowie.com/",
+    "area": "Miami",
+    "division": "experiences",
+    "category": "Luxury event planning & production",
+    "why": "Top-tier event designer with a Miami office — for member milestone events.",
+    "pathway": "referral relationship (planner) — agree referral terms",
+    "contact_channel": "Published Miami office email Miami@colincowie.com ; inquiry form https://www.colincowie.com/inquiry",
+    "commercial_infrastructure": "Weddings, private, corporate events; Thrive Hospitality; culinary partners.",
+    "priority": 2,
+    "evidence": [
+      {
+        "claim": "Official site states offices in New York, Los Angeles, Miami and Florence; Miami office email published",
+        "source_url": "https://www.colincowie.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "access-dmc",
+    "organization": "Access Destination Services (Access DMC)",
+    "website": "https://www.accessdmc.com/",
+    "area": "Miami",
+    "division": "experiences",
+    "category": "Destination management company",
+    "why": "DMC with Miami and Palm Beach markets — useful for group logistics.",
+    "pathway": "referral relationship / preferred supplier",
+    "contact_channel": "Contact https://www.accessdmc.com/contact",
+    "commercial_infrastructure": "Event design, vendor sourcing, procurement; local markets.",
+    "priority": 3,
+    "evidence": [
+      {
+        "claim": "Official locations page lists Miami and Palm Beach markets",
+        "source_url": "https://www.accessdmc.com/locations"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  },
+  {
+    "id": "groot-hospitality",
+    "organization": "Groot Hospitality",
+    "website": "https://groothospitality.com/",
+    "area": "Miami Beach",
+    "division": "experiences",
+    "category": "Hospitality group — private events (LIV, Komodo, Papi Steak, Gekkō)",
+    "why": "One relationship covers several of Miami's most-requested nightlife and dining venues.",
+    "pathway": "direct: group private events team — referral relationship",
+    "contact_channel": "Private events https://groothospitality.com/private-events/ ; published info@groothq.com",
+    "commercial_infrastructure": "Centralised private events inquiry; SevenRooms booking across venues.",
+    "priority": 1,
+    "evidence": [
+      {
+        "claim": "Official site lists LIV, Komodo, Papi Steak, Gekkō, Casadonna; private events page and info@groothq.com; office 1680 Meridian Ave, Miami Beach",
+        "source_url": "https://groothospitality.com/"
+      }
+    ],
+    "verified_on": "2026-12-08",
+    "notes": ""
+  }
+]

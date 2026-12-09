@@ -1,0 +1,3048 @@
+[
+  {
+    "id": "rental-escapes",
+    "company": "Rental Escapes",
+    "website": "https://www.rentalescapes.com",
+    "division": "residences",
+    "category": "Curated villa rental agency",
+    "coverage": "Caribbean (Anguilla, Bahamas, Barbados, BVI, Cayman, Jamaica, St. Barts, St. Martin, Turks & Caicos), Mexico, Costa Rica, Croatia, France, Greece, Italy; a USA page exists but no Florida villas were visible",
+    "tier_fit": "distribution",
+    "program_name": "Travel Advisor program (incl. REwards points)",
+    "application_url": "https://www.rentalescapes.com/travel-advisors",
+    "contact": "public business channel only",
+    "eligibility": "Travel Advisor account: name, agency name, number of advisors, ID type and number; accept Terms",
+    "accreditation": "Form asks for an ID type and number; which credentials are accepted (IATA/CLIA/host agency) — requires direct discussion",
+    "minimum_production": "None stated",
+    "setup_costs": "None stated; Preferred Partner opt-in described as no obligation or cost",
+    "recurring_costs": "None stated",
+    "commission": "10% stated on advisor page; periodic time-limited bonus commission (trade press cites up to $5,000 on bookings made by 30 Sep 2026). Current bonus status requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "White-label website with advisor branding, contact info and custom web address offered to registered advisors",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Rental Escapes / owner side (inferred: client signs a Rental Agreement and pays deposit to Rental Escapes)",
+    "payment_model": "Client signs Rental Agreement and pays 50% deposit by wire, e-check or card; commission paid by check to host agency",
+    "cancellation_responsibility": "Governed by the Rental Agreement; allocation between owner and Rental Escapes requires direct discussion",
+    "customer_ownership": "Shared (inferred): guest contracts directly with Rental Escapes",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Commission paid to host agency, implying a host-agency affiliation is expected",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Register via advisor program once Biluxr holds a host-agency or accreditation ID; use for Caribbean/Mexico villa requests, not for Miami stays",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Advisors earn 10% commission paid by check to host agency; white-label website offered; 50% deposit by wire/e-check/card",
+        "source_url": "https://www.rentalescapes.com/travel-advisors",
+        "basis": "stated"
+      },
+      {
+        "claim": "Bonus commission up to $5,000 on eligible bookings made by 30 Sep 2026, later extended (search-result excerpt; article returned 403 on direct fetch)",
+        "source_url": "https://www.travelpulse.com/news/agents/rental-escapes-extends-5-000-travel-advisor-bonus-commission-details-new-tools",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Which accreditation IDs are accepted for an advisor account?",
+      "Is any Florida/Miami inventory offered?",
+      "Who carries refund liability on owner cancellation?",
+      "Current bonus terms after the Sep 2026 extension"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Strong Caribbean/Mexico coverage for travelling members; no Miami inventory seen"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Self-registration form, stated 10%, no stated minimum"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Bonus-driven trade marketing; product itself is curated villas"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Caribbean, Mexico, Costa Rica, parts of Europe"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "10% on high-ticket villa stays; volume unproven"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual booking; no API found"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Established trade presence; no independent service data reviewed"
+      }
+    }
+  },
+  {
+    "id": "villas-of-distinction",
+    "company": "Villas of Distinction (World Travel Holdings)",
+    "website": "https://www.villasofdistinction.com",
+    "division": "residences",
+    "category": "Villa rental agency",
+    "coverage": "Caribbean-focused per trade press; full destination list not verified (site returned 403)",
+    "tier_fit": "distribution",
+    "program_name": "Travel advisor bonus commission program; white-label partnerships",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Base rate requires direct discussion. Recurring time-limited bonuses up to $5,000 paid at deposit (most recent seen: bookings 20 Apr–16 May 2026 for travel through 31 Dec 2026; expired)",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "White-label partnerships for travel agencies announced in a company press release (terms not public)",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Ask about base commission and white-label terms through the published advisor line; secondary to Rental Escapes until base rate is known",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Bonus commission up to $5,000 for bookings 20 Apr–16 May 2026, travel through 31 Dec 2026 (search-result excerpt)",
+        "source_url": "https://www.travelpulse.com/news/agents/villas-of-distinction-offers-new-bonus-commission",
+        "basis": "stated"
+      },
+      {
+        "claim": "Company offers white-label partnerships to travel agencies (search-result excerpt; page returned 403 on direct fetch)",
+        "source_url": "https://VillasofDistinction.com/magazine/press-release/villas-of-distinction-offers-whitelabel-partnerships-to-travel-agencies",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Base commission rate",
+      "Accreditation requirements",
+      "White-label technical model and branding rules",
+      "Destination coverage beyond the Caribbean"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Caribbean villas relevant to Miami-based members"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Active advisor marketing; base terms not public"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Mass trade promotions; product curated"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Coverage not verified"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Bonus-led; base unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No API found"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Backed by a large travel group; not independently assessed"
+      }
+    }
+  },
+  {
+    "id": "le-collectionist",
+    "company": "Le Collectionist",
+    "website": "https://lecollectionist.com",
+    "division": "residences",
+    "category": "Luxury villa rental with on-site concierge teams",
+    "coverage": "France (50 destinations), Greece (12), Italy (9), Spain (8), Portugal/Croatia/Switzerland/Austria (3 each), Morocco and the Caribbean (1 each)",
+    "tier_fit": "preferred",
+    "program_name": "Travel Partners",
+    "application_url": "https://lecollectionist.com/en/travel-partners",
+    "contact": "public business channel only",
+    "eligibility": "Contact form asks for company name, company activity, optional website; no stated criteria",
+    "accreditation": "None stated",
+    "minimum_production": "None stated",
+    "setup_costs": "None stated",
+    "recurring_costs": "None stated",
+    "commission": "Commission is shared with partners; page states this 'frequently leads to 10% commission for you, or more, according to the situation'. Exact terms require direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Open a Travel Partners relationship (dedicated advisor team, callback within 24h) for European summer/ski villa demand from members",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Travel partners page: dedicated advisor team, callback within 24 hours, commission 'frequently 10% or more', destination counts by country, over 100 travel partners",
+        "source_url": "https://lecollectionist.com/en/travel-partners",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Contracted commission and when it is paid",
+      "Merchant of record and payment flow",
+      "Whether Biluxr may present villas under its own brand",
+      "Cancellation and damage-deposit handling"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Service-led villas in core European seasonal destinations"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Open travel partner form, no stated eligibility bar"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Service model and selectivity fit Biluxr"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Europe-heavy; one Caribbean destination; none in Florida"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "~10% stated as frequent outcome"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual, advisor-led"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "On-site teams in all destinations per partner materials"
+      }
+    }
+  },
+  {
+    "id": "onefinestay",
+    "company": "onefinestay (Exclusive Collective; Brand by Accor)",
+    "website": "https://www.onefinestay.com",
+    "division": "residences",
+    "category": "Hotel-serviced luxury private homes",
+    "coverage": "Repositioning (Apr 2026) toward ~40 retained London homes plus premium leisure destinations in Europe, the Caribbean and the US; 200+ London/Paris homes moved to Veeve",
+    "tier_fit": "preferred",
+    "program_name": "Partner Portal (advisor)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion (older press cited 10%; not verified for 2026)",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Re-verify status before outreach; if leisure portfolio is live, request Partner Portal access. Note it sits inside Exclusive Collective, a membership-travel group adjacent to Biluxr",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "onefinestay is narrowing to the top end of the market; 200+ London and Paris homes move to Veeve; keeps about 40 London homes; operates within the Exclusive Collective with Exclusive Resorts and Inspirato; listed as a Brand by Accor",
+        "source_url": "https://www.hospitalitynet.org/news/4132030/onefinestay-repositions-portfolio-toward-high-end-leisure-demand",
+        "basis": "stated"
+      },
+      {
+        "claim": "onefinestay launched a Partner Portal for travel advisors (search-result excerpt; article undated)",
+        "source_url": "https://www.hospitalitynet.org/news/4128099/onefinestay-launches-partner-portal-to-exclusively-service-global-travel-advisors",
+        "basis": "stated"
+      },
+      {
+        "claim": "Sources conflict on whether urban markets (NY, LA) still take bookings; the fetched April 2026 release says it remains in London, New York and Los Angeles with a more selective footprint",
+        "source_url": "https://www.hospitalitynet.org/news/4132030/onefinestay-repositions-portfolio-toward-high-end-leisure-demand",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Which US markets are bookable today?",
+      "Is the Partner Portal still open to independent advisors?",
+      "Current commission",
+      "Does Exclusive Collective treat membership clubs as channel conflict?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "High service level, shrinking footprint"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Portal exists; status uncertain after restructure"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Serviced homes fit Biluxr standard"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Portfolio shrinking and in transition"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Commission unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Portal-based, manual"
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Restructuring risk in 2026"
+      }
+    }
+  },
+  {
+    "id": "plum-guide",
+    "company": "Plum Guide",
+    "website": "https://www.plumguide.com",
+    "division": "residences",
+    "category": "Curated vacation-rental marketplace",
+    "coverage": "30,000+ vetted homes in 40+ destinations (per help center); Miami coverage not verified",
+    "tier_fit": "distribution",
+    "program_name": "Plum Guide Partnership (travel advisors)",
+    "application_url": "https://www.plumguide.com/partnership",
+    "contact": "public business channel only",
+    "eligibility": "Application form, approval by Plum Guide; criteria not published",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "No quotas or minimum spend (stated)",
+    "setup_costs": "None stated",
+    "recurring_costs": "None stated",
+    "commission": "Starting commission 7.5% per booking; partners may raise earnings with a markup under the affiliation policy",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Plum Guide marketplace checkout (inferred)",
+    "payment_model": "Partners can pay only the net rate at checkout (booking total minus commission) per partnership page excerpt",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Apply as partner for city-stay breadth; status confirmed active (no acquisition found). Use as fallback breadth, not flagship",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Partners start at 7.5% commission, no quotas or minimum spend, markup permitted; 30,000+ homes in 40+ destinations; 7-day care team",
+        "source_url": "https://help.plumguide.com/en/articles/11775176-why-work-with-plum-guide",
+        "basis": "stated"
+      },
+      {
+        "claim": "Net-rate payment at checkout; partner codes no longer required (search-result excerpt; page returned 403 on direct fetch)",
+        "source_url": "https://www.plumguide.com/partnership",
+        "basis": "stated"
+      },
+      {
+        "claim": "No report of a Marriott acquisition of Plum Guide was found; Plum Guide distributes via Chase Travel since Dec 2025 (search-result excerpt)",
+        "source_url": "https://help.plumguide.com/en/articles/12930309-the-plum-guide-and-chase-travel-partnership",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Florida/Miami inventory depth",
+      "Who handles guest issues and refunds on partner bookings",
+      "Branding rules for presenting homes"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Wide curated selection; variable service level"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Application, no minimums"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Curated, but a mass marketplace"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "40+ destinations"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "7.5% starting rate"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Net-rate checkout simplifies payments"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Marketplace model; host-dependent"
+      }
+    }
+  },
+  {
+    "id": "wimco-villas",
+    "company": "WIMCO Villas",
+    "website": "https://wimco.com",
+    "division": "residences",
+    "category": "Villa rental agency (St. Barts specialist)",
+    "coverage": "St. Barts and other Caribbean/European villas; may sit under Nocturne Luxury Villas (unconfirmed)",
+    "tier_fit": "preferred",
+    "program_name": "Travel agent program",
+    "application_url": "https://wimco.com/about/travel-agents",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion (an undated Travel Weekly article cites a standard 10%; WIMCO shares 50% of Generali insurance commission per trade press)",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "2023 holiday incentive required the advisor to bring the client directly, without an intermediary",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Confirm current terms and ownership; strong fit for St. Barts demand from Miami members",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Standard commission plus gift card incentive for 7+ night rentals 15 Dec 2023–7 Jan 2024; 50% share of insurance commission (search-result excerpt)",
+        "source_url": "https://www.luxurytraveladvisor.com/villas-homes/wimco-villas-offers-travel-advisor-incentive-program-st-barth",
+        "basis": "stated"
+      },
+      {
+        "claim": "Travel agent page exists (returned 403 on direct fetch)",
+        "source_url": "https://wimco.com/about/travel-agents",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current commission",
+      "Ownership (Nocturne?)",
+      "Accreditation requirements",
+      "Payment and cancellation flow"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "St. Barts is a natural Miami-member destination"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Trade page exists; terms not retrievable"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Specialist, service-led"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Concentrated in few islands"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "High ticket; rate unverified"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Long-standing specialist; not independently assessed"
+      }
+    }
+  },
+  {
+    "id": "exceptional-villas",
+    "company": "Exceptional Villas",
+    "website": "https://www.exceptionalvillas.com",
+    "division": "residences",
+    "category": "Caribbean villa rental agency",
+    "coverage": "Caribbean (not verified in detail; site returned 403)",
+    "tier_fit": "distribution",
+    "program_name": "Travel Advisors",
+    "application_url": "https://www.exceptionalvillas.com/travel-advisors",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Low priority; request terms only if Caribbean coverage gaps remain after Rental Escapes and WIMCO",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Advisor page references updates on special offers and commission opportunities, without figures (search-result excerpt; 403 on direct fetch)",
+        "source_url": "https://www.exceptionalvillas.com/travel-advisors",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commission rate",
+      "Eligibility",
+      "Coverage list",
+      "Payment and cancellation terms"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified portfolio"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Terms not public"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Not assessed"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown rate"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Not assessed"
+      }
+    }
+  },
+  {
+    "id": "the-thinking-traveller",
+    "company": "The Thinking Traveller",
+    "website": "https://www.thethinkingtraveller.com",
+    "division": "residences",
+    "category": "Mediterranean villa specialist",
+    "coverage": "Sicily, Puglia, Tuscany, Sardinia, Greece, Corsica",
+    "tier_fit": "preferred",
+    "program_name": "Contracted travel partners",
+    "application_url": "https://www.thethinkingtraveller.com/travel-agents",
+    "contact": "public business channel only",
+    "eligibility": "Contracted travel partners (agreement implied)",
+    "accreditation": "None stated",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "10% on villa rental price for contracted partners, only if The Thinking Traveller had no prior direct contact with the client; no commission on Experiences unless agreed. A 15% incentive applied to 2026 travel confirmed before end of April 2026 (expired)",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "The Thinking Traveller (inferred: it takes deposits and pays commission on invoice)",
+    "payment_model": "30% deposit confirms; balance due 9 weeks before departure; partner invoices for commission, paid after stay (about 4 weeks)",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Prior-contact rule means first-touch matters; client relationship shared",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Villa services and activities must be arranged through The Thinking Traveller; third-party suppliers need written confirmation",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Sign a trade agreement via the trade email; register clients before they contact the company directly to protect commission",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "10% to contracted partners if no prior client contact; no commission on Experiences; 30% deposit, balance 9 weeks prior; commission paid after stay ~4 weeks; destinations listed",
+        "source_url": "https://www.thethinkingtraveller.com/travel-agents",
+        "basis": "stated"
+      },
+      {
+        "claim": "15% commission for 2026 travel confirmed before end of April 2026 (search-result excerpt)",
+        "source_url": "https://www.thethinkingtraveller.com/collections/agents-spring-incentive-2026",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agreement terms and any exclusivity",
+      "Who handles in-stay issues on partner bookings",
+      "Branding rules"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Deep Mediterranean specialist"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Clear published terms"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Editorial, specialist positioning"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Six regions only"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "10% on rental price"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Clear processes published"
+      }
+    }
+  },
+  {
+    "id": "inspirato",
+    "company": "Inspirato (Exclusive Collective)",
+    "website": "https://www.inspirato.com",
+    "division": "residences",
+    "category": "Luxury travel subscription club (adjacent/competitor)",
+    "coverage": "Inspirato-controlled luxury homes and hotel partners; Miami coverage not verified",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "No external travel-advisor commission program found; only member referral (Travel Perks, no cash value) and Inspirato for Business referral (up to $2,500 in Travel Perks)",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "No advisor commission program found. Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Treat as a competitor membership club, not a supplier. Revisit only for a corporate-level conversation if Exclusive Collective opens distribution",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Inspirato acquired by Exclusive Collective and became a private subsidiary; completion reported as 3 Feb 2026, all-cash, ~$59M (search-result excerpts)",
+        "source_url": "https://www.tipranks.com/news/company-announcements/inspirato-acquired-by-exclusive-collective-becomes-private-subsidiary",
+        "basis": "stated"
+      },
+      {
+        "claim": "Inspirato operates within the Exclusive Collective alongside Exclusive Resorts and onefinestay",
+        "source_url": "https://www.hospitalitynet.org/news/4132030/onefinestay-repositions-portfolio-toward-high-end-leisure-demand",
+        "basis": "stated"
+      },
+      {
+        "claim": "Referral rewards are Travel Perks with no monetary value; business referral up to $2,500 in Travel Perks (search-result excerpt; business referral page returned 404 on fetch)",
+        "source_url": "https://www.inspirato.com/Public/TermsAndConditionsResult/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Does any advisor program exist post-acquisition?",
+      "Would Exclusive Collective consider B2B supply to another membership brand?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "High-end controlled homes"
+      },
+      "commercial_accessibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No advisor program found"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Similar audience; direct competitor"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Multi-destination"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "No commission pathway"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "None"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Ownership change in 2026"
+      }
+    }
+  },
+  {
+    "id": "homes-and-villas-by-marriott-bonvoy",
+    "company": "Homes & Villas by Marriott Bonvoy",
+    "website": "https://homes-and-villas.marriott.com",
+    "division": "residences",
+    "category": "Hotel-brand vacation rental marketplace",
+    "coverage": "Property-manager listed homes; Florida coverage not stated in FAQ",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Agent bookings not supported: 'All bookings must be completed on our site'",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "None: FAQ states travel agent commission rates are currently not available; brand excluded from Marriott Preferred Travel Agency program",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Not stated; Marriott partners process payments, property managers manage homes",
+    "payment_model": "Guest pays at booking on Marriott site",
+    "cancellation_responsibility": "Guest cancels on site; policy per listing (14/30/60/90 days); property manager contacted for issues",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Bonvoy points only for stays booked on the site with the member's number",
+    "integration_complexity": "low",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Not a partner pathway. A member may book directly on their own Bonvoy account; Biluxr should not book on members' accounts",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Travel agent functionality not available; all bookings on site; travel agent commission rates not available",
+        "source_url": "https://homes-and-villas.marriott.com/en/about-us-faq",
+        "basis": "stated"
+      },
+      {
+        "claim": "Homes & Villas by Marriott Bonvoy does not participate in the Preferred Travel Agency program",
+        "source_url": "https://www.travelagents.marriott.com/travelagents/faq/hotelexcellencefaqs.mi",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Will Marriott open an advisor channel for Homes & Villas?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Wide inventory, Bonvoy points"
+      },
+      "commercial_accessibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No agent channel"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass marketplace"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Broad"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No commission"
+      },
+      "integration_feasibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "Site-only booking"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Property-manager dependent"
+      }
+    }
+  },
+  {
+    "id": "villazzo",
+    "company": "Villazzo",
+    "website": "https://www.villazzo.com",
+    "division": "residences",
+    "category": "South Florida villa operator ('VillaHotel' service model) and property manager",
+    "coverage": "Miami Beach (office in Miami), Saint-Tropez, Aspen and others",
+    "tier_fit": "preferred",
+    "program_name": "Travel agent partnership (2021 blog invitation; current status unverified)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Payments processed through Stripe on its site (stated); trade payment flow requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Featured Miami property listed with a minimum stay of 6 months plus one day — short-stay availability in Miami Beach must be confirmed per property",
+    "integration_complexity": "low",
+    "pursue_at": "property",
+    "recommended_pathway": "Request a trade conversation via the published Miami office; verify licensing, which homes accept short stays, and agent terms before listing any home",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Operates villas with hotel-style service (chef, butler, housekeeping, concierge); Miami Beach location; Villa Naomi from $8,500 with minimum stay of 6 months plus one day; Stripe payments; no trade terms on page",
+        "source_url": "https://www.villazzo.com/luxury-rental-property-vacation-destinations",
+        "basis": "stated"
+      },
+      {
+        "claim": "January 2021 blog post 'Travel agents, let's work together' offered a single point of contact (search-result excerpt; post not visible on fetched archive page)",
+        "source_url": "https://www.villazzo.com/blog/2021/01/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Is the agent program active and what commission applies?",
+      "Which Miami homes legally accept short stays?",
+      "Insurance and damage-deposit handling"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Service-staffed homes in the founding market"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "No published current program"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Service-first model"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Few Miami homes visible"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Terms unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Long-running local operator; not independently assessed"
+      }
+    }
+  },
+  {
+    "id": "blacklane",
+    "company": "Blacklane",
+    "website": "https://www.blacklane.com",
+    "division": "mobility",
+    "category": "Global chauffeur platform (asset-light, local partner fleets)",
+    "coverage": "60+ countries / 500+ cities (integration page); Miami visible only as a Miami–Palm Beach city-to-city route on the agency page",
+    "tier_fit": "preferred",
+    "program_name": "Blacklane for Travel Agencies; Business Integrations (API)",
+    "application_url": "https://blacklane.com/en/travel-agencies",
+    "contact": "public business channel only",
+    "eligibility": "Agency self-registration ('create your own account in minutes'); formal criteria not stated",
+    "accreditation": "Not stated",
+    "minimum_production": "None stated",
+    "setup_costs": "None stated",
+    "recurring_costs": "None stated",
+    "commission": "10% on every reservation (help center); 2024 handbook defines it as 10% of net ride price excluding local VAT",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "White-label complimentary ride booking solution referenced for cruise partners; general white label requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Blacklane (inferred: all-inclusive fare confirmed by Blacklane at booking)",
+    "payment_model": "Client credit card, agency card, or invoicing",
+    "cancellation_responsibility": "Free cancellation/changes up to 1 hour before pickup",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Vehicle models shown are illustrative; specific models or colours cannot be guaranteed",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Open an agency account now for global transfers (Business Class / First Class / Business Van-SUV). Request API documentation only after volume justifies it; confirm Miami local fulfilment first",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Travel agents earn 10% commission; free changes/cancellation up to 1 hour before pickup; pay by client card, agency card or invoice",
+        "source_url": "https://help.blacklane.com/en/articles/13161939-how-does-my-travel-agency-benefit-from-blacklane",
+        "basis": "stated"
+      },
+      {
+        "claim": "Vehicle classes Business Class, First Class, Business Van/SUV; models illustrative and not guaranteed; agency self-registration",
+        "source_url": "https://blacklane.com/en/travel-agencies",
+        "basis": "stated"
+      },
+      {
+        "claim": "API for TMCs, booking agents and corporate teams with real-time bookings, pricing, availability; GDS and Concur/Navan connections; documentation access and sandbox not stated",
+        "source_url": "https://blacklane.com/en/business-integrations",
+        "basis": "stated"
+      },
+      {
+        "claim": "White-label complimentary ride solution for cruise partners; API for managing complimentary services",
+        "source_url": "https://www.blacklane.com/en/strategic-partnerships/",
+        "basis": "stated"
+      },
+      {
+        "claim": "10% of net ride price excluding VAT (2024 handbook, search-result excerpt)",
+        "source_url": "https://issuu.com/blacklane/docs/blacklane_ta_handbook_2024",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Depth of Miami local supply and airport (MIA/FLL/PBI) coverage",
+      "API eligibility threshold and sandbox",
+      "Can Biluxr add its own service fee on top?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Consistent global standard, fixed fares"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Self-serve agency account, 10%"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Understated premium positioning"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "500+ cities"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "10% of net ride price"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "API exists, partner-gated"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mature operator using vetted local partners"
+      }
+    }
+  },
+  {
+    "id": "carey-international",
+    "company": "Carey International",
+    "website": "https://www.carey.com",
+    "division": "mobility",
+    "category": "Global chauffeured services operator and affiliate network",
+    "coverage": "1,000+ cities worldwide",
+    "tier_fit": "strategic",
+    "program_name": "Carey Travel Partners; Carey corporate accounts",
+    "application_url": "https://www.carey.com/business/travel-partners/",
+    "contact": "public business channel only",
+    "eligibility": "Agencies with ARC, IATA, TRUE or CLIA numbers are recognised and can book without application; others (e.g., ASTA-only) use the partner inquiry form",
+    "accreditation": "ARC / IATA / TRUE / CLIA (or partner inquiry)",
+    "minimum_production": "No minimum volume for commission; corporate accounts have no mandatory minimum spend",
+    "setup_costs": "None stated",
+    "recurring_costs": "None stated",
+    "commission": "Commission on every booking; terms agreed at onboarding, custom terms for high volume. Rate requires direct discussion (2025 THOR consortium program was 12% on non-discounted base, expired)",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Commission paid on a regular cycle with a consolidated monthly statement; corporate accounts billed on one consolidated invoice per cycle",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Corporate bookings with existing discounts may be excluded from commission (FAQ excerpt); no published rate cards",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Primary chauffeur partner: open a travel partner relationship once an accreditation ID exists (or via the inquiry form now); discuss a negotiated account and direct API later",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "ARC/IATA/TRUE/CLIA agencies recognised; others use inquiry form; commission on every booking, no minimum; monthly statement; booking via CareyConnect, SAP Concur, phone or direct API",
+        "source_url": "https://www.carey.com/business/travel-partners/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Corporate accounts: no mandatory minimum spend, no published rate cards, consolidated invoice, 24/7 support, chauffeur vetting, $5M liability per reservation, 1,000+ cities",
+        "source_url": "https://www.carey.com/travel-management-services/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Vehicle types: Executive Sedan, Luxury Sedan, SUV, MPV, Prestige, Luxury Van, Motor Coach, Specialty",
+        "source_url": "https://www.carey.com/as-directed/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Airport pickups include flight tracking, meet & greet, 60 minutes complimentary wait; no surge pricing",
+        "source_url": "https://carey.com/support/frequently-asked-questions",
+        "basis": "stated"
+      },
+      {
+        "claim": "THOR agencies earned 12% on non-discounted net base rates for 3/1/2025–12/31/2025 (search-result excerpt; expired)",
+        "source_url": "https://carey.com/thor-travel-services",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Standard commission %",
+      "Miami-area fulfilment: owned vs affiliate operator",
+      "Cancellation windows per vehicle class",
+      "API access criteria"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Broad vehicle ladder, vetted chauffeurs"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Clear accreditation path; inquiry form otherwise"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Discreet corporate service"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "1,000+ cities"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Rate unpublished"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "API and Concur listed"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Published vetting and insurance standards"
+      }
+    }
+  },
+  {
+    "id": "wheely",
+    "company": "Wheely",
+    "website": "https://wheely.com",
+    "division": "mobility",
+    "category": "Premium chauffeur app with business accounts",
+    "coverage": "London, New York (launched 23 Mar 2026), Paris, Dubai; no Miami",
+    "tier_fit": "preferred",
+    "program_name": "Wheely for Business",
+    "application_url": "https://wheely.com/business",
+    "contact": "public business channel only",
+    "eligibility": "Business account opened after a meeting with a Wheely manager",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "No agent or partner commission program found",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Monthly invoicing by card or direct debit, or pay per journey; spend limits by user and vehicle class",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Not for Miami launch. Revisit if Wheely enters Florida; meanwhile a business account could serve members in London/NY",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "US debut in New York on 23 March 2026; plans for further US cities over 3–5 years; no Florida mention",
+        "source_url": "https://wheely.com/en/newsroom/nyc-launch",
+        "basis": "stated"
+      },
+      {
+        "claim": "Business product: central monthly invoicing, web portal, role permissions and vehicle-class limits; no API or partner program mentioned; cities London, New York, Paris, Dubai",
+        "source_url": "https://wheely.com/business",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Florida timeline",
+      "Any reseller or concierge commission model"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "High service bar in served cities"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Business account only, no commission"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Discreet positioning"
+      },
+      "coverage": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Four cities, none in Florida"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No commission"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "No API mentioned"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Strong in London; new in US"
+      }
+    }
+  },
+  {
+    "id": "uber-for-business-central",
+    "company": "Uber for Business (Central)",
+    "website": "https://www.uber.com/us/en/business/central/",
+    "division": "mobility",
+    "category": "On-demand ride platform — guest ride dashboard",
+    "coverage": "Global; Uber Black availability varies by location",
+    "tier_fit": "distribution",
+    "program_name": "Uber Central",
+    "application_url": "https://www.uber.com/us/en/business/central/",
+    "contact": null,
+    "eligibility": "Free account or existing Uber for Business credentials",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "None stated (free account)",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "None (Biluxr would be a paying business customer, not a commissioned partner)",
+    "api": "partner_only",
+    "sandbox": "yes",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Uber; the requesting organisation pays",
+    "payment_model": "Organisation pays; guests do not pay or tip",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "API access only for Uber for Business Enterprise clients; product availability varies by location",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Operational fallback only: open a Central account for last-minute rides when a chauffeur partner cannot fulfil. Never describe a ride as a guaranteed vehicle class",
+    "premium_fit": "low",
+    "evidence": [
+      {
+        "claim": "Coordinators book rides for guests without the app; options include Uber Black; organisation pays; schedule up to 30 days ahead",
+        "source_url": "https://www.uber.com/us/en/business/central/",
+        "basis": "stated"
+      },
+      {
+        "claim": "API access only for Uber for Business Enterprise clients; Receipts API includes sandbox endpoints",
+        "source_url": "https://developer.uber.com/docs/businesses",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Is the Guest Trips API available to a small enterprise account?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Reliable availability, not a concierge standard"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Free account"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Ubiquitous"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "Cost centre"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Dashboard now; API for enterprise"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Driver quality variable"
+      }
+    }
+  },
+  {
+    "id": "sixt-ride",
+    "company": "SIXT ride",
+    "website": "https://www.sixt.com/ride/",
+    "division": "mobility",
+    "category": "Transfer and chauffeur service (B2B/B2P)",
+    "coverage": "60+ countries, 250+ cities per agency flyer; Miami not among flyer examples",
+    "tier_fit": "distribution",
+    "program_name": "SIXT ride for travel agencies; Business-to-Partner API",
+    "application_url": "https://www.sixt.com/business/travel-agencies/transfer-service/sixt-ride-registration/",
+    "contact": "public business channel only",
+    "eligibility": "Agency must hold its own SIXT ride account to earn commission (registration form)",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "10% per booking (travel agent flyer, undated); B2P partners on net-rate or commission models (page excerpt)",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Customer credit card or monthly billing to the agency",
+    "cancellation_responsibility": "Free cancellation up to 1 hour before trip start (flyer)",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Secondary transfer option; register agency account and confirm Miami availability before use",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "10% commission per booking; booking via Amadeus Transfers or sixt.com/ride/travel-agency; card or monthly billing; free cancellation up to 1 hour; 60+ countries, 250 cities; classes RIDE, RIDE XL, FIRST; vans up to 7",
+        "source_url": "https://www.sixt.com/ride/travel-agency-partner/SIXT_ride_Travel_Agent_Flyer_(en).pdf",
+        "basis": "stated"
+      },
+      {
+        "claim": "B2P API covering pre-booked and on-demand rides, invoicing and driver tracking; net-rate or commission partner terms (search-result excerpt; 403 on direct fetch)",
+        "source_url": "https://www.sixt.com/ride/SIXT-ride-for-business/Business-to-Partner",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Miami service availability",
+      "Flyer date and current rate",
+      "API eligibility"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Standard transfer product"
+      },
+      "commercial_accessibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Registration form, 10%"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Rental-brand association"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "250 cities"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "10% on transfers"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "API exists, partner-gated"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Large company; local quality not assessed"
+      }
+    }
+  },
+  {
+    "id": "welcome-pickups",
+    "company": "Welcome Pickups",
+    "website": "https://www.welcomepickups.com",
+    "division": "mobility",
+    "category": "Pre-booked airport transfers",
+    "coverage": "Global destinations including Miami (MIA)",
+    "tier_fit": "distribution",
+    "program_name": "Travel agent partner program",
+    "application_url": "https://help.partners.welcomepickups.com/en/help-center/travel-agencies/commissions-setup?hsLang=en",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Described as free to join with no setup or monthly fees (landing-page excerpt)",
+    "recurring_costs": "None stated",
+    "commission": "EUR 5 (or equivalent) per completed trip",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Payout by bank transfer or PayPal; self-invoicing available",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Do not position as a Biluxr chauffeur product; at most an internal fallback for staff or support logistics",
+    "premium_fit": "low",
+    "evidence": [
+      {
+        "claim": "Travel agents earn EUR 5 per completed client trip; payout via bank or PayPal; self-invoices",
+        "source_url": "https://help.partners.welcomepickups.com/en/help-center/travel-agencies/commissions-setup?hsLang=en",
+        "basis": "stated"
+      },
+      {
+        "claim": "Miami airport transfer service listed (search-result excerpt)",
+        "source_url": "https://www.welcomepickups.com/miami/airport-transfer/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Vehicle standard in Miami",
+      "Whether an API exists for agents (none found)"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mid-market transfers"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Free, self-serve"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Budget-friendly positioning"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Many cities incl. Miami"
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Flat EUR 5"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Booking page links"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Ratings shown on site; not independently assessed"
+      }
+    }
+  },
+  {
+    "id": "key-transportation",
+    "company": "Key Transportation Worldwide Services",
+    "website": "https://key-transportation.com",
+    "division": "mobility",
+    "category": "South Florida chauffeured transportation operator",
+    "coverage": "Miami / South Florida base (Hialeah Gardens address) with stated worldwide service",
+    "tier_fit": "preferred",
+    "program_name": "Corporate accounts; Affiliate Partners",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Consolidated, centralised billing; group invoicing 48 hours after an event",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Licensing and insurance claimed ('licensed, insured and background checked') without certificates published",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Shortlist as the local operator: request corporate account terms, insurance certificates, for-hire licensing and a site visit before any member ride",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Miami-based; corporate accounts with 24-hour live support, centralised billing, GPS and flight tracking; fleet Sedan, SUV, Stretch Limo, Sprinter, Minibus, Motorcoach; chauffeurs licensed, insured, background checked",
+        "source_url": "https://key-transportation.com/?p=108",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Insurance limits and licence numbers",
+      "Affiliate/agent commission terms",
+      "Owned fleet vs subcontracted",
+      "Reputation evidence beyond self-description"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Local fleet range"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Corporate accounts offered; terms private"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Corporate positioning; not assessed in person"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "South Florida base"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual booking"
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified claims"
+      }
+    }
+  },
+  {
+    "id": "detailed-drivers",
+    "company": "Detailed Drivers",
+    "website": "https://www.detaileddrivers.com",
+    "division": "mobility",
+    "category": "Executive transportation company (NY-based) with partner program",
+    "coverage": "100+ cities on one partner account incl. a Miami location page; New York address",
+    "tier_fit": "distribution",
+    "program_name": "Partner Program",
+    "application_url": "https://www.detaileddrivers.com/business/partner-program",
+    "contact": "public business channel only",
+    "eligibility": "Any professional or firm whose clients need chauffeured transport, incl. hotel and concierge desks",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "No volume requirement",
+    "setup_costs": "Free enrolment, no minimums",
+    "recurring_costs": "None stated",
+    "commission": "10% of base fare per completed ride, paid monthly with statement; higher tiers negotiated; alternative net-rate model invoiced net-30",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Commission model (operator bills client) or net-rate model (partner marks up)",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Operator vs broker status unclear ('local vehicles and chauffeurs are coordinated under one operations desk')",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Benchmark only; due diligence on who actually fulfils Miami rides before any use",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Partner program: 10% of base fare monthly, net-rate option net-30, no volume requirement, 100+ cities, Miami listed",
+        "source_url": "https://www.detaileddrivers.com/business/partner-program",
+        "basis": "stated"
+      },
+      {
+        "claim": "Classes: Business Sedan $120/hr, First Class SUV $150/hr, S-Class $230/hr (select markets), Sprinter $240/hr, 3-hour minimum; New York address; local vehicles coordinated under one desk",
+        "source_url": "https://www.detaileddrivers.com/business",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Is Miami fulfilment subcontracted?",
+      "Search excerpt cited 15% for hotel/concierge referrals vs 10% on the fetched page — which applies?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unclear local quality"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Free, published terms"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Marketing-heavy"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "100+ cities claimed"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "10% or net-rate markup"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Simple account"
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Fulfilment model unclear"
+      }
+    }
+  },
+  {
+    "id": "mph-club",
+    "company": "mph club",
+    "website": "https://mphclub.com",
+    "division": "mobility",
+    "category": "Miami exotic and luxury car rental",
+    "coverage": "Miami Gardens, Fontainebleau Miami Beach, SLS South Beach, Opa-locka Executive Airport; delivery to hotels",
+    "tier_fit": "distribution",
+    "program_name": "Affiliate program (linked on site; terms not shown)",
+    "application_url": null,
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Renter requirements (age, deposit, insurance) not published on homepage; chauffeur service offered only to/from MIA for weddings or special events",
+    "integration_complexity": "low",
+    "pursue_at": "regional",
+    "recommended_pathway": "Optional, on-request self-drive only. Obtain affiliate terms, insurance and damage-liability rules in writing; never feature in Biluxr imagery (BRAND.md bans supercar imagery)",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Locations incl. Fontainebleau and SLS South Beach; delivery to hotels; affiliate program linked without details; chauffeur services to/from MIA for weddings or special events",
+        "source_url": "https://mphclub.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "2020 partnership program is for car owners (revenue share), not referrers (search-result excerpt)",
+        "source_url": "https://www.autorentalnews.com/10130304/mph-launches-partnership-program-for-exotic-rentals",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Affiliate commission and attribution",
+      "Who is liable for damage and deposits when Biluxr refers",
+      "Insurance verification"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Niche on-request demand"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Affiliate link exists; no terms"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Conflicts with brand art direction (no supercars)"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Several Miami points"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Not assessed"
+      }
+    }
+  },
+  {
+    "id": "viator-partner-api",
+    "company": "Viator (Tripadvisor) — Partner Program & API",
+    "website": "https://partnerresources.viator.com/",
+    "division": "experiences",
+    "category": "Mass-market tours and activities marketplace",
+    "coverage": "Global incl. Miami",
+    "tier_fit": "distribution",
+    "program_name": "Viator Partner Program (Affiliate API / Merchant API)",
+    "application_url": "https://partnerresources.viator.com/",
+    "contact": null,
+    "eligibility": "Affiliate: anyone, no traffic minimum. Merchant: must show appropriate infrastructure to support operations",
+    "accreditation": "None for affiliates",
+    "minimum_production": "None (affiliate)",
+    "setup_costs": "Free signup",
+    "recurring_costs": "None stated",
+    "commission": "Affiliate: 8% on completed bookings within a 30-day cookie window. Merchant pricing: requires direct discussion",
+    "api": "yes",
+    "sandbox": "unknown",
+    "white_label": "Merchant partners book on their own site; affiliates redirect to viator.com",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Affiliate: Viator. Merchant API partner: the partner",
+    "payment_model": "Affiliate payouts monthly by bank ($50 min) or weekly by PayPal; merchants invoiced periodically by Viator",
+    "cancellation_responsibility": "Merchant partners handle cancellations, refunds and customer support",
+    "customer_ownership": "Affiliate: Viator owns the transaction. Merchant: partner owns the customer relationship",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Fallback inventory only, via Affiliate API content behind editorial review; avoid Merchant model (support and refund liability) at launch",
+    "premium_fit": "low",
+    "evidence": [
+      {
+        "claim": "8% on completed bookings, 30-day cookie, bank monthly $50 min or PayPal weekly, open to anyone; Affiliate and Merchant API solutions",
+        "source_url": "https://partnerresources.viator.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Merchant partners use booking endpoints and are merchant of record handling support, cancellations, refunds; affiliates have content endpoints and redirect to viator.com",
+        "source_url": "https://docs.viator.com/partner-api/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Sandbox availability",
+      "Private-tour share of Miami inventory",
+      "Content display rules"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Breadth, not curation"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Open signup"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market inventory"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "8% on low tickets"
+      },
+      "integration_feasibility": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Documented public API"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Supplier quality varies"
+      }
+    }
+  },
+  {
+    "id": "viator-travel-agent-program",
+    "company": "Viator — Travel Agent Program",
+    "website": "https://agentcenter.viator.com/",
+    "division": "experiences",
+    "category": "Tours and activities booking for travel agents",
+    "coverage": "Global incl. Miami",
+    "tier_fit": "distribution",
+    "program_name": "Viator Travel Agent Program",
+    "application_url": "https://agentcenter.viator.com/join-today/",
+    "contact": null,
+    "eligibility": "Registration plus payout details; host-agency agents set up by host admin",
+    "accreditation": "Not mentioned on fetched page",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Rate not stated on the fetched commission page (older 2018–2019 guides cited 8%); no commission on cancelled bookings",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Bank monthly (first week, previous month's travel, $50 min) or PayPal weekly",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Must book on travelagents.viator.com to earn commission",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Use for one-off bookings on members' behalf when no curated supplier exists",
+    "premium_fit": "low",
+    "evidence": [
+      {
+        "claim": "Book on travelagents.viator.com to earn commission; no commission on cancelled bookings; payout schedule; host-agency setup",
+        "source_url": "https://agentcenter.viator.com/resources/commission-and-payments/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Current commission rate"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Breadth"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Open registration"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global"
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Rate unknown, low tickets"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Web booking"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Supplier-dependent"
+      }
+    }
+  },
+  {
+    "id": "getyourguide",
+    "company": "GetYourGuide",
+    "website": "https://www.getyourguide.com",
+    "division": "experiences",
+    "category": "Mass-market tours and activities marketplace",
+    "coverage": "Global",
+    "tier_fit": "distribution",
+    "program_name": "GetYourGuide Partner Program / Partner API",
+    "application_url": "https://partner.getyourguide.com/",
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion (third-party affiliate listings cite 7–8%; not verified on an official page)",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Redirect checkout: GetYourGuide (inferred). BOOKING-tier API: requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "medium",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Second fallback after Viator; only if a specific product is missing elsewhere",
+    "premium_fit": "low",
+    "evidence": [
+      {
+        "claim": "Partner API is REST/JSON secured by an access token; how keys are obtained not stated",
+        "source_url": "https://github.com/getyourguide/partner-api-spec",
+        "basis": "stated"
+      },
+      {
+        "claim": "Endpoints gated by access level: content for all, availability/pricing for READ and BOOKING, bookings/carts/payment config for BOOKING only; bookings return 'temp' status held until expiry; redirect checkout with partner_id as alternative (third-party mirror of the spec)",
+        "source_url": "https://context7.com/getyourguide/partner-api-spec",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Official commission rate",
+      "Criteria for BOOKING access",
+      "Sandbox"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Breadth"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Program exists; terms not retrieved"
+      },
+      "brand_alignment": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Mass-market"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Global"
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Public spec, gated access"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Supplier-dependent"
+      }
+    }
+  },
+  {
+    "id": "global-dmc-partners",
+    "company": "Global DMC Partners",
+    "website": "https://www.globaldmcpartners.com",
+    "division": "experiences",
+    "category": "Network of independent destination management companies (MICE-focused)",
+    "coverage": "500+ destinations; Florida members include Sunlinc (Sunrise, FL) and Florida Meeting Services (Fort Lauderdale) per Cvent listings",
+    "tier_fit": "strategic",
+    "program_name": "Planner advisory (dedicated advisor)",
+    "application_url": "https://www.globaldmcpartners.com/contact/",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Planner engagement cost not stated",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Use for group/event requests (milestone celebrations, private events) once Biluxr has a real brief; ask how planner fees or commissions work",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Dedicated advisor from sourcing to debrief; vetted local DMCs in 500+ destinations; contact 1-855-517-2432 / info@",
+        "source_url": "https://www.globaldmcpartners.com/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Florida Meeting Services listed as a Global DMC Partner in Fort Lauderdale (search-result excerpt)",
+        "source_url": "https://www.cvent.com/venues/sv-SE/fort-lauderdale/dmc/florida-meeting-services-a-global-dmc-partner/venue-11217206-4cf6-48f1-a319-461441692d97",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Fee/commission model for a non-MICE luxury client",
+      "Miami-proper member DMC",
+      "Minimum group size"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Strong for groups, less for individuals"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Contact-led"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Professional, corporate tone"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "500+ destinations"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Brief-based"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Vetting is the network's purpose"
+      }
+    }
+  },
+  {
+    "id": "f1-experiences",
+    "company": "F1 Experiences (QuintEvents International)",
+    "website": "https://f1experiences.com",
+    "division": "experiences",
+    "category": "Official F1 ticket, hospitality and travel packages",
+    "coverage": "All Grands Prix incl. Miami",
+    "tier_fit": "strategic",
+    "program_name": "F1 Experiences Reseller Programme",
+    "application_url": "https://f1experiences.com/reseller-program",
+    "contact": "public business channel only",
+    "eligibility": "Described as for travel agents, event companies, agencies, VIP concierge services, DMCs, tour operators; contact by Event Sales Specialist",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Resale and branding rules not published; Authorised Sales Agent list has no US agents",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Apply to the Reseller Programme for the 2027 Miami race (30 Apr–2 May 2027); clarify reseller vs referral terms and what Biluxr may say publicly",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Reseller Programme for travel agents, VIP concierge services, DMCs etc.; contact Resellers@F1Experiences.com; no commission stated",
+        "source_url": "https://f1experiences.com/reseller-program",
+        "basis": "stated"
+      },
+      {
+        "claim": "Operated by QuintEvents International, LLC, authorised by Formula One Digital Media Limited; authorised sales agents listed by country, none in the US",
+        "source_url": "https://f1experiences.com/authorized-sales-agents",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commission or net pricing",
+      "Allocation timing for Miami 2027",
+      "Whether resellers may package with Biluxr villas/chauffeur"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Miami GP is a marquee local event"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Open inquiry for agents/concierges"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Event hospitality can skew conspicuous"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Every GP"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "High tickets; terms unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Officially authorised operator"
+      }
+    }
+  },
+  {
+    "id": "formula-1-miami-hospitality",
+    "company": "Formula 1 Hospitality — Miami Grand Prix (Paddock Club)",
+    "website": "https://ticketing.formula1.com/hospitality-tickets/en/miami/hospitality-f1-miami-international-autodrome-waitlist",
+    "division": "experiences",
+    "category": "Official F1 hospitality (event-level)",
+    "coverage": "Miami International Autodrome, Miami Gardens; 2027 race 30 Apr–2 May 2027 (Hard Rock title)",
+    "tier_fit": "strategic",
+    "program_name": "Miami 2027 hospitality waitlist",
+    "application_url": "https://ticketing.formula1.com/hospitality-tickets/en/miami/hospitality-f1-miami-international-autodrome-waitlist",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "No agent channel stated. Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Ask F1 hospitality sales whether an agency/corporate channel exists; otherwise route via F1 Experiences or an authorised distributor",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "2027 Miami hospitality waitlist with pre-sale access; dates 30 Apr–2 May 2027; sales via hospitalityenquiries@f1.com; no agent channel mentioned",
+        "source_url": "https://ticketing.formula1.com/hospitality-tickets/en/miami/hospitality-f1-miami-international-autodrome-waitlist",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Agency allocation or commission",
+      "Package details for 2027"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Top local event"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "No agent channel stated"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Conspicuous setting"
+      },
+      "coverage": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "Single annual event"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Rights holder"
+      }
+    }
+  },
+  {
+    "id": "on-location",
+    "company": "On Location (TKO Group Holdings)",
+    "website": "https://onlocationexp.com",
+    "division": "experiences",
+    "category": "Official sports and entertainment hospitality",
+    "coverage": "Official hospitality for the NFL through 2036, Olympic & Paralympic Games, FIFA Women's World Cup 2027/2031, WWE; Miami Open listed as a ticket page",
+    "tier_fit": "strategic",
+    "program_name": "Travel Agencies — Collaborate with us",
+    "application_url": "https://onlocation.tfaforms.net/f/luxurytraveladvisor",
+    "contact": "public business channel only",
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Commission structure referenced in trade press but not published. Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "low",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Submit the travel agency form for NFL/Olympic hospitality access; clarify commission and what may be marketed",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Footer link 'Travel Agencies | Collaborate with us' to an online form; official hospitality provider for NFL through 2036, Olympics, FIFA Women's World Cup 2027 and 2031; acquired by TKO Group Holdings",
+        "source_url": "https://onlocationexp.com/news",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Commission rate",
+      "Eligibility (accreditation?)",
+      "Miami events in scope"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Access to marquee events"
+      },
+      "commercial_accessibility": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "Agency form"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Corporate hospitality"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "evidence",
+        "note": "Major rights portfolio"
+      },
+      "revenue_potential": {
+        "value": 3,
+        "basis": "inference",
+        "note": "High tickets; terms unknown"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Manual"
+      },
+      "operational_reliability": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Official rights holder"
+      }
+    }
+  },
+  {
+    "id": "context-travel",
+    "company": "Context Travel",
+    "website": "https://www.contexttravel.com",
+    "division": "experiences",
+    "category": "Private and small-group expert-led cultural tours",
+    "coverage": "About 60 cities (2023); Miami not confirmed",
+    "tier_fit": "preferred",
+    "program_name": "Context Travel Advisor program",
+    "application_url": "https://advisors.contexttravel.com/how-to-sign-up",
+    "contact": "public business channel only",
+    "eligibility": "Sign up on contexttravel.com using the Travel Advisor or Partner tab",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Starting at 10% on tours, car, boat, concierge services and digital products; tickets and tasting fees not commissionable",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Context policy: 30+ days 100% refund minus tickets; 29 days–48 hours 50%; within 48 hours final",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Not a DMC: does not book hotels, transfers, restaurants or fully custom packages",
+    "integration_complexity": "low",
+    "pursue_at": "advisor_program",
+    "recommended_pathway": "Preferred editorial fit for members' city travel (Europe especially); register as advisor",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Commission starting at 10%; tickets and tasting fees non-commissionable; not a DMC; private and small-group tours; 60 cities in 2023; cancellation tiers",
+        "source_url": "https://advisors.contexttravel.com/advisor-toolkit-faqs",
+        "basis": "stated"
+      },
+      {
+        "claim": "Advisors sign up via the Travel Advisor or Partner tab (search-result excerpt)",
+        "source_url": "https://advisors.contexttravel.com/how-to-sign-up",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Miami/US coverage",
+      "Commission payment timing"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Scholar-led private access"
+      },
+      "commercial_accessibility": {
+        "value": 5,
+        "basis": "evidence",
+        "note": "Open advisor signup"
+      },
+      "brand_alignment": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Editorial, understated"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "~60 cities"
+      },
+      "revenue_potential": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "10% on modest tickets"
+      },
+      "integration_feasibility": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Web booking"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Clear policies"
+      }
+    }
+  },
+  {
+    "id": "opentable",
+    "company": "OpenTable",
+    "website": "https://www.opentable.com",
+    "division": "dining",
+    "category": "Restaurant reservation platform",
+    "coverage": "Global incl. Miami",
+    "tier_fit": "distribution",
+    "program_name": "OpenTable Partner Program (developer portal)",
+    "application_url": "https://dev.opentable.com",
+    "contact": null,
+    "eligibility": "Application and approval by OpenTable (partner-gated per third-party sources)",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Public self-serve booking API not verified; terms-of-use clauses on transfer/resale could not be retrieved (503)",
+    "integration_complexity": "high",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Do not build on OpenTable at launch. Book manually under the member's own name, or share restaurant deeplinks. Apply to partner program only with a defined use case",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Developer/partner portal exists at dev.opentable.com (content is JavaScript-rendered; details not retrievable)",
+        "source_url": "https://dev.opentable.com",
+        "basis": "stated"
+      },
+      {
+        "claim": "Third-party summary: access needs a signed partner agreement; affiliate access is data and deeplinks; full booking APIs for approved POS/CRM partners; sources conflict (search-result excerpt)",
+        "source_url": "https://jentic.com/apis/opentable",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Is any booking API available to a concierge/membership business?",
+      "Affiliate commission",
+      "Terms on booking for third parties"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Broad inventory, little access to hard tables"
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Partner-gated"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral utility"
+      },
+      "coverage": {
+        "value": 5,
+        "basis": "inference",
+        "note": "Ubiquitous"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "No known commission"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Gated, unclear scope"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mature platform"
+      }
+    }
+  },
+  {
+    "id": "resy",
+    "company": "Resy (American Express)",
+    "website": "https://resy.com",
+    "division": "dining",
+    "category": "Restaurant reservation platform (Amex-owned)",
+    "coverage": "US and international; Miami present",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "No concierge or partner booking program found. Global Dining Access is a card-member benefit for eligible Amex cards",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "None found",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Held Global Dining Access tables visible only to linked eligible Amex card members",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "No partner pathway. Members holding eligible Amex cards can use Global Dining Access or Amex Concierge themselves; Biluxr may advise, not book via member accounts",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Global Dining Access launched 1 Jul 2021 for eligible Amex cards; members-only prime-time slots; Amex Concierge can help with reservations",
+        "source_url": "https://blog.resy.com/newsroom/global-dining-access/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Resy partnerships page lists restaurant-side perks (Toast, Square, etc.) only; no concierge or API program",
+        "source_url": "https://resy.com/resyos/partnerships-perks/",
+        "basis": "stated"
+      },
+      {
+        "claim": "American Express acquired Resy (search-result excerpt)",
+        "source_url": "https://blog.resy.com/newsroom/american-express-aims-to-expand-digital-dining-access-experiences-with-acquisition-of-resy-reservation-platform/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Resy terms on booking for others (terms page did not render)",
+      "Any private concierge program for hotels"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Strong Miami restaurant base"
+      },
+      "commercial_accessibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No program found"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Taste-led brand"
+      },
+      "coverage": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Major US cities"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "None"
+      },
+      "integration_feasibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No public API"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Mature"
+      }
+    }
+  },
+  {
+    "id": "sevenrooms",
+    "company": "SevenRooms",
+    "website": "https://sevenrooms.com",
+    "division": "dining",
+    "category": "Restaurant/hotel CRM and reservation system",
+    "coverage": "Global venues, incl. hotel F&B",
+    "tier_fit": "preferred",
+    "program_name": "API & Integrations (booking-channel partners)",
+    "application_url": "https://sevenrooms.com/en/integrations/",
+    "contact": "public business channel only",
+    "eligibility": "Integration partner process not published; per a partner knowledge base, the venue requests API access for a partner",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Venue (SevenRooms is venue-side CRM); access rules set by venue",
+    "data_ownership": "Venue-controlled (inferred)",
+    "restrictions": "Access is venue-permissioned (venue enables partner audiences in access rules)",
+    "integration_complexity": "high",
+    "pursue_at": "property",
+    "recommended_pathway": "Legitimate route for allocated tables: ask individual Miami venues on SevenRooms to grant Biluxr a concierge audience/access rule. Explore a channel-partner listing later",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Integration partners include concierge services Ten Lifestyles Group and Aspire Lifestyles, plus TheFork, Tripadvisor, Reserveout and others; API described as flexible; partner process not stated",
+        "source_url": "https://sevenrooms.com/en/integrations/",
+        "basis": "stated"
+      },
+      {
+        "claim": "Venue owner submits an API access request; connection details in 3–5 business days; partner audience enabled per access rule (search-result excerpt)",
+        "source_url": "https://slang-ai-knowledge-base.help.usepylon.com/articles/5893826865-getting-started-with-sevenrooms",
+        "basis": "stated"
+      },
+      {
+        "claim": "Hotel group case study: concierge portal handles ~4,000 bookings/month across 95 outlets (search-result excerpt)",
+        "source_url": "https://go.sevenrooms.com/rs/519-YNM-008/images/SevenRooms - Case Study - Hotel Group.pdf",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "How a concierge business becomes a SevenRooms booking-channel partner",
+      "Fees for partners",
+      "Which Miami venues use SevenRooms"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Venue-granted access is the real prize"
+      },
+      "commercial_accessibility": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Venue-by-venue"
+      },
+      "brand_alignment": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Hospitality-led"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Venue-dependent"
+      },
+      "revenue_potential": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Access value, not commission"
+      },
+      "integration_feasibility": {
+        "value": 2,
+        "basis": "evidence",
+        "note": "Venue-permissioned API"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Venue-controlled holds"
+      }
+    }
+  },
+  {
+    "id": "tock",
+    "company": "Tock (Toast)",
+    "website": "https://www.exploretock.com",
+    "division": "dining",
+    "category": "Prepaid reservations, ticketed dining and events",
+    "coverage": "US and international venues",
+    "tier_fit": "distribution",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "None found",
+    "api": "partner_only",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Public docs describe data model only; no third-party booking-creation endpoints documented",
+    "integration_complexity": "high",
+    "pursue_at": "property",
+    "recommended_pathway": "No public booking API. Book prepaid experiences manually under the member's name; ask venues about private allocations",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Public reservation data-model reference with Swagger file; no booking-creation endpoints or access process documented",
+        "source_url": "https://api.exploretock.com/docs/latest/reservation.html",
+        "basis": "stated"
+      },
+      {
+        "claim": "API and webhook access issued on request from a venue Account Owner on Premium plans; endpoints shared with approved partners (third-party profile, search-result excerpt)",
+        "source_url": "https://apis.io/apis/tock/reservation-api/",
+        "basis": "inferred"
+      }
+    ],
+    "unresolved_questions": [
+      "Any channel/concierge partner program",
+      "Transfer rules for prepaid tickets"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Tasting-menu and event inventory"
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Venue-side only"
+      },
+      "brand_alignment": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Neutral"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Selective venues"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "None"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "evidence",
+        "note": "No public booking API"
+      },
+      "operational_reliability": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Prepaid model reduces no-shows"
+      }
+    }
+  },
+  {
+    "id": "dorsia",
+    "company": "Dorsia",
+    "website": "https://www.dorsia.com",
+    "division": "dining",
+    "category": "Membership dining app (adjacent/competitor)",
+    "coverage": "400+ venues, 25 destinations incl. Miami and Palm Beach",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Individual paid membership via app application",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Member tiers: Access $200/yr; Premium $5,200/yr; Premium Plus $25,200/yr",
+    "commission": "None (consumer membership)",
+    "api": "no",
+    "sandbox": "no",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Member prepays a dynamic minimum spend per reservation",
+    "cancellation_responsibility": "Member: 8+ hours 100% back as credit; within 8 hours 50% forfeited; no-show 100% forfeited",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Reservations non-transferable; named member must attend; selling or trading reservations prohibited (suspension)",
+    "integration_complexity": "unknown",
+    "pursue_at": "n/a",
+    "recommended_pathway": "Not a supplier. Members may hold their own Dorsia membership; Biluxr must never book or transfer Dorsia tables on a member's behalf",
+    "premium_fit": "high",
+    "evidence": [
+      {
+        "claim": "Tiers and prices; minimum-spend prepayment; non-transferable reservations; resale prohibited; Miami and Palm Beach listed; 400+ venues in 25 destinations; no partner or concierge program mentioned",
+        "source_url": "https://www.dorsia.com/faq",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Does Dorsia offer any B2B/corporate program?"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 4,
+        "basis": "inference",
+        "note": "Access to high-demand tables"
+      },
+      "commercial_accessibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "No B2B pathway"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Status-led positioning"
+      },
+      "coverage": {
+        "value": 3,
+        "basis": "evidence",
+        "note": "25 destinations"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "None"
+      },
+      "integration_feasibility": {
+        "value": 0,
+        "basis": "evidence",
+        "note": "None"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Venue partner dependent"
+      }
+    }
+  },
+  {
+    "id": "ten-lifestyle-group",
+    "company": "Ten Lifestyle Group",
+    "website": "https://www.tenlifestylegroup.com",
+    "division": "dining",
+    "category": "B2B concierge operator (dining, travel, entertainment)",
+    "coverage": "Not verified",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Benchmark how established concierge operators access tables (listed SevenRooms channel partner); assess as competitor or overflow supplier, not a launch partner",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Listed as a SevenRooms integration partner described as a concierge service for travel, dining and entertainment",
+        "source_url": "https://sevenrooms.com/en/integrations/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Does it supply white-label concierge services to other brands?",
+      "Miami dining relationships",
+      "Commercial terms"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown for Miami"
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Not researched beyond listing"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Mass-affluent card programs (unverified)"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Cost, not revenue"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Established channel partner"
+      }
+    }
+  },
+  {
+    "id": "aspire-lifestyles",
+    "company": "Aspire Lifestyles",
+    "website": "https://www.aspirelifestyles.com",
+    "division": "dining",
+    "category": "Global concierge operator",
+    "coverage": "Not verified",
+    "tier_fit": "strategic",
+    "program_name": null,
+    "application_url": null,
+    "contact": null,
+    "eligibility": "Requires direct discussion",
+    "accreditation": "Requires direct discussion",
+    "minimum_production": "Requires direct discussion",
+    "setup_costs": "Requires direct discussion",
+    "recurring_costs": "Requires direct discussion",
+    "commission": "Requires direct discussion",
+    "api": "unknown",
+    "sandbox": "unknown",
+    "white_label": "Requires direct discussion",
+    "branding_restrictions": "Requires direct discussion",
+    "merchant_of_record": "Requires direct discussion",
+    "payment_model": "Requires direct discussion",
+    "cancellation_responsibility": "Requires direct discussion",
+    "customer_ownership": "Requires direct discussion",
+    "data_ownership": "Requires direct discussion",
+    "restrictions": "Requires direct discussion",
+    "integration_complexity": "unknown",
+    "pursue_at": "corporate",
+    "recommended_pathway": "Benchmark only; evidence shows concierge operators reach tables through venue-system channel integrations rather than scraping or resale",
+    "premium_fit": "medium",
+    "evidence": [
+      {
+        "claim": "Listed as a SevenRooms integration partner described as a global concierge for restaurant reservations",
+        "source_url": "https://sevenrooms.com/en/integrations/",
+        "basis": "stated"
+      }
+    ],
+    "unresolved_questions": [
+      "Business model and clients",
+      "Whether it partners with independent membership brands"
+    ],
+    "verified_on": "2026-12-08",
+    "scores": {
+      "member_value": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "commercial_accessibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Not researched"
+      },
+      "brand_alignment": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified"
+      },
+      "coverage": {
+        "value": 2,
+        "basis": "inference",
+        "note": "Unverified"
+      },
+      "revenue_potential": {
+        "value": 0,
+        "basis": "inference",
+        "note": "Cost"
+      },
+      "integration_feasibility": {
+        "value": 1,
+        "basis": "inference",
+        "note": "Unknown"
+      },
+      "operational_reliability": {
+        "value": 3,
+        "basis": "inference",
+        "note": "Established channel partner"
+      }
+    }
+  }
+]

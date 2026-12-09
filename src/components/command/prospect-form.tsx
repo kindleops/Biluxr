@@ -4,7 +4,15 @@ import { useActionState } from "react";
 import { createProspectAction } from "@/app/command/network-actions";
 import { Button } from "@/components/ui/button";
 import { Field, FormMessage, Input, Select, Textarea } from "@/components/ui/field";
-import type { Market, RequestCategory } from "@/lib/domain/types";
+import { DIVISION_LABEL, KIND_LABEL, PURSUE_AT_LABEL, TIER_LABEL } from "@/lib/domain/commercial";
+import {
+  DIVISIONS,
+  PURSUE_AT,
+  RELATIONSHIP_KINDS,
+  RELATIONSHIP_TIERS,
+  type Market,
+  type RequestCategory,
+} from "@/lib/domain/types";
 import { IDLE } from "@/lib/forms/state";
 
 export function ProspectForm({
@@ -34,6 +42,62 @@ export function ProspectForm({
             name="organization"
             defaultValue={v.organization}
             invalid={!!e.organization}
+          />
+        </Field>
+        <Field label="Kind" htmlFor="kind" hint="Supplier, distribution network or referral source">
+          <Select id="kind" name="kind" defaultValue={v.kind ?? "supplier"}>
+            {RELATIONSHIP_KINDS.map((k) => (
+              <option key={k} value={k}>
+                {KIND_LABEL[k]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Division" htmlFor="division" optional>
+          <Select id="division" name="division" defaultValue={v.division ?? ""}>
+            <option value="">—</option>
+            {DIVISIONS.map((d) => (
+              <option key={d} value={d}>
+                {DIVISION_LABEL[d]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Tier" htmlFor="tier" optional hint="Required before qualification">
+          <Select id="tier" name="tier" defaultValue={v.tier ?? ""}>
+            <option value="">—</option>
+            {RELATIONSHIP_TIERS.map((t) => (
+              <option key={t} value={t}>
+                {TIER_LABEL[t]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Approach at" htmlFor="pursueAt" optional>
+          <Select id="pursueAt" name="pursueAt" defaultValue={v.pursueAt ?? ""}>
+            <option value="">—</option>
+            {PURSUE_AT.map((p) => (
+              <option key={p} value={p}>
+                {PURSUE_AT_LABEL[p]}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label="Coverage" htmlFor="coverage" optional className="sm:col-span-2">
+          <Input id="coverage" name="coverage" defaultValue={v.coverage} />
+        </Field>
+        <Field
+          label="Recommended pathway"
+          htmlFor="recommendedPathway"
+          optional
+          className="sm:col-span-2"
+          hint="How the relationship is best reached: a programme, consortium, or direct."
+        >
+          <Textarea
+            id="recommendedPathway"
+            name="recommendedPathway"
+            rows={2}
+            defaultValue={v.recommendedPathway}
           />
         </Field>
         <Field label="Category" htmlFor="categorySlug" optional>

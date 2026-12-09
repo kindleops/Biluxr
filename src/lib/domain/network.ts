@@ -4,15 +4,17 @@ import type {
   EngagementStatus,
   PartnershipInteraction,
   PartnershipInteractionKind,
+  PartnershipProspect,
   PartnershipStage,
   ProviderDocument,
   ProviderDocumentKind,
   ProviderStatus,
+  RelationshipKind,
 } from "./types";
 
 /**
  * The Biluxr Network lifecycles. Each graph mirrors a SQL function of the same
- * purpose (`provider_transition_allowed`, `partnership_transition_allowed`,
+ * purpose (`provider_transition_allowed`, `relationship_transition_allowed`,
  * `engagement_transition_allowed`); a unit test keeps them identical.
  */
 
@@ -26,18 +28,34 @@ export const PROVIDER_TRANSITIONS: Record<ProviderStatus, readonly ProviderStatu
 };
 
 export const PARTNERSHIP_TRANSITIONS: Record<PartnershipStage, readonly PartnershipStage[]> = {
-  identified: ["researching", "contacted", "paused", "declined"],
-  researching: ["contacted", "paused", "declined"],
-  contacted: ["in_conversation", "paused", "declined"],
-  in_conversation: ["proposal", "paused", "declined"],
-  proposal: ["negotiating", "paused", "declined"],
-  negotiating: ["proposal", "agreement_sent", "paused", "declined"],
-  agreement_sent: ["negotiating", "signed", "paused", "declined"],
-  signed: ["onboarding", "paused"],
-  onboarding: ["activated", "paused"],
-  activated: ["paused"],
-  paused: ["researching", "contacted", "in_conversation", "onboarding", "activated", "declined"],
-  declined: ["identified"],
+  discovered: ["researched", "paused", "declined"],
+  researched: ["qualified", "paused", "declined"],
+  qualified: ["outreach_prepared", "researched", "paused", "declined"],
+  outreach_prepared: ["contacted", "qualified", "paused", "declined"],
+  contacted: ["discussion", "inactive", "paused", "declined"],
+  discussion: ["negotiation", "inactive", "paused", "declined"],
+  negotiation: ["vetting", "agreement", "discussion", "paused", "declined"],
+  vetting: ["agreement", "negotiation", "paused", "declined"],
+  agreement: ["integration", "paused", "terminated"],
+  integration: ["active", "paused", "terminated"],
+  active: ["inactive", "paused", "terminated"],
+  inactive: ["contacted", "discussion", "terminated"],
+  paused: [
+    "researched",
+    "qualified",
+    "outreach_prepared",
+    "contacted",
+    "discussion",
+    "negotiation",
+    "vetting",
+    "agreement",
+    "integration",
+    "active",
+    "declined",
+    "terminated",
+  ],
+  declined: ["discovered"],
+  terminated: ["discovered"],
 };
 
 export const ENGAGEMENT_TRANSITIONS: Record<EngagementStatus, readonly EngagementStatus[]> = {
@@ -71,36 +89,72 @@ export const STAGE_EVIDENCE: Partial<
   Record<PartnershipStage, readonly PartnershipInteractionKind[]>
 > = {
   contacted: ["call", "meeting", "email_logged", "site_visit"],
-  in_conversation: ["call", "meeting", "site_visit"],
-  proposal: ["proposal_shared"],
-  agreement_sent: ["agreement_shared"],
+  discussion: ["call", "meeting", "site_visit"],
 };
 
+/** Stages that need a reason, and the field that holds it. */
+export const REASON_STAGES = {
+  declined: "declinedReason",
+  paused: "pausedReason",
+  inactive: "inactiveReason",
+  terminated: "terminatedReason",
+} as const satisfies Partial<Record<PartnershipStage, keyof PartnershipProspect>>;
+
+export interface StageContext {
+  kind: RelationshipKind;
+  tier: string | null;
+  division: string | null;
+  recommendedPathway: string | null;
+  scoreCount: number;
+  evidenceCount: number;
+  interactions: Pick<PartnershipInteraction, "kind">[];
+  hasApprovedMessage: boolean;
+  hasProposedTerms: boolean;
+  hasSignedAgreement: boolean;
+  providerId: string | null;
+  provider: { status: ProviderStatus; testRequestStatus: string } | null;
+}
+
 /** What a stage needs before it can be claimed, in words, or null when ready. */
-export function stageBlocker(
-  to: PartnershipStage,
-  ctx: {
-    interactions: Pick<PartnershipInteraction, "kind">[];
-    agreementReference: string | null;
-    providerId: string | null;
-    provider: { status: ProviderStatus; testRequestStatus: string } | null;
-  },
-): string | null {
+export function stageBlocker(to: PartnershipStage, ctx: StageContext): string | null {
   const kinds = STAGE_EVIDENCE[to];
   if (kinds && !ctx.interactions.some((i) => kinds.includes(i.kind)))
     return `Log ${kinds.map((k) => INTERACTION_LABEL[k].toLowerCase()).join(", or ")} first.`;
-  if (to === "signed" && !ctx.agreementReference) return "Record the agreement reference first.";
-  if (to === "onboarding" && !ctx.providerId) return "Create the provider record first.";
-  if (
-    to === "activated" &&
-    !(
-      ctx.provider &&
-      ["approved", "preferred"].includes(ctx.provider.status) &&
-      ctx.provider.testRequestStatus === "passed"
-    )
-  )
-    return "The provider must be approved, with a passed test request.";
-  return null;
+  switch (to) {
+    case "researched":
+      return ctx.evidenceCount > 0 ? null : "Record at least one piece of evidence first.";
+    case "qualified":
+      return ctx.tier && ctx.division && ctx.recommendedPathway && ctx.scoreCount >= 7
+        ? null
+        : "Set the tier, division, recommended pathway and all seven scores first.";
+    case "outreach_prepared":
+      return ctx.hasApprovedMessage ? null : "Approve an outreach message first.";
+    case "negotiation":
+      return ctx.hasProposedTerms ? null : "Record proposed terms first.";
+    case "vetting":
+      return ctx.providerId ? null : "Create the provider record first.";
+    case "agreement":
+      return ctx.hasSignedAgreement ? null : "Record a signed, current agreement first.";
+    case "integration":
+      if (!ctx.hasSignedAgreement) return "Record a signed, current agreement first.";
+      return ctx.kind === "supplier" && !ctx.providerId
+        ? "Create the provider record first."
+        : null;
+    case "active":
+      if (!ctx.hasSignedAgreement) return "Record a signed, current agreement first.";
+      if (
+        ctx.kind === "supplier" &&
+        !(
+          ctx.provider &&
+          ["approved", "preferred"].includes(ctx.provider.status) &&
+          ctx.provider.testRequestStatus === "passed"
+        )
+      )
+        return "The provider must be approved, with a passed test request.";
+      return null;
+    default:
+      return null;
+  }
 }
 
 /** Required document kinds not evidenced by a verified, unexpired document. */
@@ -154,32 +208,36 @@ export const DOCUMENT_KIND_LABEL: Record<ProviderDocumentKind, string> = {
 };
 
 export const STAGE_LABEL: Record<PartnershipStage, string> = {
-  identified: "Identified",
-  researching: "Researching",
+  discovered: "Discovered",
+  researched: "Researched",
+  qualified: "Qualified",
+  outreach_prepared: "Outreach prepared",
   contacted: "Contacted",
-  in_conversation: "In conversation",
-  proposal: "Proposal",
-  negotiating: "Negotiating",
-  agreement_sent: "Agreement sent",
-  signed: "Signed",
-  onboarding: "Onboarding",
-  activated: "Activated",
+  discussion: "Discussion",
+  negotiation: "Negotiation",
+  vetting: "Vetting",
+  agreement: "Agreement",
+  integration: "Integration",
+  active: "Active",
+  inactive: "Inactive",
   paused: "Paused",
   declined: "Declined",
+  terminated: "Terminated",
 };
 
 /** The forward path, in order, for the pipeline board. */
 export const PIPELINE_COLUMNS: readonly PartnershipStage[] = [
-  "identified",
-  "researching",
+  "discovered",
+  "researched",
+  "qualified",
+  "outreach_prepared",
   "contacted",
-  "in_conversation",
-  "proposal",
-  "negotiating",
-  "agreement_sent",
-  "signed",
-  "onboarding",
-  "activated",
+  "discussion",
+  "negotiation",
+  "vetting",
+  "agreement",
+  "integration",
+  "active",
 ];
 
 export const INTERACTION_LABEL: Record<PartnershipInteractionKind, string> = {
@@ -209,7 +267,7 @@ export const ENGAGEMENT_STATUS_LABEL: Record<EngagementStatus, string> = {
   cancelled: "Cancelled",
 };
 
-type Tone = "neutral" | "attention" | "active" | "positive" | "muted" | "negative";
+export type Tone = "neutral" | "attention" | "active" | "positive" | "muted" | "negative";
 export const PROVIDER_TONE: Record<ProviderStatus, Tone> = {
   prospect: "muted",
   vetting: "attention",
@@ -219,18 +277,21 @@ export const PROVIDER_TONE: Record<ProviderStatus, Tone> = {
   removed: "negative",
 };
 export const STAGE_TONE: Record<PartnershipStage, Tone> = {
-  identified: "muted",
-  researching: "muted",
+  discovered: "muted",
+  researched: "muted",
+  qualified: "neutral",
+  outreach_prepared: "attention",
   contacted: "neutral",
-  in_conversation: "active",
-  proposal: "active",
-  negotiating: "active",
-  agreement_sent: "attention",
-  signed: "positive",
-  onboarding: "attention",
-  activated: "positive",
+  discussion: "active",
+  negotiation: "active",
+  vetting: "attention",
+  agreement: "positive",
+  integration: "attention",
+  active: "positive",
+  inactive: "muted",
   paused: "muted",
   declined: "negative",
+  terminated: "negative",
 };
 export const ENGAGEMENT_TONE: Record<EngagementStatus, Tone> = {
   requested: "attention",
