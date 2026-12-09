@@ -112,7 +112,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: "Private villas",
-        detail: "Vetted villas through management companies we know by name.",
+        detail: "Villas through management companies, proposed only once the house is confirmed.",
         availability: "partners",
       },
       {
@@ -215,7 +215,7 @@ export const PILLARS: Pillar[] = [
     name: "Mobility",
     line: "The car is there. It always is.",
     essay:
-      "Chauffeurs and vehicles in every city on your itinerary, timed to flights and dinners, with the driver's details in your hand before you need them.",
+      "Chauffeurs and vehicles timed to flights and dinners, with the driver's details in your hand before you need them.",
     capabilities: [
       {
         name: "Chauffeurs",
@@ -230,7 +230,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: "Multi-city transportation",
-        detail: "One standard across every city on a journey.",
+        detail: "One standard asked of every provider on a journey.",
         availability: "launch",
       },
       {
@@ -240,7 +240,7 @@ export const PILLARS: Pillar[] = [
       },
       {
         name: "Specialised and secure transport",
-        detail: "Armoured, protective or specialist transport through vetted, licensed providers.",
+        detail: "Armoured, protective or specialist transport through licensed providers.",
         availability: "planned",
         regulated: true,
       },

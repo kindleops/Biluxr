@@ -7,6 +7,8 @@ import {
   type SymbolConcept,
 } from "@/components/brand/concepts";
 import { APPLICATIONS, Plate, SizeLadder } from "@/components/studio/applications";
+import { IMPLIED_B_VARIATIONS, VariationGlyph } from "@/components/brand/implied-b";
+import { loadCandidates } from "@/lib/brand/candidates";
 import { cn } from "@/lib/cn";
 
 export const metadata = { title: "Identity exploration" };
@@ -98,7 +100,7 @@ function ConceptPlate({ concept }: { concept: SymbolConcept }) {
 export default function IdentityStudio() {
   const ranked = [...CONCEPTS].sort((a, b) => averageScore(b) - averageScore(a));
   const finalists = CONCEPTS.filter((c) => c.finalist);
-  const lead = CONCEPTS.find((c) => c.slug === "opening")!;
+  const { candidates, problems } = loadCandidates();
   return (
     <main id="main">
       <section className="page-gutter content-max py-20 sm:py-28">
@@ -113,13 +115,16 @@ export default function IdentityStudio() {
             research; similarity notes are preliminary and are not trademark clearance.
           </p>
           <div className="liquid-glass rounded-[22px] p-6">
-            <p className="text-label text-sable-300">Recommendation, pending review</p>
+            <p className="text-label text-sable-300">Three finalists · no decision recorded</p>
             <div className="mt-4 flex items-center gap-4">
-              <ConceptGlyph concept={lead} className="size-12 text-bone-50" />
+              <span className="flex shrink-0 gap-2">
+                {finalists.map((c) => (
+                  <ConceptGlyph key={c.slug} concept={c} className="size-10 text-bone-50" />
+                ))}
+              </span>
               <p className="text-body text-bone-200">
-                Lead with <strong className="font-medium text-bone-50">Opening</strong>; hold{" "}
-                <strong className="font-medium text-bone-50">Keystone</strong> and{" "}
-                <strong className="font-medium text-bone-50">Implied B</strong> as alternates.
+                {finalists.map((c) => c.name).join(", ")} stay open. None is approved until the
+                founder records a decision; Opening is not the default.
               </p>
             </div>
             <p className="mt-4 text-body-sm text-bone-400">
@@ -140,6 +145,95 @@ export default function IdentityStudio() {
             <ConceptPlate key={c.slug} concept={c} />
           ))}
         </div>
+      </section>
+
+      <section
+        className="page-gutter content-max pb-24"
+        aria-labelledby="implied-b-variations"
+        data-testid="implied-b-variations"
+      >
+        <h2 id="implied-b-variations" className="text-label text-bone-500">
+          Implied B · variations
+        </h2>
+        <p className="mt-4 max-w-2xl text-body-sm text-bone-400">
+          Each variation changes one property, so its effect can be judged alone. Shown large, at
+          favicon size, and reversed.
+        </p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {IMPLIED_B_VARIATIONS.map((v) => (
+            <article
+              key={v.slug}
+              className="rounded-[22px] bg-ink-900 p-6 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+            >
+              <div className="flex items-end justify-between gap-4">
+                <VariationGlyph variation={v} className="size-24 text-bone-50" />
+                <span className="flex items-end gap-3">
+                  <VariationGlyph variation={v} className="size-4 text-bone-200" />
+                  <span className="block size-8 rounded-[8px] bg-paper-100 p-1">
+                    <VariationGlyph variation={v} className="size-full text-ink-950" />
+                  </span>
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-title font-light text-bone-50">{v.name}</h3>
+              <p className="mt-2 text-body-sm text-bone-400">{v.change}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="candidates"
+        className="page-gutter content-max pb-24"
+        aria-labelledby="candidates-title"
+        data-testid="external-candidates"
+      >
+        <h2 id="candidates-title" className="text-label text-bone-500">
+          External candidates
+        </h2>
+        {candidates.length === 0 ? (
+          <p className="mt-4 max-w-2xl text-body-sm text-bone-400">
+            No external candidates yet. To compare one (for example, a symbol drawn with Claude
+            Fable), add its SVG to <code className="font-mono">design/candidates/</code> with an
+            entry in <code className="font-mono">manifest.json</code>.
+          </p>
+        ) : (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {candidates.map((c) => (
+              <article
+                key={c.file}
+                className="rounded-[22px] bg-ink-900 p-6 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+              >
+                <div className="flex items-end justify-between gap-4">
+                  {/* An SVG shown through <img> cannot run script. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={c.dataUrl}
+                    alt={c.name}
+                    className="size-24 rounded-lg bg-paper-100 p-2"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.dataUrl} alt="" className="size-4 bg-paper-100" />
+                </div>
+                <h3 className="mt-5 font-display text-title font-light text-bone-50">{c.name}</h3>
+                <p className="mt-1 text-caption text-bone-500">
+                  {c.source} · {c.submittedBy} · {c.submittedOn}
+                  {c.basedOn && ` · based on ${c.basedOn}`}
+                </p>
+                {c.rationale && <p className="mt-2 text-body-sm text-bone-400">{c.rationale}</p>}
+                <p className="mt-3 text-caption text-status-amber">For comparison · not approved</p>
+              </article>
+            ))}
+          </div>
+        )}
+        {problems.length > 0 && (
+          <ul className="mt-4 grid gap-1 text-caption text-status-clay">
+            {problems.map((p) => (
+              <li key={p.file}>
+                {p.file}: {p.problem}
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="bg-paper-100 text-ink-900" aria-labelledby="small">

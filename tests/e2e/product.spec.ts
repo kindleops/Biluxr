@@ -213,6 +213,9 @@ test.describe("Command", () => {
       "/command/cohort",
       "/command/analytics",
       "/command/economics",
+      "/command/activation",
+      "/command/payments",
+      "/command/partnerships/outreach/batches",
       "/command/agents",
       "/command/settings",
     ]) {
@@ -621,5 +624,103 @@ test.describe("experience: plans, discovery, value, suggestions", () => {
     await expect(page.getByTestId("proactive-status")).toContainText("empty-leg flights");
     await page.goto("/app/value");
     await expect(page.locator("h1")).toContainText("What Biluxr returned");
+  });
+});
+
+test.describe("Phase IV launch", () => {
+  test("the Activation Desk lists founder actions with the AI cap; economics keeps cash apart", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/activation");
+    await expect(page.getByTestId("activation-summary")).toContainText("Open launch blockers");
+    await expect(page.getByTestId("ai-budget")).toContainText("of $50.00");
+    await expect(page.getByTestId("activation-next").getByRole("listitem").first()).toBeVisible();
+    await page.goto("/command/economics");
+    const plan = page.getByTestId("launch-economics");
+    await expect(plan.getByTestId("cash-collected")).toHaveText("$0");
+    await expect(plan).toContainText("Founding Membership");
+    await expect(plan).toContainText("Revenue recognized in year one");
+    await page.goto("/command/payments");
+    await expect(page.getByTestId("payments-mode")).toContainText(/test/i);
+  });
+
+  test("a batch goes from import to founder authorization before anything is recorded as sent", async ({
+    page,
+    context,
+  }) => {
+    const name = `E2E referrals ${Date.now()}`;
+    // A draft already in a batch is skipped on re-import, so each attempt takes its own rank.
+    const info = test.info();
+    const rank = String(1 + ((info.repeatEachIndex * 3 + info.retry) % 30));
+    await signInAs(context, page, "admin");
+    await page.goto("/command/partnerships/outreach/batches");
+    const set = page.getByTestId("prepared-set").filter({ hasText: "Referral relationships" });
+    await set.getByLabel("Batch name").fill(name);
+    await set.getByLabel("From rank").fill(rank);
+    await set.getByLabel("To rank").fill(rank);
+    await set.getByRole("button", { name: "Import as a batch" }).click();
+    await page.waitForURL(/\/outreach\/batches\/[0-9a-f-]{36}$/);
+    const batchUrl = page.url();
+    await expect(page.getByRole("button", { name: /Record as sent/ })).toHaveCount(0);
+    await page
+      .getByLabel("Approved sender")
+      .selectOption({ label: "Rhea Linden · rhea@biluxr.example" });
+    await page.getByRole("button", { name: "Assign sender" }).click();
+    await expect(page.getByTestId("batch-message").first()).toContainText("Rhea Linden");
+
+    await signInAs(context, page, "concierge");
+    await page.goto(batchUrl);
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(page.getByTestId("batch-approved-count")).toContainText("1 of 1");
+    await page.getByRole("button", { name: "Mark ready for the founder" }).click();
+    await expect(page.getByRole("button", { name: /^Authorize/ })).toHaveCount(0);
+
+    await signInAs(context, page, "admin");
+    await page.goto(batchUrl);
+    await page
+      .getByLabel("What you are authorizing")
+      .fill("One introduction, for the end-to-end run.");
+    await page.getByRole("button", { name: "Authorize 1 message" }).click();
+    await page.getByRole("button", { name: "Record as sent" }).click();
+    await expect(page.getByTestId("batch-message").first()).toContainText("Sent by a person");
+    await expect(page.getByRole("button", { name: "Record as sent" })).toHaveCount(0);
+    await expectAccessible(page);
+  });
+
+  test("a member shows a one-time code; a partner checks it once", async ({ page, context }) => {
+    await signInAs(context, page, "member");
+    await page.goto("/app/membership");
+    const panel = page.getByTestId("credential-code");
+    await panel.getByRole("button", { name: "Show a one-time code" }).click();
+    const code = (await panel.getByTestId("issued-code").textContent())!.trim();
+    expect(code).toMatch(/^BXV-[0-9A-F]{5}-[0-9A-F]{5}$/);
+    await expectAccessible(page);
+
+    await signInAs(context, page, "partner");
+    await page.goto("/partner/verify");
+    await page.getByLabel("Member's code").fill(code);
+    await page.getByRole("button", { name: "Check code" }).click();
+    await expect(page.getByTestId("verify-result")).toContainText("Valid — current member");
+    await page.getByLabel("Member's code").fill(code);
+    await page.getByRole("button", { name: "Check code" }).click();
+    await expect(page.getByTestId("verify-result")).toContainText("Already used");
+    await expectAccessible(page);
+  });
+
+  test("the studio keeps three finalists open and accepts external candidates", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/studio/identity");
+    await expect(page.getByText("Three finalists · no decision recorded")).toBeVisible();
+    await expect(page.getByText(/Opening is not the default/)).toBeVisible();
+    await expect(page.getByTestId("implied-b-variations").getByRole("article")).toHaveCount(4);
+    await expect(page.getByTestId("external-candidates")).toContainText(
+      "No external candidates yet",
+    );
+    await expectNoHorizontalOverflow(page);
   });
 });

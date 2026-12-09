@@ -41,15 +41,25 @@ research.
 Shown on obsidian, warm ivory, a titanium card, app icons, website
 navigation, stationery, luggage hardware, architectural signage and favicons.
 
-- **Opening (recommended lead).** The only concept that says what Biluxr does —
+- **Opening (finalist; the studio's earlier lead, not approved).** The only concept that says what Biluxr does —
   the door opens — and it gives The Instrument a native motion: the leaf sweeps
   its arc as a request moves. Unclaimed in the category as far as preliminary
   searching shows. Needs a heavier small-size cut below 20 px.
-- **Keystone (alternate).** The most monumental silhouette and the best at
+- **Keystone (finalist).** The most monumental silhouette and the best at
   favicon size and in blind emboss. Arches are common in hospitality; the
   keystone detail must stay crisp.
-- **Implied B (alternate).** The strongest monogram route — a B that is not a
+- **Implied B (finalist).** The strongest monogram route — a B that is not a
   letter in a circle. Narrow; needs generous clear space and exact proportions.
+  Four variations (as drawn, equal bowls, wider spine, open counters) are in
+  the studio for comparison.
+
+## Brand lock (Phase IV)
+
+No redesign. The three finalists stay open and none is approved
+automatically, Opening included. External candidates, for example ones drawn
+with Claude Fable, go into `design/candidates/` (see its README) and appear
+in the studio beside the finalists. The provisional mark stays in production
+until the decision below is recorded.
 
 ## Preliminary similarity notes
 

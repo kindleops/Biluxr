@@ -34,6 +34,9 @@ export async function expectNoHorizontalOverflow(page: Page) {
 }
 
 export async function expectAccessible(page: Page) {
+  // Metadata streams in after the body (and again after a server action's
+  // refresh); check the page as a user would see it once the title is there.
+  await page.waitForFunction(() => document.title.trim().length > 0, null, { timeout: 5000 });
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();

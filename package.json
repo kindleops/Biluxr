@@ -23,7 +23,8 @@
     "db:types": "node scripts/db-test.mjs --gen-types",
     "test:all": "npm run verify && npm run test:db && npm run build:test && npm run test:e2e",
     "shots": "node scripts/screenshot.mjs",
-    "tour": "node scripts/record-tour.mjs"
+    "tour": "node scripts/record-tour.mjs",
+    "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.128.0",

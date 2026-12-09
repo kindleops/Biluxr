@@ -6,6 +6,7 @@ import { CommandPage, Panel } from "@/components/command/page";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { StatusPill } from "@/components/ui/status";
+import { OUTREACH_STATUS_LABEL } from "@/lib/domain/commercial";
 import { requireStaff } from "@/lib/auth/session";
 import { launchOps } from "@/lib/data";
 import { NotFoundError } from "@/lib/data/repository";
@@ -196,7 +197,9 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                     <StatusPill tone={COMPLIANCE_TONE[status]}>
                       {COMPLIANCE_LABEL[status]}
                     </StatusPill>
-                    <StatusPill tone={MESSAGE_TONE[m.status]}>{m.status}</StatusPill>
+                    <StatusPill tone={MESSAGE_TONE[m.status]}>
+                      {OUTREACH_STATUS_LABEL[m.status]}
+                    </StatusPill>
                   </div>
                 }
               >
@@ -214,7 +217,11 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                       <dt className="text-bone-500">Subject</dt>
                       <dd className="text-bone-100">{m.subject}</dd>
                     </dl>
-                    <pre className="mt-3 max-h-80 overflow-auto rounded-md bg-ink-950 p-3 font-sans text-body-sm whitespace-pre-wrap text-bone-200 shadow-[inset_0_0_0_1px_var(--line-subtle)]">
+                    <pre
+                      tabIndex={0}
+                      aria-label={`Message to ${m.organization}`}
+                      className="mt-3 max-h-80 overflow-auto rounded-md bg-ink-950 p-3 font-sans text-body-sm whitespace-pre-wrap text-bone-200 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+                    >
                       {m.body}
                     </pre>
                     <dl className="mt-3 grid gap-1.5 text-caption sm:grid-cols-[7rem_1fr]">

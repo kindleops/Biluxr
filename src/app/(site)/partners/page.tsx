@@ -10,7 +10,7 @@ import { publicRepository } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Partners",
   description:
-    "Biluxr works with a small network of exceptional providers. Introduce your business.",
+    "Biluxr is forming a small network of exceptional providers, starting in South Florida. Introduce your business.",
   alternates: { canonical: "/partners" },
 };
 
@@ -20,7 +20,7 @@ const PRINCIPLES = [
     "Every request arrives with context: who the member is, what they value, and what would delight them.",
   ],
   [
-    "Vetted, then trusted",
+    "Earned, not listed",
     "We begin with a conversation and a test request. Partners who deliver become preferred — and hear from us first.",
   ],
   [
@@ -54,14 +54,14 @@ export default async function PartnersPage() {
             The clients you want, <em className="text-bone-400">introduced properly.</em>
           </>
         }
-        lede="Biluxr works with a small network of hotels, restaurants, operators and specialists who are exceptional at what they do. We bring them members who notice."
+        lede="Biluxr is forming a small network of hotels, restaurants, operators and specialists who are exceptional at what they do, starting in South Florida. We will introduce them to members who notice."
       />
 
       <Manifesto
         tone="paper"
         eyebrow="How we work together"
         lines={["A network,", <em key="n">not a marketplace.</em>]}
-        body="No listings, no bidding, no race to the bottom. A small number of partners we know by name, and requests that arrive already understood."
+        body="No listings, no bidding, no race to the bottom. A small number of partners known by name, and requests that arrive already understood."
       />
 
       {/* Principles + what a partner receives */}
