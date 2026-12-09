@@ -202,12 +202,15 @@ test.describe("Command", () => {
       "/command/partnerships/outreach",
       "/command/partnerships/negotiations",
       "/command/partnerships/agreements",
+      "/command/partnerships/integrations",
       "/command/partnerships/benefits",
       "/command/partnerships/coverage",
       "/command/partnerships/intelligence",
       "/command/partnerships/new",
       "/command/cohort",
       "/command/analytics",
+      "/command/economics",
+      "/command/agents",
       "/command/settings",
     ]) {
       await page.goto(path);
@@ -379,6 +382,56 @@ test.describe("network", () => {
     await expect(page.getByText(/AGR-2026-E2E/).first()).toBeVisible();
     await page.getByRole("button", { name: "Activate" }).click();
     await expect(page.getByRole("button", { name: "Suspend" })).toBeVisible();
+  });
+
+  test("an agent reads through its own token and proposes only for a person to approve", async ({
+    page,
+    context,
+    request,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/agents");
+    await page.getByLabel("Name").fill("E2E research assistant");
+    await page.getByLabel("Permission level").selectOption("propose");
+    await page.getByLabel("Purpose").fill("Summarize the pipeline and suggest next steps.");
+    await page.getByRole("checkbox", { name: /opportunities\.summary/ }).check();
+    await page.getByRole("checkbox", { name: /relationship\.propose_next_step/ }).check();
+    await page.getByRole("button", { name: "Create identity" }).click();
+    await expect(page.getByText("E2E research assistant")).toBeVisible();
+    await page.getByRole("button", { name: "Issue 30-day token" }).click();
+    const message = page.getByText(/will not be shown again: bxa_/);
+    await expect(message).toBeVisible();
+    const token = /(bxa_[0-9a-f]{64})/.exec((await message.textContent()) ?? "")![1]!;
+
+    const call = (tool: string, args: Record<string, unknown> = {}) =>
+      request.post("/api/agent/v1", {
+        headers: { authorization: `Bearer ${token}` },
+        data: { tool, args },
+      });
+    // Off until an administrator enables the workforce.
+    expect((await call("opportunities.summary")).status()).toBe(503);
+    await page.getByRole("button", { name: "Enable agents" }).click();
+    await expect(page.getByText("Agents enabled", { exact: true })).toBeVisible();
+
+    const summary = await call("opportunities.summary");
+    expect(summary.status()).toBe(200);
+    const rows = (await summary.json()).data as { id: string; organization: string }[];
+    const meridian = rows.find((r) => r.organization === "Meridian Yacht Charters")!;
+    expect(JSON.stringify(rows)).not.toContain("@");
+    expect((await call("members.list")).status()).toBe(403);
+    const proposed = await call("relationship.propose_next_step", {
+      prospect_id: meridian.id,
+      next_step: "Ask for the weekend member-rate sheet",
+    });
+    expect((await proposed.json()).data.status).toBe("pending");
+
+    await page.reload();
+    await expect(page.getByText(/Ask for the weekend member-rate sheet/)).toBeVisible();
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await expect(page.getByText(/Waiting for a person · 0/)).toBeVisible();
+    await page.getByRole("button", { name: "Disable all agents" }).click();
+    await expect(page.getByText("Agents disabled", { exact: true })).toBeVisible();
+    expect((await call("opportunities.summary")).status()).toBe(503);
   });
 
   test("drafts list their sources and send nothing", async ({ page, context }) => {

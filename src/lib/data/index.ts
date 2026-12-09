@@ -5,6 +5,7 @@ import type { Identity } from "@/lib/auth/session";
 import type { MembershipOpsRepository } from "./ops/membership";
 import type { NetworkOpsRepository, PartnerRepository } from "./ops/network";
 import type { CommercialOpsRepository, MemberBenefitsRepository } from "./ops/commercial";
+import type { AgentGateway, AgentOpsRepository } from "./ops/agents";
 import {
   ForbiddenError,
   type MemberRepository,
@@ -104,4 +105,30 @@ export async function memberBenefits(identity: Identity): Promise<MemberBenefits
   }
   const { DemoMemberBenefits } = await import("@/lib/demo/ops/commercial");
   return new DemoMemberBenefits(identity.userId);
+}
+
+/** The agent workforce, as staff control it. */
+export async function agentOps(identity: Identity): Promise<AgentOpsRepository> {
+  if (identity.mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseAgentOps } = await import("@/lib/supabase/ops/agents");
+    return new SupabaseAgentOps(await supabaseServer());
+  }
+  const { DemoAgentOps } = await import("@/lib/demo/ops/agents");
+  return new DemoAgentOps(identity.userId);
+}
+
+/** The agents' own door: a token, never a session. Null without a backend. */
+export async function agentGateway(): Promise<AgentGateway | null> {
+  const mode = dataMode();
+  if (mode === "supabase") {
+    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { SupabaseAgentGateway } = await import("@/lib/supabase/ops/agents");
+    return new SupabaseAgentGateway(await supabaseServer());
+  }
+  if (mode === "demo") {
+    const { DemoAgentGateway } = await import("@/lib/demo/ops/agents");
+    return new DemoAgentGateway();
+  }
+  return null;
 }

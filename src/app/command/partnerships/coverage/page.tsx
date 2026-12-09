@@ -111,7 +111,9 @@ export default async function CoveragePage({
                           href={`/command/partnerships/opportunities?division=${d}${m.id === "none" ? "" : `&market=${m.id}`}`}
                           className="grid gap-0.5 hover:underline"
                         >
-                          {c.active > 0 && <span className="text-status-sage">{c.active} active</span>}
+                          {c.active > 0 && (
+                            <span className="text-status-sage">{c.active} active</span>
+                          )}
                           {c.pursuing > 0 && (
                             <span className="text-bone-200">{c.pursuing} pursuing</span>
                           )}

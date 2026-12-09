@@ -12,6 +12,8 @@ import { NotFoundError } from "@/lib/data/repository";
 import { destinationImage } from "@/lib/design/destinations";
 import type { JourneyItem } from "@/lib/domain/types";
 import { formatDateRange, formatTime } from "@/lib/format";
+import { composeBriefing } from "@/lib/concierge/briefing";
+import { marketResearch } from "@/lib/research/catalog";
 
 export const metadata = { title: "Journey" };
 
@@ -57,8 +59,15 @@ function groupByDay(items: JourneyItem[]) {
   );
 }
 
-export default async function JourneyPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function JourneyPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { id } = await params;
+  const wantsBriefing = (await searchParams).briefing === "1";
   const identity = await requireMember();
   const repo = await memberRepository(identity);
   const { journey, items } = await repo.getJourney(id).catch((e) => {
@@ -77,6 +86,21 @@ export default async function JourneyPage({ params }: { params: Promise<{ id: st
       : null;
   const days = groupByDay(items);
   const photo = destinationImage(slugFor(journey.primaryMarketId));
+  const marketSlug = slugFor(journey.primaryMarketId);
+  const research = marketSlug
+    ? marketResearch().find((m) => m.slug === marketSlug || m.slug.startsWith(`${marketSlug}-`))
+    : undefined;
+  const briefing = wantsBriefing
+    ? composeBriefing({
+        startsOn: journey.startsOn,
+        endsOn: journey.endsOn,
+        items,
+        benefits: [],
+        market: research
+          ? { name: research.name, seasons: research.seasons, events: research.events }
+          : null,
+      })
+    : null;
 
   return (
     <MemberContainer>
@@ -169,6 +193,53 @@ export default async function JourneyPage({ params }: { params: Promise<{ id: st
           ))}
         </div>
       )}
+
+      <section className="mt-16" aria-labelledby="briefing">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="briefing" className="font-display text-title font-light text-bone-200">
+            Briefing
+          </h2>
+          {!briefing && (
+            <Link
+              href={`/app/journeys/${journey.id}?briefing=1#briefing`}
+              className="text-body-sm text-bone-300 underline-offset-4 hover:underline"
+            >
+              Prepare a briefing
+            </Link>
+          )}
+        </div>
+        {briefing ? (
+          briefing.length === 0 ? (
+            <p className="mt-4 text-body-sm text-bone-500">
+              Nothing to brief yet — add dates or ask your concierge.
+            </p>
+          ) : (
+            <ul className="mt-6 grid gap-px overflow-hidden rounded-card bg-white/[0.05]">
+              {briefing.map((line, i) => (
+                <li key={i} className="grid gap-1 bg-ink-900 px-5 py-4">
+                  <p className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="text-body text-bone-50">{line.title}</span>
+                    <span
+                      className={cn(
+                        "text-caption",
+                        line.basis === "verified" ? "text-status-moss" : "text-bone-500",
+                      )}
+                    >
+                      {line.basis === "verified" ? "Verified" : "Suggested"}
+                    </span>
+                  </p>
+                  {line.detail && <p className="text-body-sm text-bone-400">{line.detail}</p>}
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <p className="mt-4 max-w-xl text-body-sm text-bone-500">
+            Prepared only when you ask. Verified lines are confirmed by a provider; suggestions come
+            from our research and are not checked for your dates.
+          </p>
+        )}
+      </section>
 
       {active && journey.status !== "completed" && journey.status !== "cancelled" && (
         <section className="mt-16" aria-label="Add to this journey">

@@ -56,11 +56,15 @@ export function CommandNav({
           { href: "/command/membership", label: "Membership" },
           { href: "/command/cohort", label: "Founding cohort" },
           { href: "/command/analytics", label: "Intelligence" },
+          { href: "/command/economics", label: "Economics", adminOnly: true },
         ],
       },
       {
         label: "System",
-        items: [{ href: "/command/settings", label: "Configuration", adminOnly: true }],
+        items: [
+          { href: "/command/agents", label: "Agents" },
+          { href: "/command/settings", label: "Configuration", adminOnly: true },
+        ],
       },
     ] as Group[]
   )

@@ -71,6 +71,197 @@ export type Database = {
           },
         ];
       };
+      agent_actions: {
+        Row: {
+          id: string;
+          agent_id: string;
+          tool: string;
+          prospect_id: string | null;
+          proposal: string;
+          status: string;
+          created_at: string;
+          decided_by: string | null;
+          decided_at: string | null;
+          decision_note: string | null;
+        };
+        Insert: {
+          id?: string;
+          agent_id: string;
+          tool: string;
+          prospect_id?: string | null;
+          proposal: string;
+          status?: string;
+          created_at?: string;
+          decided_by?: string | null;
+          decided_at?: string | null;
+          decision_note?: string | null;
+        };
+        Update: {
+          id?: string;
+          agent_id?: string;
+          tool?: string;
+          prospect_id?: string | null;
+          proposal?: string;
+          status?: string;
+          created_at?: string;
+          decided_by?: string | null;
+          decided_at?: string | null;
+          decision_note?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "agent_actions_agent_id_fkey";
+            columns: ["agent_id"];
+            isOneToOne: false;
+            referencedRelation: "agent_identities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "agent_actions_decided_by_fkey";
+            columns: ["decided_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "agent_actions_prospect_id_fkey";
+            columns: ["prospect_id"];
+            isOneToOne: false;
+            referencedRelation: "partnership_prospects";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      agent_audit: {
+        Row: {
+          id: number;
+          agent_id: string | null;
+          tool: string | null;
+          outcome: string;
+          at: string;
+        };
+        Insert: {
+          id?: number;
+          agent_id?: string | null;
+          tool?: string | null;
+          outcome: string;
+          at?: string;
+        };
+        Update: {
+          id?: number;
+          agent_id?: string | null;
+          tool?: string | null;
+          outcome?: string;
+          at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "agent_audit_agent_id_fkey";
+            columns: ["agent_id"];
+            isOneToOne: false;
+            referencedRelation: "agent_identities";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      agent_identities: {
+        Row: {
+          id: string;
+          name: string;
+          purpose: string;
+          permission_level: string;
+          scopes: string[];
+          status: string;
+          rate_limit_per_hour: number;
+          created_by: string | null;
+          created_at: string;
+          revoked_at: string | null;
+          revoked_reason: string | null;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          purpose: string;
+          permission_level?: string;
+          scopes?: string[];
+          status?: string;
+          rate_limit_per_hour?: number;
+          created_by?: string | null;
+          created_at?: string;
+          revoked_at?: string | null;
+          revoked_reason?: string | null;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          purpose?: string;
+          permission_level?: string;
+          scopes?: string[];
+          status?: string;
+          rate_limit_per_hour?: number;
+          created_by?: string | null;
+          created_at?: string;
+          revoked_at?: string | null;
+          revoked_reason?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "agent_identities_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      agent_tokens: {
+        Row: {
+          id: string;
+          agent_id: string;
+          token_hash: string;
+          prefix: string;
+          created_by: string | null;
+          created_at: string;
+          expires_at: string;
+          revoked_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          agent_id: string;
+          token_hash: string;
+          prefix: string;
+          created_by?: string | null;
+          created_at?: string;
+          expires_at: string;
+          revoked_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          agent_id?: string;
+          token_hash?: string;
+          prefix?: string;
+          created_by?: string | null;
+          created_at?: string;
+          expires_at?: string;
+          revoked_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "agent_tokens_agent_id_fkey";
+            columns: ["agent_id"];
+            isOneToOne: false;
+            referencedRelation: "agent_identities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "agent_tokens_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       ai_events: {
         Row: {
           id: string;
@@ -3117,6 +3308,9 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      admin_issue_agent_token: { Args: { p_agent: string; p_days?: number }; Returns: string };
+      agent_call: { Args: { p_token: string; p_tool: string; p_args?: Json }; Returns: Json };
+      agent_tool_level: { Args: { p_tool: string }; Returns: string };
       agreement_transition_allowed: { Args: { p_from: string; p_to: string }; Returns: boolean };
       application_transition_allowed: {
         Args: {
@@ -3298,6 +3492,10 @@ export type Database = {
         Returns: boolean;
       };
       staff_convert_prospect: { Args: { p_prospect: string }; Returns: string };
+      staff_decide_agent_action: {
+        Args: { p_action: string; p_decision: string; p_note?: string };
+        Returns: undefined;
+      };
       staff_designate_founding: { Args: { target: string }; Returns: number };
       staff_grant_provider_access: {
         Args: { p_provider: string; p_user: string; p_role?: string };
