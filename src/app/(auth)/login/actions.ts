@@ -28,7 +28,10 @@ export async function requestSignInLink(_prev: FormState, form: FormData): Promi
   }
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (!rateLimit(`signin:${ip}`, 6) || !rateLimit(`signin:${parsed.data.email}`, 3)) {
+  if (
+    !(await rateLimit(`signin:${ip}`, 6)) ||
+    !(await rateLimit(`signin:${parsed.data.email}`, 3))
+  ) {
     return {
       status: "error",
       message: "Too many attempts. Please wait a few minutes and try again.",

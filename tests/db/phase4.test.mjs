@@ -611,7 +611,7 @@ describe("quote expiry and benefit evidence", () => {
   });
 
   test("the AI ledger totals spend against the monthly cap", async () => {
-    await as(staff, () =>
+    await asService(() =>
       db.query(
         "select public.record_ai_usage('concierge.triage', 'claude-sonnet-5-5', 1000, 500, 7000, 'ok')",
       ),

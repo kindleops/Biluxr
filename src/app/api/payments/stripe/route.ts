@@ -14,7 +14,8 @@ const json = (body: unknown, status = 200) =>
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!rateLimit(`stripe-webhook:${ip}`, 300, 60_000)) return json({ error: "Slow down." }, 429);
+  if (!(await rateLimit(`stripe-webhook:${ip}`, 300, 60_000)))
+    return json({ error: "Slow down." }, 429);
 
   const secret = env.stripeWebhookSecret();
   if (!secret) return json({ error: "Payments are not configured." }, 503);

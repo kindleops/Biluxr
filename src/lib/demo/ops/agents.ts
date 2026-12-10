@@ -226,6 +226,38 @@ export class DemoAgentGateway implements AgentGateway {
       audit(a.id, "ok");
       return { ok: true, data };
     }
+    if (tool === "outreach.status") {
+      const data = s.prospects
+        .map((p) => {
+          const msgs = s.outreach.filter((m) => m.prospectId === p.id);
+          const sent = msgs.filter((m) => m.status === "sent");
+          return {
+            prospect_id: p.id,
+            organization: p.organization,
+            stage: p.stage,
+            drafts: msgs.filter((m) => m.status === "draft").length,
+            approved: msgs.filter((m) => m.status === "approved").length,
+            sent: sent.length,
+            last_sent_at:
+              sent
+                .map((m) => m.sentAt)
+                .filter(Boolean)
+                .sort()
+                .at(-1) ?? null,
+            follow_up_due:
+              sent
+                .map((m) => m.followUpDue)
+                .filter(Boolean)
+                .sort()[0] ?? null,
+            total: msgs.length,
+          };
+        })
+        .filter((r) => r.total > 0)
+        .map(({ total: _total, ...r }) => r)
+        .slice(0, 200);
+      audit(a.id, "ok");
+      return { ok: true, data };
+    }
     const pid = typeof args.prospect_id === "string" ? args.prospect_id : "";
     const proposal = typeof args.next_step === "string" ? args.next_step.trim() : "";
     if (!s.prospects.some((p) => p.id === pid) || proposal.length < 3 || proposal.length > 500) {

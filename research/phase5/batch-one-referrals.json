@@ -1,0 +1,605 @@
+[
+  {
+    "queue": "referral",
+    "rank": 1,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "related-group",
+    "organization": "Related Group",
+    "category": "Residential developer (several towers on sale)",
+    "why_selected": "Related's site features The St. Regis Residences Miami, Casa Bella by B&B Italia and Baccarat Residences, and its condominium division has a published address. One developer relationship can cover several sales galleries, which makes it the strongest candidate for a buyer-membership programme.",
+    "decision_maker_role": "Condominium division sales or buyer-experience lead",
+    "contact": {
+      "email": "CondominiumInfo@RelatedGroup.com",
+      "channel": "Condominium division email published on the official contact page; headquarters (305) 460-9900",
+      "source_url": "https://www.relatedgroup.com/contact",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Developer-level email to the condominium division proposing one conversation covering the featured towers. Do not contact the individual sales galleries in parallel; Rivage Bal Harbour (rank 8) is raised in the same conversation first.",
+    "subject": "Buyer arrival at St. Regis, Casa Bella and Baccarat",
+    "body": "Hello,\n\nI am writing to Related Group's condominium team because you are bringing several towers to buyers at once: The St. Regis Residences, Casa Bella by B&B Italia and Baccarat Residences. Each will hand keys to people who are new to the building, and often new to Miami.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch, and membership opens by invitation with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not own hotels, villas or vehicles, and we do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore whether a founding Biluxr membership could be offered to qualified buyers as a developer-funded part of your closing or move-in programme: one relationship for move-in day transport, dining, stays for visiting family and the trips that follow. It would sit alongside each building's own residential services, not replace them. In return, we would introduce people who join Biluxr and are looking for a Miami residence to your sales teams, with their consent.\n\nCould you point me to the right person for a short conversation? There is nothing to commit to or sign at this stage.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Developer purchase of a block of founding memberships for qualified buyers across Related's featured towers, potentially the largest single source of the first 25 paying founding members, plus a consent-based buyer-introduction channel back to Related.",
+    "proposed_structure": "Buyer-membership programme: the developer purchases founding memberships at an agreed founding rate and offers them directly to qualified buyers (eligibility set by the developer) at closing or move-in, disclosed in its buyer materials. Reciprocal introductions unpaid in both directions. No payment to or through sales agents or cooperating brokers; any arrangement touching licensees reviewed by counsel (RESPA §8, Ch. 475 F.S.). Start with a 90-day pilot. Pilot on one tower first, then extend across the portfolio.",
+    "proposed_member_benefits": [
+      "A pre-arrival planning call with a Biluxr concierge",
+      "Chauffeured transport coordinated for closing and move-in days",
+      "Dining reservations and experiences requested through one relationship",
+      "Stays for visiting family and guests coordinated (hotel bookings through Biluxr's travel-advisor affiliation once it is established)",
+      "Private aviation requests arranged through licensed operators and established brokers",
+      "Preferences recorded once in the member platform and used across requests"
+    ],
+    "negotiation_objectives": [
+      "Pilot with one building or one closing window, written scope and a 90-day review",
+      "Developer buys memberships directly; Biluxr never pays sales agents",
+      "Developer defines who counts as a qualified buyer; Biluxr receives only the contact details buyers consent to share",
+      "No co-branding or use of the project or brand-licensor marks without written approval",
+      "Agree a founding rate per membership and a minimum block before the pilot starts",
+      "One portfolio agreement rather than tower-by-tower negotiations"
+    ],
+    "qualification_questions": [
+      "Which towers have closings or move-ins in 2027, and roughly how many residences in each window?",
+      "What residential services does each building already provide, and who operates them?",
+      "Who owns the buyer experience after closing: sales, the hotel or brand operator, or property management?",
+      "Has Related funded buyer amenities before, and how were they disclosed to buyers?",
+      "What approvals would a third-party buyer programme need (legal, brand licensors)?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Related's homepage features The St. Regis Residences, Miami; Casa Bella by B&B Italia; and Baccarat Residences, Miami.",
+        "source_url": "https://www.relatedgroup.com/"
+      },
+      {
+        "claim": "The contact page publishes CondominiumInfo@RelatedGroup.com for the condominium division and a headquarters line, (305) 460-9900.",
+        "source_url": "https://www.relatedgroup.com/contact"
+      },
+      {
+        "claim": "Rivage Bal Harbour's inquiry page links its brochure and footer to relatedgroup.com.",
+        "source_url": "https://rivagebalharbour.com/inquire/"
+      }
+    ],
+    "risks": "Brand licensors (St. Regis/Marriott, Baccarat, B&B Italia) may limit third-party services offered to residents; position Biluxr as complementary to building services. Sales and marketing teams are real estate licensees: no referral fee to agents or cooperating brokers, and no fee to Biluxr for real estate introductions (Biluxr is not a licensee; Ch. 475 F.S.; RESPA §8 for federally related mortgage transactions). A developer-funded membership must be offered by the developer directly to buyers, disclosed in buyer materials, not tied to any settlement-service choice, and reviewed by counsel before launch. FTC Endorsement Guides: disclose the material connection wherever Biluxr is recommended. Coordinate with the Rivage record (rank 8) so Related is approached once.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 2,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "cipriani-residences-miami",
+    "organization": "Cipriani Residences Miami",
+    "category": "Branded residential development (Brickell)",
+    "why_selected": "An 85-story tower of 397 residences with vertical construction complete and occupancy planned for summer 2027: a large buyer cohort arriving on a known timeline. The sales gallery is open by appointment and the sales email is published.",
+    "decision_maker_role": "Sales director or buyer move-in lead (project sales team, Fortune Development Sales)",
+    "contact": {
+      "email": "info@ciprianiresidencesmiami.com",
+      "channel": "Published sales email; sales line +1 786 708 6997; sales gallery 1421 South Miami Avenue (by appointment); Inquire form at /contact",
+      "source_url": "https://ciprianiresidencesmiami.com/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published sales address asking to be routed to whoever plans the buyer move-in experience; propose a meeting at the sales gallery.",
+    "subject": "Summer 2027 move-ins at Cipriani Residences",
+    "body": "Hello,\n\nYour site says vertical construction is complete and occupancy is planned for summer 2027. With 397 residences handing over on a known timeline, many buyers will be arranging a move, guests and a first season in Miami within the same few months.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch, and membership opens by invitation with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not own hotels, villas or vehicles, and we do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a buyer-membership programme: the developer offering a founding Biluxr membership to qualified buyers as part of move-in, so each household has one relationship for transport, dining, stays for visiting family and travel during the first months. It would complement the building's own services rather than overlap them. We would also introduce people who join Biluxr and are looking in Brickell to your sales team, with their consent.\n\nCould you point me to the person who plans the buyer move-in experience? A short meeting at the sales gallery would suit us, and nothing here requires a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Developer-funded founding memberships for qualified buyers timed to summer 2027 occupancy, starting with the first closing window.",
+    "proposed_structure": "Buyer-membership programme: the developer purchases founding memberships at an agreed founding rate and offers them directly to qualified buyers (eligibility set by the developer) at closing or move-in, disclosed in its buyer materials. Reciprocal introductions unpaid in both directions. No payment to or through sales agents or cooperating brokers; any arrangement touching licensees reviewed by counsel (RESPA §8, Ch. 475 F.S.). Start with a 90-day pilot.",
+    "proposed_member_benefits": [
+      "A pre-arrival planning call with a Biluxr concierge",
+      "Chauffeured transport coordinated for closing and move-in days",
+      "Dining reservations and experiences requested through one relationship",
+      "Stays for visiting family and guests coordinated (hotel bookings through Biluxr's travel-advisor affiliation once it is established)",
+      "Private aviation requests arranged through licensed operators and established brokers",
+      "Preferences recorded once in the member platform and used across requests"
+    ],
+    "negotiation_objectives": [
+      "Pilot with one building or one closing window, written scope and a 90-day review",
+      "Developer buys memberships directly; Biluxr never pays sales agents",
+      "Developer defines who counts as a qualified buyer; Biluxr receives only the contact details buyers consent to share",
+      "No co-branding or use of the project or brand-licensor marks without written approval",
+      "Agree a founding rate per membership and a minimum block before the pilot starts",
+      "Time the offer to the first closing window so the pilot can be measured before the bulk of handovers"
+    ],
+    "qualification_questions": [
+      "How are closings scheduled across the 397 residences, and when does the first window open?",
+      "What move-in and resident services will the building and the Cipriani brand provide?",
+      "Who decides on buyer amenities: the developer, the brand licensor or the sales firm?",
+      "What share of buyers are relocating to Miami or buying a second home?",
+      "Is there an existing welcome or move-in programme we should fit into?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Site states 'Vertical Construction Complete | Occupancy Summer 2027', 85 stories and 397 residences.",
+        "source_url": "https://ciprianiresidencesmiami.com/"
+      },
+      {
+        "claim": "Site publishes sales line +1 786 708 6997, info@ciprianiresidencesmiami.com and a sales gallery at 1421 South Miami Avenue, open by appointment.",
+        "source_url": "https://ciprianiresidencesmiami.com/"
+      },
+      {
+        "claim": "Fortune Development Sales is named as the marketing and sales firm.",
+        "source_url": "https://ciprianiresidencesmiami.com/"
+      }
+    ],
+    "risks": "The developer is not named on the site; confirm who can approve a buyer programme. Occupancy dates can move. The Cipriani brand licensor may restrict third-party services. Sales and marketing teams are real estate licensees: no referral fee to agents or cooperating brokers, and no fee to Biluxr for real estate introductions (Biluxr is not a licensee; Ch. 475 F.S.; RESPA §8 for federally related mortgage transactions). A developer-funded membership must be offered by the developer directly to buyers, disclosed in buyer materials, not tied to any settlement-service choice, and reviewed by counsel before launch. FTC Endorsement Guides: disclose the material connection wherever Biluxr is recommended.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 3,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "four-seasons-private-residences-coconut-grove",
+    "organization": "Four Seasons Private Residences Coconut Grove (2699 Coconut Grove)",
+    "category": "Waterfront residential development (Biscayne Bay, branded)",
+    "why_selected": "A residential-only building of 70 waterfront homes in the front row on Biscayne Bay, with a published sales email and a sales gallery. A small, defined buyer cohort suits a developer-funded membership pilot.",
+    "decision_maker_role": "Director of Sales (developer's sales team at the 3357 Pan American Drive gallery)",
+    "contact": {
+      "email": "info@2699CoconutGrove.com",
+      "channel": "Sales email and 305.800.2699 on the official contact page; sales gallery 3357 Pan American Drive, Miami",
+      "source_url": "https://www.2699coconutgrove.com/contact",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published sales address; ask for a meeting at the sales gallery with whoever owns buyer experience for the developer.",
+    "subject": "Life beyond the building at 2699 Coconut Grove",
+    "body": "Hello,\n\nWith 70 waterfront homes on Biscayne Bay, 2699 Coconut Grove will have a small group of owners, many of them settling into Coconut Grove for the first time. Inside the building they will have its own residential services; we are interested in what happens beyond the front door.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch, and membership opens by invitation with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not own hotels, villas or vehicles, and we do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore whether the developer would offer a founding Biluxr membership to qualified buyers at closing: one relationship for move-in day transport, dining, stays for visiting family and the travel that follows. It would complement the residence services rather than duplicate them. In return, we would introduce people who join Biluxr and are looking for a home in the Grove to your team, with their consent.\n\nWould a short meeting at the sales gallery be possible? Nothing here asks for a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "A developer-funded founding membership for each qualified buyer of the 70 residences, run as a closed pilot that can serve as the reference model for other developers.",
+    "proposed_structure": "Buyer-membership programme: the developer purchases founding memberships at an agreed founding rate and offers them directly to qualified buyers (eligibility set by the developer) at closing or move-in, disclosed in its buyer materials. Reciprocal introductions unpaid in both directions. No payment to or through sales agents or cooperating brokers; any arrangement touching licensees reviewed by counsel (RESPA §8, Ch. 475 F.S.). Start with a 90-day pilot.",
+    "proposed_member_benefits": [
+      "A pre-arrival planning call with a Biluxr concierge",
+      "Chauffeured transport coordinated for closing and move-in days",
+      "Dining reservations and experiences requested through one relationship",
+      "Stays for visiting family and guests coordinated (hotel bookings through Biluxr's travel-advisor affiliation once it is established)",
+      "Private aviation requests arranged through licensed operators and established brokers",
+      "Preferences recorded once in the member platform and used across requests"
+    ],
+    "negotiation_objectives": [
+      "Pilot with one building or one closing window, written scope and a 90-day review",
+      "Developer buys memberships directly; Biluxr never pays sales agents",
+      "Developer defines who counts as a qualified buyer; Biluxr receives only the contact details buyers consent to share",
+      "No co-branding or use of the project or brand-licensor marks without written approval",
+      "Agree a founding rate per membership and a minimum block before the pilot starts"
+    ],
+    "qualification_questions": [
+      "When are closings and move-ins expected?",
+      "What will the residence services and concierge cover inside the building?",
+      "Does the brand licensor need to approve any third-party offer to buyers?",
+      "How many buyers are relocating rather than buying a second home?",
+      "Who in the developer's team decides on buyer amenities?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "The building 'comprises 70 waterfront homes' and stands 'in the front row on Biscayne Bay'.",
+        "source_url": "https://www.2699coconutgrove.com/"
+      },
+      {
+        "claim": "Contact page lists info@2699CoconutGrove.com, 305.800.2699 and the sales gallery at 3357 Pan American Drive, Miami, FL 33133.",
+        "source_url": "https://www.2699coconutgrove.com/contact"
+      },
+      {
+        "claim": "The legal text names M-2699 S Bayshore Owner LLC as developer; Four Seasons is the brand.",
+        "source_url": "https://www.2699coconutgrove.com/"
+      }
+    ],
+    "risks": "Four Seasons brand standards may restrict third-party offers to residents; never imply any relationship with Four Seasons. Delivery date not published. Sales and marketing teams are real estate licensees: no referral fee to agents or cooperating brokers, and no fee to Biluxr for real estate introductions (Biluxr is not a licensee; Ch. 475 F.S.; RESPA §8 for federally related mortgage transactions). A developer-funded membership must be offered by the developer directly to buyers, disclosed in buyer materials, not tied to any settlement-service choice, and reviewed by counsel before launch. FTC Endorsement Guides: disclose the material connection wherever Biluxr is recommended.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 4,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "one-sothebys-international-realty",
+    "organization": "ONE Sotheby's International Realty",
+    "category": "Real estate brokerage (relocation and new development)",
+    "why_selected": "Its Relocation Services cover corporate moves and individual families, and the settling-in stage explicitly includes concierge move-in coordination and vendor referrals after move-in. It also runs a new-developments business and markets Pier Sixty-Six Residences.",
+    "decision_maker_role": "Relocation Services lead (certified relocation team)",
+    "contact": {
+      "email": "info@onesothebysrealty.com",
+      "channel": "Relocation specialist web form at https://www.onesothebysrealty.com/relocation/ (preferred); general line 786.453.3170; general email published site-wide",
+      "source_url": "https://www.onesothebysrealty.com/relocation/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Use the 'Connect with a relocation specialist' form to reach the relocation team, not individual advisors. Propose an unpaid resource relationship first.",
+    "subject": "A resource for your relocation team's settling-in stage",
+    "body": "Hello,\n\nYour relocation page describes a settling-in stage, with vendor referrals and move-in coordination, for families moving to Florida's east coast. That is the moment we were built for.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and open by invitation to a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not own or operate aircraft, vessels, hotels or vehicles, and we arrange flights through licensed operators and established brokers.\n\nWe would like to be one of the resources your relocation team can mention once a family has the keys: someone to coordinate their transport, dining, guests' stays and travel through the first months. In return, people who join Biluxr and want to buy or sell would be introduced to your advisors, with their consent. Because referral payments involving brokerages are restricted, we propose this as an unpaid introduction relationship unless counsel on both sides agrees otherwise.\n\nWould your relocation lead have time for a short call? There is nothing to sign or commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Become a recognised settling-in resource within the relocation programme, producing introductions to relocating families who buy founding memberships themselves.",
+    "proposed_structure": "Unpaid, consent-based reciprocal introductions. No referral fee in either direction: Biluxr is not a licensee and cannot be paid for real estate referrals (Ch. 475 F.S.), and fees tied to settlement-service business in federally related mortgage transactions are barred (RESPA §8). Later option, only with counsel and brokerage compliance approval: a brokerage-funded founding membership as a disclosed closing gift.",
+    "proposed_member_benefits": [
+      "A settling-in call with a Biluxr concierge after closing",
+      "Chauffeured transport coordinated for moving and orientation days",
+      "Dining reservations and experiences requested through one relationship",
+      "Stays for visiting family coordinated (hotel bookings through Biluxr's travel-advisor affiliation once established)",
+      "Private aviation requests arranged through licensed operators and established brokers"
+    ],
+    "negotiation_objectives": [
+      "Listing as a settling-in resource in the relocation programme materials, wording approved by the brokerage",
+      "Pilot with the relocation team only, 90-day review",
+      "No payments either way unless counsel approves a structure",
+      "Consent-based introductions only; no client lists exchanged"
+    ],
+    "qualification_questions": [
+      "How many families does the relocation team support in a typical season, and from where?",
+      "Which settling-in vendors do you currently suggest, and how are they vetted?",
+      "Does brokerage policy allow non-real-estate resources to be named in relocation materials?",
+      "Would the corporate and RMC track be open to a resource for relocating executives?",
+      "Who in compliance reviews third-party resource relationships?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Relocation Services cover 'Corporate & RMCs' and 'Individuals & Families'; the individual track includes concierge move-in coordination, and the settling-in step includes vendor referrals and ongoing support.",
+        "source_url": "https://www.onesothebysrealty.com/relocation/"
+      },
+      {
+        "claim": "Contact page lists headquarters 3250 Mary Street Suite 520, Miami, phone 786.453.3170, and info@onesothebysrealty.com.",
+        "source_url": "https://www.onesothebysrealty.com/contact"
+      },
+      {
+        "claim": "ONE Sotheby's International Realty is the marketing and sales agency for Pier Sixty-Six Residences.",
+        "source_url": "https://piersixtysixresidences.com/"
+      }
+    ],
+    "risks": "Real estate licensee: RESPA §8 and Ch. 475 F.S. apply; any compensation or brokerage-funded gift must be cleared by counsel and brokerage compliance. Its relocation team already offers move-in coordination, so position Biluxr as complementary, not competing. Coordinate with Pier Sixty-Six (rank 4).",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 5,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "bessemer-trust-miami-palm-beach",
+    "organization": "Bessemer Trust (Miami and Palm Beach)",
+    "category": "Multi-family office",
+    "why_selected": "A privately owned multi-family office with dedicated Miami and Palm Beach teams and family office services; families it serves relocate to Florida and need dependable day-to-day coordination, which Bessemer does not describe offering.",
+    "decision_maker_role": "Miami region head or client advisor team lead (the Miami page publishes the Region Head, Arturo G. Pedroso, (305) 702-7208, as a business contact)",
+    "contact": {
+      "email": null,
+      "channel": "Official 'Request Information' route https://www.bessemertrust.com/form/wealth-advisors-contact-us and general contact page /contact; Miami region line (305) 702-7208",
+      "source_url": "https://www.bessemertrust.com/wealth-management-miami",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Business-level outreach through the official contact route, asking for the Miami office's view on vetted lifestyle resources. Never request or record client information.",
+    "subject": "A resource for families settling in Miami and Palm Beach",
+    "body": "Hello,\n\nBessemer's Miami and Palm Beach teams serve families across their financial lives. When a family moves to Florida, there is also a practical layer, travel, transport, dining and guests, that advisors are sometimes asked about.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and open by invitation to a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not own or operate aircraft, vessels, hotels or vehicles.\n\nWe would like to be a resource your client teams could mention when a family asks for help with that practical layer. We understand that advisers and trust companies limit gifts and paid referrals, so we propose an unpaid relationship: no fees, no client data shared, and introductions only when a family asks and consents.\n\nWould someone in the Miami office be open to a short conversation? There is nothing to commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Be named as a vetted lifestyle resource by Bessemer's Miami and Palm Beach teams, producing consent-based introductions to families who buy founding memberships themselves.",
+    "proposed_structure": "Unpaid, consent-based introductions only. No referral fees, solicitation payments or gifts (SEC Marketing Rule for any paid endorsement; bank and trust-company gift policies; FINRA Rule 3220 where a registered representative is involved). No client data exchanged.",
+    "proposed_member_benefits": [
+      "A settling-in call with a Biluxr concierge",
+      "Chauffeured transport and travel coordination during a move",
+      "Dining and experiences requested through one relationship",
+      "Private aviation requests arranged through licensed operators and established brokers"
+    ],
+    "negotiation_objectives": [
+      "Inclusion on any internal list of vetted resources",
+      "No payments either way",
+      "Introductions only on a client's request and consent",
+      "Agree on a short, accurate description of Biluxr for advisors to use"
+    ],
+    "qualification_questions": [
+      "Do client teams keep a list of vetted lifestyle or household resources?",
+      "What due diligence does Bessemer require before naming an outside resource?",
+      "Which compliance policies govern recommending non-financial providers?",
+      "Would the Palm Beach team prefer a separate conversation?"
+    ],
+    "follow_up_days": [
+      10,
+      28
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Bessemer describes itself as 'Privately owned and independent... a multi family office' with 'a singular focus in private wealth management for individuals and families in Miami'.",
+        "source_url": "https://www.bessemertrust.com/wealth-management-miami"
+      },
+      {
+        "claim": "The Miami page lists Region Head Arturo G. Pedroso, (305) 702-7208, and a 'Request Information' route.",
+        "source_url": "https://www.bessemertrust.com/wealth-management-miami"
+      },
+      {
+        "claim": "Family office services include oversight of related services 'from public and private investments and trust and estate planning to bill pay'.",
+        "source_url": "https://www.bessemertrust.com/family-office-services"
+      }
+    ],
+    "risks": "Financial firm: keep the relationship uncompensated unless counsel approves a structure (SEC Marketing Rule, gift and conflict policies). Never ask for or infer any client's finances. Long compliance cycle expected.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 6,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "northrop-and-johnson",
+    "organization": "Northrop & Johnson",
+    "category": "Yacht brokerage (sales and charter management)",
+    "why_selected": "Fort Lauderdale and Palm Beach offices with yacht sales and charter management expertise; yacht buyers and charter guests need shore-side coordination, and Biluxr's yacht requests need a broker.",
+    "decision_maker_role": "Office manager or charter director, Fort Lauderdale",
+    "contact": {
+      "email": null,
+      "channel": "Official contact page https://www.northropandjohnson.com/contact; Fort Lauderdale +1 954 522 3344; Palm Beach +1 561 421 3654",
+      "source_url": "https://www.northropandjohnson.com/offices",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Use the official contact page, addressed to the Fort Lauderdale office, asking for the person who handles client relationships.",
+    "subject": "Shore-side coordination for your Florida clients",
+    "body": "Hello,\n\nYour Fort Lauderdale and Palm Beach teams handle yacht sales and charter management for clients who often spend part of the year in South Florida. Around every charter or delivery there are arrangements on shore: cars, tables, guests' stays and flights.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch and opening by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members as one relationship. We do not operate aircraft or vessels and we are not a direct air carrier: flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal relationship. When a Biluxr member wants to charter or buy a yacht, we would introduce them to your brokers, with their consent. When your clients want help ashore in South Florida, your team could mention Biluxr. Any commercial terms would follow Florida's yacht broker rules, and we would review them with counsel before agreeing anything.\n\nWould someone in the Fort Lauderdale office have time for a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "A broker relationship for members' charter and purchase requests, and introductions to charter clients and owners who become founding members.",
+    "proposed_structure": "Reciprocal, consent-based introductions. No fee to Biluxr on yacht sales (Ch. 326 F.S. limits compensation for yacht sales to licensed brokers). A charter introduction fee only if counsel confirms it is lawful and it is disclosed. Start unpaid.",
+    "proposed_member_benefits": [
+      "Chauffeured transport to and from the marina",
+      "Dining and experiences arranged around charter dates",
+      "Stays before and after a charter coordinated (hotel bookings through Biluxr's travel-advisor affiliation once established)",
+      "Private aviation to join or leave a yacht, arranged through licensed operators and established brokers"
+    ],
+    "negotiation_objectives": [
+      "Agree on which office leads the relationship",
+      "Unpaid introductions for a 90-day pilot",
+      "Confirm any charter fee structure in writing after counsel review",
+      "No use of each other's names in marketing without approval"
+    ],
+    "qualification_questions": [
+      "Which office sees more clients arriving for South Florida charters or deliveries?",
+      "How do brokers handle clients' shore-side requests today?",
+      "Does Northrop & Johnson have a policy on recommending outside services?",
+      "Would the charter team accept introductions from a concierge?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Offices include Fort Lauderdale (+1 954 522 3344) and Palm Beach (+1 561 421 3654).",
+        "source_url": "https://www.northropandjohnson.com/offices"
+      },
+      {
+        "claim": "North America teams 'offer deep expertise in yacht sales and charter management'.",
+        "source_url": "https://www.northropandjohnson.com/offices"
+      }
+    ],
+    "risks": "Florida Yacht and Ship Brokers' Act (Ch. 326 F.S.): Biluxr must not receive compensation for yacht sales; charter fees need counsel review. Biluxr does not operate vessels; never imply otherwise. FTC disclosure for any material connection.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 7,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "jet-linx-boca-raton-miami",
+    "organization": "Jet Linx (Boca Raton and Miami bases)",
+    "category": "Private aviation (jet card and aircraft management)",
+    "why_selected": "Local bases at Boca Raton Airport and Miami-Opa-locka with published base emails; base teams support Jet Card Members and aircraft owners, the same frequent private flyers Biluxr serves on the ground.",
+    "decision_maker_role": "Base President or base client-relations lead, Boca Raton",
+    "contact": {
+      "email": "bocaraton@jetlinx.com",
+      "channel": "Published base emails bocaraton@jetlinx.com (561-710-5387) and miami@jetlinx.com (305-204-9526); write to one base, not both",
+      "source_url": "https://jetlinx.com/our-locations/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the Boca Raton base team, mentioning the Miami base, and ask who handles local relationships.",
+    "subject": "Before and after the flight, from Boca Raton and Opa-locka",
+    "body": "Hello,\n\nYour Boca Raton and Miami base teams look after Jet Card Members and aircraft owners when they fly. Much of what those clients need happens either side of the flight: the car at the ramp, dinner that evening, a stay for the weekend.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch and opening by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members as one relationship. We do not operate aircraft or vessels and we are not a direct air carrier: flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal introduction relationship. When a Biluxr member asks about flying privately on a regular basis, we would introduce them to your base, with their consent. When one of your clients wants help on the ground, your team could mention Biluxr. Any commercial terms would follow the rules that apply to air charter, and we would review them with counsel first.\n\nWould someone at the base have time for a short conversation? There is nothing to commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Reciprocal introductions with a local operator relationship for members' recurring private flight, and ground-side requests from Jet Linx clients who become founding members.",
+    "proposed_structure": "Reciprocal, consent-based introductions, unpaid at first. Any commission on flights only after counsel confirms compliance with DOT rules for air charter brokers (14 CFR Part 295) and that Biluxr does not hold out air transportation. A co-hosted client evening could follow later.",
+    "proposed_member_benefits": [
+      "Chauffeured transport coordinated to meet flights at Boca Raton and Opa-locka",
+      "Dining and experiences arranged around arrival and departure",
+      "Stays coordinated for trips (hotel bookings through Biluxr's travel-advisor affiliation once established)",
+      "Private aviation requests arranged through licensed operators and established brokers"
+    ],
+    "negotiation_objectives": [
+      "Agree on how each side describes the other (no implied endorsement)",
+      "Keep introductions consent-based and unpaid until counsel reviews",
+      "Clarify that Jet Linx retains all flight operations and pricing",
+      "Explore a joint client evening after six months"
+    ],
+    "qualification_questions": [
+      "How do base teams currently handle clients' ground arrangements?",
+      "Does Jet Linx have a policy on recommending outside service providers?",
+      "Who approves local relationships at base level?",
+      "Would Jet Linx accept member introductions for jet card enquiries?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Boca Raton base: 3700 Airport Rd, bocaraton@jetlinx.com, 561-710-5387; Miami base: 4200 NW 145th St, Opa-locka, miami@jetlinx.com, 305-204-9526.",
+        "source_url": "https://jetlinx.com/our-locations/"
+      },
+      {
+        "claim": "Base teams support flyers using Jet Card Membership and owners of aircraft under Aircraft Management.",
+        "source_url": "https://jetlinx.com/our-locations/"
+      }
+    ],
+    "risks": "Aviation: Biluxr is not a direct air carrier and must never imply it operates or sells flights in its own name; any compensation must be reviewed under DOT rules (14 CFR Part 295, air charter brokers) and checked with counsel. FTC disclosure if either side recommends the other for a benefit.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 8,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "chief-of-staff-network",
+    "organization": "Chief of Staff Network",
+    "category": "Executive support network (chiefs of staff)",
+    "why_selected": "A community of more than 900 chiefs of staff with a partnership inquiry route and Miami meetups. Chiefs of staff often coordinate executives' personal logistics and can recommend company-paid memberships.",
+    "decision_maker_role": "Partnerships lead",
+    "contact": {
+      "email": null,
+      "channel": "Official 'Partnership Inquiries' form https://chiefofstaff.network/partnership",
+      "source_url": "https://chiefofstaff.network/partnership",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Use the partnership form proposing an educational session for the Miami community rather than paid sponsorship.",
+    "subject": "A practical session for Miami chiefs of staff",
+    "body": "Hello,\n\nChief of Staff Network has grown a community of more than 900 chiefs of staff, and has hosted meetups in Miami. Many of your members quietly carry their principal's personal logistics: travel, cars, dinners, guests.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and open by invitation to a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not own or operate aircraft, vessels, hotels or vehicles; flights are arranged through licensed operators and established brokers.\n\nWe would like to offer a short, practical session for the Miami community on handing off principals' personal logistics, from briefing to confirmation, with no sales pitch. We would also like to understand how partnerships with the network work and whether there is a fit.\n\nWould the partnerships team be open to a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Credibility with chiefs of staff who can recommend company-purchased founding memberships for executives.",
+    "proposed_structure": "Educational session first; any sponsorship evaluated as marketing spend. Company-purchased memberships sold directly to employers, not through the network.",
+    "proposed_member_benefits": [
+      "A Biluxr concierge who works with the chief of staff as well as the principal",
+      "Chauffeured transport, dining and travel coordinated for the principal",
+      "Private aviation requests arranged through licensed operators and established brokers",
+      "Preferences recorded once and used across requests"
+    ],
+    "negotiation_objectives": [
+      "An educational session at a Miami meetup",
+      "Learn partnership terms before any spend",
+      "No purchase of member data"
+    ],
+    "qualification_questions": [
+      "Is there an active Miami chapter or organiser?",
+      "What do partnerships include and cost?",
+      "Are member sessions open to non-sponsors?"
+    ],
+    "follow_up_days": [
+      10,
+      28
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "'Join 900+ Chiefs of Staff'; site links 'Partner with us' to /partnership, which has a 'Partnership Inquiries' form.",
+        "source_url": "https://chiefofstaff.network/partnership"
+      },
+      {
+        "claim": "A 'CoS Miami Meetup' hosted by Chief of Staff Network is listed on Luma (third-party event listing).",
+        "source_url": "https://luma.com/hf1mau0z"
+      }
+    ],
+    "risks": "National network; Miami activity evidenced only by third-party event listings. Sponsorship may be pay-to-play. Executive personal data handled only with consent.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 9,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "the-collection-coral-gables",
+    "organization": "The Collection",
+    "category": "Automotive dealer group",
+    "why_selected": "A Coral Gables dealer group whose stores include Ferrari of Miami, Lamborghini South Dade, Audi Miami South and Jaguar Land Rover Coral Gables; one relationship covers several showrooms where new arrivals buy cars.",
+    "decision_maker_role": "General manager or client-relations lead (group level)",
+    "contact": {
+      "email": null,
+      "channel": "Official contact form https://www.thecollection.com/contact-us/; (305) 444-5555; flagship 200 Bird Road, Coral Gables",
+      "source_url": "https://www.thecollection.com/contact-us/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Use the official contact form asking for the group general manager; propose a group-level relationship.",
+    "subject": "For new owners arriving in Miami",
+    "body": "Hello,\n\nThe Collection's showrooms, from Coral Gables to Ferrari of Miami on Biscayne Boulevard, see many buyers who have just moved to South Florida and are setting up a new life along with a new car.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and open by invitation to a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not own or operate aircraft, vessels, hotels or vehicles; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal relationship at group level. When a Biluxr member wants to buy or lease a car, we would introduce them to the right showroom, with their consent. Your client teams could mention Biluxr to new owners who ask for help with travel, dining or guests. Later, if it suits you, we could discuss a founding membership as part of a delivery for selected owners.\n\nWould the right person have time for a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Group-level reciprocal introductions, with a later option of dealer-purchased founding memberships for selected owners at delivery.",
+    "proposed_structure": "Reciprocal, consent-based introductions, unpaid at first. Any per-vehicle fee to Biluxr only after counsel review of Florida motor vehicle dealer and broker rules (Ch. 320 F.S.). A dealer-purchased membership would be bought by the dealer and disclosed to the owner.",
+    "proposed_member_benefits": [
+      "Chauffeured transport coordinated for members",
+      "Dining and experiences requested through one relationship",
+      "Private aviation and travel requests arranged through licensed operators and established brokers",
+      "Stays coordinated (hotel bookings through Biluxr's travel-advisor affiliation once established)"
+    ],
+    "negotiation_objectives": [
+      "Group-level agreement covering several showrooms",
+      "Unpaid pilot, 90-day review",
+      "Explore dealer-purchased memberships after the pilot",
+      "No use of manufacturer marks"
+    ],
+    "qualification_questions": [
+      "Which showrooms see the most relocating buyers?",
+      "Does the group run owner events or a client-relations team?",
+      "Who approves outside partnerships at group level?",
+      "Do manufacturer rules limit gifts to owners at delivery?"
+    ],
+    "follow_up_days": [
+      7,
+      21
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Flagship 200 Bird Road, Coral Gables; main line (305) 444-5555; group stores include Ferrari of Miami (1550 Biscayne Blvd), Lamborghini South Dade, Audi Miami South and Jaguar Land Rover Coral Gables.",
+        "source_url": "https://www.thecollection.com/contact-us/"
+      },
+      {
+        "claim": "Brand selector includes Audi, Porsche, Jaguar, Ferrari, Maserati, Aston Martin, McLaren and Alfa Romeo.",
+        "source_url": "https://www.thecollection.com/contact-us/"
+      }
+    ],
+    "risks": "Florida regulates motor vehicle brokering (Ch. 320 F.S.); no per-sale fee without counsel review. Manufacturer rules may limit gifts. Never imply a relationship with any manufacturer.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  },
+  {
+    "queue": "referral",
+    "rank": 10,
+    "source_file": "south-florida-referrals.json",
+    "source_id": "the-bath-club-miami-beach",
+    "organization": "The Bath Club",
+    "category": "Private club (Miami Beach)",
+    "why_selected": "A private club and event venue on Collins Avenue with a published membership email and a 'Press & Partnerships' inquiry route; its members are the residents Biluxr serves.",
+    "decision_maker_role": "Membership director or partnerships lead",
+    "contact": {
+      "email": "Membership@thebathclub.com",
+      "channel": "Official contact form, inquiry type 'Press & Partnerships' (preferred); published membership email; 305.857.5938",
+      "source_url": "https://www.thebathclub.com/contact",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Use the 'Press & Partnerships' form; copy the membership office only if asked.",
+    "subject": "A quiet complement to club life at The Bath Club",
+    "body": "Hello,\n\nThe Bath Club's members live much of their Miami Beach life around the club. Beyond its doors, they still have flights, cars, other tables and guests to arrange.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and open by invitation to a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not own or operate aircraft, vessels, hotels or vehicles; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a quiet, reciprocal relationship. Your membership office could mention Biluxr to members who ask for help beyond the club. People who join Biluxr and would like to join a private club in Miami Beach would be introduced to your membership office, with their consent, and without any fee. We would never market to your members directly.\n\nWould someone on your team be open to a short conversation? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Introductions to club members who purchase founding memberships, and a club relationship Biluxr can offer members who wish to apply.",
+    "proposed_structure": "Unpaid, consent-based reciprocal introductions. No fees and no direct marketing to club members.",
+    "proposed_member_benefits": [
+      "Chauffeured transport coordinated to and from the club",
+      "Dining and experiences elsewhere requested through one relationship",
+      "Private aviation and travel requests arranged through licensed operators and established brokers",
+      "Stays coordinated for members' guests (hotel bookings through Biluxr's travel-advisor affiliation once established)"
+    ],
+    "negotiation_objectives": [
+      "Reciprocal introductions; no fees",
+      "Agreement that Biluxr will not solicit club members directly",
+      "Optionally, a small members' evening later, at the club's invitation"
+    ],
+    "qualification_questions": [
+      "Do members ask the club for help outside its walls?",
+      "Does the club recommend outside services to members?",
+      "How does the club handle membership introductions?",
+      "Who owns partnerships?"
+    ],
+    "follow_up_days": [
+      10,
+      24
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "The Bath Club, 5937 Collins Ave, Miami Beach; Membership@thebathclub.com; 305.857.5938.",
+        "source_url": "https://www.thebathclub.com/contact"
+      },
+      {
+        "claim": "Contact form 'Type of Inquiry' includes 'Press & Partnerships'.",
+        "source_url": "https://www.thebathclub.com/contact"
+      }
+    ],
+    "risks": "Clubs guard member privacy; never ask for member details. Clubs rarely pay or accept referral fees. No implied endorsement.",
+    "track": "informational",
+    "financial_commitment": "None — an introduction. No referral fee is offered or paid until counsel has reviewed it and the founder signs a written agreement."
+  }
+]

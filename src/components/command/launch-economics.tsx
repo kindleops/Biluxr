@@ -36,6 +36,10 @@ export function LaunchEconomics({ liveCashMinor }: { liveCashMinor: number | nul
   return (
     <section className="mb-10" data-testid="launch-economics">
       <h2 className="mb-2 font-display text-xl text-bone-50">Founding launch plan</h2>
+      <p className="mb-2 max-w-3xl text-body-sm text-bone-400">
+        The scenario break-evens below count no founder time; read them with the corrected model
+        that follows.
+      </p>
       <p className="mb-4 max-w-3xl text-body-sm text-bone-400">
         Cash collected (live payments only):{" "}
         <span className="text-bone-50" data-testid="cash-collected">

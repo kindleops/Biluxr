@@ -112,7 +112,7 @@ export interface AiBudget {
   calls: number;
 }
 
-export type AiOutcome = "ok" | "error" | "refused_budget";
+export type AiOutcome = "ok" | "error" | "refused_budget" | "refused_rate" | "reserved";
 
 export interface AiUsageEntry {
   feature: string;
@@ -123,10 +123,17 @@ export interface AiUsageEntry {
   outcome: AiOutcome;
 }
 
-/** Monthly AI spend: read before a call, written after it. */
+/**
+ * Monthly AI spend. A call reserves its worst-case cost atomically before it
+ * is made (null = refused, already recorded) and settles to the real cost.
+ */
 export interface AiLedgerRepository {
   budget(): Promise<AiBudget>;
-  record(entry: AiUsageEntry): Promise<void>;
+  reserve(feature: string, model: string, worstMicros: number): Promise<number | null>;
+  settle(
+    reservation: number,
+    entry: Omit<AiUsageEntry, "feature" | "outcome"> & { outcome: "ok" | "error" },
+  ): Promise<void>;
 }
 
 export interface LaunchOpsRepository {

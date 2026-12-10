@@ -23,7 +23,7 @@ export async function redeemCodeAction(_: VerifyState, form: FormData): Promise<
       message: "Enter the code as the member shows it, for example BXV-1A2B3-C4D5E.",
     };
   // A second, in-process limit in front of the database's own hourly limit.
-  if (!rateLimit(`credential-redeem:${identity.userId}`, 20, 10 * 60_000))
+  if (!(await rateLimit(`credential-redeem:${identity.userId}`, 20, 10 * 60_000)))
     return { status: "error", message: "Too many checks. Please wait a few minutes." };
   try {
     const result = await (await partnerCredentials(identity)).redeem(code);

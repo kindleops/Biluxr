@@ -425,6 +425,8 @@ export type Database = {
           outcome: string;
           actor_id: string | null;
           at: string;
+          reserved_micros: number | null;
+          settled_at: string | null;
         };
         Insert: {
           id?: number;
@@ -436,6 +438,8 @@ export type Database = {
           outcome: string;
           actor_id?: string | null;
           at?: string;
+          reserved_micros?: number | null;
+          settled_at?: string | null;
         };
         Update: {
           id?: number;
@@ -447,6 +451,8 @@ export type Database = {
           outcome?: string;
           actor_id?: string | null;
           at?: string;
+          reserved_micros?: number | null;
+          settled_at?: string | null;
         };
         Relationships: [
           {
@@ -3521,6 +3527,24 @@ export type Database = {
           },
         ];
       };
+      rate_limit_buckets: {
+        Row: {
+          key: string;
+          window_start: string;
+          hits: number;
+        };
+        Insert: {
+          key: string;
+          window_start: string;
+          hits?: number;
+        };
+        Update: {
+          key?: string;
+          window_start?: string;
+          hits?: number;
+        };
+        Relationships: [];
+      };
       referral_introductions: {
         Row: {
           id: string;
@@ -4257,6 +4281,19 @@ export type Database = {
         };
         Returns: boolean;
       };
+      apply_payment_event: {
+        Args: {
+          p_processor: string;
+          p_event_id: string;
+          p_type: string;
+          p_mode: string;
+          p_invoice: string;
+          p_amount_minor: number;
+          p_currency: string;
+          p_reference: string;
+        };
+        Returns: string;
+      };
       card_transition_allowed: {
         Args: {
           from_status: Database["public"]["Enums"]["card_status"];
@@ -4471,6 +4508,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: { capacity: number; market_name: string }[];
       };
+      rate_limit_take: {
+        Args: { p_key: string; p_limit: number; p_window_seconds: number };
+        Returns: boolean;
+      };
       record_ai_usage: {
         Args: {
           p_feature: string;
@@ -4496,6 +4537,21 @@ export type Database = {
           to_status: Database["public"]["Enums"]["request_status"];
         };
         Returns: boolean;
+      };
+      reserve_ai_budget: {
+        Args: { p_feature: string; p_model: string; p_worst_micros: number };
+        Returns: number;
+      };
+      settle_ai_usage: {
+        Args: {
+          p_id: number;
+          p_model: string;
+          p_input: number;
+          p_output: number;
+          p_cost_micros: number;
+          p_outcome: string;
+        };
+        Returns: undefined;
       };
       staff_assign_batch_sender: { Args: { p_batch: string; p_sender: string }; Returns: number };
       staff_convert_prospect: { Args: { p_prospect: string }; Returns: string };

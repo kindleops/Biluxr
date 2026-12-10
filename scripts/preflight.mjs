@@ -100,13 +100,22 @@ if (has("BILUXR_AI_MODEL") && !KNOWN_MODELS.includes(val("BILUXR_AI_MODEL")))
   check("block", "BILUXR_AI_MODEL is not a known model id", val("BILUXR_AI_MODEL"));
 
 // ── Agents ─────────────────────────────────────────────────────────────────
-if (val("BILUXR_AGENT_API") === "true")
+if (
+  val("BILUXR_AGENT_API") === "true" &&
+  !/^\d{4}-\d{2}-\d{2}$/.test(val("BILUXR_AGENT_API_AUTHORIZED_ON") ?? "")
+)
   check(
     "block",
-    "BILUXR_AGENT_API is on",
-    "agents are not enabled without the founder's written authorization",
+    "BILUXR_AGENT_API is on without a recorded authorization",
+    "set BILUXR_AGENT_API_AUTHORIZED_ON to the date the founder authorized agents on the Activation Desk",
   );
-else check("ok", "Agent API off");
+else if (val("BILUXR_AGENT_API") === "true")
+  check(
+    "ok",
+    "Agent API on",
+    `authorized ${val("BILUXR_AGENT_API_AUTHORIZED_ON")}; app_settings.agents_enabled still gates every call`,
+  );
+else check("ok", "Agent API off", "GET and POST /api/agent/v1 return 404");
 
 // ── Repository ─────────────────────────────────────────────────────────────
 function walk(dir) {

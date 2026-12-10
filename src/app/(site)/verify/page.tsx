@@ -29,7 +29,8 @@ export default async function VerifyPage({
   const wellFormed = CARD_SERIAL.test(serial);
   // Serials are short; limit lookups per address so they cannot be enumerated.
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const limited = Boolean(serial && wellFormed) && !rateLimit(`verify:${ip}`, 20, 10 * 60_000);
+  const limited =
+    Boolean(serial && wellFormed) && !(await rateLimit(`verify:${ip}`, 20, 10 * 60_000));
   const repo = serial && wellFormed && !limited ? await publicRepository() : null;
   const result = repo ? await repo.verifyCredential(serial).catch(() => null) : null;
 

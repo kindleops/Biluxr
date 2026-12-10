@@ -62,7 +62,8 @@ export const FOUNDING_OFFERS: FoundingOffer[] = [
     annualFee: 15_000,
     initiationFee: 0,
     seats: 20,
-    serviceHours: 40,
+    // Phase V planning hours (src/lib/economics/corrected.ts); Phase IV assumed 40.
+    serviceHours: 80,
     term: "12 months; the founding fee held for two renewals",
     includes: [
       "A named concierge and the South Florida categories that are ready at launch",
@@ -80,7 +81,7 @@ export const FOUNDING_OFFERS: FoundingOffer[] = [
     annualFee: 60_000,
     initiationFee: 0,
     seats: 4,
-    serviceHours: 110,
+    serviceHours: 220,
     term: "12 months; the founding fee held for two renewals",
     includes: [
       "A dedicated lifestyle manager",
@@ -95,7 +96,7 @@ export const FOUNDING_OFFERS: FoundingOffer[] = [
     annualFee: 180_000,
     initiationFee: 0,
     seats: 1,
-    serviceHours: 300,
+    serviceHours: 650,
     term: "12 months",
     includes: [
       "A dedicated team for the household or family office",

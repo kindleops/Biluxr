@@ -27,6 +27,13 @@ export const AGENT_TOOLS: AgentTool[] = [
     },
   },
   {
+    name: "outreach.status",
+    level: "read",
+    description:
+      "Outcomes per relationship: messages drafted, approved and sent, the last sent date and the next follow-up. No recipients, message bodies, members or money.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
     name: "relationship.propose_next_step",
     level: "propose",
     description:

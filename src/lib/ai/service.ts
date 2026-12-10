@@ -4,7 +4,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { z } from "zod";
 import { env } from "@/lib/env";
 import { aiLedger } from "@/lib/data";
-import type { AiLedgerRepository, AiOutcome } from "@/lib/data/ops/launch";
+import type { AiLedgerRepository } from "@/lib/data/ops/launch";
 import { costMicros, worstCaseMicros } from "./pricing";
 
 /**
@@ -12,8 +12,9 @@ import { costMicros, worstCaseMicros } from "./pricing";
  *  - uses structured outputs validated by zod,
  *  - opts into server-side refusal fallbacks,
  *  - reports latency and token usage for the AI event log,
- *  - checks the monthly spend cap first and records its cost afterwards, so a
- *    call that could overshoot the cap is refused before it is made,
+ *  - reserves its worst-case cost against the monthly cap first (atomically,
+ *    in the database) and settles to the real cost afterwards, so a call that
+ *    could overshoot the cap is refused before it is made, even under load,
  *  - never throws: failures come back as { ok: false } so the product degrades
  *    to "no suggestion" (the manual path) rather than an error page.
  */
@@ -47,24 +48,25 @@ export function aiAvailable(): boolean {
   return Boolean(env.anthropicApiKey());
 }
 
-async function record(
-  ledger: AiLedgerRepository | null,
-  feature: string,
+type Usage = {
+  input_tokens?: number | null;
+  output_tokens?: number | null;
+  cache_creation_input_tokens?: number | null;
+  cache_read_input_tokens?: number | null;
+};
+
+/** Settle a reservation to the real cost. Never throws. */
+async function settle(
+  ledger: AiLedgerRepository,
+  reservation: number,
   model: string,
-  outcome: AiOutcome,
-  usage?: {
-    input_tokens?: number | null;
-    output_tokens?: number | null;
-    cache_creation_input_tokens?: number | null;
-    cache_read_input_tokens?: number | null;
-  },
+  outcome: "ok" | "error",
+  usage?: Usage,
 ) {
-  if (!ledger) return;
   const input = usage?.input_tokens ?? 0;
   const output = usage?.output_tokens ?? 0;
   try {
-    await ledger.record({
-      feature,
+    await ledger.settle(reservation, {
       model,
       inputTokens: input,
       outputTokens: output,
@@ -79,25 +81,27 @@ async function record(
       outcome,
     });
   } catch {
-    // A ledger write failure must not hide the result already paid for.
+    // An unsettled reservation keeps counting at its worst case: safe.
   }
 }
 
 /**
- * Whether a call of this size fits in what is left of the month's budget.
- * An unreadable budget counts as spent: the cap fails closed.
+ * Reserve a call's worst-case cost against the month's budget. The database
+ * serialises reservations, so simultaneous calls cannot all pass a check
+ * that only one of them fits. Null means do not call: refused (and recorded),
+ * or the ledger is unreachable, in which case the cap fails closed.
  */
-export async function budgetAllows(
+export async function reserveBudget(
   ledger: AiLedgerRepository | null,
+  feature: string,
   model: string,
   inputChars: number,
-): Promise<boolean> {
-  if (!ledger) return false;
+): Promise<number | null> {
+  if (!ledger) return null;
   try {
-    const b = await ledger.budget();
-    return b.spentMicros + worstCaseMicros(model, inputChars, MAX_TOKENS) <= b.capMicros;
+    return await ledger.reserve(feature, model, worstCaseMicros(model, inputChars, MAX_TOKENS));
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -116,8 +120,13 @@ export async function runStructured<S extends z.ZodType>(opts: {
     return { ok: false, error: "ANTHROPIC_API_KEY is not configured", model, latencyMs: 0 };
 
   const ledger = await aiLedger().catch(() => null);
-  if (!(await budgetAllows(ledger, model, opts.system.length + opts.user.length))) {
-    await record(ledger, opts.feature, model, "refused_budget");
+  const reservation = await reserveBudget(
+    ledger,
+    opts.feature,
+    model,
+    opts.system.length + opts.user.length,
+  );
+  if (reservation == null || !ledger) {
     return { ok: false, error: BUDGET_REFUSAL, model, latencyMs: 0 };
   }
 
@@ -138,7 +147,7 @@ export async function runStructured<S extends z.ZodType>(opts: {
       response.stop_reason !== "refusal" &&
       response.stop_reason !== "max_tokens" &&
       response.parsed_output != null;
-    await record(ledger, opts.feature, response.model, usable ? "ok" : "error", response.usage);
+    await settle(ledger, reservation, response.model, usable ? "ok" : "error", response.usage);
     if (response.stop_reason === "refusal") {
       return {
         ok: false,
@@ -175,7 +184,7 @@ export async function runStructured<S extends z.ZodType>(opts: {
     else if (error instanceof Anthropic.APIError)
       message = `Model provider error (${error.status ?? "unknown"})`;
     else if (error instanceof Error) message = error.message;
-    await record(ledger, opts.feature, model, "error");
+    await settle(ledger, reservation, model, "error");
     return { ok: false, error: message, model, latencyMs };
   }
 }

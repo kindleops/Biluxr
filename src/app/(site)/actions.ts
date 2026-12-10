@@ -41,7 +41,7 @@ export async function submitApplicationAction(
     .filter((v): v is string => typeof v === "string")
     .join(",");
   if (isBot(form)) return { status: "success" };
-  if (!rateLimit(await clientKey("apply"), 4)) {
+  if (!(await rateLimit(await clientKey("apply"), 4))) {
     return {
       status: "error",
       message: "Too many attempts. Please try again a little later.",
@@ -79,7 +79,7 @@ export async function submitApplicationAction(
 export async function submitPartnerAction(_prev: FormState, form: FormData): Promise<FormState> {
   const values = formToObject(form);
   if (isBot(form)) return { status: "success" };
-  if (!rateLimit(await clientKey("partner"), 4)) {
+  if (!(await rateLimit(await clientKey("partner"), 4))) {
     return {
       status: "error",
       message: "Too many attempts. Please try again a little later.",
@@ -116,7 +116,7 @@ export async function submitPartnerAction(_prev: FormState, form: FormData): Pro
 export async function submitContactAction(_prev: FormState, form: FormData): Promise<FormState> {
   const values = formToObject(form);
   if (isBot(form)) return { status: "success" };
-  if (!rateLimit(await clientKey("contact"), 6)) {
+  if (!(await rateLimit(await clientKey("contact"), 6))) {
     return {
       status: "error",
       message: "Too many attempts. Please try again a little later.",

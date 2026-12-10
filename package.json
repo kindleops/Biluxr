@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:test": "BILUXR_ENV=test BILUXR_DEMO_MODE=true next build",
+    "build:test": "BILUXR_ENV=test BILUXR_DEMO_MODE=true BILUXR_AGENT_API=true next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

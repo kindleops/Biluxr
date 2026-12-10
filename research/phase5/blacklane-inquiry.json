@@ -1,0 +1,93 @@
+[
+  {
+    "queue": "distribution",
+    "rank": 4,
+    "source_file": "phase4",
+    "source_id": "blacklane-agency",
+    "organization": "Blacklane (Blacklane GmbH, Berlin; US: Blacklane North America Inc.)",
+    "category": "Chauffeur platform (travel agency account; business integrations / API)",
+    "why_selected": "Self-serve travel-agency account with no accreditation requirement (accreditation fields are optional in the live form) and a published 10% standard commission; Miami is served for MIA, FLL-MIA and the cruise port. The API, white-label and 'further commission' terms are unpublished, so an information request should come before any registration.",
+    "decision_maker_role": "Business integrations / partnerships team (named contact not published)",
+    "contact": {
+      "email": "business@blacklane.com",
+      "channel": "'Talk to our team' form at https://www.blacklane.com/en/business-integrations/#get-in-touch (fields: first name, last name, work email, phone, country, company name, where are you based, company size, how did you hear about us, how can we help). business@blacklane.com is published for account support and is the fallback.",
+      "source_url": "https://www.blacklane.com/en/business-integrations/",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Information request through the official business-integrations form, pasting the body into 'How can we help?'. Company size: smallest option; country: United States. Do not register the agency account or tick its terms checkbox as part of this step. That accepts Blacklane's terms and needs separate founder authorization after counsel reviews legal-review.md questions 35 and 26.",
+    "subject": "Agency account and integration questions from a pre-launch Miami concierge",
+    "body": "Hello, I am writing from Biluxr, a private membership concierge founded in Miami that coordinates stays, transport, dining and experiences for its members. We are pre-launch: we have no members and no booking volume yet, and we have not opened a Blacklane account. We are considering registering through your travel agency form before our first members join, and we would like to understand what lies beyond the standard account before we do. Is the 10% standard commission the whole agency arrangement, and what does the further commission mentioned on your travel agencies page depend on? Is there a written agency agreement beyond the published terms, and may an agency add its own service fee? For API, GDS or custom integration, is there a minimum volume or other threshold, and can documentation or a test environment be seen before approval? When an agency books for a client, does Blacklane use that client's details for its own marketing, and can passenger messages leave out marketing? Finally, how deep is your Miami supply for MIA, FLL and private-aviation terminals such as Opa-locka? We are glad to start with the portal and return to integration later.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Learn, before accepting any terms, what the standard agency account includes, what 'further commission' and API access depend on, whether Biluxr may add its own fee, and how Blacklane treats member data, so the founder can decide whether to register the portal account.",
+    "proposed_structure": "Standard travel-agency account: 10% standard commission, paid by bank transfer within 30 days of a monthly commission invoice; fares paid by card on file (member's or Biluxr's) or by invoice after a credit assessment. API or GDS connection only if Blacklane later approves it. No exclusivity, fee or volume commitment is offered or sought.",
+    "proposed_member_benefits": [
+      "Fixed, all-inclusive fare confirmed at booking (Blacklane's standard terms, not a special benefit)",
+      "Free changes or cancellation more than 1 hour before pickup (standard terms)",
+      "Complimentary waiting time of 60 minutes at airports and stations and 15 minutes elsewhere, with flight tracking (standard terms)"
+    ],
+    "negotiation_objectives": [
+      "Written confirmation of the agency commission basis and payout, and of what earns 'further commission'",
+      "Permission, or a clear prohibition, for Biluxr to add its own service fee",
+      "Confirmation that agency-booked passengers are not enrolled in Blacklane marketing, and of who controls their data",
+      "Clarity on which terms govern an agency account (global T&Cs vs US Guest Terms, including the arbitration clause binding persons booked for)",
+      "API or GDS eligibility threshold and whether documentation or a test environment is available before approval"
+    ],
+    "qualification_questions": [
+      "Does the agency account accept a company with no ARC/CLIA/IATA/TIDS/TRUE number? (The live form marks accreditation optional.)",
+      "Is commission 10% of the net fare excluding taxes, and is it paid on cancelled or no-show rides?",
+      "Is there a written agency agreement beyond /en/terms/ and the privacy policy?",
+      "Which notifications does the passenger receive: booker-only confirmations (agencies FAQ) or a guest claim-link email (help article)?",
+      "Is Opa-locka Executive (OPF) or another private-aviation terminal served for pickups?",
+      "Is a W-9 or tax ID required for commission payouts to a US entity?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "All agencies are eligible for 10% standard commission.",
+        "source_url": "https://help.blacklane.com/en/articles/13162003-how-much-is-my-commission-as-a-travel-agent"
+      },
+      {
+        "claim": "Travel-agency form: agency name, address, country, website and expected rides per month are required; accreditation type (ARC, CLIA, IATA, TIDS, TrueID) and number are optional; manual review in 1-3 business days; terms checkbox accepts Blacklane's terms & conditions and privacy policy.",
+        "source_url": "https://www.blacklane.com/en/business/register/?type=travel-agency"
+      },
+      {
+        "claim": "Agency account requests ask for accreditation type and number only 'if you have one'.",
+        "source_url": "https://help.blacklane.com/en/articles/13161855-how-do-i-create-an-account-for-my-travel-agency"
+      },
+      {
+        "claim": "Commission is paid by bank transfer; overview and invoice in the first 3 business days of the following month; payment within 30 days.",
+        "source_url": "https://help.blacklane.com/en/articles/2694041-when-will-i-receive-my-commission"
+      },
+      {
+        "claim": "Payment by client credit card, agency card or invoice; free changes or cancellation up to one hour before pickup; fares all-inclusive at booking.",
+        "source_url": "https://help.blacklane.com/en/articles/13161939-how-does-my-travel-agency-benefit-from-blacklane"
+      },
+      {
+        "claim": "API serves TMCs, booking agents and corporate travel teams via GDS (Sabre, Amadeus, Travelport, GroundSpan), OBTs (SAP Concur, Navan) or custom API; API documents shared at onboarding; access via the 'Talk to our team' form.",
+        "source_url": "https://www.blacklane.com/en/business-integrations/"
+      },
+      {
+        "claim": "'Further commission can be gained'; booking confirmations go only to the booker and never to the client.",
+        "source_url": "https://www.blacklane.com/en/travel-agencies/"
+      },
+      {
+        "claim": "White label is offered only as a complimentary ride booking solution on the cruise partnership track.",
+        "source_url": "https://www.blacklane.com/en/strategic-partnerships/"
+      },
+      {
+        "claim": "Miami service covers MIA, an FLL-MIA route and Port of Miami cruise terminals; OPF and PBI are not listed.",
+        "source_url": "https://www.blacklane.com/en/countries/us/miami/airport-transfer/"
+      },
+      {
+        "claim": "US Guest Terms: AAA arbitration in New York binds any person on whose behalf a booking is made; accounts may not be used on behalf of third parties.",
+        "source_url": "https://www.blacklane.com/en/US-guest-terms/"
+      }
+    ],
+    "risks": "Registering the agency account accepts Blacklane's terms (separate authorization; this inquiry does not). The US Guest Terms' arbitration clause would bind members booked for, and their 'not on behalf of third parties' wording conflicts with agency use. The global T&Cs choose German law and Berlin jurisdiction. Blacklane GmbH is the data controller, and its privacy policy allows marketing to 'customer data'. Member relationships may leak to Blacklane if passengers claim rides in their own accounts. No white label for agencies; Blacklane marks may not be used without written permission (also Fla. Stat. 559.9335(16)). If Biluxr pays rides on its own card and recharges members, it collects travel money (counsel question 26). Florida Seller of Travel registration is likely needed for Biluxr's paid membership regardless (legal-review.md section 2). CAN-SPAM postal address must be added if sent by email; the web form is the primary route.",
+    "track": "informational",
+    "financial_commitment": "None — information request (registering the agency account itself is a separate authorization because it accepts terms)"
+  }
+]

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { BiluxrMark, BiluxrWordmark } from "@/components/brand/logo";
 import { LiquidSilk } from "@/components/motion/liquid-silk";
@@ -6,6 +7,7 @@ import { Arrow, LinkButton } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 import { publicRepository } from "@/lib/data";
 import { formatDateLong } from "@/lib/format";
+import { rateLimit } from "@/lib/rate-limit";
 
 export const metadata: Metadata = {
   title: "An invitation",
@@ -25,7 +27,10 @@ const DEFAULT_LETTER: Record<string, string> = {
 
 export default async function InvitationPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  const repo = await publicRepository();
+  // Limit lookups per address so codes cannot be enumerated.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const allowed = await rateLimit(`invitation:${ip}`, 30, 10 * 60_000);
+  const repo = allowed ? await publicRepository() : null;
   const invitation = repo ? await repo.invitationPreview(code).catch(() => null) : null;
   if (invitation) await track("invitation.opened", { kind: invitation.kind });
 

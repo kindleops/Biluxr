@@ -29,6 +29,8 @@ export default defineConfig({
     env: {
       BILUXR_ENV: "test",
       BILUXR_DEMO_MODE: "true",
+      // The agent API is off unless a deployment opts in; the e2e suite exercises it.
+      BILUXR_AGENT_API: "true",
       NEXT_PUBLIC_SITE_URL: `http://localhost:${port}`,
     },
     timeout: 60_000,

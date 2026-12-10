@@ -468,9 +468,22 @@ export class SupabaseAiLedger implements AiLedgerRepository {
     };
   }
 
-  async record(e: AiUsageEntry): Promise<void> {
-    const { error } = await this.db.rpc("record_ai_usage", {
-      p_feature: e.feature,
+  async reserve(feature: string, model: string, worstMicros: number): Promise<number | null> {
+    const { data, error } = await this.db.rpc("reserve_ai_budget", {
+      p_feature: feature,
+      p_model: model,
+      p_worst_micros: Math.max(1, Math.ceil(worstMicros)),
+    });
+    if (error) fail(error);
+    return data == null ? null : Number(data);
+  }
+
+  async settle(
+    reservation: number,
+    e: Omit<AiUsageEntry, "feature" | "outcome"> & { outcome: "ok" | "error" },
+  ): Promise<void> {
+    const { error } = await this.db.rpc("settle_ai_usage", {
+      p_id: reservation,
       p_model: e.model,
       p_input: e.inputTokens,
       p_output: e.outputTokens,

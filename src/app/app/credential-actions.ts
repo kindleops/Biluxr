@@ -29,7 +29,7 @@ export interface CodeState extends FormState {
  */
 export async function issueCodeAction(_: CodeState, form: FormData): Promise<CodeState> {
   const identity = await requireMember();
-  if (!rateLimit(`credential-issue:${identity.userId}`, 10, 60 * 60_000))
+  if (!(await rateLimit(`credential-issue:${identity.userId}`, 10, 60 * 60_000)))
     return { status: "error", message: "Too many codes this hour. Please try again later." };
   const benefit = String(form.get("benefitId") ?? "");
   const shareName = form.get("shareName") === "on";
@@ -72,6 +72,8 @@ export async function revokeCodeAction(_: FormState, form: FormData): Promise<Fo
  */
 export async function payInvoiceAction(_: FormState, form: FormData): Promise<FormState> {
   const identity = await requireMember();
+  if (!(await rateLimit(`checkout:${identity.userId}`, 10, 10 * 60_000)))
+    return { status: "error", message: "Too many attempts. Wait a few minutes and try again." };
   const invoiceId = String(form.get("invoiceId") ?? "");
   let url: string;
   try {

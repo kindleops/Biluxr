@@ -266,6 +266,14 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                     {typeof m.brief.risks === "string" && m.brief.risks && (
                       <p className="mt-2 text-caption text-bone-500">Risks: {m.brief.risks}</p>
                     )}
+                    {typeof m.brief.financialCommitment === "string" && (
+                      <p className="mt-2 text-caption text-bone-400" data-testid="commitment">
+                        {m.brief.track === "commitment"
+                          ? "Commitment — authorize on the Activation Desk, not here"
+                          : "Information request only"}
+                        : {m.brief.financialCommitment}
+                      </p>
+                    )}
                   </div>
                   <div className="grid content-start gap-3">
                     <ul className="grid gap-1 text-caption" aria-label="Compliance">

@@ -42,6 +42,14 @@ export interface PreparedDraft {
   owner: string;
   evidence: { claim: string; sourceUrl: string }[];
   risks: string;
+  /**
+   * "informational": a message that asks for information and commits Biluxr
+   * to nothing. "commitment": anything that accepts terms, pays a fee or
+   * files a regulated application; those are authorized separately on the
+   * Activation Desk, never by authorizing a message batch.
+   */
+  track: "informational" | "commitment";
+  financialCommitment: string;
 }
 
 type Raw = Record<string, unknown>;
@@ -114,6 +122,8 @@ export function normalizeDrafts(set: string, raw: unknown): PreparedDraft[] {
               .filter((e) => e.claim && e.sourceUrl)
           : [],
         risks: text(r.risks),
+        track: r.track === "commitment" ? "commitment" : "informational",
+        financialCommitment: str(r.financial_commitment) ?? "None — information request",
       },
     ];
   });
@@ -143,6 +153,8 @@ export function draftBrief(d: PreparedDraft) {
     qualificationQuestions: d.qualificationQuestions,
     evidence: d.evidence,
     risks: d.risks,
+    track: d.track,
+    financialCommitment: d.financialCommitment,
     contactSource: d.contactSource,
     contactVerifiedOn: d.contactVerifiedOn,
   };

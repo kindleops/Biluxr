@@ -1,0 +1,423 @@
+[
+  {
+    "queue": "distribution",
+    "rank": 5,
+    "source_file": "aviation-yachts.json",
+    "source_id": "linear-air",
+    "organization": "Linear Air (Air Taxi Service and Support LLC)",
+    "category": "Air charter broker (indirect air carrier) with travel partner programme",
+    "why_selected": "Linear is the only charter broker found with a current, published advisor programme that states its commission (5% to 8% of eligible completed charter revenue, paid by ACH within 30 days of the flight), lists no partner fees, and contracts with and takes payment from the traveller itself as an indirect air carrier under 14 CFR Part 295. It collects each operator's air carrier certificate, D085 and insurance certificate, so charter money, contracting and operator checks stay with a regulated party (re-verified 2026-12-10).",
+    "decision_maker_role": "Travel partner programme team (named contact not published)",
+    "contact": {
+      "email": "Hello@linearair.com",
+      "channel": "'Partner With Us' form on https://www.linearair.com/travel-partners/ (first name, last name, email, phone, request); phone 1-877-254-6327",
+      "source_url": "https://www.linearair.com/travel-partners/",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Partner programme enquiry. Paste the body into the request field of the 'Partner With Us' form, or send it to the published Hello@ address. Linear reviews and approves agencies, then asks for a signed Travel Partner Agreement, a tax form and ACH details; none of those are supplied with this enquiry.",
+    "subject": "Travel Partner Program question from a Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. We want each charter request to go to an established broker that quotes, contracts and handles the flight, while Biluxr stays the member's point of contact for the rest of the trip. Your Travel Partner Program, with its published commission tiers and operator document checks, is the closest fit we have found.\n\nBefore applying, we would value a short conversation on a few points:\n- whether a membership concierge qualifies alongside travel agencies and planners;\n- who contracts with and takes payment from the traveler we introduce, and in what Part 295 capacity;\n- how commission is treated when a trip is cancelled and converted to credit;\n- whether your team quotes multi-leg trips and offers alternative aircraft or airports when the first choice is unavailable;\n- the wording you would like us to use when we introduce Linear to a member.\n\nWe have built our own member platform for requests and itineraries. It has no booking integrations, so each request would reach your team directly.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Approval as a Linear Travel Partner so Biluxr can refer member charter requests to Linear, which quotes, contracts with and collects payment from the member, and pays Biluxr a disclosed commission after each completed flight.",
+    "proposed_structure": "Published tiers by calendar-year completed charter revenue: 5% ($0-$24,999), 6% ($25,000-$74,999), 7% ($75,000-$149,999), 8% ($150,000+); paid by ACH within 30 days after flight completion and cleared client payment. No partner fees published. Commission on cancellations converted to credit: Requires direct discussion.",
+    "proposed_member_benefits": [
+      "Quotes that name the operator before booking, from a broker that collects the operator's air carrier certificate, D085 and certificate of insurance",
+      "One Biluxr contact for the trip, with ground transport and stays arranged around the confirmed flight times",
+      "Alternatives (other aircraft category, airport or time) presented alongside the first option"
+    ],
+    "negotiation_objectives": [
+      "Written confirmation that a membership concierge is an eligible travel partner",
+      "Written confirmation that the member contracts with and pays Linear, never Biluxr",
+      "Commission treatment for cancellations converted to credit, and for rebookings made from that credit",
+      "Agreed member-facing disclosure wording for the referral fee and for Linear's capacity",
+      "Permission to show Linear quotes in the Biluxr member app with Linear and the operator named"
+    ],
+    "qualification_questions": [
+      "Do you approve membership concierges, or only travel agencies and corporate planners?",
+      "In what Part 295 capacity does Linear contract with a traveller a partner introduces, and what does 'registered with DOT as an indirect air carrier' on your trust page refer to?",
+      "Is commission paid on trips cancelled more than 48 hours out and converted to future credit?",
+      "Do you quote multi-leg and multi-day itineraries through the partner channel, and which stricter operator cutoffs typically apply?",
+      "Do you offer, or plan to offer, one-way repositioning (empty-leg) flights?",
+      "Can you share the operator's D085 page and certificate of insurance for a specific quote?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Programme open to qualified travel agencies, corporate travel advisors, executive travel planners and luxury travel advisors; 'Partner With Us' form; review and approval, then Travel Partner Agreement, payment setup and agency ID; tiers 5%/6%/7%/8%; ACH within 30 days after flight completion and cleared payment; no partner fees listed; Linear handles payment processing and operator due diligence; operator names disclosed before booking.",
+        "source_url": "https://www.linearair.com/travel-partners/"
+      },
+      {
+        "claim": "Terms version 2026-08-06: ATSS d/b/a Linear Air is an indirect air carrier under 14 CFR Part 295; all travel prepaid; charter cancellation >48h full credit valid 12 months, 48-24h half the trip price, <24h full price; stricter operator cutoffs for turbine, one-way, multi-day, international and peak-day flights; $2,000,000 CSL non-owned aircraft liability.",
+        "source_url": "https://linearair.com/terms/"
+      },
+      {
+        "claim": "Linear collects the certificate of insurance, air carrier certificate, D085 and B050 where required, checks the assigned aircraft is on the D085, states the operator holds operational control and that Linear is a broker, not an operator.",
+        "source_url": "https://www.linearair.com/trust-and-safety/"
+      }
+    ],
+    "risks": "Eligibility of a membership concierge is unconfirmed. Cancellations more than 48 hours out become credit, not cash, which members must be told before accepting. Linear's site shows no empty-leg or multi-leg product, so those must be confirmed. Whether paid referral makes Biluxr an air charter broker (bona fide agent) under 14 CFR 295.5 is an open counsel question; use the 295.23-style statement and disclose the fee regardless. Linear does not require ARGUS or Wyvern audits, so Biluxr must not imply an audit standard (295.50(b)(7)). CAN-SPAM postal address required if emailed.",
+    "track": "informational",
+    "financial_commitment": "None — information request. If Linear later approves Biluxr, joining means signing the Travel Partner Agreement and supplying a tax form and ACH details (no fees published); nothing to be signed before counsel review."
+  },
+  {
+    "queue": "distribution",
+    "rank": 6,
+    "source_file": "aviation-yachts.json",
+    "source_id": "wheels-up",
+    "organization": "Wheels Up (agency programme published on Delta Pro)",
+    "category": "Private aviation company (Part 135 operator and air charter broker) with travel agency programme",
+    "why_selected": "Wheels Up publishes an agency programme on Delta's agency portal with a dedicated sales team, agent incentives, 'no upfront fees' and 'no long-term commitments', and a published quote address (agency@wheelsup.com) for charters of 16 passengers or fewer. It discloses its capacity: its entities act as bona fide agent for the charterer, or as direct air carrier when they operate, which gives Biluxr a second, independently capable quote source with its own fleet.",
+    "decision_maker_role": "Agency sales team for travel management companies and agents (named contact not published)",
+    "contact": {
+      "email": "agency@wheelsup.com",
+      "channel": "agency@wheelsup.com, or the quote form on the Delta Pro charter page",
+      "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Email to the published agency address, sent after Linear has replied so the two conversations can be compared. No quote request or client details are sent with this first message.",
+    "subject": "Agency programme enquiry from a Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for our members.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. Aviation for members will be arranged through licensed operators and established brokers. We found your agency programme on Delta Pro, including the sales team for agents and the note that the broker is disclosed in each Trip Quote, and would like to know whether it could serve a company like ours.\n\nWe have no signed partnerships and no booking history, so this is a request for information only:\n- Can a membership concierge without an IATA or CLIA number take part, and how are agent incentives set and paid?\n- On a charter we introduce, who contracts with and takes payment from the traveler, and when does a Wheels Up entity act as agent rather than operator?\n- Which cancellation terms would the traveler receive?\n- Can agents request one-way repositioning flights and multi-leg quotes?\n\nOur own member platform handles requests and itineraries. It has no booking integrations, so quote requests would come to your team by email.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Confirm whether Biluxr can join the Wheels Up agency programme as a second quote source, with Wheels Up contracting with and taking payment from the member and paying Biluxr a disclosed incentive.",
+    "proposed_structure": "Agent incentives on charters and memberships (rates, trigger and timing unpublished: Requires direct discussion). Delta Pro page states no upfront fees and no long-term commitments.",
+    "proposed_member_benefits": [
+      "A second, independent set of options for each brief, including Wheels Up's own fleet where suitable",
+      "Delta SkyMiles Medallion status with qualifying charter spend where the member qualifies under Wheels Up's own terms (never promised by Biluxr)",
+      "One Biluxr contact for ground transport and stays around the confirmed flight"
+    ],
+    "negotiation_objectives": [
+      "Written eligibility of a membership concierge without an industry number",
+      "Incentive amount, trigger and payment timing in writing",
+      "Confirmation that the member contracts with and pays Wheels Up, never Biluxr, and which entity acts in which capacity",
+      "Published cancellation terms Biluxr can show members before acceptance",
+      "Access route for one-way repositioning flights for agents"
+    ],
+    "qualification_questions": [
+      "Can a non-accredited membership concierge enrol, or is Delta Pro access a prerequisite?",
+      "What incentive applies to charters an agent introduces, and when is it paid?",
+      "Which Wheels Up or Air Partner entity contracts with the traveller on a domestic and on an international trip?",
+      "What cancellation schedule applies to a non-member charter customer?",
+      "Do you quote multi-leg itineraries with one aircraft throughout, including crew overnight costs?",
+      "Are one-way repositioning flights available to agents for their clients, and on what notice?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Delta Pro page: incentive programs for agents selling Wheels Up private charters or memberships; dedicated sales team and training; no upfront fees; no long-term commitments; quotes for 16 passengers or fewer via agency@wheelsup.com or form; passenger flights arranged by Wheels Up Partners LLC, Wheels Up Private Jets LLC or Air Partner LLC as bona fide agent for charterer; international flights by Air Partner entities as foreign indirect air carrier; Wheels Up entities are direct air carrier when they provide the transportation; broker disclosed in Trip Quote; carriers must hold a 14 CFR 119 certificate.",
+        "source_url": "https://pro.delta.com/content/agency/us/en/products-and-services/other-programs-services/charter-flights.html"
+      },
+      {
+        "claim": "Wheels Up Private Jets LLC appears on the FAA Part 135 operator list (Phase III research, 2026-12-08).",
+        "source_url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-part-135-holders.xlsx"
+      }
+    ],
+    "risks": "Incentive rates, eligibility and cancellation terms are unpublished; wheelsup.com terms pages render only with JavaScript and were not readable on 2026-12-10. Delta Pro is an agency portal, so a non-accredited company may be declined. Medallion status depends on Wheels Up's terms and must never be presented as a Biluxr benefit. Same Part 295 and disclosure caveats as Linear. CAN-SPAM postal address required.",
+    "track": "informational",
+    "financial_commitment": "None — information request. The programme page states no upfront fees and no long-term commitments; any agency agreement offered later goes to counsel before signature."
+  },
+  {
+    "queue": "distribution",
+    "rank": 7,
+    "source_file": "aviation-yachts.json",
+    "source_id": "air-charter-service",
+    "organization": "Air Charter Service (Florida) Inc.",
+    "category": "Air charter broker (global) with South Florida office",
+    "why_selected": "ACS states it arranges charters for travel agents and travel companies, covers what Linear and Wheels Up are weakest at (groups of 20+, VIP airliners, multi-stop tours, international trips), publishes an empty-leg route-alert service, and has a South Florida office in Hollywood, FL. It states it is not an aircraft operator or direct air carrier and not in operational control. It publishes no agent compensation, so it is the backup and specialist route.",
+    "decision_maker_role": "Private jets team, Florida office (named contact not published)",
+    "contact": {
+      "email": null,
+      "channel": "Phone +1 786 661 2302 (Florida office, 4000 Hollywood Boulevard, Suite 450-N, Hollywood, FL 33021) or the enquiry form at https://www.aircharterservice.com/forms/fast-quote/",
+      "source_url": "https://www.aircharterservice.com/specialist-solutions/travel-companies",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Phone the Florida office and ask for the private jets team; send the body as the written follow-up the team requests, or paste it into the enquiry form marked as a partnership question, not a quote. No email address is published ('Email Us' links are empty), so none is guessed.",
+    "subject": "Referral question for your Florida office from a Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for our members.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. We are writing to your Hollywood, Florida office because your travel-companies page describes charters for travel agents, multi-stop tours, group flights and empty-leg route alerts. Those are the requests a smaller broker may not cover: larger cabins, groups and international trips.\n\nWe have no signed partnerships and no booking history, and we are asking only for an introductory conversation. The points we would like to understand:\n- whether ACS works with concierge companies that refer clients, and how, if at all, it compensates them;\n- who contracts with and takes payment from the traveler, and in what Part 295 capacity ACS acts;\n- the cancellation terms a traveler would receive;\n- how your team vets operators, and how route alerts for one-way repositioning flights work for a referring company.\n\nRequests would come to your team directly from our concierge staff, because our own platform has no booking integrations.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Establish ACS as Biluxr's referral route for group, large-cabin, multi-stop and international charters and for staff-only empty-leg route alerts, with ACS contracting with and taking payment from the member.",
+    "proposed_structure": "Referral fee or agent commission, if ACS offers one (unpublished: Requires direct discussion). If ACS pays nothing, Biluxr may still refer group requests without a fee, disclosed as such.",
+    "proposed_member_benefits": [
+      "Access to group, large-cabin and multi-stop charter options arranged by a broker with a South Florida office",
+      "Staff-registered route alerts for one-way repositioning flights, shown to a member only after ACS confirms them in writing"
+    ],
+    "negotiation_objectives": [
+      "Written referral or agency terms before any member is introduced",
+      "Confirmation of ACS's capacity per booking and that the member contracts with and pays ACS",
+      "Whole-aircraft empty-leg alerts for Biluxr staff on regular South Florida routes",
+      "Copy of standard charter terms, including cancellation schedule"
+    ],
+    "qualification_questions": [
+      "Does ACS pay referral fees or agent commission to concierge companies, and on what basis?",
+      "In what capacity (agent of the charterer or indirect air carrier) does ACS contract on US domestic and international trips?",
+      "What are your standard cancellation terms for private jet and group charters?",
+      "Which documents and audits do you require from operators, and can they be shared for a specific quote?",
+      "Are empty-leg alerts sold as whole aircraft or per seat, and which South Florida routes do you see most often?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "ACS arranges charters for travel companies: series, ad hoc event and group charters (20+), multi-stop tours and roadshows, private jets; 'ACS is not an aircraft operator or a direct air carrier and is not in operational control of aircraft'; Miami phone +1 786 661 2302; 'Email Us' links point to '#'; enquiry form /forms/fast-quote/; no agent programme mentioned.",
+        "source_url": "https://www.aircharterservice.com/specialist-solutions/travel-companies"
+      },
+      {
+        "claim": "Empty legs: clients tell a specialist which routes they fly and are informed when a chosen route appears; page describes purchasing seats on empty aircraft.",
+        "source_url": "https://www.aircharterservice.com/private-charter/empty-legs"
+      },
+      {
+        "claim": "Site footer lists the Florida entity at 4000 Hollywood Boulevard, Suite 450-N, Hollywood, FL 33021, +1 786 661 2302.",
+        "source_url": "https://www.aircharterservice.com/about-us/news-features/news/jordan-hinsch-announced-as-new-head-of-private-jets-for-acs-florida"
+      }
+    ],
+    "risks": "No agent or referral programme, compensation, capacity statement or cancellation terms are published. ACS's empty-leg page describes seat purchases; Biluxr must only refer whole-aircraft single-entity charters (seat sales fall under Part 380 public charter rules, outside Part 295). Same Part 295 and fee-disclosure caveats as the other aviation routes.",
+    "track": "informational",
+    "financial_commitment": "None — information request; ACS publishes no programme, fees or agreement."
+  },
+  {
+    "queue": "distribution",
+    "rank": 8,
+    "source_file": "residences-mobility-experiences-dining.json",
+    "source_id": "le-collectionist",
+    "organization": "Le Collectionist",
+    "category": "Villa and chalet rental with on-site guest teams (travel partner programme)",
+    "why_selected": "Le Collectionist runs an open Travel Partners form with no stated accreditation requirement, promises a specialist callback within 24 hours and says shared commission 'frequently' reaches 10% or more. Its own teams look after guests on site in France, Greece, Italy, Spain and the Alps, the summer and ski requests Miami-based members are most likely to make for Europe (re-verified 2026-12-10).",
+    "decision_maker_role": "Travel Partners specialist advisor team (named contact not published)",
+    "contact": {
+      "email": null,
+      "channel": "Travel Partners form at https://lecollectionist.com/en/travel-partners ('Tell us more' field); phone +33 1 73 03 02 02 (daily 08:00-23:00)",
+      "source_url": "https://lecollectionist.com/en/travel-partners",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Travel Partners web form. The body goes in the required 'Tell us more' field; leave the marketing opt-in unticked. No email address is published, so none is used.",
+    "subject": "Travel Partners enquiry: Biluxr, Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nWe expect Miami-based members to ask for villas in France, Italy, Greece and Spain in summer and for chalets in winter. We are writing to Le Collectionist because your own teams look after guests on site, which matters more to us than the size of a listings catalogue.\n\nWe have no signed partnerships and no booking history, so we are asking only for an introductory call with one of your travel partner specialists. In particular we would like to understand:\n- whether a membership concierge without an IATA or CLIA number can join, how the partner commission is agreed and when it is paid;\n- who contracts with and takes payment from the guest, and who refunds if an owner cancels;\n- whether a member can be introduced to your team under the Biluxr name;\n- whether you have homes in the Caribbean or the United States for partners.\n\nOur member platform has no booking integrations, so enquiries would come to your team by email or phone.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Open a Travel Partners relationship so Biluxr can place member villa and chalet requests in Europe with Le Collectionist and earn a disclosed commission, with Le Collectionist as the contracting and payment party for the stay.",
+    "proposed_structure": "Shared commission per stay (page: 'frequently leads to 10% commission for you, or more, according to the situation'); Biluxr's rate and payment timing Requires direct discussion. Le Collectionist contracts with and takes payment from the guest (to confirm).",
+    "proposed_member_benefits": [
+      "Homes with an on-site Le Collectionist team, coordinated by the member's Biluxr concierge",
+      "Flights, chauffeured transfers and dining arranged around the stay by Biluxr"
+    ],
+    "negotiation_objectives": [
+      "Written commission rate, payment timing and protection if the guest later books direct",
+      "Merchant of record, deposit, damage-deposit and owner-cancellation refund handling in writing",
+      "Permission to present homes to members under the Biluxr name with Le Collectionist named as provider",
+      "Lead-registration rule protecting a Biluxr introduction"
+    ],
+    "qualification_questions": [
+      "Is a membership concierge without an IATA or CLIA number eligible?",
+      "What commission applies and when is it paid (after deposit, balance or stay)?",
+      "Who is merchant of record, and who refunds the guest if an owner cancels?",
+      "How are damage deposits and in-stay issues handled on partner bookings?",
+      "Can partners request homes outside the published destinations, including the Caribbean?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Travel Partners page: 'This frequently leads to 10% commission for you, or more, according to the situation'; 'A specialist advisor will call you back within 24 hours'; form fields incl. company activity and 'Tell us more'; phone +33 1 73 03 02 02; destination counts France 50, Greece 12, Italy 9, Spain 8, Portugal/Croatia/Switzerland/Austria 3 each, Morocco 1, Caribbean 1 (St Barts); no US or Florida listed; over 100 travel partners; no fees listed.",
+        "source_url": "https://lecollectionist.com/en/travel-partners"
+      }
+    ],
+    "risks": "Commission, payment flow and cancellation liability are unpublished. Coverage is almost entirely European, with no US homes. Selling villa stays may fall within Florida Seller of Travel obligations for Biluxr (counsel to confirm).",
+    "track": "informational",
+    "financial_commitment": "None — information request. Submitting the form accepts only the site's terms of use; leave the marketing opt-in unticked. A partner agreement, if offered, goes to counsel first."
+  },
+  {
+    "queue": "distribution",
+    "rank": 9,
+    "source_file": "residences-mobility-experiences-dining.json",
+    "source_id": "villas-of-distinction",
+    "organization": "Villas of Distinction (World Travel Holdings)",
+    "category": "Staffed villa rental specialist with travel advisor programme",
+    "why_selected": "Villas of Distinction publishes a travel advisor programme with advisor registration, 'competitive and 100% protected commissions on every booking', a 24/7 villa support team and a named Vice President inviting partners to contact him. Its portfolio covers the destinations a Miami concierge is asked for first and that Le Collectionist does not: Turks and Caicos, Jamaica, Barbados, Anguilla, Mexico, Hawaii, Colorado and more than 55 Florida villas, with villa staff and a villa concierge. Trade press reports bonus commission paid at deposit in 2026.",
+    "decision_maker_role": "Steve Lassman, Vice President, Villas of Distinction (named on the travel advisor page as the partner contact)",
+    "contact": {
+      "email": "slassman@wth.com",
+      "channel": "'Contact Steve' link on https://www.villasofdistinction.com/travel-advisors; travel advisor registration form on the same page; villa specialists 800-289-0900",
+      "source_url": "https://www.villasofdistinction.com/travel-advisors",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Email to the address the company publishes behind 'Contact Steve' on its travel advisor page, before registering. The registration form asks for 'Consortia or Affiliation', which Biluxr does not yet have, so the email states that plainly.",
+    "subject": "Villa partnership question from a Miami membership concierge",
+    "body": "Dear Mr Lassman,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nYour travel advisor page invites partners to contact you, so I am writing before we register. Miami-based members are likely to ask first for staffed villas a short flight away, in Turks and Caicos, Jamaica, Barbados and Mexico, and for Florida homes for family gatherings. Your portfolio covers those places, with villa staff and a concierge for each stay, which is the standard we want members to receive.\n\nWe have no signed partnerships and no booking history, and we hold no consortium membership yet; we are establishing a host-agency affiliation. Before registering we would value a short call on:\n- whether a membership concierge in that position can register, the base commission and when it is paid;\n- who contracts with and takes payment from the guest, and who refunds if an owner cancels;\n- how commission is protected if a member later contacts you directly;\n- whether your unbranded website may be shared with members.\n\nOur member platform has no booking integrations, so requests would come to your villa specialists by email or phone.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Register Biluxr as a Villas of Distinction travel partner for Caribbean, Mexico, Hawaii, mountain and Florida villa requests, with Villas of Distinction contracting with and taking payment from the guest and paying Biluxr a disclosed commission.",
+    "proposed_structure": "Per-booking commission ('competitive and 100% protected'; base rate unpublished: Requires direct discussion). Time-limited bonus commissions have been offered in 2026 and reported as paid at deposit; not to be assumed for Biluxr.",
+    "proposed_member_benefits": [
+      "Staffed villas with a villa concierge, coordinated by the member's Biluxr concierge",
+      "Short-flight Caribbean and Florida options, with flights and transfers arranged by Biluxr around the stay"
+    ],
+    "negotiation_objectives": [
+      "Base commission rate and payment timing in writing",
+      "Eligibility before Biluxr has a consortium or host affiliation, and how to link one later",
+      "Merchant of record, deposit, damage-deposit and owner-cancellation refund handling",
+      "Written rules for showing villas to members under the Biluxr name, including the unbranded site"
+    ],
+    "qualification_questions": [
+      "Can a company without a consortium or host affiliation register, and is commission paid to Biluxr or only to a host?",
+      "What is the base commission and is it paid at deposit, balance or after the stay?",
+      "Who signs the rental agreement with the guest and who refunds on owner cancellation?",
+      "Which Florida villas are in South Florida (Miami-Dade, Broward, Palm Beach, the Keys), and do owners hold the local short-term rental licences?",
+      "What does '100% protected commission' cover if a member later books directly?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Travel advisor page: 24/7 dedicated villa support team; 'Competitive and 100% protected commissions on every booking'; portfolio in over 50 destinations; dedicated villa staff and personalised villa concierge; unbranded website and advisor portal; registration form with agency name and 'Consortia or Affiliation'; 'Contact Steve' mailto slassman@wth.com for Steve Lassman, Vice President; 800-289-0900.",
+        "source_url": "https://www.villasofdistinction.com/travel-advisors"
+      },
+      {
+        "claim": "Florida destination page: 'Our portfolio of more than 55 Florida villas'; listings visible mainly in the Orlando and Destin areas, with Keys and Palm Beach mentions.",
+        "source_url": "https://www.villasofdistinction.com/destination/florida"
+      },
+      {
+        "claim": "Homepage destinations include Colorado, Florida, France, Greece, Hawaii, Italy, Jamaica, Los Cabos, Riviera Maya and Turks and Caicos.",
+        "source_url": "https://www.villasofdistinction.com/"
+      },
+      {
+        "claim": "Travel Advisor Appreciation Month 2026: bonus commission up to $5,000 for bookings 20 April-16 May 2026, paid at deposit (trade press; time-limited).",
+        "source_url": "https://www.travelpulse.com/news/hotels-and-resorts/villas-of-distinction-to-pay-travel-advisors-upon-deposit-commissions-up-to-5-000"
+      }
+    ],
+    "risks": "Base commission is unpublished and registration may require a consortium or host affiliation. Florida inventory is concentrated around Orlando and Destin; no Miami home was verified, and any South Florida home needs short-term rental legality, insurance and cancellation owner confirmed in writing. Bonus offers are time-limited and must not be relied on. Florida Seller of Travel question applies (counsel). The TravelPulse page returned 403 on 2026-12-10; the bonus claim rests on its search listing.",
+    "track": "informational",
+    "financial_commitment": "None — information request. Registration (if pursued later) collects contact and affiliation details only and no fees are published; register only after counsel confirms the Seller of Travel position."
+  },
+  {
+    "queue": "distribution",
+    "rank": 10,
+    "source_file": "residences-mobility-experiences-dining.json",
+    "source_id": "f1-experiences",
+    "organization": "F1 Experiences (QuintEvents International)",
+    "category": "Official Formula 1 ticket and hospitality packages (reseller programme)",
+    "why_selected": "The F1 Experiences Reseller Programme names VIP concierge services among the businesses it is built for and lets resellers offer official ticket packages at every Grand Prix. The 2027 Miami Grand Prix (30 April to 2 May 2027, round 6) is the clearest local event request a Miami membership will receive, and the same channel serves members travelling to other races (re-verified 2026-12-10).",
+    "decision_maker_role": "Event Sales Specialist, Reseller Programme",
+    "contact": {
+      "email": "Resellers@F1Experiences.com",
+      "channel": "Resellers@F1Experiences.com; +1 704-926-2727; reseller form on the same page",
+      "source_url": "https://f1experiences.com/reseller-program",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Email to the published reseller address. The reseller form on the same page is the alternative.",
+    "subject": "Reseller Programme enquiry from a Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nThe Miami Grand Prix, from 30 April to 2 May 2027, is likely to be among the first requests we receive, and some members will ask about Monaco and other races on the calendar as well. Your Reseller Programme lists VIP concierge services among the businesses it works with, so we would like to learn whether Biluxr could qualify once we open.\n\nWe have no signed partnerships and no sales history, and we are not asking for an allocation now. We would welcome a call with an Event Sales Specialist covering:\n- how resellers are approved, and whether a pre-launch company can apply;\n- whether the programme works on commission or net pricing, and who takes payment from the guest;\n- refund handling if an event changes;\n- when 2027 packages are released to resellers;\n- the rules for describing your packages to members, and for combining them with stays and transport we arrange separately.\n\nOur member platform has no booking integrations, so orders would be placed with your team directly.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Approval as an F1 Experiences reseller so Biluxr can offer members official Grand Prix ticket and hospitality packages, starting with Miami 2027, on disclosed reseller terms.",
+    "proposed_structure": "Reseller arrangement on commission or net pricing (unpublished: Requires direct discussion).",
+    "proposed_member_benefits": [
+      "Official Formula 1 ticket and hospitality packages bought through the authorised provider",
+      "Stays, chauffeured transport and dining around race weekend arranged by Biluxr"
+    ],
+    "negotiation_objectives": [
+      "Written reseller terms: approval criteria, commission or net rates, payment and cancellation rules",
+      "Release timing for 2027 reseller inventory, Miami first",
+      "Approved wording and mark-use rules for member communications",
+      "Permission to combine packages with separately arranged stays and transport"
+    ],
+    "qualification_questions": [
+      "What are the approval criteria, and does a pre-launch membership concierge qualify?",
+      "Is the programme commission-based or net-priced, and how and when is payment made?",
+      "Who is merchant of record and who handles refunds if an event changes?",
+      "When is Miami 2027 inventory released to resellers?",
+      "What may resellers say publicly about F1 Experiences packages?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Reseller Programme is ideal for travel advisors, event firms, agencies, VIP concierge services, DMCs and tour operators; resellers offer Official F1 Experiences Ticket Packages at each Grand Prix; contact Resellers@F1Experiences.com or +1 704-926-2727; no commission or fees stated.",
+        "source_url": "https://f1experiences.com/reseller-program"
+      },
+      {
+        "claim": "2027 calendar lists the Miami Grand Prix 30 April - 2 May 2027 (round 6).",
+        "source_url": "https://www.formula1.com/en/racing/2027"
+      },
+      {
+        "claim": "F1 Experiences is operated by QuintEvents International, LLC, authorised by Formula One Digital Media Limited (Phase IV, 2026-12-09).",
+        "source_url": "https://f1experiences.com/authorized-sales-agents"
+      }
+    ],
+    "risks": "Terms, inventory timing and branding rules are unpublished. Do not use Formula 1 marks or imply official status in Biluxr copy without written permission. Tickets bundled with stays may raise Florida Seller of Travel and sales-tax questions (counsel and accountant).",
+    "track": "informational",
+    "financial_commitment": "None — information request. Reseller terms, if offered, would set approval, pricing, payment and mark-use rules; nothing is accepted by emailing."
+  },
+  {
+    "queue": "distribution",
+    "rank": 11,
+    "source_file": "residences-mobility-experiences-dining.json",
+    "source_id": "context-travel",
+    "organization": "Context Travel (Context Walks, LLC)",
+    "category": "Private and small-group expert-led city tours (travel advisor programme)",
+    "why_selected": "Context has an open, self-serve advisor sign-up, pays commission from 10% on private, group and custom tours, car and boat services, publishes transparent prices and a clear cancellation policy, and names its advisor sales team. Its expert-led half and full days in cities such as Rome, Paris, New York and Washington suit members travelling abroad, and the self-serve site gives Biluxr a working fulfilment path without any integration (re-verified 2026-12-10).",
+    "decision_maker_role": "Sales Manager (Rheanna Quam, named on Context's advisor toolkit team page)",
+    "contact": {
+      "email": "sales@contexttravel.com",
+      "channel": "sales@contexttravel.com (advisor sales team); advisor sign-up on contexttravel.com (Travel Advisor or Partner tab); general enquiries info@contexttravel.com",
+      "source_url": "https://advisors.contexttravel.com/advisor-toolkit-meet-our-team",
+      "verified_on": "2026-12-10"
+    },
+    "approach": "Email to the advisor sales team address published on the advisor toolkit before creating an advisor account, because sign-up asks for an agency or accounts-payable contact (a host agency's accounting team for hosted advisors).",
+    "subject": "Advisor sign-up question from a Miami membership concierge",
+    "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch: membership is by invitation and will open with a small founding cohort. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nWhen members travel to Rome or Paris, many will want a private half or full day with a guide who knows the subject deeply, rather than a large group. Your private tours, transparent online pricing and published advisor commission are why we are writing to Context before we create an advisor account.\n\nWe have no signed partnerships and no booking history. We are establishing a host-agency affiliation and do not yet hold an IATA or industry number. Before we sign up, we would value a short exchange on:\n- whether Biluxr can register now with its own accounts-payable contact, or should wait for the host affiliation;\n- when commission is paid, and whether it applies to car and boat services added to a private tour;\n- whether Miami is on your list, since we see New York and Washington;\n- the best route for custom requests that fall outside listed tours.\n\nOur member platform has no booking integrations, so we would book through your website or your assisted booking request form.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Open a Context advisor account so Biluxr concierges can book private expert-led tours for members abroad and earn the published commission, with Context contracting with and taking payment from the member or Biluxr's advisor account as Context's terms require.",
+    "proposed_structure": "Published: commission starting at 10% on group, private or custom tours, car services, boat services, other concierge services and digital products; tickets and tasting fees not commissionable. Payment timing and payee (Biluxr or host): Requires direct discussion.",
+    "proposed_member_benefits": [
+      "Private, expert-led city days booked and coordinated by the member's Biluxr concierge",
+      "Cancellation terms shown before booking: full refund 30+ days out, 50% from 29 days to 48 hours, final within 48 hours (tickets excluded)"
+    ],
+    "negotiation_objectives": [
+      "Registration with Biluxr's own accounts-payable contact before host affiliation, or a clear path to switch later",
+      "Commission payment timing and method in writing",
+      "A named contact for custom and multi-day requests"
+    ],
+    "qualification_questions": [
+      "Can a company without an IATA number register with its own accounts-payable contact?",
+      "When and how is commission paid?",
+      "Is commission paid on car and boat services booked with a private tour?",
+      "Do you plan any Florida city?",
+      "Who handles a member's refund if a tour is cancelled by Context?"
+    ],
+    "follow_up_days": [
+      7,
+      14
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Commission starting at 10% on group, private or custom tours, car services, boat services, other concierge services and digital products; tickets and tasting fees not commissionable; cancellation: 100% refund 30+ days, 50% 29 days-48 hours, final within 48 hours, minus tickets; info@contexttravel.com.",
+        "source_url": "https://advisors.contexttravel.com/advisor-toolkit-faqs"
+      },
+      {
+        "claim": "Sign-up via Travel Advisor or Partner tab; agency search by name or IATA/industry ID; unlisted agencies give an accounts-payable email (host agency's central accounting for hosted advisors); self-serve site with transparent pricing.",
+        "source_url": "https://advisors.contexttravel.com/how-to-sign-up"
+      },
+      {
+        "claim": "Advisor team page names Rheanna Quam, Sales Manager, and lists sales@contexttravel.com for the sales associates.",
+        "source_url": "https://advisors.contexttravel.com/advisor-toolkit-meet-our-team"
+      },
+      {
+        "claim": "City list includes Rome, Paris, Istanbul, New York and Washington; no Miami.",
+        "source_url": "https://www.contexttravel.com/cities"
+      }
+    ],
+    "risks": "No Miami coverage; this serves members abroad. Commission payee may need to be a host agency. Creating an advisor account accepts Context's site terms; do it only after the accounts-payable route is decided. Florida Seller of Travel question applies (counsel).",
+    "track": "informational",
+    "financial_commitment": "None — information request. Creating an advisor account later means accepting Context's website and booking terms; no fees are published."
+  }
+]

@@ -665,7 +665,32 @@ export class DemoAiLedger implements AiLedgerRepository {
     };
   }
 
-  async record(entry: AiUsageEntry): Promise<void> {
-    this.state.entries.push({ ...entry, at: new Date().toISOString() });
+  /** Synchronous check-and-push: no await between them, so no race. */
+  async reserve(feature: string, model: string, worstMicros: number): Promise<number | null> {
+    const month = new Date().toISOString().slice(0, 7);
+    const spent = this.state.entries
+      .filter((e) => e.at.startsWith(month))
+      .reduce((sum, e) => sum + e.costMicros, 0);
+    const at = new Date().toISOString();
+    const base = { feature, model, inputTokens: 0, outputTokens: 0, at };
+    if (worstMicros > 2_000_000) {
+      this.state.entries.push({ ...base, costMicros: 0, outcome: "refused_rate" });
+      return null;
+    }
+    if (spent + worstMicros > 50_000_000) {
+      this.state.entries.push({ ...base, costMicros: 0, outcome: "refused_budget" });
+      return null;
+    }
+    this.state.entries.push({ ...base, costMicros: Math.ceil(worstMicros), outcome: "reserved" });
+    return this.state.entries.length - 1;
+  }
+
+  async settle(
+    reservation: number,
+    e: Omit<AiUsageEntry, "feature" | "outcome"> & { outcome: "ok" | "error" },
+  ): Promise<void> {
+    const row = this.state.entries[reservation];
+    if (!row || row.outcome !== "reserved") throw new Error("no open reservation");
+    Object.assign(row, e);
   }
 }

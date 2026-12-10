@@ -1,0 +1,575 @@
+[
+  {
+    "queue": "provider",
+    "rank": 1,
+    "source_file": "south-florida-providers.json",
+    "source_id": "the-setai-miami-beach",
+    "organization": "The Setai, Miami Beach",
+    "category": "Oceanfront hotel (Miami Beach)",
+    "why_selected": "Publishes a direct sales inbox plus separate groups, events and concierge desks and a Les Clefs d'Or concierge team, so a request can reach the right person. It is the benchmark South Beach address for the members Biluxr is built for.",
+    "decision_maker_role": "Director of Sales (via the published sales inbox)",
+    "contact": {
+      "email": "sales@thesetaihotel.com",
+      "channel": "Official contact page (sales, groups, events, concierge inboxes); general +1 (305) 600-3099",
+      "source_url": "https://www.thesetaihotel.com/contact",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Direct property sales by email, asking to be routed to leisure or advisor sales.",
+    "subject": "Biluxr: an introduction to The Setai sales team",
+    "body": "Dear Sales team,\n\nWe noticed that The Setai keeps separate desks for sales, groups, events and concierge, alongside a Les Clefs d'Or concierge team. For a concierge business that is a good sign: requests reach the right person quickly.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch, and membership will open by invitation to a small founding cohort. For each member we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. Ahead of that, we would like to understand how The Setai works with advisors, and whether a direct arrangement could include member recognition, upgrades to Ocean or Art Deco suites when available, flexible arrival and departure, and reservations at Jaya, Japón, Ocean Grill and the spa arranged with your concierge before arrival.\n\nWe have no signed partnerships and cannot commit to a number of room nights. We are asking only for an introductory conversation. Would someone from sales have twenty minutes in the coming weeks?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Secure a direct preferred-advisor arrangement with member amenities and a sales contact, activated through the host agency.",
+    "proposed_structure": "Commission on stays booked through the host agency (target 10%); property amenity package for members; referral terms for private events and group bookings.",
+    "proposed_member_benefits": [
+      "Recognition and welcome amenity",
+      "Suite upgrade on availability",
+      "Early check-in and late check-out on availability",
+      "Pre-arranged dining at Jaya, Japón and Ocean Grill",
+      "Spa reservations coordinated with the concierge team"
+    ],
+    "negotiation_objectives": [
+      "Named sales contact for Biluxr",
+      "Written amenity package",
+      "Clarify whether the hotel recognises independent advisors outside consortia",
+      "Referral terms for events and groups"
+    ],
+    "qualification_questions": [
+      "Which advisor programmes or consortia does The Setai work with?",
+      "Can amenities be agreed at property level for a new advisor brand?",
+      "How should concierge requests be sent before arrival?",
+      "Are there seasonal restrictions on upgrades?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Published inboxes for sales, groups, catering and events, concierge and reservations",
+        "source_url": "https://www.thesetaihotel.com/contact"
+      },
+      {
+        "claim": "Restaurants Japón, Jaya and Ocean Grill; three temperature-controlled pools; Les Clefs d'Or concierge; Art Deco and Ocean suites",
+        "source_url": "https://www.thesetaihotel.com/"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 2,
+    "source_file": "south-florida-providers.json",
+    "source_id": "acqualina-resort",
+    "organization": "Acqualina Resort & Residences",
+    "category": "Beachfront resort and residences (Sunny Isles Beach)",
+    "why_selected": "Beachfront resort with residences, a family focus and a full sales structure that publishes group sales and catering contacts. Strong fit for families and longer stays north of Bal Harbour.",
+    "decision_maker_role": "Group Sales (Mauro Pinho, published as group sales contact), for routing to leisure sales",
+    "contact": {
+      "email": "mauro.pinho@acqualina.com",
+      "channel": "Meetings and events page (group sales 305.918.6856; catering and events catering@acqualina.com, 305.918.6770); hotel 305.918.8000",
+      "source_url": "https://www.acqualinaresort.com/meetings-events/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published group sales contact, asking for routing to leisure or advisor sales.",
+    "subject": "Biluxr: an introduction to Acqualina",
+    "body": "Dear Mauro Pinho,\n\nI am writing to you as Acqualina's published group sales contact; if leisure partnerships sit with a colleague, I would be grateful if you could forward this.\n\nAcqualina's 4.5 beachfront acres and 400 feet of coastline, with residences, Avra and Il Mulino on property and a policy of hosting only one wedding at a time, suit the families and longer stays we expect to plan in Sunny Isles Beach.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch, and membership opens by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for each member through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. With Acqualina, we would like to discuss member recognition and amenities, upgrades when available, coordination with Acqualina Spa and Acqua Experiences ahead of arrival, and referrals for private celebrations and family events.\n\nWe have no partnerships yet and cannot commit to volume. An introductory call to learn how Acqualina prefers to work with advisors would be very welcome.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Preferred-advisor amenities for family and long stays, plus event referrals.",
+    "proposed_structure": "Commission on stays via the host agency (target 10%); amenity package; referral fee on celebrations and events.",
+    "proposed_member_benefits": [
+      "Recognition and amenities on arrival",
+      "Upgrade on availability",
+      "Spa and Acqua Experiences arranged before arrival",
+      "Family-friendly room configurations held where possible"
+    ],
+    "negotiation_objectives": [
+      "Leisure sales contact",
+      "Amenity package",
+      "Event referral terms",
+      "Residence-style or long-stay rates"
+    ],
+    "qualification_questions": [
+      "Who handles advisor relationships for leisure stays?",
+      "Can amenities be agreed outside consortium programmes?",
+      "Are long-stay rates available for residences?",
+      "What referral terms apply to private events?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "4.5 beachfront acres and 400 ft of coastline; one wedding at a time; Avra Miami and Il Mulino New York; group sales and catering contacts published",
+        "source_url": "https://www.acqualinaresort.com/meetings-events/"
+      },
+      {
+        "claim": "Hotel 305.918.8000; 17875 Collins Avenue, Sunny Isles Beach",
+        "source_url": "https://www.acqualinaresort.com/contact-us/"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies. Located in Sunny Isles Beach, outside the core Miami Beach area.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 3,
+    "source_file": "south-florida-providers.json",
+    "source_id": "the-boca-raton",
+    "organization": "The Boca Raton",
+    "category": "Resort (multi-property: Tower, Beach Club, Yacht Club, Cloister)",
+    "why_selected": "The only target with a dedicated, published travel-advisor page and a named leisure sales team, including a luxury-and-diplomatic sales role. It is the easiest real entry point and gives members a full resort with marina, beach club and golf in Boca Raton.",
+    "decision_maker_role": "Director of Leisure Sales (Christine Smith, published on the Travel Advisors page)",
+    "contact": {
+      "email": "CSmith@thebocaraton.com",
+      "channel": "Travel Advisors page leisure sales directory; resort line (855) 874-6551",
+      "source_url": "https://www.thebocaraton.com/travel-advisors/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Direct to leisure sales through the published advisor contact; present Biluxr as an advisor-led concierge with its host affiliation in progress.",
+    "subject": "Biluxr: introduction to The Boca Raton leisure sales team",
+    "body": "Dear Leisure Sales team,\n\nYour Travel Advisors page is one of the most practical we have found in South Florida. The sample itineraries for the Tower, Beach Club, Yacht Club and Cloister, and the note to ask leisure sales about connecting suites, are exactly what a concierge needs when planning a family stay.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and will open by invitation to a small founding cohort, coordinating stays, private aviation, yachts, chauffeured transport, dining and experiences for each member through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing now, so we are starting conversations with properties early. For The Boca Raton, we would like to discuss member recognition on arrival, preferred amenities such as upgrades or flexible check-in and check-out when available, and a direct line to your team for the dining, cabana, boat charter and golf reservations your page recommends booking ahead.\n\nWe have no partnerships today and cannot promise a particular number of stays. We would value a short call to understand how you prefer to work with advisors and what members could receive.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Agree preferred-advisor treatment for Biluxr members and a named leisure sales contact, ready to activate once the host affiliation is live.",
+    "proposed_structure": "Standard commission on stays booked through Biluxr's host agency (target 10%); property-funded member amenities; referral fee or commission on weddings and celebrations referred to resort sales.",
+    "proposed_member_benefits": [
+      "Recognition and welcome amenity on arrival",
+      "Room or suite upgrade on availability",
+      "Early check-in and late check-out on availability",
+      "Pre-arrival booking of dining, cabanas, boat charters and golf through a named contact",
+      "Daily breakfast or resort credit where the property agrees"
+    ],
+    "negotiation_objectives": [
+      "Named leisure sales contact and direct reservation route",
+      "Written amenity package for Biluxr members",
+      "Confirm commission level and payment process via host agency",
+      "Priority handling for connecting rooms and suites for families",
+      "Referral terms for events booked by members"
+    ],
+    "qualification_questions": [
+      "Which consortium or host-agency affiliations do you recognise for commission and amenities?",
+      "Can a property-level amenity package be agreed for an independent advisor brand?",
+      "Who handles pre-arrival reservations for dining, cabanas and boat charters?",
+      "Are there blackout periods for upgrades or flexible check-out in season?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Official Travel Advisors page with sample itineraries for Tower, Beach Club, Yacht Club and Cloister and a leisure sales directory",
+        "source_url": "https://www.thebocaraton.com/travel-advisors/"
+      },
+      {
+        "claim": "Advisor page suggests asking leisure sales about connecting-suite options and booking dining, spa, cabanas, boat charters and golf in advance",
+        "source_url": "https://www.thebocaraton.com/travel-advisors/"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies. The advisor page lists individual staff emails; use only the published role contact and keep the list current.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 4,
+    "source_file": "south-florida-providers.json",
+    "source_id": "faena-hotel-miami-beach",
+    "organization": "Faena Hotel Miami Beach",
+    "category": "Hotel with theatre and cultural venue (Faena District)",
+    "why_selected": "One owner covers the hotel, the Faena Theater and the Faena Forum, so one relationship serves stays, performances and private events. Published reservations and special-events inboxes make it reachable.",
+    "decision_maker_role": "Special Events team (to route to leisure sales)",
+    "contact": {
+      "email": "events-miamibeach@faena.com",
+      "channel": "Official contact page; general +1 305 534 8800; RFP https://www.faena.com/miami-beach/rfp",
+      "source_url": "https://www.faena.com/contact-us",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published special-events inbox and ask for routing to leisure or partnership sales; follow up by phone.",
+    "subject": "Biluxr: stays, theatre and events at Faena",
+    "body": "Dear Special Events team,\n\nI am writing to this address because it is the one Faena publishes for Miami Beach events; if leisure or partnership sales sits with a colleague, I would be grateful if you could pass this on.\n\nFaena is unusual in South Florida in bringing a hotel, the Faena Theater and the Faena Forum together under one owner. For our members, that means a stay, a performance and a private event could be arranged in one conversation.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch; membership opens by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. With Faena, we would like to explore member recognition and amenities on stays, preferred access to Faena Theater performances, and a referral arrangement for private events at the Forum or elsewhere in the district.\n\nWe have no partnerships yet and cannot promise volume. An introductory call to learn how you prefer to work with advisors and event referrers would be very welcome.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Open a single relationship covering stays, Faena Theater access and private-event referrals.",
+    "proposed_structure": "Commission on stays via the host agency (target 10%); referral fee on private events booked at the Forum or hotel venues; member amenity package.",
+    "proposed_member_benefits": [
+      "Recognition and amenities on stays",
+      "Upgrade on availability",
+      "Preferred seating requests for Faena Theater performances",
+      "Dedicated events contact for private dinners and celebrations"
+    ],
+    "negotiation_objectives": [
+      "Identify the leisure sales lead",
+      "Event referral fee or credit in writing",
+      "Theatre booking route for members",
+      "Amenity package"
+    ],
+    "qualification_questions": [
+      "Who handles advisor and partnership relationships for the hotel?",
+      "Can Faena Theater bookings be held for hotel guests or partners?",
+      "What referral terms apply to events at the Faena Forum?",
+      "Is there a minimum spend for private events?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Published reservations-miamibeach@faena.com and events-miamibeach@faena.com; general +1 305 534 8800",
+        "source_url": "https://www.faena.com/contact-us"
+      },
+      {
+        "claim": "Corporate events page features the Faena Forum and Faena Theater and links an RFP",
+        "source_url": "https://www.faena.com/miami-beach/gather/corporate-events"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies. The corporate sales email is obscured on the site; do not guess it.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 5,
+    "source_file": "south-florida-providers.json",
+    "source_id": "pier-sixty-six",
+    "organization": "Pier Sixty-Six Hotel & Marina",
+    "category": "Resort with superyacht marina (Fort Lauderdale)",
+    "why_selected": "A 164-slip marina taking yachts up to 400 feet, attached to a resort with separate meetings and weddings sales sites. It bridges stays and yachting, Biluxr's two strongest categories in Fort Lauderdale.",
+    "decision_maker_role": "Director of Sales",
+    "contact": {
+      "email": "info@piersixtysixresort.com",
+      "channel": "Official site; resort 954.525.6666; meetings inquiry form https://www.piersixtysixmeetings.com/",
+      "source_url": "https://piersixtysix.com/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Direct property sales by email, asking for the leisure or partnerships lead; mention the marina link.",
+    "subject": "Biluxr: stays and the marina at Pier Sixty-Six",
+    "body": "Dear Pier Sixty-Six team,\n\nFew resorts in South Florida can berth a yacht of up to 400 feet a short walk from the guest rooms. Your 164-slip marina, alongside Calusso, Sotogrande and Zenova Spa, makes Pier Sixty-Six a natural base for members who arrive by sea or start a charter in Fort Lauderdale.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch and will open by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for each member. We do not own or operate vessels; charters are arranged through established brokers and operators.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. For Pier Sixty-Six, we would like to discuss member recognition and amenities on stays, coordination with the marina for members' yachts or charters, and a referral arrangement for private events through your meetings and weddings teams.\n\nWe have no partnerships yet and cannot commit to volume. Could we arrange a short call with someone in sales to learn how you prefer to work with advisors?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Preferred stays plus a marina coordination contact for members' yachts and charters.",
+    "proposed_structure": "Commission on stays via the host agency (target 10%); member amenities; referral fee on events; marina coordination (no fee) for transient berths booked by members or their captains.",
+    "proposed_member_benefits": [
+      "Recognition and amenities on stays",
+      "Upgrade on availability",
+      "Marina coordination for berths and provisioning",
+      "Restaurant and spa reservations before arrival"
+    ],
+    "negotiation_objectives": [
+      "Sales and marina contacts",
+      "Amenity package",
+      "Event referral terms",
+      "Process for linking hotel stays with transient berths"
+    ],
+    "qualification_questions": [
+      "Who leads leisure and advisor sales for the resort?",
+      "Can the marina office coordinate directly with Biluxr for members' captains?",
+      "Do you participate in advisor programmes beyond Amex Fine Hotels + Resorts?",
+      "Are referral fees paid on events?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "164 slips, vessels up to 400 feet; restaurants Calusso, Sotogrande, Pier Top, Pelican Landing; Zenova Spa; info@piersixtysixresort.com; 954.525.6666",
+        "source_url": "https://piersixtysix.com/"
+      },
+      {
+        "claim": "Separate meetings site with inquiry form, capacity up to 600",
+        "source_url": "https://www.piersixtysixmeetings.com/"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies. Marina berths are subject to availability and dockage rules; Biluxr does not operate vessels.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 6,
+    "source_file": "south-florida-providers.json",
+    "source_id": "the-breakers-palm-beach",
+    "organization": "The Breakers Palm Beach",
+    "category": "Oceanfront resort (Palm Beach, family-owned)",
+    "why_selected": "Family-owned since 1896 with meetings, weddings and in-house event production teams, two golf courses and a beach club: the anchor for Palm Beach stays and celebrations. Independence means property-level decisions on amenities.",
+    "decision_maker_role": "Director of Leisure Sales (via the published general inbox)",
+    "contact": {
+      "email": "info@thebreakers.com",
+      "channel": "Official contact page; main (561) 655-6611; meetings (561) 659-8404; weddings and celebrations (561) 659-8415",
+      "source_url": "https://www.thebreakers.com/contact",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published general inbox asking for routing to leisure sales; phone follow-up via the main line.",
+    "subject": "Biluxr: an introduction to The Breakers",
+    "body": "Dear Breakers team,\n\nThe Breakers has been family-owned since it was founded in 1896, and it is one of very few resorts that keeps meetings, weddings and celebrations, and event production in-house. For a concierge planning a family stay that becomes a celebration, having those teams under one roof is valuable.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are pre-launch; membership opens by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. We would like to understand how The Breakers works with advisors, and whether members could receive recognition and amenities on arrival, upgrades on availability, consideration for the Flagler Club, and help with golf, beach club and dining reservations before they arrive. We would also like to discuss referrals to your weddings and celebrations team.\n\nWe have no partnerships and cannot promise room nights. Could you direct this to the right person in leisure sales for a short introductory call?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Preferred-advisor treatment for members and a referral route for celebrations at The Breakers.",
+    "proposed_structure": "Commission on stays via the host agency (target 10%); property amenity package; referral fee or commission on weddings and celebrations.",
+    "proposed_member_benefits": [
+      "Recognition and welcome amenity",
+      "Upgrade on availability, including Flagler Club consideration",
+      "Pre-arrival golf, beach club and dining reservations",
+      "Direct link to weddings and celebrations planning"
+    ],
+    "negotiation_objectives": [
+      "Leisure sales contact",
+      "Written amenity package",
+      "Celebration referral terms",
+      "Seasonal availability guidance"
+    ],
+    "qualification_questions": [
+      "Does The Breakers recognise independent advisors outside consortia?",
+      "Can a property-level amenity package be agreed?",
+      "How are pre-arrival reservations best requested?",
+      "What referral terms apply to celebrations?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Founded in 1896 and family-owned; Flagler Club of 21 rooms and suites; two golf courses; Beach Club",
+        "source_url": "https://www.thebreakers.com/"
+      },
+      {
+        "claim": "Events hub covers meetings, weddings and celebrations, and event production",
+        "source_url": "https://www.thebreakers.com/events"
+      },
+      {
+        "claim": "info@thebreakers.com; meetings and weddings phone lines",
+        "source_url": "https://www.thebreakers.com/contact"
+      }
+    ],
+    "risks": "Biluxr cannot book commissionable stays until the host-agency affiliation is active; do not imply any consortium or programme membership. Amenities depend on availability and on the property's own policies.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 7,
+    "source_file": "south-florida-providers.json",
+    "source_id": "villazzo",
+    "organization": "Villazzo",
+    "category": "Private villa rentals with hotel-style service",
+    "why_selected": "Miami Beach villas with butler, private dining, housekeeping and transfers, and a published reservations inbox. Answers the group or family that wants a house rather than a suite.",
+    "decision_maker_role": "Villa reservations / partnerships lead",
+    "contact": {
+      "email": "villas@villazzo.com",
+      "channel": "Official site; +1 (877) VILLAZZO; +1 (305) 777 0146; contact form",
+      "source_url": "https://www.villazzo.com/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Direct to the published reservations inbox, asking for whoever handles agent or referral partners.",
+    "subject": "Biluxr: referral terms for Villazzo's Miami Beach villas",
+    "body": "Dear Villazzo reservations team,\n\nVillazzo's idea of a villa with hotel service, with butler, private dining, housekeeping and transfers arranged around the house, answers a request we expect often: a group that wants a home in Miami Beach rather than a suite, without giving up service. Villa Paloma is a good example.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch, and membership opens by invitation to a small founding cohort. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members. We do not own villas.\n\nWe would like to discuss a referral arrangement for Villazzo's Miami Beach villas: a negotiated commission on stays booked through us, and an agreed way of coordinating guest services so that members are not asked for the same details twice. We would also want to settle where your team and ours each lead, since both of us offer concierge services.\n\nWe have no partnerships today and cannot promise bookings. Would you have time for a short introductory call?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Commission agreement on villa stays with coordinated guest services.",
+    "proposed_structure": "Negotiated commission on villa rentals booked through Biluxr (target 10–15%); clear split of guest-service responsibilities.",
+    "proposed_member_benefits": [
+      "Villas with butler and housekeeping",
+      "Private chef and dining arranged with the villa team",
+      "One coordinated guest-services plan",
+      "Pre-arrival stocking to member preferences"
+    ],
+    "negotiation_objectives": [
+      "Commission rate",
+      "Service-responsibility split",
+      "Rules on direct contact with referred guests",
+      "Damage deposit and cancellation terms"
+    ],
+    "qualification_questions": [
+      "Do you work with agents or referral partners, and on what terms?",
+      "How many Miami villas are currently available?",
+      "Are villa staff employees or contractors?",
+      "Which licences do the villas hold for short-term rental?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Villas with five-star hotel service; butler, housekeeping, private dining, transfers; Villa Paloma, Miami Beach; villas@villazzo.com; +1 (877) VILLAZZO",
+        "source_url": "https://www.villazzo.com/"
+      }
+    ],
+    "risks": "Villazzo also offers concierge and yacht services, so it is partly a competitor. Confirm Florida and local short-term rental licensing for each villa and insurance before referring members.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 8,
+    "source_file": "south-florida-providers.json",
+    "source_id": "groot-hospitality",
+    "organization": "Groot Hospitality",
+    "category": "Restaurant and nightlife group (Gekkō, Komodo, Papi Steak, LIV, Casadonna)",
+    "why_selected": "One private-events team and form covers several of Miami's most-requested dinner and nightlife venues. A single relationship replaces five separate ones.",
+    "decision_maker_role": "Private Events team",
+    "contact": {
+      "email": "info@groothq.com",
+      "channel": "Private events form https://groothospitality.com/private-events/",
+      "source_url": "https://groothospitality.com/private-events/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Email the published group inbox, referencing the private events form.",
+    "subject": "Biluxr: one reservations relationship across Groot venues",
+    "body": "Dear Groot Hospitality team,\n\nYour private events form covers Gekkō, Komodo, Papi Steak, LIV and Casadonna in one place. Those venues account for a large share of the dinner and evening requests a Miami concierge receives, so a single relationship with your team would be very practical.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch, and membership opens by invitation to a small founding cohort. We coordinate dining and evenings out alongside stays, private aviation, yachts and chauffeured transport.\n\nWe would like to propose a dedicated reservations relationship across the Miami venues: a named contact for member reservations and tables, agreed handling for requests during the busiest weeks of the year, and referrals for private dinners and buyouts. We are not asking for paid placement, and any referral terms would be agreed in writing first.\n\nWe have no partnerships today and cannot say how many reservations members will make. We would value a short call to understand how Groot prefers to work with concierge partners.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Named contact across Groot's Miami venues and a referral route for private events.",
+    "proposed_structure": "Dedicated reservations relationship (no fee); referral fee or credit on private events and buyouts, agreed in writing.",
+    "proposed_member_benefits": [
+      "One contact for Gekkō, Komodo, Papi Steak, LIV and Casadonna",
+      "Agreed handling in peak weeks",
+      "Private dinner and buyout planning",
+      "Coordinated transport after dinner"
+    ],
+    "negotiation_objectives": [
+      "Named contact",
+      "Peak-week request process",
+      "Event referral terms",
+      "Table minimum transparency for members"
+    ],
+    "qualification_questions": [
+      "Is there a concierge or partner desk for the group?",
+      "Do you offer referral terms on private events?",
+      "How are peak-week requests prioritised?",
+      "What minimums apply to tables and buyouts?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Private events form lists Casadonna, Gekkō, Gekkō Lounge, LIV Miami, Komodo Miami and Papi Steak Miami; INFO@GROOTHQ.COM",
+        "source_url": "https://groothospitality.com/private-events/"
+      }
+    ],
+    "risks": "Restaurants rarely pay commission; keep the arrangement to service and referrals, never paid placement. Do not promise members tables the restaurant has not confirmed. Nightlife table minimums vary; never quote a price the venue has not confirmed.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 9,
+    "source_file": "south-florida-providers.json",
+    "source_id": "latelier-joel-robuchon-miami",
+    "organization": "L'Atelier de Joël Robuchon Miami (The Bastion Collection, incl. Le Jardinier)",
+    "category": "Restaurant group: two-star and one-star dining",
+    "why_selected": "One published Bastion Collection events inbox covers L'Atelier (two stars) and Le Jardinier (one star), and the team assigns a dedicated coordinator per booking and caters on jets and yachts. That makes it the most useful single dining relationship in Miami.",
+    "decision_maker_role": "Private Events team, The Bastion Collection",
+    "contact": {
+      "email": "events@thebastioncollection.com",
+      "channel": "Group dining page; inquiry form https://investhosp.tripleseat.com/party_request/31702 ; restaurant (305) 402-9070",
+      "source_url": "https://latelier-miami.com/group-dining/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Direct to the Bastion private events team; propose a reservations relationship covering both restaurants.",
+    "subject": "Biluxr: a reservations relationship with the Bastion team",
+    "body": "Dear Bastion Collection events team,\n\nL'Atelier de Joël Robuchon was again listed with two stars in the 2026 Florida guide, and your group dining page makes a point we liked: every private booking gets a dedicated coordinator. We also noticed on the Le Jardinier site that your team caters on private jets and yachts.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch, with membership opening by invitation to a small founding cohort. We coordinate dining alongside stays, aviation, yachts, chauffeured transport and experiences, so one member request often spans several of these.\n\nWe would like to propose a dedicated reservations relationship with the Bastion team covering L'Atelier and Le Jardinier: one named contact for member reservations, an agreed way to handle requests at short notice, and referrals for buyouts, group dinners and at-home or onboard catering. We are not asking for paid placement, and we would agree any referral terms in writing first.\n\nWe have no partnerships today and cannot predict how often members will book. A short conversation to understand how you work with concierge partners would be very helpful.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Named reservations contact for both restaurants and a referral route for private dining and jet/yacht catering.",
+    "proposed_structure": "Dedicated reservations relationship (no fee); referral fee or service credit on private events, buyouts and catering, agreed in writing.",
+    "proposed_member_benefits": [
+      "Named reservations contact",
+      "Short-notice request handling",
+      "Private dining and buyout planning with a dedicated coordinator",
+      "Onboard catering for members' flights and charters"
+    ],
+    "negotiation_objectives": [
+      "Named contact and response standard",
+      "Referral terms for events and catering",
+      "Process for short-notice tables",
+      "Lead times for jet and yacht catering"
+    ],
+    "qualification_questions": [
+      "How do you prefer concierge partners to request reservations?",
+      "Do you work with referral fees on private events?",
+      "What lead time is needed for jet or yacht catering?",
+      "Which spaces can be privatised at each restaurant?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Group dining handled by the Bastion Collection team; events@thebastioncollection.com; dedicated coordinator per booking",
+        "source_url": "https://latelier-miami.com/group-dining/"
+      },
+      {
+        "claim": "Bastion Collection offers private jet and yacht dining; Le Jardinier dining room up to 36 seated",
+        "source_url": "https://www.lejardinier-miami.com/private-events"
+      },
+      {
+        "claim": "L'Atelier listed with two stars and Le Jardinier with one star in the 2026 guide",
+        "source_url": "https://www.miamiandbeaches.com/restaurants/michelin-star-restaurants-in-miami"
+      }
+    ],
+    "risks": "Star status taken from the Greater Miami CVB 2026 list; re-confirm on guide.michelin.com before citing a star in member copy. Restaurants rarely pay commission; avoid anything that looks like paid placement.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  },
+  {
+    "queue": "provider",
+    "rank": 10,
+    "source_file": "south-florida-providers.json",
+    "source_id": "tropic-ocean-airways",
+    "organization": "Tropic Ocean Airways",
+    "category": "Seaplane operator (scheduled and private charter)",
+    "why_selected": "Openly invites businesses to become a Preferred Partner, already works with resorts and yacht brokers, and offers seaplane charter and plane-to-boat transfers from Miami and Fort Lauderdale that few others can.",
+    "decision_maker_role": "Marketing / Preferred Partner lead",
+    "contact": {
+      "email": "marketing@flytropic.com",
+      "channel": "Contact page (reservations@flytropic.com, 954-210-5569); Partners page Preferred Partner invitation",
+      "source_url": "https://flytropic.com/contact/",
+      "verified_on": "2026-12-09"
+    },
+    "approach": "Respond to the published Preferred Partner invitation through the marketing inbox.",
+    "subject": "Biluxr: becoming a Tropic Preferred Partner",
+    "body": "Dear Tropic Ocean Airways team,\n\nYour partners page invites businesses to become a Preferred Partner and co-market with you, and the list already runs from Baker's Bay and Little Palm Island to yacht brokers. Seaplane flights from the Miami Seaplane Base and Fort Lauderdale to the Bahamas and the Keys, with plane-to-boat transfers, are something few members will have tried.\n\nBiluxr is a private membership concierge founded in Miami. We are pre-launch; membership opens by invitation to a small founding cohort. We coordinate private aviation alongside stays, yachts, chauffeured transport, dining and experiences. We do not operate aircraft or act as an air carrier: flights are booked with the operator, who keeps operational control.\n\nWe would like to discuss becoming a Preferred Partner: introducing members to private seaplane charters and scheduled flights, coordinating plane-to-boat transfers with the yacht side of a trip, and agreeing in writing how referrals are recognised and what members could receive, such as priority on charter requests.\n\nWe have no partnerships today and cannot promise volume. Would your team have time for a short introductory call?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}\nBiluxr\n\nIf you would rather not hear from us, reply and we will not write again.",
+    "commercial_objective": "Preferred Partner status with a written referral arrangement for charters and plane-to-boat.",
+    "proposed_structure": "Preferred Partner co-marketing plus a referral fee or commission on private charters introduced by Biluxr, disclosed to the member; Tropic contracts directly with the member.",
+    "proposed_member_benefits": [
+      "Priority handling of private charter requests",
+      "Plane-to-boat coordination with yacht charters",
+      "Single contact for Bahamas and Keys island trips",
+      "Ground transfers to X44 and FLL arranged"
+    ],
+    "negotiation_objectives": [
+      "Preferred Partner terms",
+      "Referral fee level",
+      "Member priority on charter requests",
+      "Disclosure language"
+    ],
+    "qualification_questions": [
+      "What does the Preferred Partner arrangement include?",
+      "Do you pay referral fees on private charters?",
+      "Who holds the operating certificate?",
+      "How are plane-to-boat transfers scheduled with yacht crews?"
+    ],
+    "follow_up_days": [
+      7,
+      18
+    ],
+    "relationship_owner": "Founder",
+    "evidence": [
+      {
+        "claim": "Partners page invites businesses to 'become a Preferred Partner' and lists resort, club and yacht partners",
+        "source_url": "https://flytropic.com/partners/"
+      },
+      {
+        "claim": "Contact page lists reservations@flytropic.com and marketing@flytropic.com; Miami Seaplane Base (X44) and Fort Lauderdale; Bahamas and Keys destinations",
+        "source_url": "https://flytropic.com/contact/"
+      }
+    ],
+    "risks": "Biluxr must not hold out as an air carrier or sell air transportation in its own name; any referral compensation or broker role must follow DOT rules (14 CFR Part 295) and be disclosed. Verify the operator's Part 135 certificate on FAA records before contracting.",
+    "track": "informational",
+    "financial_commitment": "None — an introductory conversation. Any rate, commission or benefit is agreed later in writing, and the founder signs it separately."
+  }
+]

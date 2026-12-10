@@ -1,5 +1,6 @@
 import { AGENT_TOOLS } from "@/lib/agents/tools";
 import { agentGateway } from "@/lib/data";
+import { env } from "@/lib/env";
 import { rateLimit } from "@/lib/rate-limit";
 
 /**
@@ -12,7 +13,11 @@ import { rateLimit } from "@/lib/rate-limit";
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+/** Off unless the deployment opts in (BILUXR_AGENT_API=true); the database switch still gates every call. */
+const off = () => json({ ok: false, error: "The agent API is not enabled." }, 404);
+
 export async function GET() {
+  if (!env.agentApiEnabled()) return off();
   return json({
     name: "biluxr-agent-api",
     version: 1,
@@ -22,8 +27,10 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!env.agentApiEnabled()) return off();
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!rateLimit(`agent:${ip}`, 120, 60_000)) return json({ ok: false, error: "Slow down." }, 429);
+  if (!(await rateLimit(`agent:${ip}`, 120, 60_000)))
+    return json({ ok: false, error: "Slow down." }, 429);
 
   const auth = request.headers.get("authorization") ?? "";
   const token = /^Bearer\s+(bxa_[0-9a-f]{64})$/i.exec(auth)?.[1];

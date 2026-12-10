@@ -627,6 +627,57 @@ test.describe("experience: plans, discovery, value, suggestions", () => {
   });
 });
 
+test.describe("Phase V commercial activation", () => {
+  test("the desk answers ten questions and economics shows the corrected break-even", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/activation");
+    await expect(page.getByTestId("founder-next")).toBeVisible();
+    const questions = page.getByTestId("decision-questions");
+    for (const q of [
+      "What can we do without spending money?",
+      "Which partner should we approach first?",
+      "Which messages are ready to send?",
+      "Which accounts must be opened?",
+      "What requires counsel?",
+      "What requires payment?",
+      "What prevents production deployment?",
+      "What prevents onboarding our first member?",
+      "What can our agents begin doing?",
+    ])
+      await expect(questions.getByText(q, { exact: true })).toBeVisible();
+    await expect(page.getByTestId("decision-first-partner")).toContainText("Fora");
+    await expect(page.getByTestId("decision-messages")).toContainText("11 prepared");
+    await expect(page.getByTestId("decision-agents")).toContainText("cannot send");
+    await expectAccessible(page);
+
+    await page.goto("/command/economics");
+    const corrected = page.getByTestId("corrected-economics");
+    await expect(corrected.getByTestId("minimum-budget")).toContainText("imputed");
+    await expect(corrected.getByTestId("break-even-three")).toContainText("plan");
+    await expect(corrected.getByTestId("commitment-black")).toContainText("lifestyle manager");
+    await expect(corrected.getByTestId("cash-flow")).toBeVisible();
+    await expectAccessible(page);
+  });
+
+  test("batch one imports as information requests only", async ({ page, context }) => {
+    const info = test.info();
+    const rank = String(1 + ((info.repeatEachIndex * 3 + info.retry) % 11));
+    await signInAs(context, page, "admin");
+    await page.goto("/command/partnerships/outreach/batches");
+    const set = page
+      .getByTestId("prepared-set")
+      .filter({ hasText: "Batch one · supplier inquiries" });
+    await set.getByLabel("Batch name").fill(`E2E batch one ${Date.now()}`);
+    await set.getByLabel("From rank").fill(rank);
+    await set.getByLabel("To rank").fill(rank);
+    await set.getByRole("button", { name: /Import/ }).click();
+    await expect(page.getByTestId("commitment").first()).toContainText("Information request only");
+  });
+});
+
 test.describe("Phase IV launch", () => {
   test("the Activation Desk lists founder actions with the AI cap; economics keeps cash apart", async ({
     page,

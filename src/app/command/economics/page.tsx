@@ -3,6 +3,7 @@ import { CommandPage, Panel } from "@/components/command/page";
 import { requireAdmin } from "@/lib/auth/session";
 import { SCENARIOS, runScenario, sensitivity, type Assumptions } from "@/lib/economics/scenarios";
 import { cn } from "@/lib/cn";
+import { CorrectedEconomics } from "@/components/command/corrected-economics";
 import { LaunchEconomics } from "@/components/command/launch-economics";
 import { launchOps } from "@/lib/data";
 
@@ -62,6 +63,7 @@ export default async function EconomicsPage({
   return (
     <CommandPage eyebrow="Business" title="Economics">
       <LaunchEconomics liveCashMinor={liveCashMinor} />
+      <CorrectedEconomics />
       <h2 className="mb-2 font-display text-xl text-bone-50">Scale scenarios</h2>
       <p className="mb-6 max-w-3xl text-body-sm text-bone-400">
         Modelled annual run rates from stated assumptions — not forecasts, bookings or revenue.

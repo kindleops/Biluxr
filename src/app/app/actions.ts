@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { analyzeRequest } from "@/lib/ai/intake";
+import { rateLimit } from "@/lib/rate-limit";
 import { track } from "@/lib/analytics";
 import { requireMember } from "@/lib/auth/session";
 import { memberRepository, publicRepository } from "@/lib/data";
@@ -42,6 +43,13 @@ function failure(error: unknown, values?: Record<string, string>): FormState {
 export async function createRequestAction(_prev: FormState, form: FormData): Promise<FormState> {
   const identity = await requireMember();
   const values = formToObject(form);
+  // Each request can start an AI call; the budget cap is the wall, this the speed limit.
+  if (!(await rateLimit(`request:${identity.userId}`, 20, 60 * 60_000)))
+    return {
+      status: "error",
+      message: "You have sent many requests in the last hour. Message your concierge directly.",
+      values,
+    };
   const parsed = newRequestSchema.safeParse({
     ...values,
     priority: values.timeSensitive === "on" ? "urgent" : "standard",
