@@ -21,7 +21,13 @@ import {
   type ActivationStatus,
   type ActivationView,
 } from "@/lib/launch/activation";
-import { DECISION_QUESTIONS, decisionAnswers, factsFor } from "@/lib/launch/decisions";
+import {
+  DECISION_QUESTIONS,
+  decisionAnswers,
+  decisionSheet,
+  factsFor,
+} from "@/lib/launch/decisions";
+import { DecisionSheet } from "@/components/command/decision-sheet";
 import { PREPARED_SETS } from "@/lib/outreach/queue";
 
 export const metadata = { title: "Activation" };
@@ -56,6 +62,7 @@ export default async function ActivationPage({
   const title = (id: string) => ACTIVATION_ITEMS.find((i) => i.id === id)?.title ?? id;
   const groups = ACTIVATION_GROUPS.filter((g) => !group || g === group);
   const answers = decisionAnswers(view);
+  const sheet = decisionSheet(view);
   const batches = await ops.batches().catch(() => []);
   const agents = await (
     await agentOps(identity)
@@ -229,6 +236,9 @@ export default async function ActivationPage({
           </div>
         </Panel>
       </div>
+
+      <h2 className="mb-3 font-display text-xl text-bone-50">Decision sheet</h2>
+      <DecisionSheet now={sheet.now} needsInfo={sheet.needsInfo} />
 
       <Panel title="Next actions you can start now" className="mb-6">
         <ol className="grid gap-1.5 text-body-sm">

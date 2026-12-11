@@ -11,7 +11,7 @@ import {
   partnerApplicationSchema,
 } from "@/lib/domain/schemas";
 import type { FormState } from "@/lib/forms/state";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitMessage, takeRateLimit } from "@/lib/rate-limit";
 
 const UNAVAILABLE =
   "Online submissions are not open yet. Please write to us instead — we read everything.";
@@ -41,10 +41,11 @@ export async function submitApplicationAction(
     .filter((v): v is string => typeof v === "string")
     .join(",");
   if (isBot(form)) return { status: "success" };
-  if (!(await rateLimit(await clientKey("apply"), 4))) {
+  const limit = await takeRateLimit(await clientKey("apply"), 4);
+  if (!limit.ok) {
     return {
       status: "error",
-      message: "Too many attempts. Please try again a little later.",
+      message: rateLimitMessage(limit, "Too many attempts. Please try again a little later."),
       values,
     };
   }
@@ -79,10 +80,11 @@ export async function submitApplicationAction(
 export async function submitPartnerAction(_prev: FormState, form: FormData): Promise<FormState> {
   const values = formToObject(form);
   if (isBot(form)) return { status: "success" };
-  if (!(await rateLimit(await clientKey("partner"), 4))) {
+  const limit = await takeRateLimit(await clientKey("partner"), 4);
+  if (!limit.ok) {
     return {
       status: "error",
-      message: "Too many attempts. Please try again a little later.",
+      message: rateLimitMessage(limit, "Too many attempts. Please try again a little later."),
       values,
     };
   }
@@ -116,10 +118,11 @@ export async function submitPartnerAction(_prev: FormState, form: FormData): Pro
 export async function submitContactAction(_prev: FormState, form: FormData): Promise<FormState> {
   const values = formToObject(form);
   if (isBot(form)) return { status: "success" };
-  if (!(await rateLimit(await clientKey("contact"), 6))) {
+  const limit = await takeRateLimit(await clientKey("contact"), 6);
+  if (!limit.ok) {
     return {
       status: "error",
-      message: "Too many attempts. Please try again a little later.",
+      message: rateLimitMessage(limit, "Too many attempts. Please try again a little later."),
       values,
     };
   }

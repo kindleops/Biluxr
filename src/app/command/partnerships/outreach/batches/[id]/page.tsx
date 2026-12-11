@@ -187,7 +187,8 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
             claim: string;
             sourceUrl: string;
           }[];
-          const ownMessage = m.createdBy === identity.userId && !isFounder;
+          // No exemption for the founder: whoever drafted or imported a message never approves it.
+          const ownMessage = m.createdBy === identity.userId;
           return (
             <li key={m.id} data-testid="batch-message">
               <Panel
@@ -297,12 +298,18 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
                     </ul>
                     {m.status === "draft" && (
                       <>
-                        <ActionForm
-                          action={decideMessageAction}
-                          hidden={{ messageId: m.id, decision: "approved" }}
-                          submit={ownMessage ? "Approve (needs a second person)" : "Approve"}
-                          inline
-                        />
+                        {ownMessage ? (
+                          <p className="text-caption text-bone-400">
+                            You drafted or imported this message, so another person approves it.
+                          </p>
+                        ) : (
+                          <ActionForm
+                            action={decideMessageAction}
+                            hidden={{ messageId: m.id, decision: "approved" }}
+                            submit="Approve"
+                            inline
+                          />
+                        )}
                         <ActionForm
                           action={decideMessageAction}
                           hidden={{ messageId: m.id, decision: "cancelled" }}

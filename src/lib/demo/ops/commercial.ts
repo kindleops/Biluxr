@@ -222,10 +222,21 @@ export class DemoCommercialOps implements CommercialOpsRepository {
     };
   }
 
-  async createSender(input: { displayName: string; title: string | null; email: string }) {
+  async createSender(input: {
+    displayName: string;
+    title: string | null;
+    email: string;
+    postalAddress?: string | null;
+  }) {
     if (this.s.senders.some((x) => x.email.toLowerCase() === input.email.toLowerCase()))
       throw new DomainError("That address is already a sender identity.");
-    this.s.senders.push({ id: newId(), ...input, status: "pending", approvedAt: null });
+    this.s.senders.push({
+      id: newId(),
+      ...input,
+      postalAddress: input.postalAddress ?? null,
+      status: "pending",
+      approvedAt: null,
+    });
   }
 
   async decideSender(id: UUID, status: "approved" | "revoked") {
@@ -287,7 +298,8 @@ export class DemoCommercialOps implements CommercialOpsRepository {
         throw new DomainError("Choose an approved sender identity.");
       const sup = this.suppressed(m.prospectId, m.recipientEmail);
       if (sup) throw new DomainError(`This recipient is suppressed (${sup}).`);
-      if (m.createdBy === this.viewerId && !this.isAdmin)
+      // No administrator exemption: the drafter never approves their own message.
+      if (m.createdBy === this.viewerId)
         throw new ForbiddenError("A second person approves outreach.");
       if (
         m.purpose === "introduction" &&
@@ -316,7 +328,10 @@ export class DemoCommercialOps implements CommercialOpsRepository {
       m.approvedAt = nowIso();
     } else if (decision === "sent") {
       if (m.status !== "approved") throw new DomainError("Only an approved message can be sent.");
-      checkBatchRules(m, "sent", this.s.commercialSettings.outreachAuthorized);
+      if (m.purpose === "follow_up") {
+        if (!m.followUpAuthorizedAt)
+          throw new DomainError("The founder has not authorized this follow-up.");
+      } else checkBatchRules(m, "sent", this.s.commercialSettings.outreachAuthorized);
       const sup = this.suppressed(m.prospectId, m.recipientEmail);
       if (sup) throw new DomainError(`This recipient is suppressed (${sup}).`);
       m.status = "sent";
@@ -335,6 +350,21 @@ export class DemoCommercialOps implements CommercialOpsRepository {
       m.status = "cancelled";
       m.cancelledReason = reason;
     }
+  }
+
+  async authorizeFollowUp(messageId: UUID, note: string) {
+    if (!this.isAdmin)
+      throw new ForbiddenError("Only the founder (an administrator) authorizes a follow-up.");
+    if (!note.trim()) throw new DomainError("Authorizing a follow-up needs a note.");
+    const m = this.s.outreach.find((x) => x.id === messageId);
+    if (!m) throw new NotFoundError("Message not found");
+    if (m.purpose !== "follow_up")
+      throw new DomainError("Only a follow-up is authorized this way.");
+    if (m.status !== "approved")
+      throw new DomainError("A second person approves the follow-up first.");
+    if (m.followUpAuthorizedAt) throw new DomainError("This follow-up is already authorized.");
+    m.followUpAuthorizedAt = nowIso();
+    m.followUpAuthorizedBy = this.viewerId;
   }
 
   async recordOptOut(prospectId: UUID, email: string, note: string | null) {

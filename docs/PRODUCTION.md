@@ -1,6 +1,7 @@
 # Production activation runbook
 
-Prepared 2026-12-10. This is the exact path from no production environment to one that can accept
+Prepared 2026-12-10; updated 2026-12-11 in Phase VI (accounts that already exist, the hosting
+decision, the end of the founder's approval exemption). This is the exact path from no production environment to one that can accept
 a first member. It creates no fictional data and moves no real money. Nothing in it has been done
 yet: each step needs the founder's own accounts.
 
@@ -36,6 +37,16 @@ The 4 warnings are not blockers, but launch needs two of them:
 No other subscription is needed. Sentry, point-in-time recovery, Avinode and CLIA are deferred until
 there is a reason for them.
 
+### Accounts that already exist (checked read-only on 2026-12-11)
+
+| Service    | What exists                                                         | Recommendation                                                                                                                                                                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Supabase   | An existing organization on **Pro** (another business), one project | **Staging** can be a new project in this organization now: it holds no member data and costs compute only. **Production** belongs in a separate "Biluxr" organization ($25 a month) owned by the Biluxr entity once it exists, so billing, access and member data are not shared with another business. Founder decides. |
+| Vercel     | An existing team with no projects; plan not visible                 | If the team is already on Pro, add the Biluxr project there (no new subscription). If it is on Hobby, upgrade it or create a Biluxr Pro team; Hobby is non-commercial.                                                                                                                                                   |
+| Cloudflare | An account with 8 Workers for other projects; plan not visible      | Keep for DNS if the domain lives there. Do not host Biluxr on it yet (§3).                                                                                                                                                                                                                                               |
+
+No account was created, changed or upgraded.
+
 ## 2. Production database
 
 1. Create the Supabase organization **"Biluxr"**, separate from any other company, on the Pro plan.
@@ -44,7 +55,7 @@ there is a reason for them.
 2. Link and push the migrations (this applies only the schema):
    ```sh
    supabase link --project-ref <ref>
-   supabase db push          # applies supabase/migrations in order: 18 files today
+   supabase db push          # applies supabase/migrations in order: 20 files today
    ```
    **Never** run `supabase/seed.sql` against production; it inserts development reference data.
    Demo fixtures live in `src/lib/demo`. The Supabase code never imports them, and the preflight
@@ -66,6 +77,29 @@ there is a reason for them.
    role is granted from `/command/settings`.
 
 ## 3. Hosting
+
+**Decision: Vercel Pro now; Cloudflare Workers later only if a real deployment proves it.** Evidence
+is in `research/phase6/hosting-research.md` and `research/phase6/opennext-experiment.md`:
+
+- Cloudflare (about $5 a month) was preferred if technically appropriate. A local experiment ran
+  the full e2e suite (136 tests) on workerd through OpenNext, but only after upgrading Next (16.3.6
+  is outside OpenNext's supported range) and replacing runtime file reads. Three production risks
+  are unverified and need a live deploy: Supabase auth through OpenNext's experimental Node proxy,
+  the `after()` AI work against the 30-second background limit, and Workers CPU and memory limits.
+  The demo store also splits across isolates. Next.js lists Vercel as a verified adapter; OpenNext
+  is community-maintained.
+- Vercel Pro (about $20 a month) runs the current build unchanged and its staging environment is
+  included. The $15 a month difference does not justify migrating working infrastructure on
+  unverified evidence.
+- The host-neutral fixes from the experiment are merged: research files load through static
+  imports, and the racy keyboard test waits for rows.
+- Revisit Cloudflare after: Next ≥ 16.4.5, a staging deploy on Workers with Supabase auth tested,
+  AI analysis moved off `after()`, and `/studio` excluded from Workers builds.
+
+**Separation.** Production: `BILUXR_ENV=production`, production Supabase, no demo mode. Staging: a
+Vercel custom environment (`staging`, one included with Pro) with `BILUXR_ENV=staging` and the
+staging Supabase project; it never holds member data. Demo: `BILUXR_DEMO_MODE=true` on preview
+builds only, fictional data in memory; production refuses demo mode and `/studio`.
 
 1. Create the Vercel project from `kindleops/biluxr` on the production branch, with framework Next.js.
 2. Environment variables. Production gets the real values; Preview gets a separate staging Supabase
@@ -93,9 +127,11 @@ there is a reason for them.
 ## 4. Staff access
 
 - Founder: Supabase owner, Vercel owner, Stripe owner, and the only `admin` in the app.
-- A second staff member, when one exists, gets the `concierge` role in the app, with no Supabase,
-  Vercel or Stripe dashboard access. Outreach needs a second person's approval. The founder is
-  exempt so that a solo launch is possible, and the exemption is recorded.
+- A second staff member gets the `concierge` role in the app, with no Supabase, Vercel or Stripe
+  dashboard access. **Outreach needs a second person's approval, and since Phase VI nobody is
+  exempt, the founder included**: the database refuses approval by the person who drafted or
+  imported the message. Before the first message can go, the founder names one trusted person as
+  the second reviewer and invites them as staff. Follow-ups need a separate founder authorization.
 - Two-factor authentication is on for every dashboard. The founder keeps recovery codes offline.
 
 ## 5. Email: business mailbox, sender authentication, transactional notifications

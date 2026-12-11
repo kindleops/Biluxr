@@ -179,6 +179,13 @@ export default async function OutreachDeskPage() {
                   <Input id="si-title" name="title" dense />
                 </Field>
               </div>
+              <Field
+                label="Postal address"
+                htmlFor="si-address"
+                hint="Required in every commercial email. Messages cannot be approved without it."
+              >
+                <Input id="si-address" name="postalAddress" dense />
+              </Field>
             </ActionForm>
           </Panel>
 

@@ -50,6 +50,8 @@ export interface PreparedDraft {
    */
   track: "informational" | "commitment";
   financialCommitment: string;
+  /** Phase VI quality review of the message text, when one was made. */
+  review: { reviewedOn: string; changes: string[] } | null;
 }
 
 type Raw = Record<string, unknown>;
@@ -124,9 +126,17 @@ export function normalizeDrafts(set: string, raw: unknown): PreparedDraft[] {
         risks: text(r.risks),
         track: r.track === "commitment" ? "commitment" : "informational",
         financialCommitment: str(r.financial_commitment) ?? "None — information request",
+        review: normalizeReview(r.review),
       },
     ];
   });
+}
+
+function normalizeReview(v: unknown): PreparedDraft["review"] {
+  if (!v || typeof v !== "object") return null;
+  const r = v as Raw;
+  const reviewedOn = str(r.reviewed_on);
+  return reviewedOn ? { reviewedOn, changes: list(r.changes) } : null;
 }
 
 export function followUpPlan(d: Pick<PreparedDraft, "followUpDays">): string {

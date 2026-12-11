@@ -5,6 +5,7 @@ import { SCENARIOS, runScenario, sensitivity, type Assumptions } from "@/lib/eco
 import { cn } from "@/lib/cn";
 import { CorrectedEconomics } from "@/components/command/corrected-economics";
 import { LaunchEconomics } from "@/components/command/launch-economics";
+import { LaborEconomics } from "@/components/command/labor-economics";
 import { launchOps } from "@/lib/data";
 
 export const metadata = { title: "Economics" };
@@ -64,6 +65,7 @@ export default async function EconomicsPage({
     <CommandPage eyebrow="Business" title="Economics">
       <LaunchEconomics liveCashMinor={liveCashMinor} />
       <CorrectedEconomics />
+      <LaborEconomics />
       <h2 className="mb-2 font-display text-xl text-bone-50">Scale scenarios</h2>
       <p className="mb-6 max-w-3xl text-body-sm text-bone-400">
         Modelled annual run rates from stated assumptions — not forecasts, bookings or revenue.

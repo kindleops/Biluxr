@@ -148,6 +148,7 @@ const toSender = (r: Tables<"sender_identities">): SenderIdentity => ({
   email: r.email,
   status: r.status as SenderIdentity["status"],
   approvedAt: r.approved_at,
+  postalAddress: r.postal_address,
 });
 
 const toSuppression = (r: Tables<"outreach_suppressions">): OutreachSuppression => ({
@@ -179,6 +180,8 @@ const toMessage = (r: Tables<"outreach_messages">): OutreachMessage => ({
   createdBy: r.created_by,
   createdAt: r.created_at,
   batchId: r.batch_id,
+  followUpAuthorizedAt: r.follow_up_authorized_at,
+  followUpAuthorizedBy: r.follow_up_authorized_by,
 });
 
 const toIntroduction = (r: Tables<"referral_introductions">): ReferralIntroduction => ({
@@ -475,11 +478,17 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
     };
   }
 
-  async createSender(input: { displayName: string; title: string | null; email: string }) {
+  async createSender(input: {
+    displayName: string;
+    title: string | null;
+    email: string;
+    postalAddress?: string | null;
+  }) {
     const { error } = await this.db.from("sender_identities").insert({
       display_name: input.displayName,
       title: input.title,
       email: input.email,
+      postal_address: input.postalAddress ?? null,
     });
     if (error) fail(error);
   }
@@ -525,6 +534,14 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
         ...(decision === "cancelled" ? { cancelled_reason: reason } : {}),
       })
       .eq("id", messageId);
+    if (error) fail(error);
+  }
+
+  async authorizeFollowUp(messageId: UUID, note: string) {
+    const { error } = await this.db.rpc("authorize_follow_up", {
+      p_message: messageId,
+      p_note: note,
+    });
     if (error) fail(error);
   }
 

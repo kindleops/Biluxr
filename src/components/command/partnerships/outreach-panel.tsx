@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  authorizeFollowUpAction,
   createMessageAction,
   decideMessageAction,
   recordOptOutAction,
@@ -47,6 +48,9 @@ export function OutreachMessageCard({
   showOrganization?: boolean;
 }) {
   const ownDraft = m.createdBy === viewerId;
+  // A follow-up is its own permission: the founder authorizes each one.
+  const needsFollowUpAuthorization =
+    m.status === "approved" && m.purpose === "follow_up" && !m.followUpAuthorizedAt;
   return (
     <li className="rounded-md bg-ink-950 p-4 shadow-[inset_0_0_0_1px_var(--line-subtle)]">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -77,18 +81,40 @@ export function OutreachMessageCard({
       {(m.status === "draft" || m.status === "approved") && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {m.status === "draft" &&
-            (ownDraft && !isAdmin ? (
+            (ownDraft ? (
               <p className="text-caption text-bone-400">Waiting for a second person to approve.</p>
             ) : (
               <ActionForm
                 action={decideMessageAction}
                 hidden={{ messageId: m.id, prospectId: m.prospectId, decision: "approved" }}
-                submit={ownDraft ? "Approve (administrator)" : "Approve"}
+                submit="Approve"
                 variant="secondary"
                 inline
               />
             ))}
-          {m.status === "approved" && (
+          {needsFollowUpAuthorization &&
+            (isAdmin ? (
+              <ActionForm
+                action={authorizeFollowUpAction}
+                hidden={{ messageId: m.id, prospectId: m.prospectId }}
+                submit="Authorize this follow-up"
+                variant="secondary"
+                inline
+              >
+                <Input
+                  name="note"
+                  dense
+                  placeholder="What you authorize"
+                  aria-label="What you are authorizing"
+                  className="w-56"
+                />
+              </ActionForm>
+            ) : (
+              <p className="text-caption text-bone-400">
+                Approved. Waiting for the founder to authorize this follow-up.
+              </p>
+            ))}
+          {m.status === "approved" && !needsFollowUpAuthorization && (
             <ActionForm
               action={decideMessageAction}
               hidden={{ messageId: m.id, prospectId: m.prospectId, decision: "sent" }}
@@ -114,7 +140,7 @@ export function OutreachMessageCard({
           </ActionForm>
         </div>
       )}
-      {m.status === "approved" && !authorized && (
+      {m.status === "approved" && m.purpose !== "follow_up" && !authorized && (
         <p className="mt-2 text-caption text-status-amber">
           Outreach is not yet authorized by the founder, so this cannot be recorded as sent.
         </p>

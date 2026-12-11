@@ -31,6 +31,7 @@ export type AnalyticsEvent =
   | "partnership.stage_changed"
   | "outreach.drafted"
   | "outreach.decided"
+  | "outreach.follow_up_authorized"
   | "agreement.status_changed";
 
 const SAFE_VALUE = /^[a-z0-9_.:-]{1,64}$/i;

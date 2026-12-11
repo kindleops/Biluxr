@@ -130,7 +130,7 @@ export const SERVICE_COMMITMENTS: ServiceCommitment[] = [
     hours: { low: 150, plan: 220, high: 320 },
     fulfilment: 2_500,
     prerequisite:
-      "One lifestyle manager hired and trained; no more than 5 Black members per manager",
+      "A rota covering 07:00–01:00 seven days (about four people; src/lib/economics/labor.ts) hired and trained; no more than 5 Black members per manager",
   },
   {
     slug: "private",
@@ -151,7 +151,7 @@ export const SERVICE_COMMITMENTS: ServiceCommitment[] = [
     hours: { low: 450, plan: 650, high: 900 },
     fulfilment: 6_000,
     prerequisite:
-      "Two lifestyle managers hired; accepted only after the founding cohort is served well",
+      "A 24/7 rota (about five people; src/lib/economics/labor.ts) hired; accepted only after the founding cohort is served well",
   },
 ];
 

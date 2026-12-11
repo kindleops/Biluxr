@@ -1,24 +1,34 @@
 import "server-only";
-import { existsSync, readFileSync } from "node:fs";
-import path from "node:path";
 import type { MarketCriterion, MarketScoreInput } from "@/lib/commercial/markets";
 import { RESEARCH_FILES, normalizeFile, type ResearchRelationship } from "./normalize";
 
+import hospitality from "../../../research/hospitality.json";
+import aviationYachts from "../../../research/aviation-yachts.json";
+import residences from "../../../research/residences-mobility-experiences-dining.json";
+import southFloridaProviders from "../../../research/south-florida-providers.json";
+import southFloridaReferrals from "../../../research/south-florida-referrals.json";
+import markets from "../../../research/markets.json";
+import regulatory from "../../../research/regulatory.json";
+import competitors from "../../../research/competitors.json";
+
 /**
- * The research library in research/*.json, read from disk at request time.
- * A missing file is an empty list: research is additive, never required.
+ * The research library in research/*.json, bundled at build time with static
+ * imports (no filesystem at request time, so it also works on Workers).
  */
 
-const dir = () => path.join(process.cwd(), "research");
+const LIBRARY: Record<string, unknown> = {
+  "hospitality.json": hospitality,
+  "aviation-yachts.json": aviationYachts,
+  "residences-mobility-experiences-dining.json": residences,
+  "south-florida-providers.json": southFloridaProviders,
+  "south-florida-referrals.json": southFloridaReferrals,
+  "markets.json": markets,
+  "regulatory.json": regulatory,
+  "competitors.json": competitors,
+};
 
 function readJson(file: string): unknown {
-  const p = path.join(dir(), file);
-  if (!existsSync(p)) return [];
-  try {
-    return JSON.parse(readFileSync(p, "utf8"));
-  } catch {
-    return [];
-  }
+  return LIBRARY[file] ?? [];
 }
 
 export function researchRelationships(): ResearchRelationship[] {

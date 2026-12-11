@@ -854,6 +854,8 @@ export interface SenderIdentity {
   email: string;
   status: "pending" | "approved" | "revoked";
   approvedAt: ISODateTime | null;
+  /** Phase VI: the physical postal address every commercial email must carry. */
+  postalAddress?: string | null;
 }
 
 export const SUPPRESSION_REASONS = ["opt_out", "bounced", "do_not_contact", "legal_hold"] as const;
@@ -903,6 +905,9 @@ export interface OutreachMessage {
   ownerLabel?: string | null;
   rank?: number | null;
   brief?: Record<string, unknown>;
+  /** Phase VI: a follow-up is sent only after the founder authorizes that follow-up. */
+  followUpAuthorizedAt?: ISODateTime | null;
+  followUpAuthorizedBy?: UUID | null;
 }
 
 export const INTRODUCTION_STATUSES = [

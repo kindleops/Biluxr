@@ -14,6 +14,7 @@ import {
   formToObject,
   introductionSchema,
   introductionStatusSchema,
+  followUpAuthorizationSchema,
   optOutSchema,
   outreachDecisionSchema,
   outreachSchema,
@@ -145,6 +146,19 @@ export async function decideMessageAction(_: FormState, form: FormData) {
         : "Cancelled.",
   );
   if (result.status === "success") await track("outreach.decided", { decision: String(decision) });
+  return result;
+}
+
+export async function authorizeFollowUpAction(_: FormState, form: FormData) {
+  const result = await run(
+    form,
+    followUpAuthorizationSchema,
+    (ops, d: z.infer<typeof followUpAuthorizationSchema>) =>
+      ops.authorizeFollowUp(d.messageId, d.note),
+    "Follow-up authorized. A person records it as sent once it goes.",
+    true,
+  );
+  if (result.status === "success") await track("outreach.follow_up_authorized", {});
   return result;
 }
 

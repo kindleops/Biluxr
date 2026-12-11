@@ -105,12 +105,19 @@ export interface CommercialOpsRepository {
   setScores(prospectId: UUID, scores: OpportunityScores): Promise<void>;
 
   outreachDesk(): Promise<OutreachDesk>;
-  createSender(input: { displayName: string; title: string | null; email: string }): Promise<void>;
+  createSender(input: {
+    displayName: string;
+    title: string | null;
+    email: string;
+    postalAddress?: string | null;
+  }): Promise<void>;
   decideSender(id: UUID, status: "approved" | "revoked"): Promise<void>;
   addSuppression(input: SuppressionInput): Promise<void>;
   removeSuppression(id: UUID): Promise<void>;
   createMessage(input: OutreachInput): Promise<void>;
   decideMessage(input: OutreachDecisionInput): Promise<void>;
+  /** Founder only: authorize one approved follow-up (a separate permission from first outreach). */
+  authorizeFollowUp(messageId: UUID, note: string): Promise<void>;
   recordOptOut(prospectId: UUID, email: string, note: string | null): Promise<void>;
   setOutreachAuthorized(authorized: boolean): Promise<void>;
 

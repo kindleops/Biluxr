@@ -180,3 +180,118 @@ and sent by a person from their own mailbox. The database refuses "sent" otherwi
 - A security review of the agent API, the token handling and the AGNTEI secret storage before any
   role gets a propose tool that writes outside `agent_actions`.
 - Member-data rules, agreed with counsel, before the Concierge Operations Specialist gets any tool.
+
+## Phase VI: the Biluxr division in AGNTEI
+
+Prepared 2026-12-11 from AGNTEI at `kindleops/agntau` (commit 290d5c3). **Nothing is enabled or
+configured.** This section supersedes nothing above. It maps the seven responsibilities onto what
+AGNTEI already has, so no new agent type, template or connector type is invented.
+
+### What AGNTEI already provides (read from its code)
+
+- **Templates** (`packages/engine/src/workforce/templates.ts`): Chief of Staff ("Atlas",
+  read-only), Researcher ("Scout", read-only), Project Lead ("Maven", read-only), QA & Security
+  ("Sentry", read-only), Engineer and Designer (workspace-write). Every template carries the rule
+  that an agent may not give itself tools, projects or permissions.
+- **Team templates**: _Executive_ (Chief of Staff lead, Project Lead, Researcher) and _Research_
+  (Researcher lead, Project Lead).
+- **Connections**: remote MCP over HTTP only, tokens in the OS keychain, agents reach them through a
+  loopback proxy. Every tool gets a risk tier (read, write, sensitive, privileged). Rules are set per
+  connection, workspace, **agent** and tool; `deny` always wins; sensitive and privileged tools can
+  never be pre-approved (`packages/engine/src/connections/policy.ts`).
+- **Budgets** per task, mission and account, and an emergency stop. **Audit** in `connection_calls`
+  and `events`. **Memory** with fingerprints and provenance (`cg_knowledge`).
+- **Not present**: an email or messaging connector (good: none is needed), a generic REST
+  connector, per-agent budgets. Routines need a repository.
+
+### The division: one Project, existing templates
+
+Create one AGNTEI Project, "Biluxr", with the `kindleops/biluxr` repository attached read-only (a
+routine needs a repository; read-only means agents read research and docs but never commit).
+Start from the **Executive** team template and add one QA & Security agent.
+
+| Responsibility              | AGNTEI template (name)                      | Works at | Biluxr identity                                 |
+| --------------------------- | ------------------------------------------- | -------- | ----------------------------------------------- |
+| Biluxr CEO (weekly brief)   | Chief of Staff (Atlas)                      | L1, L2   | `ceo-brief`, read only, after activation        |
+| Head of Global Partnerships | Project Lead (Maven)                        | L1, L2   | `partnerships`, propose, after activation       |
+| Hospitality & Residences    | Researcher (Scout), hospitality brief       | L1, L2   | none                                            |
+| Aviation & Mobility         | Researcher (Scout), aviation brief          | L1, L2   | none                                            |
+| Membership & Growth         | Researcher (Scout), consultation-prep brief | L1, L2   | none; never member records                      |
+| Concierge Operations        | Not created yet                             | —        | none until member-data rules exist with counsel |
+| Compliance & Quality        | QA & Security (Sentry)                      | L1, L2   | none                                            |
+
+Three Researcher instances share one template with different briefs; that is configuration, not a
+new agent type. The Concierge Operations role stays empty: its only useful work touches member
+requests, and that needs rules agreed with counsel first.
+
+### Authorization levels
+
+| Level | What                                                          | Who              | How it is enforced                                                                  |
+| ----- | ------------------------------------------------------------- | ---------------- | ----------------------------------------------------------------------------------- |
+| L1    | Research: public sources, repository files, `*.summary` reads | Agents           | AGNTEI read-only permission; Biluxr `read` scopes; no member, contact or money tool |
+| L2    | Internal proposals: drafts as documents, next-step proposals  | Agents           | `relationship.propose_next_step` writes only to `agent_actions`; a person decides   |
+| L3    | Authorized communications                                     | People only      | Second-person approval and founder batch or follow-up authorization in the database |
+| L4    | Commercial commitments: applications, terms                   | The founder only | Activation Desk; no tool exists for it                                              |
+| L5    | Financial and contractual: spending, signatures               | The founder only | Activation Desk and the agreement record; no tool exists for it                     |
+
+The six founder permissions (`src/lib/outreach/permissions.ts`, shown on
+`/command/partnerships/review`) sit at L3–L5. No agent holds any of them.
+
+### AGNTEI policy rules (when connected)
+
+The Biluxr agent API is exposed to AGNTEI through a thin MCP wrapper around `POST /api/agent/v1`
+(AGNTEI has no REST connector). Mark `opportunities.summary` and `outreach.status` with
+`readOnlyHint: true` so AGNTEI rates them `read`; `relationship.propose_next_step` rates `write`.
+
+- Atlas: `allow` the two reads; `deny` the propose tool.
+- Maven: `allow` the two reads; `ask` on the propose tool for the first 30 days, then the founder
+  may change it to `allow` (it only creates a proposal a person must approve).
+- Scout and Sentry: no Biluxr connection at all.
+- Every other connection on the machine: `deny` for all four agents.
+
+### Research-only activation (possible before production)
+
+L1–L2 work needs no production deployment and no Biluxr identity:
+
+1. Create the Project and agents above in AGNTEI with the repository attached read-only.
+2. Give Scout and Sentry the briefs in `research/phase6/` and `research/phase5/` and the banned-word
+   list; output goes to documents in the Project, never to anyone outside.
+3. Atlas and Maven read the same files until the agent API is live; once production exists and the
+   founder records `agents-activation`, follow "Authentication setup" above.
+4. Set the AGNTEI account budget (recommended $150 a month, stop at 100%, alert at 80%) and keep
+   the emergency stop within reach.
+
+Agents never read staging or production member data during this stage; there is none to read, and
+demo data is fictional and not a source of facts.
+
+### The opportunity registry
+
+The registry is Biluxr's relationship table (`partnership_prospects`), not a second system:
+
+- **Deduplication**: one row per organization. An import matches the research reference first,
+  then the organization's normalized name (`src/lib/outreach/registry.ts`), so an organization
+  entered by hand and later found by research stays one relationship.
+- **Provenance**: `research_ref` (research file and record) and `source`; every claim in a draft
+  carries its source URL.
+- **Ownership and follow-up**: `owner_id`, `next_step`, `next_step_due`; outreach carries its owner
+  label and follow-up plan.
+- **Research reuse**: agents read the record and AGNTEI memory (fingerprinted) before researching
+  again; a fact older than 30 days is re-verified before it is used in a message.
+- **Completion criteria** (`COMPLETION_CRITERIA`): distribution — account approved in the company's
+  name, written terms, one supplier-confirmed booking; supplier — named contact, written terms or a
+  documented decision to book at published prices, one fulfilled request; referral — an agreed,
+  consent-based introduction route and the first qualified introduction recorded.
+
+### CEO metrics (computed from records, never self-reported by agents)
+
+| Metric                                           | Source                                           |
+| ------------------------------------------------ | ------------------------------------------------ |
+| Messages prepared / approved / authorized / sent | `/command/partnerships/review`, outreach batches |
+| Replies and meetings                             | Relationship stage changes recorded by people    |
+| Follow-ups due and overdue                       | `next_step_due`, outreach follow-up dates        |
+| Relationships by stage and completion            | `partnership_prospects.stage`                    |
+| Verified member benefits                         | Benefits with written evidence                   |
+| Qualified introductions                          | Referral relationships, recorded on receipt      |
+| Founding members paid                            | Stripe webhook-confirmed payments only           |
+| Requests fulfilled                               | Request lifecycle, `completed` state             |
+| Agent proposals approved ÷ made                  | `agent_actions`                                  |

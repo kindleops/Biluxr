@@ -1,0 +1,372 @@
+{
+  "_about": "Phase VI final review of commercial batch one. scripts/build-batch-one.mjs applies each reviewed body over the prepared draft and records the changes. Nothing here has been sent.",
+  "records": [
+    {
+      "set": "suppliers",
+      "source_id": "fora",
+      "organization": "Fora Travel",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. Because we have not opened, we have no booking history yet. We coordinate stays, transport, dining and experiences, have built our own member platform with no booking integrations, and are choosing a host agency for hotel bookings.\n\nWe have read your help centre. Before applying, we would be grateful for written answers on how your terms apply to us:\n\n1. Can Biluxr's operating company (now being formed) contract and trade under its own name, shown as \"A Fora Travel Agency\"?\n2. May we charge members a separate annual concierge membership fee, invoiced by Biluxr?\n3. Can several Biluxr staff hold advisor accounts linked to one LLC, below your Agencies threshold?\n4. Is AI-assisted research and itinerary drafting, always reviewed by a person, acceptable outside Via?\n5. May our own application hold member requests alongside the Fora Portal?\n6. Is any API or data access available, or is booking manual only?\n7. Who owns bookings and member data, the LLC or the individual advisor?\n8. What supplier content may we show members in our application?\n9. Which preferred hotel programmes, such as Virtuoso, Four Seasons Preferred Partner and Rosewood's programme, can a newly certified advisor book?\n10. Would a separate paid membership require our own Florida Seller of Travel registration, and what is Fora's registration number?\n11. What does E&O cover for an LLC that leads with its own name, and what is excluded?\n12. Please confirm current splits, the 90/10 threshold and payout timing.\n13. On termination, can members and future bookings stay with Biluxr, and is there a non-solicit?\n14. Is there a route to a deeper commercial relationship as we grow?\n\nWe are asking for information at this stage and would apply only once we understand how your terms fit our model.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Question 1 no longer presumes an entity named Biluxr LLC exists.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "gifted-travel-network",
+      "organization": "Gifted Travel Network (GTN)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. Because we have not opened, we have no booking history yet. We coordinate stays, transport, dining and experiences for members, use our own member platform (it has no booking integrations), and are choosing a host agency for hotel bookings.\n\nYour partners page lists the widest range of hotel programmes we have found, and your Travel MBA is written for advisors under $200,000 in sales, which describes us. Before applying, we would value written answers to a few questions:\n\n1. Which route fits a company like ours, the Travel MBA or membership, and what is the current tuition or fee?\n2. Can Biluxr contract as a company, present bookings under its own name, and add staff advisors later?\n3. May we charge members a separate annual concierge membership fee, invoiced by Biluxr?\n4. Who owns member relationships and data during the agreement and on exit, and is there a non-solicit?\n5. May member requests stay in our own platform, with AI-assisted research and drafting reviewed by a person, alongside Sion and Travefy?\n6. Which hotel programme benefits can a Travel MBA advisor book from the first booking?\n7. How does your Florida registration (ST39093) apply when the advisor's company also charges members its own fee, and what does your E&O cover?\n8. Is remote attendance possible for the Mooresville kickoff?\n\nWe are asking for information at this stage and would apply only once we understand how the programme fits our model.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "departure-lounge",
+      "organization": "Departure Lounge",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. Because we have not opened, we have no booking history yet. We coordinate stays, transport, dining and experiences for members, use our own member platform (it has no booking integrations), and are choosing a Virtuoso host for hotel bookings.\n\nYour published team contract and the hotel programmes you name, including Four Seasons Preferred, Marriott STARS, Belmond Bellini Club and Rosewood's programme, are why we are writing. Before completing your New to Industry application, we would value written answers to a few questions:\n\n1. Can Biluxr, as a company, hold the team contract and trade under its own name with members?\n2. May we charge members a separate annual concierge membership fee, invoiced by Biluxr?\n3. Who owns member relationships and data during the agreement and on exit, and is there a non-solicit?\n4. May member requests stay in our own platform, with AI-assisted research and drafting reviewed by a person, alongside Travefy and SION?\n5. Your FAQ expects $250,000 to $500,000 in first-year sales. How is that applied to a company with no history, and what are the Florida splits for an individual and a team?\n6. Which programme benefits can a new advisor book from the first booking?\n7. Are you registered as a Florida Seller of Travel, and what does your E&O cover?\n\nWe are asking for information at this stage and would apply only once we understand how your terms fit our model.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "blacklane-agency",
+      "organization": "Blacklane (Blacklane GmbH, Berlin; US: Blacklane North America Inc.)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nI am writing from Biluxr, a private membership concierge founded in Miami that coordinates stays, transport, dining and experiences for its members. We are preparing to open, by invitation, to a small founding group of households, and we plan to register through your travel agency form before our first members join. Before we do, we would like to understand what lies beyond the standard account:\n\n- Is the 10% standard commission the whole agency arrangement, and what does the further commission on your travel agencies page depend on?\n- Is there a written agency agreement beyond the published terms, and may an agency add its own service fee?\n- For API, GDS or custom integration, is there a minimum volume, and can documentation or a test environment be reviewed before approval?\n- When an agency books for a client, does Blacklane use the client's details for its own marketing, and can passenger messages leave marketing out?\n- How deep is your supply in Miami, including MIA, FLL and private terminals such as Opa-locka?\n\nWe are glad to start with the portal and return to integration later.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Restructured one long paragraph into five questions.",
+        "Pre-launch status stated once, as a plan to open by invitation.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "linear-air",
+      "organization": "Linear Air (Air Taxi Service and Support LLC)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. We want each charter request to go to an established broker that quotes, contracts and handles the flight, while Biluxr stays the member's point of contact for the rest of the trip. Your Travel Partner Program, with its published commission tiers and operator document checks, is the closest fit we have found.\n\nBefore we apply, we would value a short conversation on a few points:\n- whether a membership concierge qualifies alongside travel agencies and planners;\n- who contracts with and takes payment from the traveler we introduce, and in what Part 295 capacity;\n- how commission is treated when a trip is cancelled and converted to credit;\n- whether your team quotes multi-leg trips and offers alternative aircraft or airports when the first choice is unavailable;\n- the wording you would like us to use when we introduce Linear to a member.\n\nWe have built our own member platform for requests and itineraries. It has no booking integrations, so each request would reach your team directly.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "wheels-up",
+      "organization": "Wheels Up (agency programme published on Delta Pro)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for our members.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. Aviation for members will be arranged through licensed operators and established brokers. We found your agency programme on Delta Pro, including the sales team for agents and the note that the broker is disclosed in each Trip Quote, and would like to know whether it could serve a company like ours.\n\nBefore we open, we would value answers to a few questions:\n- Can a membership concierge without an IATA or CLIA number take part, and how are agent incentives set and paid?\n- On a charter we introduce, who contracts with and takes payment from the traveler, and when does a Wheels Up entity act as agent rather than operator?\n- Which cancellation terms would the traveler receive?\n- Can agents request one-way repositioning flights and multi-leg quotes?\n\nOur own member platform handles requests and itineraries. It has no booking integrations, so quote requests would come to your team by email.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "air-charter-service",
+      "organization": "Air Charter Service (Florida) Inc.",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for our members.\n\nBiluxr does not operate aircraft and does not act as a direct air carrier. We are writing to your Hollywood, Florida office because your travel-companies page describes charters for travel agents, multi-stop tours, group flights and empty-leg route alerts. Those are the requests a smaller broker may not cover: larger cabins, groups and international trips.\n\nWe would welcome an introductory conversation. The points we would like to understand:\n- whether ACS works with concierge companies that refer clients, and how, if at all, it compensates them;\n- who contracts with and takes payment from the traveler, and in what Part 295 capacity ACS acts;\n- the cancellation terms a traveler would receive;\n- how your team vets operators, and how route alerts for one-way repositioning flights work for a referring company.\n\nRequests would come to your team directly from our concierge staff, because our own platform has no booking integrations.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "le-collectionist",
+      "organization": "Le Collectionist",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nWe expect Miami-based members to ask for villas in France, Italy, Greece and Spain in summer and for chalets in winter. We are writing to Le Collectionist because your own teams look after guests on site, which matters more to us than the size of a listings catalogue.\n\nWe would welcome an introductory call with one of your travel partner specialists. In particular we would like to understand:\n- whether a membership concierge without an IATA or CLIA number can join, how the partner commission is agreed and when it is paid;\n- who contracts with and takes payment from the guest, and who refunds if an owner cancels;\n- whether a member can be introduced to your team under the Biluxr name;\n- whether you have homes in the Caribbean or the United States for partners.\n\nOur member platform has no booking integrations, so enquiries would come to your team by email or phone.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "villas-of-distinction",
+      "organization": "Villas of Distinction (World Travel Holdings)",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Mr Lassman,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nYour travel advisor page invites partners to contact you, so I am writing before we register. Miami-based members are likely to ask first for staffed villas a short flight away, in Turks and Caicos, Jamaica, Barbados and Mexico, and for Florida homes for family gatherings. Your portfolio covers those places, with villa staff and a concierge for each stay, which is the standard we want members to receive.\n\nWe are establishing a host-agency affiliation and hold no consortium membership yet. Before registering we would value a short call on:\n- whether a membership concierge in that position can register, the base commission and when it is paid;\n- who contracts with and takes payment from the guest, and who refunds if an owner cancels;\n- how commission is protected if a member later contacts you directly;\n- whether your unbranded website may be shared with members.\n\nOur member platform has no booking integrations, so requests would come to your villa specialists by email or phone.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "f1-experiences",
+      "organization": "F1 Experiences (QuintEvents International)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nThe Miami Grand Prix, from 30 April to 2 May 2027, is likely to be among the first requests we receive, and some members will ask about Monaco and other races on the calendar as well. Your Reseller Programme lists VIP concierge services among the businesses it works with, so we would like to learn whether Biluxr could qualify once we open.\n\nWe are not asking for an allocation now. We would welcome a call with an Event Sales Specialist covering:\n- how resellers are approved, and whether a pre-launch company can apply;\n- whether the programme works on commission or net pricing, and who takes payment from the guest;\n- refund handling if an event changes;\n- when 2027 packages are released to resellers;\n- the rules for describing your packages to members, and for combining them with stays and transport we arrange separately.\n\nOur member platform has no booking integrations, so orders would be placed with your team directly.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "suppliers",
+      "source_id": "context-travel",
+      "organization": "Context Travel (Context Walks, LLC)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nWhen members travel to Rome or Paris, many will want a private half or full day with a guide who knows the subject deeply, rather than a large group. Your private tours, transparent online pricing and published advisor commission are why we are writing to Context before we create an advisor account.\n\nWe are establishing a host-agency affiliation and do not yet hold an IATA or industry number. Before we sign up, we would value a short exchange on:\n- whether Biluxr can register now with its own accounts-payable contact, or should wait for the host affiliation;\n- when commission is paid, and whether it applies to car and boat services added to a private tour;\n- whether Miami is on your list, since we see New York and Washington;\n- the best route for custom requests that fall outside listed tours.\n\nOur member platform has no booking integrations, so we would book through your website or your assisted booking request form.\n\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "the-setai-miami-beach",
+      "organization": "The Setai, Miami Beach",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Sales team,\n\nWe noticed that The Setai keeps separate desks for sales, groups, events and concierge, alongside a Les Clefs d'Or concierge team. For a concierge business that is a good sign: requests reach the right person quickly.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For each member we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. Ahead of that, we would like to understand how The Setai works with advisors, and whether a direct arrangement could include member recognition, upgrades to Ocean or Art Deco suites when available, flexible arrival and departure, and reservations at Jaya, Japón, Ocean Grill and the spa arranged with your concierge before arrival.\n\nAs we prepare to open, we are not asking for any commitment, only an introductory conversation. Would someone from sales have twenty minutes in the coming weeks?\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "acqualina-resort",
+      "organization": "Acqualina Resort & Residences",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Mauro Pinho,\n\nI am writing to you as Acqualina's published group sales contact; if leisure partnerships sit with a colleague, I would be grateful if you could forward this.\n\nAcqualina's 4.5 beachfront acres and 400 feet of coastline, with residences, Avra and Il Mulino on property and a policy of hosting only one wedding at a time, suit the families and longer stays we expect to plan in Sunny Isles Beach.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for each member through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. With Acqualina, we would like to discuss member recognition and amenities, upgrades when available, coordination with Acqualina Spa and Acqua Experiences ahead of arrival, and referrals for private celebrations and family events.\n\nAn introductory call to learn how Acqualina prefers to work with advisors would be very welcome; we are not asking for any commitment at this stage.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "the-boca-raton",
+      "organization": "The Boca Raton",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Leisure Sales team,\n\nYour Travel Advisors page is one of the most practical we have found in South Florida. The sample itineraries for the Tower, Beach Club, Yacht Club and Cloister, and the note to ask leisure sales about connecting suites, are exactly what a concierge needs when planning a family stay.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For each member we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing now, so we are starting conversations with properties early. For The Boca Raton, we would like to discuss member recognition on arrival, preferred amenities such as upgrades or flexible check-in and check-out when available, and a direct line to your team for the dining, cabana, boat charter and golf reservations your page recommends booking ahead.\n\nWe would value a short call to understand how you prefer to work with advisors and what members could receive; nothing here asks for a commitment.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "faena-hotel-miami-beach",
+      "organization": "Faena Hotel Miami Beach",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Special Events team,\n\nI am writing to this address because it is the one Faena publishes for Miami Beach events; if leisure or partnership sales sits with a colleague, I would be grateful if you could pass this on.\n\nFaena is unusual in South Florida in bringing a hotel, the Faena Theater and the Faena Forum together under one owner. For our members, that means a stay, a performance and a private event could be arranged in one conversation.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. With Faena, we would like to explore member recognition and amenities on stays, preferred access to Faena Theater performances, and a referral arrangement for private events at the Forum or elsewhere in the district.\n\nAn introductory call to learn how you prefer to work with advisors and event referrers would be very welcome; we are not asking for any commitment at this stage.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "pier-sixty-six",
+      "organization": "Pier Sixty-Six Hotel & Marina",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Pier Sixty-Six team,\n\nFew resorts in South Florida can berth a yacht of up to 400 feet a short walk from the guest rooms. Your 164-slip marina, alongside Calusso, Sotogrande and Zenova Spa, makes Pier Sixty-Six a natural base for members who arrive by sea or start a charter in Fort Lauderdale.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for each member. We do not own or operate vessels; charters are arranged through established brokers and operators.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. For Pier Sixty-Six, we would like to discuss member recognition and amenities on stays, coordination with the marina for members' yachts or charters, and a referral arrangement for private events through your meetings and weddings teams.\n\nCould we arrange a short call with someone in sales to learn how you prefer to work with advisors? We are not asking for any commitment at this stage.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "the-breakers-palm-beach",
+      "organization": "The Breakers Palm Beach",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Breakers team,\n\nThe Breakers has been family-owned since it was founded in 1896, and it is one of very few resorts that keeps meetings, weddings and celebrations, and event production in-house. For a concierge planning a family stay that becomes a celebration, having those teams under one roof is valuable.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members through one relationship.\n\nHotel bookings will be made through a travel-advisor (host agency) affiliation that we are establishing. We would like to understand how The Breakers works with advisors, and whether members could receive recognition and amenities on arrival, upgrades on availability, consideration for the Flagler Club, and help with golf, beach club and dining reservations before they arrive. We would also like to discuss referrals to your weddings and celebrations team.\n\nCould you direct this to the right person in leisure sales for a short introductory call? We are not asking for any commitment at this stage.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "villazzo",
+      "organization": "Villazzo",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Villazzo reservations team,\n\nVillazzo's idea of a villa with hotel service, with butler, private dining, housekeeping and transfers arranged around the house, answers a request we expect often: a group that wants a home in Miami Beach rather than a suite, without giving up service. Villa Paloma is a good example.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members. We do not own villas.\n\nWe would like to discuss a referral arrangement for Villazzo's Miami Beach villas: a negotiated commission on stays booked through us, and an agreed way of coordinating guest services so that members are not asked for the same details twice. We would also want to settle where your team and ours each lead, since both of us offer concierge services.\n\nWould you have time for a short introductory call? Nothing here asks for a commitment.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "groot-hospitality",
+      "organization": "Groot Hospitality",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Groot Hospitality team,\n\nYour private events form covers Gekkō, Komodo, Papi Steak, LIV and Casadonna in one place. Those venues account for a large share of the dinner and evening requests a Miami concierge receives, so a single relationship with your team would be very practical.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate dining and evenings out alongside stays, private aviation, yachts and chauffeured transport.\n\nWe would like to propose a dedicated reservations relationship across the Miami venues: a named contact for member reservations and tables, agreed handling for requests during the busiest weeks of the year, and referrals for private dinners and buyouts. We are not asking for paid placement, and any referral terms would be agreed in writing first.\n\nWe would value a short call to understand how Groot prefers to work with concierge partners.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "latelier-joel-robuchon-miami",
+      "organization": "L'Atelier de Joël Robuchon Miami (The Bastion Collection, incl. Le Jardinier)",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Bastion Collection events team,\n\nL'Atelier de Joël Robuchon was again listed with two stars in the 2026 Florida guide, and your group dining page makes a point we liked: every private booking gets a dedicated coordinator. We also noticed on the Le Jardinier site that your team caters on private jets and yachts.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate dining alongside stays, aviation, yachts, chauffeured transport and experiences, so one member request often spans several of these.\n\nWe would like to propose a dedicated reservations relationship with the Bastion team covering L'Atelier and Le Jardinier: one named contact for member reservations, an agreed way to handle requests at short notice, and referrals for buyouts, group dinners and at-home or onboard catering. We are not asking for paid placement, and we would agree any referral terms in writing first.\n\nA short conversation to understand how you work with concierge partners would be very helpful.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "providers",
+      "source_id": "tropic-ocean-airways",
+      "organization": "Tropic Ocean Airways",
+      "reviewed_on": "2026-12-11",
+      "body": "Dear Tropic Ocean Airways team,\n\nYour partners page invites businesses to become a Preferred Partner and co-market with you, and the list already runs from Baker's Bay and Little Palm Island to yacht brokers. Seaplane flights from the Miami Seaplane Base and Fort Lauderdale to the Bahamas and the Keys, with plane-to-boat transfers, are something few members will have tried.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. We coordinate private aviation alongside stays, yachts, chauffeured transport, dining and experiences. We do not operate aircraft or act as an air carrier: flights are booked with the operator, who keeps operational control.\n\nWe would like to discuss becoming a Preferred Partner: introducing members to private seaplane charters and scheduled flights, coordinating plane-to-boat transfers with the yacht side of a trip, and agreeing in writing how referrals are recognised and what members could receive, such as priority on charter requests.\n\nWould your team have time for a short introductory call? Nothing here asks for a commitment.\n\nKind regards,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Removed the disclaimer about having no partnerships or volume; the close now asks only for a conversation, with no commitment.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "related-group",
+      "organization": "Related Group",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nI am writing to Related Group's condominium team because you are bringing several towers to buyers at once: The St. Regis Residences, Casa Bella by B&B Italia and Baccarat Residences. Each will hand keys to people who are new to the building, and often new to Miami.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore whether a founding Biluxr membership could be offered to qualified buyers as a developer-funded part of your closing or move-in programme: one relationship for move-in day transport, dining, stays for visiting family and the trips that follow. It would sit alongside each building's own residential services, not replace them. In return, we would introduce people who join Biluxr and are looking for a Miami residence to your sales teams, with their consent.\n\nCould you point me to the right person for a short conversation? There is nothing to commit to or sign at this stage.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "cipriani-residences-miami",
+      "organization": "Cipriani Residences Miami",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nYour site says vertical construction is complete and occupancy is planned for summer 2027. With 397 residences handing over on a known timeline, many buyers will be arranging a move, guests and a first season in Miami within the same few months.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a buyer-membership programme: the developer offering a founding Biluxr membership to qualified buyers as part of move-in, so each household has one relationship for transport, dining, stays for visiting family and travel during the first months. It would complement the building's own services rather than overlap them. We would also introduce people who join Biluxr and are looking in Brickell to your sales team, with their consent.\n\nCould you point me to the person who plans the buyer move-in experience? A short meeting at the sales gallery would suit us, and nothing here requires a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "four-seasons-private-residences-coconut-grove",
+      "organization": "Four Seasons Private Residences Coconut Grove (2699 Coconut Grove)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nWith 70 waterfront homes on Biscayne Bay, 2699 Coconut Grove will have a small group of owners, many of them settling into Coconut Grove for the first time. Inside the building they will have its own residential services; we are interested in what happens beyond the front door.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore whether the developer would offer a founding Biluxr membership to qualified buyers at closing: one relationship for move-in day transport, dining, stays for visiting family and the travel that follows. It would complement the residence services rather than duplicate them. In return, we would introduce people who join Biluxr and are looking for a home in the Grove to your team, with their consent.\n\nWould a short meeting at the sales gallery be possible? Nothing here asks for a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "one-sothebys-international-realty",
+      "organization": "ONE Sotheby's International Realty",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nYour relocation page describes a settling-in stage, with vendor referrals and move-in coordination, for families moving to Florida's east coast. That is the moment we were built for.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to be one of the resources your relocation team can mention once a family has the keys: someone to coordinate their transport, dining, guests' stays and travel through the first months. In return, people who join Biluxr and want to buy or sell would be introduced to your advisors, with their consent. Because referral payments involving brokerages are restricted, we propose this as an unpaid introduction relationship unless counsel on both sides agrees otherwise.\n\nWould your relocation lead have time for a short call? There is nothing to sign or commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "bessemer-trust-miami-palm-beach",
+      "organization": "Bessemer Trust (Miami and Palm Beach)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nBessemer's Miami and Palm Beach teams serve families across their financial lives. When a family moves to Florida, there is also a practical layer, travel, transport, dining and guests, that advisors are sometimes asked about.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to be a resource your client teams could mention when a family asks for help with that practical layer. We understand that advisers and trust companies limit gifts and paid referrals, so we propose an unpaid relationship: no fees, no client data shared, and introductions only when a family asks and consents.\n\nWould someone in the Miami office be open to a short conversation? There is nothing to commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "northrop-and-johnson",
+      "organization": "Northrop & Johnson",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nYour Fort Lauderdale and Palm Beach teams handle yacht sales and charter management for clients who often spend part of the year in South Florida. Around every charter or delivery there are arrangements on shore: cars, tables, guests' stays and flights.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members as one relationship. We do not operate aircraft or vessels and we are not a direct air carrier: flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal relationship. When a Biluxr member wants to charter or buy a yacht, we would introduce them to your brokers, with their consent. When your clients want help ashore in South Florida, your team could mention Biluxr. Any commercial terms would follow Florida's yacht broker rules, and we would review them with counsel before agreeing anything.\n\nWould someone in the Fort Lauderdale office have time for a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "jet-linx-boca-raton-miami",
+      "organization": "Jet Linx (Boca Raton and Miami bases)",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nYour Boca Raton and Miami base teams look after Jet Card Members and aircraft owners when they fly. Much of what those clients need happens either side of the flight: the car at the ramp, dinner that evening, a stay for the weekend.\n\nBiluxr is a private membership concierge founded in Miami, serving South Florida first. We are preparing to open, by invitation, to a small founding group of households. We coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences for members as one relationship. We do not operate aircraft or vessels and we are not a direct air carrier: flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal introduction relationship. When a Biluxr member asks about flying privately on a regular basis, we would introduce them to your base, with their consent. When one of your clients wants help on the ground, your team could mention Biluxr. Any commercial terms would follow the rules that apply to air charter, and we would review them with counsel first.\n\nWould someone at the base have time for a short conversation? There is nothing to commit to.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "chief-of-staff-network",
+      "organization": "Chief of Staff Network",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nChief of Staff Network has grown a community of more than 900 chiefs of staff, and has hosted meetups in Miami. Many of your members quietly carry their principal's personal logistics: travel, cars, dinners, guests.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to offer a short, practical session for the Miami community on handing off principals' personal logistics, from briefing to confirmation, with no sales pitch. We would also like to understand how partnerships with the network work and whether there is a fit.\n\nWould the partnerships team be open to a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "the-collection-coral-gables",
+      "organization": "The Collection",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nThe Collection's showrooms, from Coral Gables to Ferrari of Miami on Biscayne Boulevard, see many buyers who have just moved to South Florida and are setting up a new life along with a new car.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a reciprocal relationship at group level. When a Biluxr member wants to buy or lease a car, we would introduce them to the right showroom, with their consent. Your client teams could mention Biluxr to new owners who ask for help with travel, dining or guests. Later, if it suits you, we could discuss a founding membership as part of a delivery for selected owners.\n\nWould the right person have time for a short call? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    },
+    {
+      "set": "referrals",
+      "source_id": "the-bath-club-miami-beach",
+      "organization": "The Bath Club",
+      "reviewed_on": "2026-12-11",
+      "body": "Hello,\n\nThe Bath Club's members live much of their Miami Beach life around the club. Beyond its doors, they still have flights, cars, other tables and guests to arrange.\n\nBiluxr is a private membership concierge founded in Miami. We are preparing to open, by invitation, to a small founding group of households. For members we coordinate stays, private aviation, yachts, chauffeured transport, dining and experiences, as one relationship. We do not operate aircraft or vessels; flights are arranged through licensed operators and established brokers.\n\nWe would like to explore a quiet, reciprocal relationship. Your membership office could mention Biluxr to members who ask for help beyond the club. People who join Biluxr and would like to join a private club in Miami Beach would be introduced to your membership office, with their consent, and without any fee. We would never market to your members directly.\n\nWould someone on your team be open to a short conversation? Nothing here needs a commitment.\n\nWith thanks,\n{{sender_name}}\n{{sender_title}}, Biluxr\n{{sender_postal_address}}\n\nIf you would rather not hear from us, reply and we will not write again.",
+      "changes": [
+        "Pre-launch status stated once, as preparing to open by invitation, instead of repeated statements of what Biluxr lacks.",
+        "Shortened the operator disclaimer to the part that matters: Biluxr does not operate aircraft or vessels.",
+        "Signature carries the company's postal address ({{sender_postal_address}}), required in commercial email; approval is impossible until it is filled."
+      ]
+    }
+  ]
+}

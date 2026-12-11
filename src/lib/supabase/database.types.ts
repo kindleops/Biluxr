@@ -2343,6 +2343,9 @@ export type Database = {
           owner_label: string | null;
           rank: number | null;
           brief: Json;
+          follow_up_authorized_by: string | null;
+          follow_up_authorized_at: string | null;
+          follow_up_authorization_note: string | null;
         };
         Insert: {
           id?: string;
@@ -2371,6 +2374,9 @@ export type Database = {
           owner_label?: string | null;
           rank?: number | null;
           brief?: Json;
+          follow_up_authorized_by?: string | null;
+          follow_up_authorized_at?: string | null;
+          follow_up_authorization_note?: string | null;
         };
         Update: {
           id?: string;
@@ -2399,6 +2405,9 @@ export type Database = {
           owner_label?: string | null;
           rank?: number | null;
           brief?: Json;
+          follow_up_authorized_by?: string | null;
+          follow_up_authorized_at?: string | null;
+          follow_up_authorization_note?: string | null;
         };
         Relationships: [
           {
@@ -2427,6 +2436,13 @@ export type Database = {
             columns: ["draft_id"];
             isOneToOne: false;
             referencedRelation: "partnership_drafts";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "outreach_messages_follow_up_authorized_by_fkey";
+            columns: ["follow_up_authorized_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
           {
@@ -4138,6 +4154,7 @@ export type Database = {
           approved_by: string | null;
           approved_at: string | null;
           created_at: string;
+          postal_address: string | null;
         };
         Insert: {
           id?: string;
@@ -4148,6 +4165,7 @@ export type Database = {
           approved_by?: string | null;
           approved_at?: string | null;
           created_at?: string;
+          postal_address?: string | null;
         };
         Update: {
           id?: string;
@@ -4158,6 +4176,7 @@ export type Database = {
           approved_by?: string | null;
           approved_at?: string | null;
           created_at?: string;
+          postal_address?: string | null;
         };
         Relationships: [
           {
@@ -4294,6 +4313,7 @@ export type Database = {
         };
         Returns: string;
       };
+      authorize_follow_up: { Args: { p_message: string; p_note: string }; Returns: undefined };
       card_transition_allowed: {
         Args: {
           from_status: Database["public"]["Enums"]["card_status"];
@@ -4539,7 +4559,7 @@ export type Database = {
         Returns: boolean;
       };
       reserve_ai_budget: {
-        Args: { p_feature: string; p_model: string; p_worst_micros: number };
+        Args: { p_actor: string; p_feature: string; p_model: string; p_worst_micros: number };
         Returns: number;
       };
       settle_ai_usage: {

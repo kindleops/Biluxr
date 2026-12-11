@@ -203,9 +203,13 @@ export async function partnerCredentials(identity: Identity): Promise<PartnerCre
 export async function aiLedger(): Promise<AiLedgerRepository | null> {
   const mode = dataMode();
   if (mode === "supabase") {
-    const { supabaseServer } = await import("@/lib/supabase/server");
+    const { supabaseAdmin, supabaseServer } = await import("@/lib/supabase/server");
     const { SupabaseAiLedger } = await import("@/lib/supabase/ops/launch");
-    return new SupabaseAiLedger(await supabaseServer());
+    const session = await supabaseServer();
+    // Reservations are made by the server for the verified person, never by
+    // the person's own client (see migration 20261215000100).
+    const { data } = await session.auth.getUser();
+    return new SupabaseAiLedger(session, supabaseAdmin(), data.user?.id ?? null);
   }
   if (mode === "demo") {
     const { DemoAiLedger } = await import("@/lib/demo/ops/launch");

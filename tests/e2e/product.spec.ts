@@ -164,8 +164,10 @@ test.describe("keyboard", () => {
     await page.keyboard.press("q");
     await expect(page).toHaveURL(/\/command$/);
     await page.waitForLoadState("networkidle");
-    await page.keyboard.press("j");
+    // The URL can change before the queue renders; wait for rows before moving through them.
     const first = page.locator("[data-nav-row]").first();
+    await expect(first).toBeVisible();
+    await page.keyboard.press("j");
     await expect(first).toBeFocused();
     await page.keyboard.press("j");
     await expect(page.locator("[data-nav-row]").nth(1)).toBeFocused();
@@ -216,6 +218,8 @@ test.describe("Command", () => {
       "/command/activation",
       "/command/payments",
       "/command/partnerships/outreach/batches",
+      "/command/partnerships/review",
+      "/command/partnerships/distribution/fora",
       "/command/agents",
       "/command/settings",
     ]) {
@@ -675,6 +679,30 @@ test.describe("Phase V commercial activation", () => {
     await set.getByLabel("To rank").fill(rank);
     await set.getByRole("button", { name: /Import/ }).click();
     await expect(page.getByTestId("commitment").first()).toContainText("Information request only");
+  });
+});
+
+test.describe("Phase VI review", () => {
+  test("the founder sees all 31 messages with six separate permissions", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/partnerships/review");
+    await expect(page.getByTestId("review-summary")).toContainText("Prepared31");
+    await expect(page.getByTestId("permission-kinds").getByRole("listitem")).toHaveCount(6);
+    await expect(page.getByTestId("review-batch1-suppliers").locator(":scope > li")).toHaveCount(
+      11,
+    );
+    await expect(page.getByTestId("review-batch1-providers").locator(":scope > li")).toHaveCount(
+      10,
+    );
+    await expect(page.getByTestId("review-batch1-referrals").locator(":scope > li")).toHaveCount(
+      10,
+    );
+    await expect(page.getByTestId("plays").first().locator(":scope > li")).toHaveCount(5);
+    // No message is blocked by a quality check.
+    await expect(page.getByTestId("review-summary")).toContainText("Blocked by a check0");
   });
 });
 

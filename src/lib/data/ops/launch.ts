@@ -112,7 +112,7 @@ export interface AiBudget {
   calls: number;
 }
 
-export type AiOutcome = "ok" | "error" | "refused_budget" | "refused_rate" | "reserved";
+export type AiOutcome = "ok" | "error" | "refused_budget" | "refused_rate" | "reserved" | "expired";
 
 export interface AiUsageEntry {
   feature: string;

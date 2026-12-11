@@ -8,7 +8,7 @@ import { memberCredentials } from "@/lib/data";
 import { env, isProduction } from "@/lib/env";
 import { failure } from "@/lib/forms/results";
 import type { FormState } from "@/lib/forms/state";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitMessage, takeRateLimit } from "@/lib/rate-limit";
 import {
   assertModeAllowed,
   createCheckoutSession,
@@ -29,8 +29,12 @@ export interface CodeState extends FormState {
  */
 export async function issueCodeAction(_: CodeState, form: FormData): Promise<CodeState> {
   const identity = await requireMember();
-  if (!(await rateLimit(`credential-issue:${identity.userId}`, 10, 60 * 60_000)))
-    return { status: "error", message: "Too many codes this hour. Please try again later." };
+  const issueLimit = await takeRateLimit(`credential-issue:${identity.userId}`, 10, 60 * 60_000);
+  if (!issueLimit.ok)
+    return {
+      status: "error",
+      message: rateLimitMessage(issueLimit, "Too many codes this hour. Please try again later."),
+    };
   const benefit = String(form.get("benefitId") ?? "");
   const shareName = form.get("shareName") === "on";
   try {
@@ -72,8 +76,15 @@ export async function revokeCodeAction(_: FormState, form: FormData): Promise<Fo
  */
 export async function payInvoiceAction(_: FormState, form: FormData): Promise<FormState> {
   const identity = await requireMember();
-  if (!(await rateLimit(`checkout:${identity.userId}`, 10, 10 * 60_000)))
-    return { status: "error", message: "Too many attempts. Wait a few minutes and try again." };
+  const checkoutLimit = await takeRateLimit(`checkout:${identity.userId}`, 10, 10 * 60_000);
+  if (!checkoutLimit.ok)
+    return {
+      status: "error",
+      message: rateLimitMessage(
+        checkoutLimit,
+        "Too many attempts. Wait a few minutes and try again.",
+      ),
+    };
   const invoiceId = String(form.get("invoiceId") ?? "");
   let url: string;
   try {

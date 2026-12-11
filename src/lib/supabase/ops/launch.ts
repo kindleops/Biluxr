@@ -1,4 +1,5 @@
 import "server-only";
+import { findInRegistry } from "@/lib/outreach/registry";
 import type {
   AiBudget,
   AiLedgerRepository,
@@ -220,14 +221,22 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
     );
     const skipped: ImportResult["skipped"] = [];
     let imported = 0;
+    // The registry: one relationship per organization (research reference first, then name).
+    const registry = ok(
+      await this.db.from("partnership_prospects").select("id, organization, research_ref"),
+    ).map((r) => ({ id: r.id, organization: r.organization, researchRef: r.research_ref }));
     for (const d of drafts) {
-      const found = await this.db
-        .from("partnership_prospects")
-        .select("id")
-        .eq("research_ref", d.prospectRef)
-        .maybeSingle();
-      if (found.error) fail(found.error);
-      let prospectId = found.data?.id;
+      const existing = findInRegistry(registry, d);
+      let prospectId = existing?.id;
+      if (existing && !existing.researchRef) {
+        // Found by name: record where the research came from.
+        const linked = await this.db
+          .from("partnership_prospects")
+          .update({ research_ref: d.prospectRef })
+          .eq("id", existing.id);
+        if (linked.error) fail(linked.error);
+        existing.researchRef = d.prospectRef;
+      }
       if (!prospectId) {
         prospectId = ok(
           await this.db
@@ -239,11 +248,12 @@ export class SupabaseLaunchOps implements LaunchOpsRepository {
               contact_email: d.recipientEmail,
               contact_role: d.decisionMakerRole,
               value_hypothesis: d.whySelected.slice(0, 2000) || null,
-              source: `research/phase4 (${d.set})`,
+              source: `Prepared outreach (${d.set})`,
             })
             .select("id")
             .single(),
         ).id;
+        registry.push({ id: prospectId, organization: d.organization, researchRef: d.prospectRef });
       }
       const { error } = await this.db.from("outreach_messages").insert({
         prospect_id: prospectId,
@@ -455,7 +465,21 @@ export class SupabasePartnerCredentials implements PartnerCredentialRepository {
 }
 
 export class SupabaseAiLedger implements AiLedgerRepository {
-  constructor(private db: BiluxrSupabase) {}
+  /**
+   * `db` is the person's session (reads the budget as staff); `admin` is the
+   * service role, the only role that may reserve or settle; `actor` is the
+   * verified person the reservation is made for.
+   */
+  constructor(
+    private db: BiluxrSupabase,
+    private admin: BiluxrSupabase | null = null,
+    private actor: string | null = null,
+  ) {}
+
+  private service(): BiluxrSupabase {
+    if (!this.admin || !this.actor) throw new Error("AI ledger unavailable");
+    return this.admin;
+  }
 
   async budget(): Promise<AiBudget> {
     const { data, error } = await this.db.rpc("ai_budget_status");
@@ -469,7 +493,8 @@ export class SupabaseAiLedger implements AiLedgerRepository {
   }
 
   async reserve(feature: string, model: string, worstMicros: number): Promise<number | null> {
-    const { data, error } = await this.db.rpc("reserve_ai_budget", {
+    const { data, error } = await this.service().rpc("reserve_ai_budget", {
+      p_actor: this.actor!,
       p_feature: feature,
       p_model: model,
       p_worst_micros: Math.max(1, Math.ceil(worstMicros)),
@@ -482,7 +507,7 @@ export class SupabaseAiLedger implements AiLedgerRepository {
     reservation: number,
     e: Omit<AiUsageEntry, "feature" | "outcome"> & { outcome: "ok" | "error" },
   ): Promise<void> {
-    const { error } = await this.db.rpc("settle_ai_usage", {
+    const { error } = await this.service().rpc("settle_ai_usage", {
       p_id: reservation,
       p_model: e.model,
       p_input: e.inputTokens,

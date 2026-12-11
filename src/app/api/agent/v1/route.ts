@@ -1,7 +1,7 @@
 import { AGENT_TOOLS } from "@/lib/agents/tools";
 import { agentGateway } from "@/lib/data";
 import { env } from "@/lib/env";
-import { rateLimit } from "@/lib/rate-limit";
+import { takeRateLimit } from "@/lib/rate-limit";
 
 /**
  * The agent API. An agent authenticates with its own bearer token (never a
@@ -29,8 +29,11 @@ export async function GET() {
 export async function POST(request: Request) {
   if (!env.agentApiEnabled()) return off();
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!(await rateLimit(`agent:${ip}`, 120, 60_000)))
-    return json({ ok: false, error: "Slow down." }, 429);
+  const limit = await takeRateLimit(`agent:${ip}`, 120, 60_000);
+  if (!limit.ok)
+    return limit.reason === "unavailable"
+      ? json({ ok: false, error: "Temporarily unavailable. Retry later." }, 503)
+      : json({ ok: false, error: "Slow down." }, 429);
 
   const auth = request.headers.get("authorization") ?? "";
   const token = /^Bearer\s+(bxa_[0-9a-f]{64})$/i.exec(auth)?.[1];

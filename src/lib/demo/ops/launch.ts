@@ -1,4 +1,5 @@
 import "server-only";
+import { findInRegistry } from "@/lib/outreach/registry";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type {
   AiBudget,
@@ -247,7 +248,8 @@ export class DemoLaunchOps implements LaunchOpsRepository {
     const skipped: ImportResult["skipped"] = [];
     let imported = 0;
     for (const d of drafts) {
-      let p = this.s.prospects.find((x) => x.researchRef === d.prospectRef);
+      let p = findInRegistry(this.s.prospects, d);
+      if (p && !p.researchRef) p.researchRef = d.prospectRef;
       if (!p) {
         p = {
           ...structuredClone(this.s.prospects[0]!),
@@ -341,7 +343,12 @@ export class DemoLaunchOps implements LaunchOpsRepository {
       const fill = (t: string) =>
         t
           .replaceAll("{{sender_name}}", s.displayName)
-          .replaceAll("{{sender_title}}", s.title ?? "Biluxr");
+          .replaceAll("{{sender_title}}", s.title ?? "Biluxr")
+          // No address: the placeholder stays and approval is refused.
+          .replaceAll(
+            "{{sender_postal_address}}",
+            s.postalAddress?.trim() || "{{sender_postal_address}}",
+          );
       m.senderId = s.id;
       m.subject = fill(m.subject);
       m.body = fill(m.body);
@@ -668,6 +675,10 @@ export class DemoAiLedger implements AiLedgerRepository {
   /** Synchronous check-and-push: no await between them, so no race. */
   async reserve(feature: string, model: string, worstMicros: number): Promise<number | null> {
     const month = new Date().toISOString().slice(0, 7);
+    // Mirrors the database: an abandoned reservation expires at its worst case.
+    const stale = Date.now() - 15 * 60_000;
+    for (const e of this.state.entries)
+      if (e.outcome === "reserved" && Date.parse(e.at) < stale) e.outcome = "expired";
     const spent = this.state.entries
       .filter((e) => e.at.startsWith(month))
       .reduce((sum, e) => sum + e.costMicros, 0);

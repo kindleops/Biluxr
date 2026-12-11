@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitMessage, takeRateLimit } from "@/lib/rate-limit";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { publicRepository } from "@/lib/data";
@@ -29,8 +29,11 @@ export default async function VerifyPage({
   const wellFormed = CARD_SERIAL.test(serial);
   // Serials are short; limit lookups per address so they cannot be enumerated.
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const limited =
-    Boolean(serial && wellFormed) && !(await rateLimit(`verify:${ip}`, 20, 10 * 60_000));
+  const check =
+    serial && wellFormed
+      ? await takeRateLimit(`verify:${ip}`, 20, 10 * 60_000)
+      : { ok: true as const };
+  const limited = !check.ok;
   const repo = serial && wellFormed && !limited ? await publicRepository() : null;
   const result = repo ? await repo.verifyCredential(serial).catch(() => null) : null;
 
@@ -73,7 +76,10 @@ export default async function VerifyPage({
           <div role="status" aria-live="polite" className="mt-12 border-t border-white/10 pt-8">
             {limited ? (
               <p className="text-body text-bone-300">
-                Too many checks from this connection. Please try again in a few minutes.
+                {rateLimitMessage(
+                  check,
+                  "Too many checks from this connection. Please try again in a few minutes.",
+                )}
               </p>
             ) : !wellFormed ? (
               <p className="text-body text-bone-300">

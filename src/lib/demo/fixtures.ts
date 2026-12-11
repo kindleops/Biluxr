@@ -1665,6 +1665,7 @@ export function createDemoStore(now: Date = new Date()): DemoStore {
     email: "rhea@biluxr.example",
     status: "approved",
     approvedAt: at(-24 * 45),
+    postalAddress: "100 Example Way, Suite 1, Miami, FL 33131 (fictional demo address)",
   };
   const senders: SenderIdentity[] = [
     senderRhea,

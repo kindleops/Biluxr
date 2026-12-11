@@ -37,14 +37,25 @@ function pick(file, organizations) {
   });
 }
 
+// Phase VI final review: reviewed bodies replace the prepared drafts, with the changes recorded.
+const REVIEW = new Map(
+  read("research/phase6/batch-one-review.json").records.map((r) => [r.source_id, r]),
+);
+
 function finalize(records, queue, commitment) {
-  return records.map((r, i) => ({
-    ...r,
-    queue: r.queue ?? queue,
-    rank: i + 1,
-    track: "informational",
-    financial_commitment: r.financial_commitment ?? commitment,
-  }));
+  return records.map((r, i) => {
+    const review = REVIEW.get(r.source_id);
+    if (!review) throw new Error(`no Phase VI review for ${r.organization}`);
+    return {
+      ...r,
+      body: review.body,
+      queue: r.queue ?? queue,
+      rank: i + 1,
+      track: "informational",
+      financial_commitment: r.financial_commitment ?? commitment,
+      review: { reviewed_on: review.reviewed_on, changes: review.changes },
+    };
+  });
 }
 
 // ── Suppliers: 3 hospitality, 1 Blacklane, 3 aviation, 2 residences, 2 experiences ──

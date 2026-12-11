@@ -7,6 +7,7 @@
  * it being on the list at all. Answers are computed from the recorded status,
  * so an item drops off every question the moment the founder records it done.
  */
+import { permissionsFor, type PermissionKind } from "@/lib/outreach/permissions";
 import { ACTIVATION_ITEMS, founderSequence, type ActivationView } from "./activation";
 
 export interface ItemFacts {
@@ -34,6 +35,11 @@ export const ITEM_FACTS: Record<string, ItemFacts> = {
   "hospitality-route": {
     spends: false,
     evidence: "research/phase5/hospitality-decision.md (Fora 70, DL 50, GTN 49)",
+  },
+  "second-reviewer": {
+    spends: false,
+    evidence:
+      "outreach_messages_before_write refuses approval by the drafter, administrators included (Phase VI)",
   },
   "sender-identity": {
     spends: false,
@@ -219,4 +225,62 @@ export function decisionAnswers(view: readonly ActivationView[]) {
 /** Every activation item has decision facts (checked by a unit test). */
 export function missingFacts(): string[] {
   return ACTIVATION_ITEMS.map((i) => i.id).filter((id) => !ITEM_FACTS[id]);
+}
+
+// ── Phase VI: the consolidated decision sheet ──────────────────────────────
+
+export interface DecisionRow {
+  id: string;
+  action: string;
+  why: string;
+  recommendation: string;
+  cost: string;
+  spending: boolean;
+  contractual: boolean;
+  legal: boolean;
+  blocksLaunch: boolean;
+  link: { label: string; href: string } | null;
+  status: ActivationView["status"];
+  permissions: PermissionKind[];
+  /** What must be known or done first; empty when the founder can authorize it now. */
+  needs: string[];
+}
+
+/**
+ * Every open Activation Desk item as one row, split into what the founder can
+ * authorize now and what needs information (a dependency or counsel) first.
+ */
+export function decisionSheet(view: readonly ActivationView[]) {
+  const order = new Map(founderSequence().map((i, n) => [i.id, n]));
+  const titles = new Map(view.map((v) => [v.id, v.title]));
+  const rows: DecisionRow[] = view
+    .filter((v) => !settled(v))
+    .sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0))
+    .map((v) => {
+      const f = factsFor(v.id);
+      const permissions = permissionsFor(v.id);
+      const needs = [
+        ...v.waitingOn.map((id) => `After: ${titles.get(id) ?? id}`),
+        ...(f.counsel ? ["Counsel's view first"] : []),
+      ];
+      return {
+        id: v.id,
+        action: v.title,
+        why: v.why,
+        recommendation: v.nextAction,
+        cost: v.cost,
+        spending: f.spends,
+        contractual: permissions.includes("terms") || permissions.includes("signature"),
+        legal: Boolean(f.counsel),
+        blocksLaunch: v.blocksLaunch,
+        link: v.link ?? null,
+        status: v.status,
+        permissions,
+        needs,
+      };
+    });
+  return {
+    now: rows.filter((r) => r.needs.length === 0),
+    needsInfo: rows.filter((r) => r.needs.length > 0),
+  };
 }

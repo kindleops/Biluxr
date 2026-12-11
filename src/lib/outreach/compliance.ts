@@ -9,7 +9,8 @@ import { BANNED_WORDS } from "@/lib/brand/banned-words";
 export { BANNED_WORDS };
 
 export const OPT_OUT_PATTERN = /(rather not hear|unsubscribe|opt out|not write again)/i;
-const SENDER_TOKEN = /\{\{\s*sender_(name|title)\s*\}\}/g;
+const SENDER_TOKEN = /\{\{\s*sender_(name|title|postal_address)\s*\}\}/g;
+const ADDRESS_TOKEN = /\{\{\s*sender_postal_address\s*\}\}/;
 const ANY_TOKEN = /\{\{[^}]*\}\}/;
 
 /** Claims Biluxr cannot make yet (see research/phase4/FACTS.md). */
@@ -103,7 +104,11 @@ export function complianceChecks(m: ComplianceInput): ComplianceItem[] {
       label: "Approved sender assigned",
       ok: !senderTokens && m.senderApproved !== false,
       severity: "blocker",
-      detail: senderTokens ? "Assign a sender to fill the signature" : undefined,
+      detail: senderTokens
+        ? ADDRESS_TOKEN.test(text) && !/\{\{\s*sender_(name|title)\s*\}\}/.test(text)
+          ? "The sender identity has no postal address; add one before approving"
+          : "Assign a sender to fill the signature"
+        : undefined,
     },
     {
       key: "claims",
@@ -135,7 +140,7 @@ export function complianceChecks(m: ComplianceInput): ComplianceItem[] {
     {
       key: "postal_address",
       label: "Business postal address in the signature",
-      ok: /\b\d{2,6}\s+\w+.*\b(FL|Florida)\b\s*\d{5}/.test(m.body),
+      ok: /\b\d{2,6}\s+\w+.*\b(FL|Florida)\b\s*\d{5}/.test(m.body) || ADDRESS_TOKEN.test(m.body),
       severity: "check",
       detail: "Required in commercial email; add it to the sender's signature",
     },

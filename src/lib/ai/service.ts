@@ -17,6 +17,13 @@ import { costMicros, worstCaseMicros } from "./pricing";
  *    could overshoot the cap is refused before it is made, even under load,
  *  - never throws: failures come back as { ok: false } so the product degrades
  *    to "no suggestion" (the manual path) rather than an error page.
+ *
+ * One reservation covers exactly one request: the SDK does not retry, because
+ * a retried call could be billed twice against a single reservation. A failure
+ * the provider may still have billed (timeout, dropped connection, server
+ * error) settles at the reserved worst case; only a request the provider
+ * rejected before doing any work (bad request, authentication, rate limit)
+ * settles at zero.
  */
 
 const MAX_TOKENS = 8000;
@@ -40,7 +47,7 @@ let cached: Anthropic | null = null;
 function client(): Anthropic | null {
   const apiKey = env.anthropicApiKey();
   if (!apiKey) return null;
-  if (!cached) cached = new Anthropic({ apiKey, maxRetries: 2, timeout: 90_000 });
+  if (!cached) cached = new Anthropic({ apiKey, maxRetries: 0, timeout: 90_000 });
   return cached;
 }
 
@@ -55,13 +62,18 @@ type Usage = {
   cache_read_input_tokens?: number | null;
 };
 
-/** Settle a reservation to the real cost. Never throws. */
+/**
+ * Settle a reservation. With usage, at the real cost; without it, at
+ * `unknownCost` (the worst case when the provider may have billed, zero when
+ * it rejected the request outright). Never throws.
+ */
 async function settle(
   ledger: AiLedgerRepository,
   reservation: number,
   model: string,
   outcome: "ok" | "error",
   usage?: Usage,
+  unknownCost = 0,
 ) {
   const input = usage?.input_tokens ?? 0;
   const output = usage?.output_tokens ?? 0;
@@ -77,7 +89,7 @@ async function settle(
             cacheWrite: usage.cache_creation_input_tokens ?? 0,
             cacheRead: usage.cache_read_input_tokens ?? 0,
           })
-        : 0,
+        : unknownCost,
       outcome,
     });
   } catch {
@@ -91,6 +103,25 @@ async function settle(
  * that only one of them fits. Null means do not call: refused (and recorded),
  * or the ledger is unreachable, in which case the cap fails closed.
  */
+/** The amount reserved for one call: its worst case at the model's (or the ceiling) price. */
+export function reservationMicros(model: string, inputChars: number): number {
+  return worstCaseMicros(model, inputChars, MAX_TOKENS);
+}
+
+/**
+ * Whether the provider may have billed a failed call. Only rejections that
+ * happen before any generation are known to cost nothing.
+ */
+export function mayHaveBilled(error: unknown): boolean {
+  return !(
+    error instanceof Anthropic.BadRequestError ||
+    error instanceof Anthropic.AuthenticationError ||
+    error instanceof Anthropic.PermissionDeniedError ||
+    error instanceof Anthropic.NotFoundError ||
+    error instanceof Anthropic.RateLimitError
+  );
+}
+
 export async function reserveBudget(
   ledger: AiLedgerRepository | null,
   feature: string,
@@ -99,7 +130,7 @@ export async function reserveBudget(
 ): Promise<number | null> {
   if (!ledger) return null;
   try {
-    return await ledger.reserve(feature, model, worstCaseMicros(model, inputChars, MAX_TOKENS));
+    return await ledger.reserve(feature, model, reservationMicros(model, inputChars));
   } catch {
     return null;
   }
@@ -184,7 +215,8 @@ export async function runStructured<S extends z.ZodType>(opts: {
     else if (error instanceof Anthropic.APIError)
       message = `Model provider error (${error.status ?? "unknown"})`;
     else if (error instanceof Error) message = error.message;
-    await settle(ledger, reservation, model, "error");
+    const worst = reservationMicros(model, opts.system.length + opts.user.length);
+    await settle(ledger, reservation, model, "error", undefined, mayHaveBilled(error) ? worst : 0);
     return { ok: false, error: message, model, latencyMs };
   }
 }

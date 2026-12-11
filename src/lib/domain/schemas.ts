@@ -738,6 +738,7 @@ export const senderSchema = z.object({
   displayName: trimmed(2, 120),
   title: optionalTrimmed(120),
   email,
+  postalAddress: optionalTrimmed(300),
 });
 
 export const suppressionSchema = z.object({
@@ -777,6 +778,12 @@ export const outreachDecisionSchema = z.object({
   reason: optionalTrimmed(500),
 });
 export type OutreachDecisionInput = z.infer<typeof outreachDecisionSchema>;
+
+export const followUpAuthorizationSchema = z.object({
+  messageId: z.uuid(),
+  prospectId: z.uuid(),
+  note: z.string().trim().min(3, "Say what you are authorizing.").max(1000),
+});
 
 export const optOutSchema = z.object({
   prospectId: z.uuid(),

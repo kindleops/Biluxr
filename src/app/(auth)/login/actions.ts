@@ -7,7 +7,7 @@ import { DEMO_PERSONAS, demoPersonaSchema } from "@/lib/demo/personas";
 import { fieldErrors, formToObject, signInSchema } from "@/lib/domain/schemas";
 import { dataMode, env } from "@/lib/env";
 import type { FormState } from "@/lib/forms/state";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimitMessage, takeRateLimit } from "@/lib/rate-limit";
 
 function safeNext(next: string | undefined): string | null {
   if (!next || !next.startsWith("/") || next.startsWith("//")) return null;
@@ -28,13 +28,12 @@ export async function requestSignInLink(_prev: FormState, form: FormData): Promi
   }
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (
-    !(await rateLimit(`signin:${ip}`, 6)) ||
-    !(await rateLimit(`signin:${parsed.data.email}`, 3))
-  ) {
+  const byAddress = await takeRateLimit(`signin:${ip}`, 6);
+  const limit = byAddress.ok ? await takeRateLimit(`signin:${parsed.data.email}`, 3) : byAddress;
+  if (!limit.ok) {
     return {
       status: "error",
-      message: "Too many attempts. Please wait a few minutes and try again.",
+      message: rateLimitMessage(limit),
       values,
     };
   }

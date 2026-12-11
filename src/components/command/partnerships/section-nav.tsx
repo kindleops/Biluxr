@@ -13,6 +13,7 @@ export const SECTIONS = [
   { href: "/command/partnerships/direct", label: "Direct providers" },
   { href: "/command/partnerships/strategic", label: "Strategic accounts" },
   { href: "/command/partnerships/referrals", label: "Referral relationships" },
+  { href: "/command/partnerships/review", label: "Founder review" },
   { href: "/command/partnerships/outreach", label: "Outreach" },
   { href: "/command/partnerships/outreach/batches", label: "Outreach batches" },
   { href: "/command/partnerships/negotiations", label: "Negotiations" },

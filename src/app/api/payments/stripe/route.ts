@@ -1,27 +1,34 @@
 import { env } from "@/lib/env";
 import { readEvent, verifyStripeSignature } from "@/lib/payments/stripe";
-import { rateLimit } from "@/lib/rate-limit";
+import { localRateLimit } from "@/lib/rate-limit";
 
 /**
  * Stripe webhook. Verifies the signature against STRIPE_WEBHOOK_SECRET, then
  * hands the event to public.apply_payment_event with the service role, which
  * marks an invoice paid only if the amount, currency and mode match, and
  * records every event once (idempotent on the event id).
+ *
+ * The signature is checked before any rate limit, so a genuine Stripe event
+ * is never refused for volume and never depends on the shared limiter being
+ * available. Only failed signatures are counted, per address, in-process: a
+ * probe gets 429 sooner, while a forged event is rejected either way. Errors
+ * recording an event return 500, so Stripe retries it; the database records
+ * each event id once, so a retry cannot apply a payment twice.
  */
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!(await rateLimit(`stripe-webhook:${ip}`, 300, 60_000)))
-    return json({ error: "Slow down." }, 429);
-
   const secret = env.stripeWebhookSecret();
   if (!secret) return json({ error: "Payments are not configured." }, 503);
   const payload = await request.text();
-  if (!verifyStripeSignature(payload, request.headers.get("stripe-signature"), secret))
+  if (!verifyStripeSignature(payload, request.headers.get("stripe-signature"), secret)) {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    if (!localRateLimit(`stripe-bad-signature:${ip}`, 30, 60_000))
+      return json({ error: "Slow down." }, 429);
     return json({ error: "Invalid signature." }, 400);
+  }
 
   let event;
   try {

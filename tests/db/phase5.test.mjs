@@ -81,6 +81,12 @@ after(async () => {
 });
 
 describe("AI budget reservations", () => {
+  // Phase VI: the server reserves for a verified person with the service role.
+  const reserve = (actor, feature, model, micros) =>
+    asService(() =>
+      one("select public.reserve_ai_budget($1, $2, $3, $4) as id", [actor, feature, model, micros]),
+    );
+
   test("ten simultaneous calls cannot spend more than the cap allows", async () => {
     await setCapToFit(3, 1_000_000);
     const clients = await connections(10);
@@ -89,8 +95,9 @@ describe("AI budget reservations", () => {
         clients.map((c, i) =>
           onConnection(
             c,
-            i % 2 ? member : staff,
-            "select public.reserve_ai_budget('race.test', 'claude-opus-5-5', 1000000) as id",
+            "service",
+            "select public.reserve_ai_budget($1, 'race.test', 'claude-opus-5-5', 1000000) as id",
+            [i % 2 ? member : staff],
           ),
         ),
       );
@@ -107,19 +114,18 @@ describe("AI budget reservations", () => {
     }
   });
 
-  test("a reservation settles once, to the real cost, by the person who made it", async () => {
+  test("a reservation settles once, to the real cost, and only by the server", async () => {
     await setCapToFit(5, 1_000_000);
-    const { id } = await as(member, () =>
-      one("select public.reserve_ai_budget('settle.test', 'claude-opus-5-5', 900000) as id"),
-    );
+    const { id } = await reserve(member, "settle.test", "claude-opus-5-5", 900000);
     assert.ok(id);
+    // The member cannot settle their own reservation at zero before the server does.
     await rejects(
-      as(other, () =>
-        db.query("select public.settle_ai_usage($1, 'claude-opus-5-5', 10, 10, 50, 'ok')", [id]),
+      as(member, () =>
+        db.query("select public.settle_ai_usage($1, 'claude-opus-5-5', 10, 10, 0, 'ok')", [id]),
       ),
-      /no open reservation/,
+      /permission denied/,
     );
-    await as(member, () =>
+    await asService(() =>
       db.query("select public.settle_ai_usage($1, 'claude-sonnet-5-5', 1200, 300, 5400, 'ok')", [
         id,
       ]),
@@ -130,7 +136,7 @@ describe("AI budget reservations", () => {
     assert.equal(Number(row.reserved_micros), 900000);
     assert.equal(row.model, "claude-sonnet-5-5");
     await rejects(
-      as(member, () =>
+      asService(() =>
         db.query("select public.settle_ai_usage($1, 'claude-opus-5-5', 1, 1, 1, 'ok')", [id]),
       ),
       /no open reservation/,
@@ -138,9 +144,7 @@ describe("AI budget reservations", () => {
   });
 
   test("one call cannot reserve more than $2, and the ledger cannot be written directly", async () => {
-    const { id } = await as(member, () =>
-      one("select public.reserve_ai_budget('big.test', 'claude-opus-5-5', 2000001) as id"),
-    );
+    const { id } = await reserve(member, "big.test", "claude-opus-5-5", 2000001);
     assert.equal(id, null);
     await rejects(
       as(member, () =>
@@ -150,12 +154,16 @@ describe("AI budget reservations", () => {
       ),
       /permission denied/,
     );
-    await rejects(
-      as("anon", () =>
-        db.query("select public.reserve_ai_budget('anon.test', 'claude-opus-5-5', 1000)"),
-      ),
-      /permission denied/,
-    );
+    for (const who of ["anon", member]) {
+      await rejects(
+        as(who, () =>
+          db.query("select public.reserve_ai_budget($1, 'direct.test', 'claude-opus-5-5', 1000)", [
+            member,
+          ]),
+        ),
+        /permission denied/,
+      );
+    }
   });
 
   test("one person is limited to 60 reservations an hour", async () => {
@@ -165,9 +173,7 @@ describe("AI budget reservations", () => {
        select 'burst.test', 'claude-haiku-5-5', 0, 0, 0, 'error', $1 from generate_series(1, 60)`,
       [other],
     );
-    const { id } = await as(other, () =>
-      one("select public.reserve_ai_budget('burst.test', 'claude-haiku-5-5', 1) as id"),
-    );
+    const { id } = await reserve(other, "burst.test", "claude-haiku-5-5", 1);
     assert.equal(id, null);
     const last = await one(
       "select outcome from public.ai_usage where actor_id = $1 order by id desc limit 1",
