@@ -13,25 +13,67 @@ const STATUS_LABEL: Record<DecisionRow["status"], string> = {
 const yes = (b: boolean) => (b ? "Yes" : "—");
 
 /**
- * The founder's single decision sheet: every open Activation Desk item with
- * the facts needed to decide it. Recording a decision happens on the item
- * itself below; this sheet only reads.
+ * The founder's single decision sheet (Phase VII): what to do today, every
+ * open Activation Desk item once under the heaviest thing it needs, and the
+ * checklist before a paying member. Recording happens on the item below.
  */
 export function DecisionSheet({
-  now,
-  needsInfo,
+  sheet,
 }: {
-  now: DecisionRow[];
-  needsInfo: DecisionRow[];
+  sheet: {
+    sections: { id: string; title: string; rows: DecisionRow[] }[];
+    doNow: DecisionRow[];
+    beforeFirstMember: DecisionRow[];
+    total: number;
+  };
 }) {
   return (
     <section className="mb-6" data-testid="decision-sheet">
-      <Table title={`Can be authorized now (${now.length})`} rows={now} testId="sheet-now" />
-      <Table
-        title={`Needs information first (${needsInfo.length})`}
-        rows={needsInfo}
-        testId="sheet-needs-info"
-      />
+      <Panel title={`Do today, at no cost (${sheet.doNow.length})`} className="mb-4">
+        {sheet.doNow.length === 0 ? (
+          <p className="text-body-sm text-bone-500">Nothing is free and ready.</p>
+        ) : (
+          <ol
+            className="grid list-decimal gap-1 pl-5 text-body-sm text-bone-200"
+            data-testid="sheet-do-now"
+          >
+            {sheet.doNow.map((r) => (
+              <li key={r.id}>
+                <a href={`#${r.id}`} className="underline underline-offset-4">
+                  {r.action}
+                </a>
+                <span className="text-bone-500"> · {r.recommendation}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </Panel>
+      {sheet.sections.map((c) => (
+        <Table
+          key={c.id}
+          title={`${c.title} (${c.rows.length})`}
+          rows={c.rows}
+          testId={`sheet-${c.id}`}
+        />
+      ))}
+      <Panel
+        title={`Required before accepting a paying member (${sheet.beforeFirstMember.length})`}
+        className="mb-4"
+      >
+        <ul
+          className="grid gap-1 text-body-sm text-bone-300 sm:grid-cols-2"
+          data-testid="sheet-before-member"
+        >
+          {sheet.beforeFirstMember.map((r) => (
+            <li key={r.id}>
+              <a href={`#${r.id}`} className="underline underline-offset-4">
+                {r.action}
+              </a>
+              {r.needs.length > 0 && <span className="text-bone-500"> · waits</span>}
+            </li>
+          ))}
+        </ul>
+      </Panel>
     </section>
   );
 }

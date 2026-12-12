@@ -6,6 +6,7 @@ import { launchOps } from "@/lib/data";
 import { OUTREACH_STATUS_LABEL } from "@/lib/domain/commercial";
 import type { OutreachStatus } from "@/lib/domain/types";
 import { complianceStatus } from "@/lib/outreach/compliance";
+import { firstWave, RESPONSE_PLAYBOOK } from "@/lib/outreach/first-wave";
 import { PERMISSION_KINDS } from "@/lib/outreach/permissions";
 import { followUpPlan, type PreparedDraft } from "@/lib/outreach/prepared";
 import {
@@ -84,6 +85,7 @@ export default async function FounderReviewPage() {
       .sort((a, b) => b.score - a.score),
   }));
   const all = sections.flatMap((s) => s.drafts);
+  const wave = firstWave().map((w) => ({ ...w, rec: recorded.get(w.draft.key) ?? null }));
   const count = (f: (x: (typeof all)[number]) => boolean) => all.filter(f).length;
 
   return (
@@ -110,6 +112,73 @@ export default async function FounderReviewPage() {
           </div>
         ))}
       </div>
+
+      <Panel title="First wave · five supplier introductions" className="mb-6">
+        <p className="mb-3 max-w-3xl text-body-sm text-bone-400">
+          Ready for your authorization, one message at a time: through the founder-led route once
+          you adopt it, or a second person&rsquo;s approval and the batch authorization. None
+          involves a payment, terms or an application. After sending, record each as sent with the
+          sent-mail reference.
+        </p>
+        <ol className="grid gap-2" data-testid="first-wave">
+          {wave.map((w, i) => (
+            <li
+              key={w.organization}
+              className="rounded-md bg-ink-950 shadow-[inset_0_0_0_1px_var(--line-subtle)]"
+            >
+              <details>
+                <summary className="flex cursor-pointer flex-wrap items-center justify-between gap-3 px-4 py-3">
+                  <span className="min-w-0">
+                    <span className="text-body-sm text-bone-100">
+                      {i + 1}. {w.organization}
+                    </span>
+                    <span className="block text-caption text-bone-500">
+                      To {w.draft.recipientEmail ?? w.draft.recipientChannel} · {w.draft.subject}
+                    </span>
+                  </span>
+                  {w.rec ? (
+                    <StatusPill tone={MESSAGE_TONE[w.rec.status]}>
+                      {OUTREACH_STATUS_LABEL[w.rec.status]}
+                    </StatusPill>
+                  ) : (
+                    <StatusPill tone="muted">Prepared, not imported</StatusPill>
+                  )}
+                </summary>
+                <div className="grid gap-4 border-t border-white/[0.05] px-4 py-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+                  <pre className="min-w-0 font-sans text-body-sm whitespace-pre-wrap text-bone-200">
+                    {w.draft.body}
+                  </pre>
+                  <dl className="grid content-start gap-2 text-caption">
+                    {(
+                      [
+                        ["How to send", w.method],
+                        ["Objective", w.objective],
+                        ["Expected next step", w.expectedNext],
+                        ["Payment or agreement now", w.commitmentNow],
+                        ["Later, separately", w.commitmentLater],
+                        ["Follow-up", w.followUp],
+                      ] as const
+                    ).map(([k, v]) => (
+                      <div key={k}>
+                        <dt className="text-bone-500">{k}</dt>
+                        <dd className="text-bone-300">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-4 mb-1 text-caption text-bone-500">When a reply arrives</p>
+        <ul className="grid gap-1 text-caption text-bone-300" data-testid="response-playbook">
+          {RESPONSE_PLAYBOOK.map((r) => (
+            <li key={r.reply}>
+              <span className="text-bone-100">{r.reply}:</span> {r.action}
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
       <Panel title="Six separate permissions" className="mb-6">
         <p className="mb-3 text-body-sm text-bone-400">

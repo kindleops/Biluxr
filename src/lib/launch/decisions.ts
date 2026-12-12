@@ -36,10 +36,10 @@ export const ITEM_FACTS: Record<string, ItemFacts> = {
     spends: false,
     evidence: "research/phase5/hospitality-decision.md (Fora 70, DL 50, GTN 49)",
   },
-  "second-reviewer": {
+  "approval-route": {
     spends: false,
     evidence:
-      "outreach_messages_before_write refuses approval by the drafter, administrators included (Phase VI)",
+      "outreach_messages_before_write refuses approval by the drafter unless the founder-led policy is adopted (Phase VII)",
   },
   "sender-identity": {
     spends: false,
@@ -282,5 +282,49 @@ export function decisionSheet(view: readonly ActivationView[]) {
   return {
     now: rows.filter((r) => r.needs.length === 0),
     needsInfo: rows.filter((r) => r.needs.length > 0),
+  };
+}
+
+// ── Phase VII: the founder's sheet, in six categories ──────────────────────
+
+export const SHEET_CATEGORIES = [
+  { id: "free", title: "Available without spending" },
+  { id: "credentials", title: "Requires credentials (an account or keys)" },
+  { id: "commitment", title: "Requires a commercial commitment" },
+  { id: "legal", title: "Requires legal advice" },
+  { id: "spending", title: "Requires spending" },
+] as const;
+export type SheetCategory = (typeof SHEET_CATEGORIES)[number]["id"];
+
+/**
+ * Each open item appears once, under the heaviest thing it needs: counsel,
+ * then money, then a commitment (terms, an application, a signature), then
+ * credentials, else it is free. Items required before accepting a paying
+ * member are listed again, by title only, as the founder's checklist.
+ */
+export function categoryOf(row: DecisionRow): SheetCategory {
+  const f = factsFor(row.id);
+  if (row.legal) return "legal";
+  if (row.spending) return "spending";
+  if (row.permissions.some((p) => p === "terms" || p === "signature" || p === "application"))
+    return "commitment";
+  if (f.account || f.deploy) return "credentials";
+  return "free";
+}
+
+export function founderSheet(view: readonly ActivationView[]) {
+  const { now, needsInfo } = decisionSheet(view);
+  // Ready items first within each category, in the founder's order otherwise.
+  const rows = [...now, ...needsInfo];
+  const sections = SHEET_CATEGORIES.map((c) => ({
+    ...c,
+    rows: rows.filter((r) => categoryOf(r) === c.id),
+  }));
+  return {
+    sections,
+    /** What the founder can do today, at no cost: free and ready. */
+    doNow: now.filter((r) => categoryOf(r) === "free"),
+    beforeFirstMember: rows.filter((r) => r.blocksLaunch),
+    total: rows.length,
   };
 }

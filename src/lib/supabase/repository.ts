@@ -1,7 +1,13 @@
 import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { deriveTitle, isOpen, queueOrder } from "@/lib/domain/requests";
-import type { AiReviewStatus, MessageVisibility, Profile, UUID } from "@/lib/domain/types";
+import type {
+  AiReviewStatus,
+  ContactInquiry,
+  MessageVisibility,
+  Profile,
+  UUID,
+} from "@/lib/domain/types";
 import type {
   ApplicationInput,
   ContactInput,
@@ -879,6 +885,36 @@ export class SupabaseStaffRepository implements StaffRepository {
   async getApplication(id: UUID) {
     return map.toApplication(
       ok(await this.db.from("applications").select("*").eq("id", id).single(), "Application"),
+    );
+  }
+
+  async listInquiries(): Promise<ContactInquiry[]> {
+    return ok(
+      await this.db
+        .from("contact_inquiries")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(200),
+    ).map((r) => ({
+      id: r.id,
+      name: r.name,
+      email: r.email,
+      topic: r.topic as ContactInquiry["topic"],
+      message: r.message,
+      handled: r.handled,
+      createdAt: r.created_at,
+    }));
+  }
+
+  async setInquiryHandled(id: UUID, handled: boolean) {
+    ok(
+      await this.db
+        .from("contact_inquiries")
+        .update({ handled })
+        .eq("id", id)
+        .select("id")
+        .single(),
+      "Inquiry",
     );
   }
 

@@ -1,0 +1,46 @@
+# Counsel package (Phase VII §11)
+
+Prepared 2026-12-12 for the first meeting with Florida counsel. It consolidates
+`research/phase6/legal-framework.md` (with its 23 questions and citations) and adds the topics the
+Phase VII brief names. It is a list of questions, not advice. Nothing has been filed, formed,
+registered or signed. **Luxor International is not assumed to exist as a legal entity**: whether it
+does, and whether Biluxr should sit under it, is question 2.
+
+Owner of every item: **the founder**, with counsel. Next step for all of them: send this file and
+`legal-framework.md` to counsel with a written scope and a fee cap (desk item `counsel-review`;
+budget $5,590: formation $600 flat, membership agreement $1,000, and 10 hours of regulatory review
+at $399 an hour, in `src/lib/economics/gates.ts`). Aviation counsel is separate and not yet priced.
+
+## What counsel decides
+
+| #   | Topic                       | Question                                                                                                                                                                                                                | Default until counsel answers                                                                     |
+| --- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1   | Jurisdiction                | Form in Florida, or in Delaware with Florida qualification? Which county and city licences follow?                                                                                                                      | Florida, Miami-Dade, no filing yet                                                                |
+| 2   | Ownership                   | Does Luxor International exist as an entity? If so: a standalone Biluxr company, a subsidiary, or a trade name (DBA)? Who owns the membership liabilities?                                                               | Standalone company owned by the founder; no reference to Luxor in any message                     |
+| 3   | Seller of Travel            | Does a membership fee that includes travel planning make Biluxr a seller of travel (Fla. Stat. 559.926–559.939)? Full registration or the independent-agent filing? Bond amount?                                         | Full registration planned ($300 a year plus bond premium), filed only after formation             |
+| 4   | Host agency                 | Under Fora (or GTN), who is the seller of record, whose name appears to members, and who holds the E&O? Can Biluxr charge its own fee on top?                                                                           | Information requests only; no application                                                         |
+| 5   | Membership fees             | Is the fee earned over the year? Can it be invoiced annually without automatic renewal? How is it described so it is not a deposit for travel?                                                                          | Manual annual invoice; no auto-renewal; no fee accepted                                           |
+| 6   | Aviation                    | What may Biluxr say and do when it refers a charter request (14 CFR Part 295 air charter brokers, Part 135 operators)? May it receive a referral commission? What disclosure is required?                               | Disclosed referral to a licensed operator or broker only; never "our aircraft"; no commission yet |
+| 7   | Yacht referrals             | Ch. 326 (yacht brokers) and passenger-for-hire rules (46 U.S.C. 2101): may Biluxr refer charters, and for what?                                                                                                          | No yacht referral fee; charters referred unpaid, if at all                                        |
+| 8   | Insurance                   | General liability, own E&O covering concierge scope, cyber; is non-owned aircraft liability needed for referrals?                                                                                                       | Quotes only; nothing bought                                                                       |
+| 9   | Payments                    | Stripe as processor for membership fees only; Biluxr never holds supplier money. Any money-transmission concern if a member pays a supplier through a Biluxr link?                                                     | Stripe in test mode; suppliers paid directly by members                                           |
+| 10  | Terms                       | Membership agreement, service terms, privacy notice, website terms. Who signs for the company?                                                                                                                          | Drafts in the repo are working drafts, not published as binding                                   |
+| 11  | Refunds                     | Pro-rata refund of the unearned fee; any statutory refund duty for travel sales (559.9335)?                                                                                                                             | Pro-rata on the unearned fee                                                                      |
+| 12  | Consumer protection         | FDUTPA (501.201 et seq.), automatic renewal (501.165), FTC endorsement and negative-option rules, CAN-SPAM for outreach email, TCPA before any text messages                                                             | No auto-renewal; postal address and opt-out on every outreach email; no texts                    |
+| 13  | Data protection             | Florida Information Protection Act (501.171) breach duties; whether any state privacy law or GDPR applies to members abroad; retention of preferences and travel documents                                               | Minimum data; no passports or payment cards stored; independent security review before members    |
+| 14  | Referral partners           | Real-estate licensees (475.25), wealth managers (SEC Marketing Rule, FINRA 3220), developers: may any receive anything of value?                                                                                        | Unpaid. A developer may buy memberships for its buyers; nobody is paid for an introduction       |
+
+## What can proceed meanwhile
+
+| Activity                                                                                             | Proceed now?                | Why                                                                              |
+| ---------------------------------------------------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------- |
+| Information requests to suppliers (first wave) and providers                                         | Yes, once authorized        | No terms, no payment, no application; the company form is not presumed          |
+| Founder conversations with prospective members                                                       | Yes                         | No offer is made and no money is taken; prices are not quoted first             |
+| Publishing the pre-launch site with inquiry and application forms                                    | Yes, on production Supabase | Collects contact details only; privacy notice in place; no payment              |
+| AI testing with fictional data in staging                                                            | Yes                         | No member data                                                                   |
+| AGNTEI research on public sources                                                                    | Yes                         | No member data, no outreach                                                      |
+| Accepting a membership fee                                                                           | **No**                      | Needs entity, agreement, Seller of Travel answer, insurance, bank (§ before-fees) |
+| Signing any supplier, host-agency or referral agreement                                              | **No**                      | Counsel reviews each                                                             |
+| Booking commissionable travel                                                                        | **No**                      | Needs host agency and Seller of Travel                                           |
+| Referral compensation of any kind                                                                    | **No**                      | Question 14                                                                      |
+| Aviation beyond a disclosed referral                                                                 | **No**                      | Question 6                                                                       |

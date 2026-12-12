@@ -22,6 +22,7 @@ import type {
   MessageVisibility,
   NotificationTemplate,
   PartnerApplication,
+  ContactInquiry,
   PreferenceDomain,
   Privilege,
   Profile,
@@ -310,6 +311,9 @@ export interface StaffRepository {
   listApplications(): Promise<Application[]>;
   getApplication(id: UUID): Promise<Application>;
   listPartnerApplications(): Promise<PartnerApplication[]>;
+  /** Contact-form inquiries, newest first (partnerships, consultations, introductions). */
+  listInquiries(): Promise<ContactInquiry[]>;
+  setInquiryHandled(id: UUID, handled: boolean): Promise<void>;
   cohort(): Promise<CohortView>;
   settings(): Promise<SettingsView>;
   analytics(): Promise<AnalyticsView>;

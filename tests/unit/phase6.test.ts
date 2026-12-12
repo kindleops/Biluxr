@@ -373,14 +373,29 @@ describe("concierge labour model", () => {
   });
 });
 
-describe("budget gates", () => {
-  it("places every minimum-budget line in a gate and keeps the totals", () => {
+describe("budget gates (Phase VII capital sequence)", () => {
+  it("keeps every minimum-budget cash amount, split by milestone", () => {
     const lines = gatedBudget();
-    const fromMinimum = lines.filter((l) => MINIMUM_BUDGET.some((m) => m.label === l.label));
-    expect(fromMinimum).toHaveLength(MINIMUM_BUDGET.length);
-    const before = totalsByGate().find((g) => g.id === "before-first-member")!;
+    const cash = (ls: { cash: boolean; amount: number | null }[]) =>
+      Math.round(ls.filter((l) => l.cash).reduce((s, l) => s + (l.amount ?? 0), 0));
+    // Same total as the minimum budget, plus the deferred and not-needed lines.
+    const minimum = cash(MINIMUM_BUDGET);
+    const extra = cash(
+      lines.filter((l) =>
+        [
+          "First concierge",
+          "Workers",
+          "point-in-time",
+          "Error monitoring",
+          "Not needed",
+          "AI benchmark",
+        ].some((k) => l.label.includes(k)),
+      ),
+    );
+    expect(Math.abs(cash(lines) - extra - minimum)).toBeLessThanOrEqual(2);
+    const fees = totalsByGate().find((g) => g.id === "before-fees")!;
     for (const required of ["Counsel", "Seller of Travel", "General liability"])
-      expect(before.lines.some((l) => l.label.includes(required))).toBe(true);
+      expect(fees.lines.some((l) => l.label.includes(required))).toBe(true);
   });
 });
 
@@ -391,16 +406,16 @@ describe("decision sheet", () => {
     expect(now.length + needsInfo.length).toBe(view.length);
     for (const r of now) expect(r.needs).toEqual([]);
     for (const r of needsInfo) expect(r.needs.length).toBeGreaterThan(0);
-    // Outreach waits for the second reviewer and the sender.
+    // Outreach waits for the approval route and the sender.
     const batch = needsInfo.find((r) => r.id === "batch-distribution")!;
-    expect(batch.needs.join(" ")).toMatch(/second reviewer/i);
-    expect(now.some((r) => r.id === "second-reviewer")).toBe(true);
+    expect(batch.needs.join(" ")).toMatch(/how outreach is approved/i);
+    expect(now.some((r) => r.id === "approval-route")).toBe(true);
   });
 
   it("drops an item once it is recorded done", () => {
     const view = activationView([
       {
-        itemId: "second-reviewer",
+        itemId: "approval-route",
         status: "done",
         note: null,
         evidence: "invited",
@@ -409,6 +424,6 @@ describe("decision sheet", () => {
       },
     ]);
     const { now, needsInfo } = decisionSheet(view);
-    expect([...now, ...needsInfo].some((r) => r.id === "second-reviewer")).toBe(false);
+    expect([...now, ...needsInfo].some((r) => r.id === "approval-route")).toBe(false);
   });
 });

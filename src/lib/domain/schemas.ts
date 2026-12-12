@@ -142,10 +142,20 @@ export const partnerApplicationSchema = z.object({
 });
 export type PartnerApplicationInput = z.infer<typeof partnerApplicationSchema>;
 
+/** Contact form topics (Phase VII adds consultation requests and introductions). */
+export const CONTACT_TOPICS = [
+  "membership",
+  "consultation",
+  "introduction",
+  "partnership",
+  "press",
+  "other",
+] as const;
+
 export const contactSchema = z.object({
   name: trimmed(1, 160),
   email,
-  topic: z.enum(["membership", "partnership", "press", "other"]),
+  topic: z.enum(CONTACT_TOPICS),
   message: trimmed(10, 4000),
 });
 export type ContactInput = z.infer<typeof contactSchema>;
@@ -776,12 +786,28 @@ export const outreachDecisionSchema = z.object({
   messageId: z.uuid(),
   decision: z.enum(["approved", "sent", "cancelled"]),
   reason: optionalTrimmed(500),
+  /** Phase VII: what shows the message went (a sent-mail reference); required on the founder-led route. */
+  evidence: optionalTrimmed(500),
 });
 export type OutreachDecisionInput = z.infer<typeof outreachDecisionSchema>;
 
 export const followUpAuthorizationSchema = z.object({
   messageId: z.uuid(),
   prospectId: z.uuid(),
+  note: z.string().trim().min(3, "Say what you are authorizing.").max(1000),
+});
+
+/** Phase VII: the founder adopts or withdraws the founder-led route. */
+export const outreachPolicySchema = z.object({
+  decision: z.enum(["adopted", "withdrawn"]),
+  note: z.string().trim().min(10, "Record what you decide, in a sentence.").max(1000),
+});
+
+/** Phase VII: the founder authorizes one of their own messages, for the exact version read. */
+export const founderAuthorizationSchema = z.object({
+  messageId: z.uuid(),
+  prospectId: z.uuid(),
+  version: z.string().regex(/^[0-9a-f]{64}$/),
   note: z.string().trim().min(3, "Say what you are authorizing.").max(1000),
 });
 

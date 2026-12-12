@@ -33,6 +33,7 @@ import type {
   TermsRow,
 } from "@/lib/data/ops/commercial";
 import { demoStore, summary } from "../repository";
+import { messageVersion } from "@/lib/outreach/founder-led";
 import { checkBatchRules } from "./launch";
 
 const newId = () => crypto.randomUUID();
@@ -52,6 +53,10 @@ export class DemoCommercialOps implements CommercialOpsRepository {
 
   private get isAdmin() {
     return this.role === "admin";
+  }
+
+  private get founderLedActive() {
+    return this.s.commercialSettings.policyDecisions?.at(-1)?.decision === "adopted";
   }
 
   private person(id: UUID | null) {
@@ -203,6 +208,10 @@ export class DemoCommercialOps implements CommercialOpsRepository {
     const live = new Set(["contacted", "outreach_prepared"]);
     return {
       authorized: this.s.commercialSettings.outreachAuthorized,
+      policy: {
+        founderLedActive: this.founderLedActive,
+        decisions: [...(this.s.commercialSettings.policyDecisions ?? [])].reverse(),
+      },
       followUpDays: days,
       messages: [...this.s.outreach]
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -285,11 +294,38 @@ export class DemoCommercialOps implements CommercialOpsRepository {
     });
   }
 
-  async decideMessage({ messageId, decision, reason }: OutreachDecisionInput) {
+  async decideMessage({ messageId, decision, reason, evidence }: OutreachDecisionInput) {
     const m = this.s.outreach.find((x) => x.id === messageId);
     if (!m) throw new NotFoundError("Message not found");
     if (m.status === "sent" || m.status === "cancelled")
       throw new DomainError("This message is closed.");
+    if (decision === "sent" && m.approvalPath === "founder_led") {
+      // Mirrors the Phase VII trigger: the founder records it, with evidence.
+      if (m.status !== "approved") throw new DomainError("Only an approved message can be sent.");
+      if (!this.founderLedActive)
+        throw new DomainError(
+          "The founder-led policy was withdrawn; this message needs a second person.",
+        );
+      if (m.approvedBy !== this.viewerId)
+        throw new ForbiddenError("The founder who authorized it records it as sent.");
+      if (!evidence || evidence.trim().length < 3)
+        throw new DomainError("Record evidence of the send (for example the sent-mail reference).");
+      const sup = this.suppressed(m.prospectId, m.recipientEmail);
+      if (sup) throw new DomainError(`This recipient is suppressed (${sup}).`);
+      m.status = "sent";
+      m.sentAt = nowIso();
+      m.sentBy = this.viewerId;
+      m.sentEvidence = evidence.trim();
+      this.s.interactions.push({
+        id: newId(),
+        prospectId: m.prospectId,
+        kind: "email_logged",
+        summary: `Sent: ${m.subject}`,
+        occurredAt: m.sentAt,
+        actorId: this.viewerId,
+      });
+      return;
+    }
     if (decision === "approved") {
       if (m.status !== "draft") throw new DomainError("Only a draft can be approved.");
       checkBatchRules(m, "approved", this.s.commercialSettings.outreachAuthorized);
@@ -337,6 +373,7 @@ export class DemoCommercialOps implements CommercialOpsRepository {
       m.status = "sent";
       m.sentAt = nowIso();
       m.sentBy = this.viewerId;
+      m.sentEvidence = evidence ?? null;
       this.s.interactions.push({
         id: newId(),
         prospectId: m.prospectId,
@@ -365,6 +402,57 @@ export class DemoCommercialOps implements CommercialOpsRepository {
     if (m.followUpAuthorizedAt) throw new DomainError("This follow-up is already authorized.");
     m.followUpAuthorizedAt = nowIso();
     m.followUpAuthorizedBy = this.viewerId;
+  }
+
+  async decideOutreachPolicy(decision: "adopted" | "withdrawn", note: string) {
+    if (!this.isAdmin)
+      throw new ForbiddenError("Only the founder (an administrator) decides the outreach policy.");
+    if (note.trim().length < 10) throw new DomainError("Record what you decide, in a sentence.");
+    if ((decision === "adopted") === this.founderLedActive)
+      throw new DomainError(`The policy is already ${decision}.`);
+    // Demo mode has no sign-in timestamps; the database also requires a sign-in within 15 minutes.
+    const list = (this.s.commercialSettings.policyDecisions ??= []);
+    list.push({ decision, note: note.trim(), decidedAt: nowIso(), decidedBy: this.viewerId });
+  }
+
+  async founderAuthorizeMessage(messageId: UUID, version: string, note: string) {
+    if (!this.isAdmin)
+      throw new ForbiddenError("Only the founder (an administrator) uses the founder-led route.");
+    if (!this.founderLedActive)
+      throw new ForbiddenError(
+        "The founder-led policy has not been adopted; a second person approves outreach.",
+      );
+    const m = this.s.outreach.find((x) => x.id === messageId);
+    if (!m) throw new NotFoundError("Message not found");
+    if (m.status !== "draft") throw new DomainError("Only a draft can be authorized.");
+    if (m.createdBy !== this.viewerId)
+      throw new ForbiddenError(
+        "The founder-led route covers only messages the founder drafted or imported.",
+      );
+    if (m.purpose !== "introduction" && m.purpose !== "meeting_request")
+      throw new DomainError(
+        "The founder-led route covers introductions and meeting requests only.",
+      );
+    if (!note.trim() || note.trim().length < 3) throw new DomainError("Say what you authorize.");
+    if (version !== messageVersion(m.subject, m.body))
+      throw new DomainError("The message changed since you read it; read the current version.");
+    const sender = this.s.senders.find((x) => x.id === m.senderId);
+    if (!sender || sender.status !== "approved")
+      throw new DomainError("Choose an approved sender identity.");
+    if (/\{\{/.test(m.subject) || /\{\{/.test(m.body))
+      throw new DomainError("Resolve the sender placeholders before approving.");
+    if (!/(rather not hear|unsubscribe|opt out|not write again)/i.test(m.body))
+      throw new DomainError("This message needs an opt-out line.");
+    if (!sender.postalAddress || !m.body.includes(sender.postalAddress.trim()))
+      throw new DomainError("The sender's postal address must appear in the message.");
+    const sup = this.suppressed(m.prospectId, m.recipientEmail);
+    if (sup) throw new DomainError(`This recipient is suppressed (${sup}).`);
+    m.status = "approved";
+    m.approvalPath = "founder_led";
+    m.founderVersion = version;
+    m.founderAuthorizationNote = note.trim();
+    m.approvedBy = this.viewerId;
+    m.approvedAt = nowIso();
   }
 
   async recordOptOut(prospectId: UUID, email: string, note: string | null) {

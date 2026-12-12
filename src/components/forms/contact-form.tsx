@@ -4,10 +4,17 @@ import { useActionState } from "react";
 import { submitContactAction } from "@/app/(site)/actions";
 import { Arrow, Button } from "@/components/ui/button";
 import { Field, FormMessage, Input, Select, Textarea } from "@/components/ui/field";
+import type { CONTACT_TOPICS } from "@/lib/domain/schemas";
 import { IDLE } from "@/lib/forms/state";
 import { Honeypot } from "./honeypot";
 
-export function ContactForm({ available }: { available: boolean }) {
+export function ContactForm({
+  available,
+  defaultTopic = "membership",
+}: {
+  available: boolean;
+  defaultTopic?: (typeof CONTACT_TOPICS)[number];
+}) {
   const [state, action, pending] = useActionState(submitContactAction, IDLE);
   const v = state.values ?? {};
   const e = state.fieldErrors ?? {};
@@ -58,8 +65,10 @@ export function ContactForm({ available }: { available: boolean }) {
           />
         </Field>
         <Field tone="paper" label="About" htmlFor="topic" className="sm:col-span-2">
-          <Select tone="paper" id="topic" name="topic" defaultValue={v.topic ?? "membership"}>
+          <Select tone="paper" id="topic" name="topic" defaultValue={v.topic ?? defaultTopic}>
             <option value="membership">Membership</option>
+            <option value="consultation">A conversation with the founder</option>
+            <option value="introduction">Introducing someone (with their consent)</option>
             <option value="partnership">Partnership</option>
             <option value="press">Press</option>
             <option value="other">Something else</option>

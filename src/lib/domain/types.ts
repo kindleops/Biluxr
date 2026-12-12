@@ -908,6 +908,13 @@ export interface OutreachMessage {
   /** Phase VI: a follow-up is sent only after the founder authorizes that follow-up. */
   followUpAuthorizedAt?: ISODateTime | null;
   followUpAuthorizedBy?: UUID | null;
+  /** Phase VII: who approved it — a second person, or the founder under the adopted founder-led policy. */
+  approvalPath?: "second_person" | "founder_led";
+  /** SHA-256 of the subject and body the founder read and authorized. */
+  founderVersion?: string | null;
+  founderAuthorizationNote?: string | null;
+  /** What shows it was sent (a sent-mail reference). */
+  sentEvidence?: string | null;
 }
 
 export const INTRODUCTION_STATUSES = [
@@ -1175,7 +1182,8 @@ export interface ContactInquiry {
   id: UUID;
   name: string;
   email: string;
-  topic: "membership" | "partnership" | "press" | "other";
+  topic: "membership" | "consultation" | "introduction" | "partnership" | "press" | "other";
   message: string;
+  handled: boolean;
   createdAt: ISODateTime;
 }

@@ -71,7 +71,7 @@ export const ITEM_PERMISSIONS: Record<string, PermissionKind[]> = {
   "founding-offer": [],
   "launch-scope": [],
   "hospitality-route": [],
-  "second-reviewer": [],
+  "approval-route": [],
   "sender-identity": [],
   "legal-entity": ["spending", "signature"],
   "business-bank": ["application", "signature"],

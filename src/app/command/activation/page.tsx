@@ -5,9 +5,12 @@ import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select } from "@/components/ui/field";
 import { StatusPill } from "@/components/ui/status";
 import { requireStaff } from "@/lib/auth/session";
-import { agentOps, launchOps } from "@/lib/data";
+import { agentOps, commercialOps, launchOps, staffRepository } from "@/lib/data";
 import type { StatusTone } from "@/lib/domain/requests";
-import { integrationStatus } from "@/lib/env";
+import { dataMode, integrationStatus } from "@/lib/env";
+import { correctedBreakEven } from "@/lib/economics/corrected";
+import { operatingScorecard } from "@/lib/launch/scorecard";
+import { Scorecard } from "@/components/command/scorecard";
 import { formatDateTime } from "@/lib/format";
 import { formatUsd } from "@/lib/ai/pricing";
 import {
@@ -24,7 +27,7 @@ import {
 import {
   DECISION_QUESTIONS,
   decisionAnswers,
-  decisionSheet,
+  founderSheet,
   factsFor,
 } from "@/lib/launch/decisions";
 import { DecisionSheet } from "@/components/command/decision-sheet";
@@ -62,7 +65,7 @@ export default async function ActivationPage({
   const title = (id: string) => ACTIVATION_ITEMS.find((i) => i.id === id)?.title ?? id;
   const groups = ACTIVATION_GROUPS.filter((g) => !group || g === group);
   const answers = decisionAnswers(view);
-  const sheet = decisionSheet(view);
+  const sheet = founderSheet(view);
   const batches = await ops.batches().catch(() => []);
   const agents = await (
     await agentOps(identity)
@@ -73,6 +76,47 @@ export default async function ActivationPage({
   const batchOne = (["batch1-suppliers", "batch1-providers", "batch1-referrals"] as const).map(
     (k) => ({ key: k, label: PREPARED_SETS[k].label, count: PREPARED_SETS[k].drafts.length }),
   );
+  const commercial = await commercialOps(identity);
+  const staff = await staffRepository(identity);
+  const [
+    desk,
+    portfolio,
+    agreements,
+    benefits,
+    introductions,
+    applications,
+    requests,
+    invoices,
+    inquiries,
+  ] = await Promise.all([
+    commercial.outreachDesk(),
+    commercial.portfolio(),
+    commercial.agreements(),
+    commercial.benefits(),
+    commercial.introductions(),
+    staff.listApplications(),
+    staff.queue({ status: "all", assignee: "all", priority: "all" }),
+    ops.invoices(),
+    staff.listInquiries(),
+  ]);
+  const card = operatingScorecard({
+    outreach: desk.messages,
+    prospects: portfolio,
+    agreements,
+    benefits,
+    introductions,
+    applications,
+    inquiries,
+    invoices,
+    requests,
+    activation: view,
+    aiSpentMicros: budget?.spentMicros ?? null,
+    aiModelCalls: budget?.calls ?? null,
+    agentsEnabled: agents?.enabled ?? null,
+    integrations: integrationStatus(),
+    founderCapacity: correctedBreakEven("plan").founderCapacity,
+    now: new Date(),
+  });
   const q = (id: (typeof DECISION_QUESTIONS)[number]["id"]) =>
     DECISION_QUESTIONS.find((d) => d.id === id)!.question;
 
@@ -110,6 +154,11 @@ export default async function ActivationPage({
           )}
         </Panel>
       </div>
+
+      <Scorecard card={card} demo={dataMode() === "demo"} />
+
+      <h2 className="mb-3 font-display text-xl text-bone-50">Decision sheet</h2>
+      <DecisionSheet sheet={sheet} />
 
       <Panel title={q("next")} className="mb-6">
         {answers.next ? (
@@ -162,7 +211,7 @@ export default async function ActivationPage({
             <p className="text-bone-300">
               Batch one is prepared, not sent. Every message is an information request; none accepts
               terms or pays a fee. Import it, assign a sender, have a second person approve, then
-              authorize it with a note.
+              authorize it with a note, or use the founder-led route once adopted.
             </p>
             <ul className="grid gap-1 text-bone-200">
               {batchOne.map((b) => (
@@ -236,9 +285,6 @@ export default async function ActivationPage({
           </div>
         </Panel>
       </div>
-
-      <h2 className="mb-3 font-display text-xl text-bone-50">Decision sheet</h2>
-      <DecisionSheet now={sheet.now} needsInfo={sheet.needsInfo} />
 
       <Panel title="Next actions you can start now" className="mb-6">
         <ol className="grid gap-1.5 text-body-sm">

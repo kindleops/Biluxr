@@ -3,6 +3,7 @@ import {
   authorizeFollowUpAction,
   createMessageAction,
   decideMessageAction,
+  founderAuthorizeAction,
   recordOptOutAction,
 } from "@/app/command/commercial-actions";
 import { Panel } from "@/components/command/page";
@@ -25,6 +26,7 @@ import type {
 } from "@/lib/domain/types";
 import { OUTREACH_PURPOSES } from "@/lib/domain/types";
 import { formatDateTime } from "@/lib/format";
+import { founderLedEligible, messageVersion } from "@/lib/outreach/founder-led";
 
 const TONE: Record<OutreachStatus, "attention" | "active" | "positive" | "muted"> = {
   draft: "attention",
@@ -40,14 +42,19 @@ export function OutreachMessageCard({
   authorized,
   isAdmin = false,
   showOrganization = false,
+  founderLed = false,
 }: {
   m: OutreachRow;
   viewerId: string;
   authorized: boolean;
   isAdmin?: boolean;
   showOrganization?: boolean;
+  /** Phase VII: the founder-led policy is adopted. */
+  founderLed?: boolean;
 }) {
   const ownDraft = m.createdBy === viewerId;
+  const founderRoute = founderLedEligible(m, { id: viewerId, isAdmin }, founderLed);
+  const founderSent = m.approvalPath === "founder_led";
   // A follow-up is its own permission: the founder authorizes each one.
   const needsFollowUpAuthorization =
     m.status === "approved" && m.purpose === "follow_up" && !m.followUpAuthorizedAt;
@@ -70,9 +77,11 @@ export function OutreachMessageCard({
       <p className="mt-1 text-caption text-bone-500">
         To {m.recipientEmail ?? m.recipientChannel} · from {m.sender?.displayName ?? "no sender"}
         {m.author && ` · drafted by ${m.author.name}`}
-        {m.approver && ` · approved by ${m.approver.name}`}
+        {m.approver &&
+          ` · ${founderSent ? "authorized by the founder (founder-led)" : `approved by ${m.approver.name}`}`}
         {m.sentAt && ` · sent ${formatDateTime(m.sentAt)}`}
         {m.cancelledReason && ` · ${m.cancelledReason}`}
+        {m.sentEvidence && ` · evidence: ${m.sentEvidence}`}
       </p>
       <details className="mt-2">
         <summary className="cursor-pointer text-caption text-bone-400">Message</summary>
@@ -81,7 +90,27 @@ export function OutreachMessageCard({
       {(m.status === "draft" || m.status === "approved") && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {m.status === "draft" &&
-            (ownDraft ? (
+            (founderRoute ? (
+              <ActionForm
+                action={founderAuthorizeAction}
+                hidden={{
+                  messageId: m.id,
+                  prospectId: m.prospectId,
+                  version: messageVersion(m.subject, m.body),
+                }}
+                submit="I have read this version; authorize it"
+                variant="secondary"
+                inline
+              >
+                <Input
+                  name="note"
+                  dense
+                  placeholder="What you authorize"
+                  aria-label="What you are authorizing"
+                  className="w-56"
+                />
+              </ActionForm>
+            ) : ownDraft ? (
               <p className="text-caption text-bone-400">Waiting for a second person to approve.</p>
             ) : (
               <ActionForm
@@ -121,7 +150,16 @@ export function OutreachMessageCard({
               submit="Mark as sent"
               variant="secondary"
               inline
-            />
+            >
+              <Input
+                name="evidence"
+                dense
+                required={founderSent}
+                placeholder={founderSent ? "Sent-mail reference (required)" : "Sent-mail reference"}
+                aria-label="Evidence of sending"
+                className="w-56"
+              />
+            </ActionForm>
           )}
           <ActionForm
             action={decideMessageAction}
@@ -140,7 +178,7 @@ export function OutreachMessageCard({
           </ActionForm>
         </div>
       )}
-      {m.status === "approved" && m.purpose !== "follow_up" && !authorized && (
+      {m.status === "approved" && m.purpose !== "follow_up" && !founderSent && !authorized && (
         <p className="mt-2 text-caption text-status-amber">
           Outreach is not yet authorized by the founder, so this cannot be recorded as sent.
         </p>
@@ -158,6 +196,7 @@ export function OutreachPanel({
   authorized,
   viewerId,
   isAdmin = false,
+  founderLed = false,
 }: {
   prospect: PartnershipProspect;
   messages: OutreachRow[];
@@ -167,6 +206,7 @@ export function OutreachPanel({
   authorized: boolean;
   viewerId: string;
   isAdmin?: boolean;
+  founderLed?: boolean;
 }) {
   const framework = frameworkFor(p.kind, p.division);
   const open = messages.find((m) => m.status === "draft" || m.status === "approved");
@@ -332,6 +372,7 @@ export function OutreachPanel({
                 viewerId={viewerId}
                 authorized={authorized}
                 isAdmin={isAdmin}
+                founderLed={founderLed}
               />
             ))}
           </ul>

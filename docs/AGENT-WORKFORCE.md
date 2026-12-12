@@ -258,7 +258,8 @@ L1–L2 work needs no production deployment and no Biluxr identity:
    list; output goes to documents in the Project, never to anyone outside.
 3. Atlas and Maven read the same files until the agent API is live; once production exists and the
    founder records `agents-activation`, follow "Authentication setup" above.
-4. Set the AGNTEI account budget (recommended $150 a month, stop at 100%, alert at 80%) and keep
+4. Set the AGNTEI account budget (Phase VII: $50 a month while only research runs, stop at 100%,
+   alert at 80%; $150 once agents work on the Biluxr API) and keep
    the emergency stop within reach.
 
 Agents never read staging or production member data during this stage; there is none to read, and
@@ -295,3 +296,13 @@ The registry is Biluxr's relationship table (`partnership_prospects`), not a sec
 | Founding members paid                            | Stripe webhook-confirmed payments only           |
 | Requests fulfilled                               | Request lifecycle, `completed` state             |
 | Agent proposals approved ÷ made                  | `agent_actions`                                  |
+
+## Phase VII: the one activation decision
+
+No agent is configured or has run. The single next action (details in `docs/PHASE-VII.md` §5): on
+the founder's computer, create the "Biluxr" Project from the Executive template with this
+repository read-only, and run one Scout mission that re-verifies the published contact routes of
+the first wave and the three providers, writing one document and contacting no one. Attended runs
+use the founder's existing Claude sign-in ($0 additional); a metered run is limited to $15 for the
+mission under a $50 monthly account cap. The agent counts as active only once that mission has run
+and its document exists, recorded on the desk as `agents-activation`.

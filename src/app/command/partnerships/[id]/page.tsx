@@ -175,6 +175,7 @@ export default async function RelationshipPage({
           authorized={desk.authorized}
           viewerId={identity.userId}
           isAdmin={identity.role === "admin"}
+          founderLed={desk.policy.founderLedActive}
         />
       )}
       {tab === "negotiation" && <TermsPanel prospect={p} terms={detail.terms} />}

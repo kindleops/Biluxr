@@ -15,7 +15,9 @@ import {
   introductionSchema,
   introductionStatusSchema,
   followUpAuthorizationSchema,
+  founderAuthorizationSchema,
   optOutSchema,
+  outreachPolicySchema,
   outreachDecisionSchema,
   outreachSchema,
   parseScores,
@@ -159,6 +161,37 @@ export async function authorizeFollowUpAction(_: FormState, form: FormData) {
     true,
   );
   if (result.status === "success") await track("outreach.follow_up_authorized", {});
+  return result;
+}
+
+/** Phase VII: the founder adopts or withdraws the founder-led route (one explicit decision). */
+export async function decideOutreachPolicyAction(_: FormState, form: FormData) {
+  const decision = form.get("decision");
+  const result = await run(
+    form,
+    outreachPolicySchema,
+    (ops, d: z.infer<typeof outreachPolicySchema>) => ops.decideOutreachPolicy(d.decision, d.note),
+    decision === "adopted"
+      ? "Founder-led policy adopted and recorded. Your own introductions can now be authorized one at a time."
+      : "Founder-led policy withdrawn. A second person approves every message again.",
+    true,
+  );
+  if (result.status === "success")
+    await track("outreach.policy_decided", { decision: String(decision) });
+  return result;
+}
+
+/** Phase VII: the founder approves one of their own introductions, for the version they read. */
+export async function founderAuthorizeAction(_: FormState, form: FormData) {
+  const result = await run(
+    form,
+    founderAuthorizationSchema,
+    (ops, d: z.infer<typeof founderAuthorizationSchema>) =>
+      ops.founderAuthorizeMessage(d.messageId, d.version, d.note),
+    "Authorized. Send it yourself from your mailbox, then record it as sent with the evidence.",
+    true,
+  );
+  if (result.status === "success") await track("outreach.founder_authorized", {});
   return result;
 }
 

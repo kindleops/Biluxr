@@ -10,16 +10,28 @@ import {
   OPEN_APPLICATION_STATUSES,
 } from "@/lib/domain/membership";
 import { formatRelative } from "@/lib/format";
+import { setInquiryHandledAction } from "../actions";
+
+const TOPIC_LABEL = {
+  membership: "Membership",
+  consultation: "Conversation with the founder",
+  introduction: "Introduction",
+  partnership: "Partnership",
+  press: "Press",
+  other: "Other",
+} as const;
 
 export const metadata = { title: "Applications" };
 
 export default async function ApplicationsPage() {
   const identity = await requireStaff();
   const repo = await staffRepository(identity);
-  const [applications, partners] = await Promise.all([
+  const [applications, partners, inquiries] = await Promise.all([
     repo.listApplications(),
     repo.listPartnerApplications(),
+    repo.listInquiries(),
   ]);
+  const openInquiries = inquiries.filter((i) => !i.handled);
   const open = applications.filter((a) => OPEN_APPLICATION_STATUSES.includes(a.status));
   const decided = applications.filter((a) => !open.includes(a));
 
@@ -81,6 +93,40 @@ export default async function ApplicationsPage() {
           {list(decided)}
         </section>
       )}
+      <section aria-labelledby="inquiries" className="mt-10" data-testid="inquiries">
+        <Panel title={`Inquiries from the contact form (${openInquiries.length} open)`}>
+          {inquiries.length === 0 ? (
+            <p className="text-body-sm text-bone-500">None yet.</p>
+          ) : (
+            <ul className="grid gap-4">
+              {inquiries.map((i) => (
+                <li key={i.id} className="grid gap-1" data-testid="inquiry">
+                  <p className="text-body-sm text-bone-100">
+                    {i.name} <span className="text-bone-500">· {TOPIC_LABEL[i.topic]}</span>
+                    {i.handled && <span className="ml-2 text-caption text-bone-600">Handled</span>}
+                  </p>
+                  <p className="text-caption text-bone-400">{i.message}</p>
+                  <div className="flex items-center gap-3 text-caption text-bone-600">
+                    <span>
+                      {i.email} · {formatRelative(i.createdAt)}
+                    </span>
+                    <form action={setInquiryHandledAction}>
+                      <input type="hidden" name="id" value={i.id} />
+                      <input type="hidden" name="handled" value={i.handled ? "false" : "true"} />
+                      <button
+                        type="submit"
+                        className="underline underline-offset-4 hover:text-bone-200"
+                      >
+                        {i.handled ? "Reopen" : "Mark handled"}
+                      </button>
+                    </form>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </section>
       <section aria-labelledby="partner-apps" className="mt-10">
         <Panel title={`Partner introductions (${partners.length})`}>
           {partners.length === 0 ? (

@@ -2346,6 +2346,10 @@ export type Database = {
           follow_up_authorized_by: string | null;
           follow_up_authorized_at: string | null;
           follow_up_authorization_note: string | null;
+          approval_path: string;
+          founder_version: string | null;
+          founder_authorization_note: string | null;
+          sent_evidence: string | null;
         };
         Insert: {
           id?: string;
@@ -2377,6 +2381,10 @@ export type Database = {
           follow_up_authorized_by?: string | null;
           follow_up_authorized_at?: string | null;
           follow_up_authorization_note?: string | null;
+          approval_path?: string;
+          founder_version?: string | null;
+          founder_authorization_note?: string | null;
+          sent_evidence?: string | null;
         };
         Update: {
           id?: string;
@@ -2408,6 +2416,10 @@ export type Database = {
           follow_up_authorized_by?: string | null;
           follow_up_authorized_at?: string | null;
           follow_up_authorization_note?: string | null;
+          approval_path?: string;
+          founder_version?: string | null;
+          founder_authorization_note?: string | null;
+          sent_evidence?: string | null;
         };
         Relationships: [
           {
@@ -2462,6 +2474,41 @@ export type Database = {
           {
             foreignKeyName: "outreach_messages_sent_by_fkey";
             columns: ["sent_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      outreach_policy_decisions: {
+        Row: {
+          id: string;
+          policy: string;
+          decision: string;
+          note: string;
+          decided_by: string;
+          decided_at: string;
+        };
+        Insert: {
+          id?: string;
+          policy: string;
+          decision: string;
+          note: string;
+          decided_by: string;
+          decided_at?: string;
+        };
+        Update: {
+          id?: string;
+          policy?: string;
+          decision?: string;
+          note?: string;
+          decided_by?: string;
+          decided_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "outreach_policy_decisions_decided_by_fkey";
+            columns: ["decided_by"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -4326,6 +4373,7 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Database["public"]["Enums"]["app_role"];
       };
+      decide_outreach_policy: { Args: { p_decision: string; p_note: string }; Returns: undefined };
       delegate_can: { Args: { principal: string; capability: string }; Returns: boolean };
       engagement_transition_allowed: {
         Args: {
@@ -4334,6 +4382,11 @@ export type Database = {
         };
         Returns: boolean;
       };
+      founder_authorize_message: {
+        Args: { p_message: string; p_version: string; p_note: string };
+        Returns: undefined;
+      };
+      founder_led_policy_active: { Args: Record<PropertyKey, never>; Returns: boolean };
       founding_capacity: { Args: Record<PropertyKey, never>; Returns: number };
       has_active_membership: { Args: { uid: string }; Returns: boolean };
       hash_invitation_code: { Args: { code: string }; Returns: string };
@@ -4418,6 +4471,7 @@ export type Database = {
       outreach_authorized: { Args: Record<PropertyKey, never>; Returns: boolean };
       outreach_batch_authorized: { Args: { p_batch: string }; Returns: boolean };
       outreach_suppressed: { Args: { p_prospect: string; p_email: string }; Returns: string };
+      outreach_version: { Args: { p_subject: string; p_body: string }; Returns: string };
       partner_documents: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -4532,6 +4586,7 @@ export type Database = {
         Args: { p_key: string; p_limit: number; p_window_seconds: number };
         Returns: boolean;
       };
+      recently_authenticated: { Args: { p_minutes: number }; Returns: boolean };
       record_ai_usage: {
         Args: {
           p_feature: string;

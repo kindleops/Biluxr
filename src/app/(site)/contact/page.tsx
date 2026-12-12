@@ -5,6 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SplitLines } from "@/components/motion/split-lines";
 import { EditorialHeading } from "@/components/ui/typography";
 import { publicRepository } from "@/lib/data";
+import { CONTACT_TOPICS } from "@/lib/domain/schemas";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,8 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ topic?: string }>;
+}) {
   const repo = await publicRepository();
+  const { topic } = await searchParams;
+  const defaultTopic = CONTACT_TOPICS.find((t) => t === topic) ?? "membership";
   return (
     <div className="-mt-(--nav-height)">
       <section data-surface="paper" className="bg-paper-100 text-ink-900">
@@ -27,8 +34,10 @@ export default async function ContactPage() {
               className="reveal mt-8 max-w-sm text-body text-ink-700/80"
               style={{ animationDelay: "500ms" }}
             >
-              Every message is read by a person. Members should write through the Biluxr app, where
-              your concierge will see it first.
+              Every message is read by a person. Ask for a conversation with the founder, introduce
+              someone who has agreed to it, or write about a partnership: no application is needed
+              first. Members should write through the Biluxr app, where your concierge will see it
+              first.
             </p>
             <CinematicImage
               src="/images/suite.jpg"
@@ -41,7 +50,7 @@ export default async function ContactPage() {
           </div>
           <Reveal delay={200} distance={32}>
             <div className="rounded-[28px] bg-paper-50 p-6 shadow-[inset_0_0_0_1px_var(--line-paper),0_40px_90px_-50px_rgb(40_30_10/0.45)] sm:p-10">
-              <ContactForm available={repo !== null} />
+              <ContactForm available={repo !== null} defaultTopic={defaultTopic} />
             </div>
           </Reveal>
         </div>

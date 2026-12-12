@@ -182,6 +182,10 @@ const toMessage = (r: Tables<"outreach_messages">): OutreachMessage => ({
   batchId: r.batch_id,
   followUpAuthorizedAt: r.follow_up_authorized_at,
   followUpAuthorizedBy: r.follow_up_authorized_by,
+  approvalPath: r.approval_path as OutreachMessage["approvalPath"],
+  founderVersion: r.founder_version,
+  founderAuthorizationNote: r.founder_authorization_note,
+  sentEvidence: r.sent_evidence,
 });
 
 const toIntroduction = (r: Tables<"referral_introductions">): ReferralIntroduction => ({
@@ -432,7 +436,7 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
   }
 
   async outreachDesk(): Promise<OutreachDesk> {
-    const [authorized, days, messages, senders, suppressions] = await Promise.all([
+    const [authorized, days, messages, senders, suppressions, decisions] = await Promise.all([
       this.db.rpc("outreach_authorized"),
       this.db
         .from("app_settings")
@@ -442,7 +446,12 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
       this.db.from("outreach_messages").select("*").order("created_at", { ascending: false }),
       this.db.from("sender_identities").select("*").order("created_at"),
       this.db.from("outreach_suppressions").select("*").order("created_at", { ascending: false }),
+      this.db
+        .from("outreach_policy_decisions")
+        .select("*")
+        .order("decided_at", { ascending: false }),
     ]);
+    const policyRows = ok(decisions);
     const followUpDays = Number(days.data?.value ?? 5) || 5;
     const rows = ok(messages);
     const cutoff = new Date(Date.now() - followUpDays * 86_400_000).toISOString();
@@ -456,6 +465,15 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
     const orgs = await this.organizations([...lastSent.keys()]);
     return {
       authorized: Boolean(authorized.data),
+      policy: {
+        founderLedActive: policyRows[0]?.decision === "adopted",
+        decisions: policyRows.map((d) => ({
+          decision: d.decision as "adopted" | "withdrawn",
+          note: d.note,
+          decidedAt: d.decided_at,
+          decidedBy: d.decided_by,
+        })),
+      },
       followUpDays,
       messages: await this.outreachRows(rows),
       senders: ok(senders).map(toSender),
@@ -526,12 +544,13 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
     if (error) fail(error);
   }
 
-  async decideMessage({ messageId, decision, reason }: OutreachDecisionInput) {
+  async decideMessage({ messageId, decision, reason, evidence }: OutreachDecisionInput) {
     const { error } = await this.db
       .from("outreach_messages")
       .update({
         status: decision,
         ...(decision === "cancelled" ? { cancelled_reason: reason } : {}),
+        ...(decision === "sent" && evidence ? { sent_evidence: evidence } : {}),
       })
       .eq("id", messageId);
     if (error) fail(error);
@@ -540,6 +559,23 @@ export class SupabaseCommercialOps implements CommercialOpsRepository {
   async authorizeFollowUp(messageId: UUID, note: string) {
     const { error } = await this.db.rpc("authorize_follow_up", {
       p_message: messageId,
+      p_note: note,
+    });
+    if (error) fail(error);
+  }
+
+  async decideOutreachPolicy(decision: "adopted" | "withdrawn", note: string) {
+    const { error } = await this.db.rpc("decide_outreach_policy", {
+      p_decision: decision,
+      p_note: note,
+    });
+    if (error) fail(error);
+  }
+
+  async founderAuthorizeMessage(messageId: UUID, version: string, note: string) {
+    const { error } = await this.db.rpc("founder_authorize_message", {
+      p_message: messageId,
+      p_version: version,
       p_note: note,
     });
     if (error) fail(error);

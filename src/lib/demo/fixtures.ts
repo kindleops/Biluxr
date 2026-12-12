@@ -23,6 +23,7 @@ import type {
   MembershipTier,
   NotificationTemplate,
   PartnerApplication,
+  ContactInquiry,
   CategoryRequirement,
   PartnershipDraft,
   PartnershipEvent,
@@ -119,13 +120,21 @@ export interface DemoStore {
     weights: OpportunityWeights;
     outreachAuthorized: boolean;
     followUpDays: number;
+    /** Phase VII: founder-led policy decisions, oldest first (none = not adopted). */
+    policyDecisions?: {
+      decision: "adopted" | "withdrawn";
+      note: string;
+      decidedAt: string;
+      decidedBy: string | null;
+    }[];
   };
   contact: {
     id: string;
     name: string;
     email: string;
-    topic: string;
+    topic: ContactInquiry["topic"];
     message: string;
+    handled: boolean;
     createdAt: string;
   }[];
 }

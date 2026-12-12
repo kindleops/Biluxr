@@ -706,6 +706,57 @@ test.describe("Phase VI review", () => {
   });
 });
 
+test.describe("Phase VII activation", () => {
+  test("the founder sees the scorecard, the six-category sheet, the first wave and the policy", async ({
+    page,
+    context,
+  }) => {
+    await signInAs(context, page, "admin");
+    await page.goto("/command/activation");
+    const card = page.getByTestId("scorecard");
+    await expect(card).toContainText("Demo mode");
+    await expect(card.getByTestId("scorecard-supply")).toContainText("no record");
+    await expect(page.getByTestId("sheet-do-now")).toContainText("Decide how outreach is approved");
+    for (const id of ["free", "credentials", "commitment", "legal", "spending"])
+      await expect(
+        page.getByTestId(`sheet-${id}`).or(page.getByText("Nothing here.")).first(),
+      ).toBeVisible();
+    await expect(page.getByTestId("sheet-before-member")).toContainText(
+      "Form the operating company",
+    );
+    await expectAccessible(page);
+
+    await page.goto("/command/partnerships/review");
+    await expect(page.getByTestId("first-wave").locator(":scope > li")).toHaveCount(5);
+    await expect(page.getByTestId("response-playbook")).toContainText("never accepted");
+
+    await page.goto("/command/partnerships/outreach");
+    await expect(page.getByTestId("founder-led-policy")).toContainText("Founder-led introductions");
+    await expect(page.getByTestId("founder-led-status")).toContainText("not adopted");
+    await expectAccessible(page);
+  });
+
+  test("a visitor asks for a founder conversation without applying; staff see and close it", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("/contact?topic=consultation");
+    await expect(page.getByLabel("About")).toHaveValue("consultation");
+    await page.getByLabel("Name").fill("Consultation Visitor");
+    await page.getByLabel("Email").fill("consult@visitor.test");
+    await page.getByLabel("Message").fill("I would like a short conversation before applying.");
+    await page.getByRole("button", { name: /send/i }).click();
+    await expect(page.getByText("Thank you. We will reply personally.")).toBeVisible();
+
+    await signInAs(context, page, "admin");
+    await page.goto("/command/applications");
+    const item = page.getByTestId("inquiry").filter({ hasText: "Consultation Visitor" }).first();
+    await expect(item).toContainText("Conversation with the founder");
+    await item.getByRole("button", { name: "Mark handled" }).click();
+    await expect(item).toContainText("Handled");
+  });
+});
+
 test.describe("Phase IV launch", () => {
   test("the Activation Desk lists founder actions with the AI cap; economics keeps cash apart", async ({
     page,

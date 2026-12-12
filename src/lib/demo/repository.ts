@@ -216,7 +216,7 @@ export class DemoPublicRepository implements PublicRepository {
     this.s.partnerApplications.unshift(app);
   }
   async submitContact(input: ContactInput) {
-    this.s.contact.unshift({ id: newId(), ...input, createdAt: nowIso() });
+    this.s.contact.unshift({ id: newId(), ...input, handled: false, createdAt: nowIso() });
   }
   async checkInvitation(code: string) {
     return this.findInvitation(code) !== null;
@@ -953,6 +953,16 @@ export class DemoStaffRepository implements StaffRepository {
 
   async listPartnerApplications() {
     return [...this.s.partnerApplications];
+  }
+
+  async listInquiries() {
+    return [...this.s.contact];
+  }
+
+  async setInquiryHandled(id: UUID, handled: boolean) {
+    const row = this.s.contact.find((c) => c.id === id);
+    if (!row) throw new Error("Inquiry not found");
+    row.handled = handled;
   }
 
   async cohort(): Promise<CohortView> {

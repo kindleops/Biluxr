@@ -7,6 +7,7 @@ import {
   setOutreachAuthorizedAction,
 } from "@/app/command/commercial-actions";
 import { CommandPage, Panel } from "@/components/command/page";
+import { FounderLedPolicyPanel } from "@/components/command/partnerships/founder-led-policy";
 import { OutreachMessageCard } from "@/components/command/partnerships/outreach-panel";
 import { ActionForm } from "@/components/ui/action-form";
 import { Field, Input, Select } from "@/components/ui/field";
@@ -43,6 +44,7 @@ export default async function OutreachDeskPage() {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="grid min-w-0 content-start gap-6">
+          <FounderLedPolicyPanel policy={desk.policy} isAdmin={isAdmin} />
           {groups.map(([title, list]) => (
             <Panel key={title} title={`${title} · ${list.length}`}>
               {list.length === 0 ? (
@@ -56,6 +58,7 @@ export default async function OutreachDeskPage() {
                       viewerId={identity.userId}
                       authorized={desk.authorized}
                       isAdmin={identity.role === "admin"}
+                      founderLed={desk.policy.founderLedActive}
                       showOrganization
                     />
                   ))}

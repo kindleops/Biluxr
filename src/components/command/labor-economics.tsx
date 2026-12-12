@@ -9,7 +9,7 @@ import {
   STAGES,
   type StageClass,
 } from "@/lib/economics/labor";
-import { totalsByGate } from "@/lib/economics/gates";
+import { capitalSummary, totalsByGate } from "@/lib/economics/gates";
 
 const usd = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -36,6 +36,7 @@ export function LaborEconomics() {
   const base = hiringThresholds(0);
   const half = hiringThresholds(0.5);
   const gates = totalsByGate();
+  const capital = capitalSummary();
 
   return (
     <section className="mb-10" data-testid="labor-economics">
@@ -161,14 +162,20 @@ export function LaborEconomics() {
         </ol>
       </Panel>
 
-      <h2 className="mb-2 font-display text-xl text-bone-50">Budget by gate</h2>
+      <h2 className="mb-2 font-display text-xl text-bone-50">Capital sequence</h2>
       <p className="mb-6 max-w-3xl text-body-sm text-bone-400">
-        When each cost falls due. Legal review, insurance and registration stay before the first
-        paying member; nothing necessary is deferred to make an earlier total smaller.
+        Each cost sits at the milestone that makes it necessary. Before the first conversation:{" "}
+        {usd(capital.beforeDiscussions)}. Before the first paying member:{" "}
+        {usd(capital.beforeFirstMember)} cash
+        {capital.unpricedBeforeFirstMember > 0 &&
+          ` plus ${capital.unpricedBeforeFirstMember} unpriced (security review)`}
+        . Counsel, registration and insurance stay before fees are accepted; dinners and cards are
+        discretionary.
       </p>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="budget-gates">
         {gates.map((g) => (
           <Panel key={g.id} title={g.label}>
+            <p className="mb-1 text-caption text-bone-500">{g.milestone}</p>
             <p className="mb-2 text-body-sm text-bone-100">
               {usd(g.cash)} cash
               {g.imputed > 0 && (

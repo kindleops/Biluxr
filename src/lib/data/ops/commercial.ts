@@ -50,8 +50,20 @@ export interface OutreachRow extends OutreachMessage {
   approver: PersonSummary | null;
 }
 
+export interface OutreachPolicyState {
+  /** True only after the founder adopted the founder-led policy (latest decision). */
+  founderLedActive: boolean;
+  decisions: {
+    decision: "adopted" | "withdrawn";
+    note: string;
+    decidedAt: string;
+    decidedBy: string | null;
+  }[];
+}
+
 export interface OutreachDesk {
   authorized: boolean;
+  policy: OutreachPolicyState;
   followUpDays: number;
   messages: OutreachRow[];
   senders: SenderIdentity[];
@@ -119,6 +131,10 @@ export interface CommercialOpsRepository {
   /** Founder only: authorize one approved follow-up (a separate permission from first outreach). */
   authorizeFollowUp(messageId: UUID, note: string): Promise<void>;
   recordOptOut(prospectId: UUID, email: string, note: string | null): Promise<void>;
+  /** Phase VII, founder only: adopt or withdraw the founder-led route. */
+  decideOutreachPolicy(decision: "adopted" | "withdrawn", note: string): Promise<void>;
+  /** Phase VII, founder only: approve one of their own introductions for the exact version read. */
+  founderAuthorizeMessage(messageId: UUID, version: string, note: string): Promise<void>;
   setOutreachAuthorized(authorized: boolean): Promise<void>;
 
   terms(): Promise<TermsRow[]>;

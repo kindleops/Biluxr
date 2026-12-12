@@ -113,6 +113,15 @@ export async function setOptionStatusAction(form: FormData): Promise<void> {
   revalidatePath(`/command/requests/${requestId}`);
 }
 
+export async function setInquiryHandledAction(form: FormData): Promise<void> {
+  const identity = await requireStaff();
+  const id = uuid.parse(form.get("id"));
+  const handled = z.enum(["true", "false"]).parse(form.get("handled")) === "true";
+  const repo = await staffRepository(identity);
+  await repo.setInquiryHandled(id, handled);
+  revalidatePath("/command/applications");
+}
+
 /* ---------------------------- Biluxr AI review ---------------------------- */
 
 export async function analyzeRequestAction(form: FormData): Promise<void> {
